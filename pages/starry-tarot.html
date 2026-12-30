@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starry Tarot | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=5" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        
+        <span class="crumb-cur">Starry Tarot</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✨</span>
+        <h1 class="page-h1">Starry Tarot</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-blue">Unity</span><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2026</div></div><div class="doc-prop-row"><div class="doc-prop-k">Github</div><div class="doc-prop-v"><a href="https://github.com/RedHong56/starry" target="_blank" rel="noopener">https://github.com/RedHong56/starry</a></div></div><div class="doc-prop-row"><div class="doc-prop-k">Video</div><div class="doc-prop-v"><a href="https://www.youtube.com/watch?v=RsbhOG4Q59g" target="_blank" rel="noopener">https://www.youtube.com/watch?v=RsbhOG4Q59g</a></div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout purple_bg"><div class="callout-icon">🔮</div><div class="callout-body"><p><b>Starry Tarot — Unity 6 기반 AI 개인 맞춤형 타로 모바일 애플리케이션 (1인 개발 · Google Play 출시)</b></p>
+<p>사용자의 고민을 입력받아 과거–현재–미래 3장의 타로 카드를 선택하면, 3D 천막 연출·커스텀 별자리 셰이더·AI 맞춤형 점괘 해설을 하나의 몰입형 흐름으로 제공하는 모바일 앱입니다.<br />기획·에셋 파이프라인 구축·Unity 6 클라이언트·FastAPI 백엔드·Google Play 스토어 출시까지 전 과정을 1인 개발로 완수했습니다.</p></div></div>
+<ul><li><b>구분</b>: 개인 1인 개발 프로젝트 · Google Play 정식 출시</li><li><b>개발 기간</b>: 2026.04 ~ 2026.06 (2개월)</li><li><b>담당 역할</b>: Unity 6 클라이언트 설계·구현 / FastAPI 백엔드·인프라 / ComfyUI 에셋 자동화 / Google Play 출시</li><li><b>사용 기술</b>: <code>Unity 6 (C#)</code>, <code>URP HLSL Shader</code>, <code>DOTween</code>, <code>FastAPI</code>, <code>PostgreSQL</code>, <code>Railway</code>, <code>Docker</code>, <code>GPT-4o mini</code>, <code>Kakao/Google OAuth</code>, <code>Unity IAP &amp; Ads</code>, <code>ComfyUI + Flux.1 (GGUF)</code></li><li><b>링크</b>: <a href="https://www.youtube.com/watch?v=RsbhOG4Q59g" target="_blank" rel="noopener">YouTube 시연 영상</a> | <a href="https://www.youtube.com/watch?v=7wZvUXBZWzw" target="_blank" rel="noopener">Beta Test Shorts</a> | <a href="https://github.com/RedHong56/starry" target="_blank" rel="noopener">GitHub</a> | <a href="https://play.google.com/store/apps/details?id=com.StarryStudio.StarryTarot&amp;hl=ko" target="_blank" rel="noopener">Google Play Store</a></li><li><b>원본 개발 기록</b>: <span class="mention-chip">타로서비스(app)</span></li></ul>
+<figure class="notion-figure"><div class="yt-wrap"><iframe src="https://www.youtube.com/embed/RsbhOG4Q59g?rel=0" title="Starry Tarot 시연 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>Starry Tarot 시연 영상</figcaption></figure>
+<hr />
+<h2 id="h-1">1. 시스템 아키텍처 (README)</h2>
+<div class="mermaid-wrap"><pre class="mermaid">flowchart LR
+    subgraph Unity[&quot;Unity 6 Client (Android / C#)&quot;]
+        PM[&quot;PhaseManager (FSM 오케스트레이터)&quot;]
+        CAM[&quot;CameraController (DOTween 카메라 이동)&quot;]
+        CHAR[&quot;TarotCharacterController (Animator 연출)&quot;]
+        UI[&quot;UIController (Typewriter · 고민 입력)&quot;]
+        DECK[&quot;CardDeckController (78장 원형 캐러셀)&quot;]
+        RES[&quot;CardResultController (순차 플립 · 누적 스크롤)&quot;]
+        STAR[&quot;StarFieldController (URP 빌보드 · GPU Instancing)&quot;]
+        SND[&quot;SoundManager (BGM / SFX / Dialogue)&quot;]
+        PM --&gt; CAM &amp; CHAR &amp; UI &amp; DECK &amp; RES &amp; STAR &amp; SND
+    end
+
+    subgraph Backend[&quot;FastAPI Server (Docker · Railway)&quot;]
+        AUTH[&quot;/api/auth/{kakao,google}\n소셜 토큰 검증 · JWT 발급&quot;]
+        TAROT[&quot;/api/tarot/reading\nAI 점괘 해설 생성&quot;]
+        HORO[&quot;/api/horoscope\n별자리 운세 (일별 캐싱)&quot;]
+        PAY[&quot;/api/payment/purchase\nGoogle Play 영수증 검증&quot;]
+    end
+
+    Unity --&gt;|&quot;REST API (JWT Bearer)&quot;| Backend
+    Backend --&gt; PG[(&quot;PostgreSQL\n유저·코인·무료쿠폰&quot;)]
+    Backend --&gt; LLM[&quot;GPT-4o mini\nAI 해설 생성&quot;]
+    Backend --&gt; GP[&quot;Google Play\nIAP 검증&quot;]</pre></div>
+<hr />
+<h2 id="h-2">2. 핵심 클라이언트 기술 구현 & 문제 해결</h2>
+<h3 id="h-3">2-1. Phase 기반 FSM 아키텍처로 33개 클래스 느슨한 결합</h3>
+<ul><li><b>문제</b>: <code>Welcome → Intro → Question → CardSelect → Result → Constellation</code> 각 단계마다 카메라 이동, 캐릭터 애니메이션(<code>Beckoning</code> / <code>AskingQuestion</code> / <code>Writing</code> / <code>Clapping</code>), UI 패널, 사운드, AI API 호출이 모두 맞물려 결합도가 높아지고 유지보수가 어려워짐.</li><li><b>해결</b>: <code>PhaseManager</code>는 상태(Phase) 흐름 제어와 콜백 조율만 담당하고, 실제 동작은 전담 컨트롤러(<code>CameraController</code>, <code>UIController</code>, <code>CardDeckController</code>, <code>CardResultController</code>, <code>StarFieldController</code>, <code>SoundManager</code>)에 위임하는 구조를 설계.</li><li><b>성과</b>: <b>총 33개 클래스</b>가 <code>PhaseManager</code>를 중심으로 느슨하게 연결되어 한쪽 연출을 수정해도 다른 모듈이 깨지지 않는 독립적 개발 구조 확립.</li></ul>
+<h3 id="h-4">2-2. AI 응답 선요청 & 카드 연출 병렬 처리 (체감 대기 시간 3초 → 0초)</h3>
+<ul><li><b>문제</b>: AI 해설 응답을 먼저 기다리면 화면이 멈춰 보이고, 카드 플립 연출이 끝난 뒤에 요청하면 약 3초 이상의 추가 대기 시간이 발생.</li><li><b>해결</b>: 3장의 카드 선택이 확정되는 시점에 <code>PhaseManager</code>가 백엔드 AI API 요청을 <b>선발송(Pre-fetch)</b>하고, 동시에 <code>CardResultController</code>가 과거→현재→미래 순차 카드 플립 연출(~10초)을 병렬 진행.</li><li><b>성과</b>: 카드 연출이 끝나기 전에 AI 응답이 미리 도착해 <b>사용자 체감 대기 시간 3초 → 0초</b> 달성.</li></ul>
+<h3 id="h-5">2-3. DOTween X-Scale 2-Phase 카드 플립 착시 (DrawCall 최적화)</h3>
+<ul><li><b>문제</b>: 결과 화면에서 카드를 순서대로 뒤집는 3D 연출이 필요했으나, 2D UI 구조에서 별도 3D 메시 교체나 커스텀 셰이더를 도입하면 DrawCall 증가 및 구조 복잡도 상승.</li><li><b>해결</b>: <code>CardFlipView</code>에서 <code>DOTween</code>으로 X축 스케일을 <code>1 → 0</code>으로 축소하는 순간 카드 앞면 스프라이트로 교체하고 <code>0 → 1</code>로 확장하는 2-Phase 방식으로 3D 플립 착시 구현.</li><li><b>성과</b>: <b>추가 DrawCall 없이</b> 2D Canvas 내에서 부드러운 3D 카드 뒤집기 연출 달성.</li></ul>
+<h3 id="h-6">2-4. 78장 원형 캐러셀 드래그 UI & 슬롯 연출</h3>
+<ul><li><b>문제</b>: 기존 타로 앱들은 현재 포커스된 카드를 직관적으로 인지하기 어렵고, 78장 동시 배치 시 드래그 입력 및 렌더링 순서 충돌 이슈 발생.</li><li><b>해결</b>: 78장 타로 카드를 원형으로 균등 배치하고 Unity <code>EventSystem</code> 드래그 인터페이스로 원판을 회전시키며, 포커스 카드는 상향 강조 + 확정 시 슬롯(<code>Slot_Past</code> / <code>Present</code> / <code>Future</code>)으로 <code>DOMove</code> 이동까지 <code>CardDeckController</code> 단일 컨트롤러로 통합.</li><li><b>추가 트러블슈팅</b>: Unity 이벤트 버블링 및 Canvas Hierarchy 렌더링 순서(<code>SelectedSlots</code>가 <code>DeckPanel</code>에 가려지던 문제)를 계층 재구성으로 해결, <code>DOVirtual.DelayedCall</code>이 다른 Tween Kill에 의해 취소되어 버튼이 잠기던 이슈를 코루틴으로 교체해 안정화.</li></ul>
+<h3 id="h-7">2-5. URP HLSL 커스텀 빌보드 별자리 셰이더 & GPU Instancing</h3>
+<ul><li><b>설계</b>: 12개 별자리 데이터를 <code>ScriptableObject</code>(<code>CS_ConstellationData</code>)로 분리하고, URP HLSL 커스텀 빌보드 셰이더(<code>Star.shader</code>)에 <code>UNITY_INSTANCING_BUFFER</code> + <code>MaterialPropertyBlock</code>을 적용.</li><li><b>효과</b>: 배경 별 200개와 별자리 별 각각에 서로 다른 반짝임 위상(<code>_TwinklePhase</code>)·속도·강조(<code>_Highlight</code>) 값을 주면서도 단일 머티리얼 <b>GPU Instancing</b>으로 DrawCall을 최소화하고, 점괘 완료 후 사용자 생일 별자리만 골드 톤·1.5배 크기로 강조 및 <code>LineRenderer</code> 페이드인 연출 구현.</li></ul>
+<h3 id="h-8">2-6. 에셋 자동화 파이프라인 & 모바일 출시 트러블슈팅</h3>
+<ul><li><b>ComfyUI + Flux.1 Schnell (GGUF) 로컬 파이프라인</b>: 78장 카드 수동 제작 병목을 해결하기 위해 Python 자동화 스크립트(<code>generate_minor.py</code> → <code>apply_frame.py</code>)로 마이너 아르카나 56장을 동일 스타일·프레임으로 일괄 생성.</li><li><b>데이터/로컬라이징</b>: <code>cards_info.json</code>(<code>CS_CardInfoDatabase</code>) 기반 $O(1)$ <code>Dictionary</code> 조회 + 누적 스크롤 UI(<code>Content Size Fitter</code>) + 한/영 로컬라이징(<code>LocalizationManager</code>).</li><li><b>Android 출시 이슈 해결</b>: Windows IPv6 <code>localhost</code> DNS 실패 → <code>127.0.0.1</code> 통일, Google Sign-In 플러그인 <code>Unity.Tasks.dll</code> 충돌 제거, <code>UnityPlayerGameActivity</code> 테마 충돌 수정, ASTC 텍스처 압축 및 Keystore 서명 AAB 빌드·Google Play 배포 완료.</li></ul>
+<hr />
+<h2 id="h-9">4. 인게임 스크린샷</h2>
+<div class="notion-columns" style="--cols:2"><div class="notion-column"></div><div class="notion-column"></div></div>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="../index.html#portfolio">← PORTPOLIO 목록으로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      // Mermaid
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      // KaTeX auto-render
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      // Lightbox on images
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

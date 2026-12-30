@@ -6,179 +6,123 @@
   <title>홍순규 | 게임 프로그래머 포트폴리오</title>
   <meta name="description" content="홍순규 | 게임 프로그래머 포트폴리오 — Unity 6 · Unreal Engine 5 · C++ · C# · PintOS · Xflow · 미디어 아트" />
   <meta property="og:title" content="홍순규 | 게임 프로그래머 포트폴리오" />
-  <meta property="og:description" content="Unity 6 · Unreal Engine 5 · C++ · C# — 홍순규 게임 프로그래머 포트폴리오" />
   <meta property="og:image" content="https://redhong56.github.io/assets/thumbs/thumb_starry.jpg" />
-  <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
-  <!-- Minimal Top Bar -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" id="brandHome">
-        <span>홍순규</span>
-        <span class="brand-sep">/</span>
-        <span class="brand-sub">게임 프로그래머</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#profile">Profile</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="https://github.com/RedHong56" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-      <div class="nav-actions">
-        <button id="themeToggle" class="theme-btn" type="button" title="테마 전환" aria-label="테마 전환">Dark</button>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="#top">🎮 PORTPOLIO</a>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="#portfolio">Portfolio</a>
+        <a class="topbar-link" href="https://github.com/RedHong56" target="_blank" rel="noopener">GitHub ↗</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Profile Section (Clean Notion 2-Column Layout) -->
-    <section id="profile" class="profile-section">
-      <div class="container">
-        <div class="doc-header">
-          <h1 class="doc-title">홍순규 <span class="doc-role">| 게임 프로그래머</span></h1>
-        </div>
+  <main id="top" class="notion-main">
+    <div class="container">
+      <div class="page-title-row">
+        <span class="page-icon">🎮</span>
+        <h1 class="page-h1">PORTPOLIO</h1>
+      </div>
+      <p class="page-subtitle">홍순규 | 게임 프로그래머</p>
 
-        <div class="profile-grid">
-          <!-- Left Column: Photo -> Contact -> Socials -->
-          <aside class="profile-left">
-            <div class="profile-photo">
-              <img src="assets/profile.jpg" alt="홍순규 프로필 사진" loading="eager" />
+      <!-- Exact Notion 2-Column Profile -->
+      <div class="profile-grid">
+        <aside class="profile-left">
+          <div class="profile-photo">
+            <img src="assets/profile.jpg" alt="홍순규 프로필 사진" loading="eager" />
+          </div>
+
+          <h2 class="side-heading">Contact</h2>
+          <div class="contact-lines">
+            <div>📞 <a href="tel:010-4819-4258">010-4819-4258</a></div>
+            <div>📩 <a href="mailto:redhong9956@gmail.com">redhong9956@gmail.com</a></div>
+            <div>🎂 1999.05.06</div>
+          </div>
+
+          <h2 class="side-heading">Socials</h2>
+          <div class="social-callouts">
+            <a class="social-callout" href="https://github.com/RedHong56" target="_blank" rel="noopener">💻 Git Hub</a>
+            <a class="social-callout" href="https://www.youtube.com/@%ED%99%8D%EC%88%9C-g2i" target="_blank" rel="noopener">▶️ Youtube</a>
+            <a class="social-callout" href="https://velog.io/@hong_sun_kyu/posts" target="_blank" rel="noopener">📝 Blog</a>
+          </div>
+        </aside>
+
+        <div class="profile-right">
+          <h2 class="sec-h">Education</h2>
+
+          <div class="edu-item">
+            <div class="edu-left">
+              <div class="edu-date">2026.09 - ing</div>
+              <img class="edu-logo" src="assets/img/logo_knou.png" alt="방송통신대학교 로고" />
             </div>
-
-            <div class="side-block">
-              <h2 class="block-heading">Contact</h2>
-              <ul class="plain-list contact-list">
-                <li><span class="meta-k">Tel</span><a href="tel:010-4819-4258">010-4819-4258</a></li>
-                <li><span class="meta-k">Mail</span><a href="mailto:redhong9956@gmail.com">redhong9956@gmail.com</a></li>
-                <li><span class="meta-k">Birth</span><span>1999.05.06</span></li>
-              </ul>
-            </div>
-
-            <div class="side-block">
-              <h2 class="block-heading">Socials</h2>
-              <ul class="social-list">
-                <li><a href="https://github.com/RedHong56" target="_blank" rel="noopener">GitHub <span>↗</span></a></li>
-                <li><a href="https://www.youtube.com/@%ED%99%8D%EC%88%9C-g2i" target="_blank" rel="noopener">YouTube <span>↗</span></a></li>
-                <li><a href="https://velog.io/@hong_sun_kyu/posts" target="_blank" rel="noopener">Blog (Velog) <span>↗</span></a></li>
-              </ul>
-            </div>
-          </aside>
-
-          <!-- Right Column: Education -> License -> Skills -->
-          <div class="profile-right">
-            <!-- 1. Education -->
-            <div class="doc-block" id="education">
-              <h2 class="section-heading">Education</h2>
-              <ul class="edu-list">
-                <li>
-                  <div class="edu-period">2026.09 - ing</div>
-                  <div class="edu-body">
-                    <div class="edu-main">
-                      <span class="edu-status">재학</span>
-                      <span class="divider-dot">·</span>
-                      <strong>방송통신대학교 (Korea Open University)</strong>
-                    </div>
-                    <div class="edu-sub">컴퓨터과학과 (학사, GPA : 3.5 , 재학중)</div>
-                  </div>
-                </li>
-                <li>
-                  <div class="edu-period">2025.09 - 2026.02</div>
-                  <div class="edu-body">
-                    <div class="edu-main">
-                      <span class="edu-status">수료</span>
-                      <span class="divider-dot">·</span>
-                      <strong>크래프톤 정글 11기</strong>
-                    </div>
-                    <div class="edu-sub">CSAPP · PintOS(OS Kernel) · Xflow 최종 팀 프로젝트</div>
-                  </div>
-                </li>
-                <li>
-                  <div class="edu-period">2021.02 - 2024.02</div>
-                  <div class="edu-body">
-                    <div class="edu-main">
-                      <span class="edu-status">졸업</span>
-                      <span class="divider-dot">·</span>
-                      <strong>한국영상대학교</strong>
-                    </div>
-                    <div class="edu-sub">음향제작과 (학사, GPA : 3.77, 졸업)</div>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <!-- 2. License -->
-            <div class="doc-block" id="license">
-              <h2 class="section-heading">License</h2>
-              <ul class="bullet-list">
-                <li><strong>정보처리기사</strong></li>
-                <li><strong>Pro Tools 110 License</strong> — Sound Edit / Mix</li>
-              </ul>
-            </div>
-
-            <!-- 3. Skills -->
-            <div class="doc-block" id="skills">
-              <h2 class="section-heading">Skills</h2>
-              <dl class="skill-dl">
-                <div class="skill-item">
-                  <dt>Engine</dt>
-                  <dd>Unity 6, Unreal Engine 5 (Blueprint, UMG, MetaSound)</dd>
-                </div>
-                <div class="skill-item">
-                  <dt>Language</dt>
-                  <dd>C++, C#, C, Python</dd>
-                </div>
-                <div class="skill-item">
-                  <dt>Tools &amp; Infra</dt>
-                  <dd>Visual Studio, VSCode, Git/GitHub, Docker, FastAPI, PostgreSQL/MongoDB</dd>
-                </div>
-              </dl>
+            <div class="edu-right">
+              <div><strong>재학</strong> | <span class="edu-school">방송통신대학교 (Korea Open University)</span></div>
+              <div class="edu-desc">컴퓨터과학과 (학사, GPA : 3.5 , 재학중)</div>
             </div>
           </div>
+
+          <div class="edu-item">
+            <div class="edu-left">
+              <div class="edu-date">2025.09 - 2026.02</div>
+              <img class="edu-logo" src="assets/img/logo_jungle.png" alt="크래프톤 정글 로고" />
+            </div>
+            <div class="edu-right">
+              <div><strong>수료</strong> | <span class="edu-school">크래프톤 정글 11기</span></div>
+            </div>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-left">
+              <div class="edu-date">2021.02 - 2024.02</div>
+              <img class="edu-logo" src="assets/img/logo_kuv.png" alt="한국영상대학교 로고" />
+            </div>
+            <div class="edu-right">
+              <div><strong>졸업</strong> | <span class="edu-school">한국영상대학교</span></div>
+              <div class="edu-desc">음향제작과 (학사, GPA : 3.77, 졸업)</div>
+            </div>
+          </div>
+
+          <h2 class="sec-h">License</h2>
+          <ul class="simple-ul">
+            <li>정보 처리 기사</li>
+            <li>Pro tools 110 License - Sound Edit/Mix</li>
+          </ul>
+
+          <h2 class="sec-h">Skills</h2>
+          <ul class="simple-ul">
+            <li><strong>Engine</strong>: Unity 6, Unreal Engine 5 (Blueprint, UMG, MetaSound)</li>
+            <li><strong>Language</strong>: C++, C#, C, Python</li>
+            <li><strong>Tools &amp; Infra</strong>: Visual Studio, VSCode, Git/GitHub, Docker, FastAPI, PostgreSQL/MongoDB</li>
+          </ul>
         </div>
       </div>
-    </section>
 
-    <!-- Portfolio Gallery Section -->
-    <section id="portfolio" class="portfolio-section">
-      <div class="container">
-        <div class="portfolio-top">
-          <h2 class="portfolio-heading">Portfolio</h2>
-          <div class="search-box">
-            <input type="search" id="searchInput" placeholder="검색 (예: Unity, PintOS, UE5, C++)" aria-label="프로젝트 검색" />
-          </div>
+      <!-- Portfolio Database -->
+      <section id="portfolio">
+        <div class="db-header">
+          <h2 class="db-h1">Portfolio</h2>
+          <input type="search" id="searchInput" class="search-input" placeholder="검색..." aria-label="포트폴리오 검색" />
         </div>
 
-        <!-- Notion-style Underline Tabs + Simple Tag Bar -->
-        <div class="filter-bar">
-          <div class="cat-tabs" id="catTabs" role="tablist">
-            <button type="button" class="cat-tab active" data-cat="All">All <span class="tab-count" id="cntAll">12</span></button>
-            <button type="button" class="cat-tab" data-cat="Projects">Projects <span class="tab-count" id="cntProjects">6</span></button>
-            <button type="button" class="cat-tab" data-cat="Lectures">Lectures <span class="tab-count" id="cntLectures">5</span></button>
-            <button type="button" class="cat-tab" data-cat="Others">Others <span class="tab-count" id="cntOthers">1</span></button>
-          </div>
-          <div class="tag-filters" id="tagFilters">
-            <button type="button" class="tag-btn active" data-tag="ALL">전체</button>
-            <button type="button" class="tag-btn" data-tag="Unity">Unity</button>
-            <button type="button" class="tag-btn" data-tag="Unreal">Unreal</button>
-            <button type="button" class="tag-btn" data-tag="C++">C++</button>
-            <button type="button" class="tag-btn" data-tag="C#">C#</button>
-            <button type="button" class="tag-btn" data-tag="Media Art">Media Art</button>
-          </div>
+        <div class="view-tabs" id="viewTabs" role="tablist">
+          <button type="button" class="view-tab active" data-view="All">All <span class="cnt">12</span></button>
+          <button type="button" class="view-tab" data-view="Projects">Projects <span class="cnt">6</span></button>
+          <button type="button" class="view-tab" data-view="Lectures">Lectures <span class="cnt">5</span></button>
+          <button type="button" class="view-tab" data-view="Others">Others <span class="cnt">1</span></button>
         </div>
 
-        <!-- Gallery Grid -->
-        <div class="card-grid" id="cardGrid"></div>
-        <div class="empty-state" id="emptyState" hidden>
-          <p>조건에 맞는 항목이 없습니다.</p>
-          <button type="button" class="reset-btn" id="resetFilterBtn">필터 초기화</button>
-        </div>
-      </div>
-    </section>
+        <div class="gallery-cards" id="galleryCards"></div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
@@ -193,33 +137,103 @@
     </div>
   </footer>
 
-  <!-- Project Detail Modal (Notion Document Sheet Style) -->
-  <div class="modal-backdrop" id="projectModal" hidden aria-modal="true" role="dialog">
-    <div class="modal-panel">
-      <div class="modal-topbar">
-        <div class="modal-crumb" id="modalCrumb">Portfolio</div>
-        <div class="modal-topbar-actions">
-          <button type="button" class="modal-action-btn" id="copyLinkBtn">링크 복사</button>
-          <button type="button" class="modal-action-btn modal-close-btn" id="closeModalBtn" aria-label="닫기">✕</button>
-        </div>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
+  <script>
+    (() => {
+      const CARDS = [{"slug": "cpp-ds-algo", "title": "C++ 자료구조 & 알고리즘", "icon": "🧮", "year": "2026", "expertise": ["Lecture"], "thumb": "assets/thumbs/thumb_cpp_ds.jpg", "github": "", "video": ""}, {"slug": "cpp-basic-oop", "title": "C++ 기초 문법 & OOP", "icon": "📘", "year": "2026", "expertise": ["Lecture"], "thumb": "assets/thumbs/thumb_cpp_basic.jpg", "github": "", "video": ""}, {"slug": "knou-linear-algebra", "title": "선형대수 (방송통신대 CS)", "icon": "📐", "year": "2026", "expertise": ["Lecture"], "thumb": "assets/thumbs/thumb_linalg.jpg", "github": "", "video": ""}, {"slug": "knou-programming-languages", "title": "프로그래밍 언어론 (방송통신대 CS)", "icon": "🧩", "year": "2026", "expertise": ["Lecture"], "thumb": "assets/thumbs/thumb_pl.jpg", "github": "", "video": ""}, {"slug": "starry-tarot", "title": "Starry Tarot", "icon": "✨", "year": "2026", "expertise": ["Unity", "Projects"], "thumb": "assets/thumbs/thumb_starry.jpg", "github": "https://github.com/RedHong56/starry", "video": "https://www.youtube.com/watch?v=RsbhOG4Q59g"}, {"slug": "xflow", "title": "Xflow", "icon": "🌊", "year": "2026", "expertise": ["Projects"], "thumb": "assets/thumbs/thumb_xflow.jpg", "github": "https://github.com/kckoh/xflow", "video": "https://www.youtube.com/watch?v=WNXGnw_Wg8Q"}, {"slug": "pintos", "title": "PintOS", "icon": "🐧", "year": "2025", "expertise": ["Projects"], "thumb": "assets/thumbs/thumb_pintos.jpg", "github": "https://github.com/RedHong56/JunglePintos-VirtualMemory", "video": ""}, {"slug": "unreal-sound-design", "title": "언리얼 사운드 디자인", "icon": "🎧", "year": "2024", "expertise": ["Lecture", "Unreal"], "thumb": "assets/thumbs/thumb_unreal_sound.jpg", "github": "", "video": "https://www.youtube.com/watch?v=yEPmewWY8jc"}, {"slug": "unreal-media-art", "title": "언리얼 활용 미디어 아트 (안성 3.1운동 기념관 · 고양시 파사드)", "icon": "🇰🇷", "year": "2023", "expertise": ["Media Art", "Unreal", "Projects"], "thumb": "assets/thumbs/thumb_unreal_media.jpg", "github": "", "video": "https://www.youtube.com/watch?v=lxRaecEu7Zs"}, {"slug": "media-art-hardware", "title": "미디어 아트 — 데이터 컨트롤 & 하드웨어 (LED · 아두이노 · 매드맵퍼)", "icon": "💡", "year": "2024", "expertise": ["Media Art", "Projects", "Touch Designer", "Arduino"], "thumb": "assets/thumbs/thumb_media_hw.jpg", "github": "", "video": "https://www.youtube.com/watch?v=ba9XLTivkzo"}, {"slug": "unreal-blender-animations", "title": "언리얼, 블렌더 애니메이션 작품", "icon": "🏆", "year": "2024", "expertise": ["Unreal", "Projects"], "thumb": "assets/thumbs/thumb_anim.jpg", "github": "", "video": ""}, {"slug": "audio-operating", "title": "음향 (동시녹음 · 무대 음향 오퍼레이팅)", "icon": "🎙️", "year": "", "expertise": ["Others"], "thumb": "assets/thumbs/thumb_audio.jpg", "github": "", "video": "https://www.youtube.com/watch?v=lZzW33oOR2Q"}];
+      const TAG_COLOR = {"Lecture": "pink", "Unreal": "brown", "Unity": "blue", "Custom Game Engine": "green", "Projects": "red", "Others": "gray", "Media Art": "default", "Arduino": "yellow", "Touch Designer": "orange"};
+      const VIEW_ORDER = {
+        All: [
+          "cpp-ds-algo", "cpp-basic-oop", "knou-linear-algebra", "knou-programming-languages",
+          "starry-tarot", "xflow", "pintos", "unreal-sound-design",
+          "unreal-media-art", "media-art-hardware", "unreal-blender-animations", "audio-operating"
+        ],
+        Projects: [
+          "starry-tarot", "xflow", "pintos",
+          "media-art-hardware", "unreal-media-art", "unreal-blender-animations"
+        ],
+        Lectures: [
+          "cpp-ds-algo", "cpp-basic-oop", "unreal-sound-design",
+          "knou-linear-algebra", "knou-programming-languages"
+        ],
+        Others: ["audio-operating"]
+      };
 
-  <!-- Image Lightbox -->
-  <div class="lightbox" id="lightbox" hidden>
-    <button type="button" class="lb-close" id="lbClose" aria-label="닫기">✕</button>
-    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="이전">‹</button>
-    <figure class="lb-figure">
-      <img id="lbImg" src="" alt="" />
-      <figcaption id="lbCaption"></figcaption>
-    </figure>
-    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="다음">›</button>
-  </div>
+      const bySlug = new Map(CARDS.map(c => [c.slug, c]));
+      const grid = document.getElementById("galleryCards");
+      const tabs = document.getElementById("viewTabs");
+      const search = document.getElementById("searchInput");
+      const themeBtn = document.getElementById("themeToggle");
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-  <script src="data/projects.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+      let activeView = "All";
+      let query = "";
+
+      function esc(s) {
+        return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      }
+
+      function render() {
+        const slugs = VIEW_ORDER[activeView] || VIEW_ORDER.All;
+        const list = slugs.map(s => bySlug.get(s)).filter(Boolean).filter(c => {
+          if (!query) return true;
+          const hay = (c.title + " " + c.year + " " + c.expertise.join(" ")).toLowerCase();
+          return query.toLowerCase().split(/\s+/).every(t => hay.includes(t));
+        });
+
+        if (!list.length) {
+          grid.innerHTML = '<p style="color:var(--text-muted);padding:32px 0;">검색 결과가 없습니다.</p>';
+          return;
+        }
+
+        grid.innerHTML = list.map(c => {
+          const tags = c.expertise.map(t => `<span class="ntag ntag-${TAG_COLOR[t] || "default"}">${esc(t)}</span>`).join("");
+          const extras = [];
+          if (c.github) extras.push("GitHub");
+          if (c.video) extras.push("Video");
+          return `
+            <a class="db-card" href="pages/${esc(c.slug)}.html">
+              <div class="db-card-cover">
+                <img src="${esc(c.thumb)}" alt="${esc(c.title)}" loading="lazy" />
+              </div>
+              <div class="db-card-body">
+                <div class="db-card-title">${esc(c.icon)} ${esc(c.title)}</div>
+                <div class="db-card-tags">${tags}</div>
+                <div class="db-card-meta">
+                  <span>${esc(c.year)}</span>
+                  <span>${extras.join(" · ")}</span>
+                </div>
+              </div>
+            </a>`;
+        }).join("");
+      }
+
+      tabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".view-tab");
+        if (!btn) return;
+        activeView = btn.dataset.view;
+        tabs.querySelectorAll(".view-tab").forEach(el => el.classList.toggle("active", el === btn));
+        render();
+      });
+
+      search.addEventListener("input", (e) => {
+        query = e.target.value.trim();
+        render();
+      });
+
+      // Theme
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        themeBtn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      themeBtn.addEventListener("click", () => {
+        applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      render();
+    })();
+  </script>
 </body>
 </html>

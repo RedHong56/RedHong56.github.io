@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>선형대수 (방송통신대 CS) | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=5" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        
+        <span class="crumb-cur">선형대수 (방송통신대 CS)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">📐</span>
+        <h1 class="page-h1">선형대수 (방송통신대 CS)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-pink">Lecture</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2026</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout blue_bg"><div class="callout-icon">📐</div><div class="callout-body"><p><b>선형대수 (한국방송통신대학교 컴퓨터과학과 · 01강 ~ 15강 전체 정리)</b></p>
+<p>가우스 소거법·역행렬·행렬식에서 시작해 벡터공간·기저·선형변환, 고유값·대각화, 그램-슈미트 직교화·정사영·최소자승법까지 15강 전 과정과 3개년 기출 해설을 하나의 흐름으로 정리했습니다. 3D 공간 변환과 게임·그래픽스 수학의 기초를 다지기 위한 CS 아카이브입니다.</p></div></div>
+<ul><li><b>핵심 키워드</b>: 가우스 소거법·역행렬·행렬식, 벡터공간·기저·선형변환, 고유값·고유벡터·대각화, 그램-슈미트 직교화·정사영·최소자승법($M^T M \hat{B} = M^T A$)</li></ul>
+<figure class="notion-figure"><img src="../assets/img/cs_linalg_proj.png" alt="정사영(Orthogonal Projection) 기하학적 의미와 [예제 15.14] 최소자승 직선 적합" loading="lazy" /><figcaption>정사영(Orthogonal Projection) 기하학적 의미와 [예제 15.14] 최소자승 직선 적합</figcaption></figure>
+<hr />
+<h1 id="h-1">목차</h1>
+<blockquote class="notion-quote"><nav class="notion-toc"><a class="toc-h1" href="#h-2">선형대수 01강: 일차연립방정식</a><a class="toc-h1" href="#h-3">선형대수 02강: 행렬과 가우스 소거법</a><a class="toc-h1" href="#h-4">선형대수 03강: 행렬연산</a><a class="toc-h1" href="#h-5">선형대수 04강: 역행렬</a><a class="toc-h1" href="#h-6">선형대수 05강: 행렬식</a><a class="toc-h1" href="#h-7">선형대수 06강: 크래머 공식과 역행렬</a><a class="toc-h1" href="#h-8">선형대수 07강: 평면벡터와 공간벡터</a><a class="toc-h1" href="#h-9">선형대수 08강: 벡터공간</a><a class="toc-h1" href="#h-10">선형대수 09강: 기저와 차원</a><a class="toc-h1" href="#h-11">선형대수 10강: 선형변환</a><a class="toc-h1" href="#h-12">선형대수 11강: 선형변환과 행렬</a><a class="toc-h1" href="#h-13">선형대수 12강: 고유값과 고유벡터</a><a class="toc-h1" href="#h-14">선형대수 13강: 행렬의 대각화</a><a class="toc-h1" href="#h-15">선형대수 14강: 내적공간과 직교벡터</a><a class="toc-h1" href="#h-16">선형대수 15강: 직교화 과정과 최소자승법</a></nav></blockquote>
+<h1 id="h-2">선형대수 01강: 일차연립방정식</h1>
+<hr />
+<h4 id="h-3">일차방정식과 $n$원 일차연립방정식</h4>
+<p><b>일차방정식 </b><b>$ax = b$</b><b>의 구성 요소</b></p>
+<ul><li><b>$a$</b>: <b>계수</b> (coefficient)</li><li><b>$x$</b>: <b>미지수</b> (unknown)</li><li><b>$b$</b>: <b>상수</b> (constant)</li><li><b>$s$</b>: <b>해</b> (solution) 또는 <b>근</b> (root)</li></ul>
+<p><b>일차방정식 </b><b>$ax = b$</b><b>의 해의 분류</b></p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>조건</th><th>식의 형태</th><th>해의 개수 및 성질</th><th>용어</th></tr></thead><tbody><tr><td>$a \neq 0$</td><td>$a^{-1}$ 존재 $\Rightarrow x = a^{-1}b$</td><td>해가 단 하나 존재</td><td><b>유일한 해</b></td></tr><tr><td>$a = 0,\; b = 0$</td><td>$0x = 0$</td><td>무수히 많은 해</td><td><b>부정 (不定)</b></td></tr><tr><td>$a = 0,\; b \neq 0$</td><td>$0x = b$</td><td>해가 없음</td><td><b>불능 (不能)</b></td></tr></tbody></table></div>
+<p><b>$n$</b><b>원 일차연립방정식과 해</b></p>
+<ul><li><b>정의</b>: 미지수가 $n$개인 일차방정식들을 유한개($m$개) 묶어 놓은 것</li></ul>
+<div class="math-block">$$
+\begin{cases}
+a_{11}x_1 + a_{12}x_2 + \dots + a_{1n}x_n = b_1 \\
+a_{21}x_1 + a_{22}x_2 + \dots + a_{2n}x_n = b_2 \\
+\qquad\qquad\qquad \vdots \\
+a_{m1}x_1 + a_{m2}x_2 + \dots + a_{mn}x_n = b_m
+\end{cases}
+$$</div>
+<ul><li><b>해(근)</b>: 연립방정식의 모든 방정식을 동시에 만족시키는 순서조 $(s_1, s_2, \dots, s_n)$</li></ul>
+<div class="math-block">$$
+\begin{cases}
+a_{11}s_1 + a_{12}s_2 + \dots + a_{1n}s_n = b_1 \\
+a_{21}s_1 + a_{22}s_2 + \dots + a_{2n}s_n = b_2 \\
+\qquad\qquad\qquad \vdots \\
+a_{m1}s_1 + a_{m2}s_2 + \dots + a_{mn}s_n = b_m
+\end{cases}
+$$</div>
+<h4 id="h-3">소거법과 기하학적 의미</h4>
+<p><b>소거법 (Elimination)</b></p>
+<ul><li><b>방정식에 관한 3가지 기본 연산</b>을 이용하여 주어진 연립방정식을 <b>동일한 해집합</b>을 가지면서 보다 풀기 쉬운 형태의 연립방정식으로 변환하는 방법</li></ul>
+<p><b>방정식에 관한 3가지 기본 연산</b></p>
+<ol><li>두 방정식을 <b>교환</b>한다.</li><li>한 방정식에 <b>$0$</b><b>이 아닌 상수</b>를 곱한다.</li><li>한 방정식에 임의의 상수를 곱하여 다른 방정식에 <b>더한다</b>.</li></ol>
+<p><b>일차연립방정식 해의 기하학적 의미 (2원 일차연립방정식 기준)</b></p>
+<p>각 방정식은 좌표평면 위의 직선을 나타내며, 두 직선의 위치 관계에 따라 해집합이 결정된다.</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>구분</th><th>두 직선의 위치 관계</th><th>해의 형태</th><th>강의록 예제</th></tr></thead><tbody><tr><td><b>유일한 해</b></td><td>한 점에서 만남 (기울기가 다름)</td><td>교점의 좌표 1개</td><td>예제 1.2: $\begin{cases} 2x - y = -1 \\ x + y = 4 \end{cases} \Rightarrow (1, 3)$</td></tr><tr><td><b>불능 (해 없음)</b></td><td>서로 평행함 (기울기는 같고 $y$절편이 다름)</td><td>교점 없음 ($\varnothing$)</td><td>예제 1.3: $\begin{cases} 2x + 2y = 8 \\ x + y = 2 \end{cases}$</td></tr><tr><td><b>부정 (무수히 많은 해)</b></td><td>두 직선이 완전히 일치함</td><td>직선 위의 모든 점</td><td>예제 1.4: $\begin{cases} 2x + 2y = 8 \\ x + y = 4 \end{cases}$</td></tr></tbody></table></div>
+<h4 id="h-3">일차연립방정식의 응용 분야</h4>
+<ul><li><b>화학반응식 균형 맞추기</b>: 반응 전후 각 원자의 개수가 동일하다는 조건으로 연립방정식 수립</li><li><b>유리함수의 부분 분수 분해</b>: 통분 후 항등식 계수 비교로 연립방정식 수립</li><li><b>교차로(네트워크) 흐름 분석</b>: 각 지점(노드)에서 유입량 = 유출량 조건 이용</li><li><b>기타 응용</b>:<ul><li><b>Curve fitting</b> (다항식 곡선 적합)</li><li><b>Linear programming</b> (선형계획법)</li><li><b>Network analysis</b>: Car traffic analysis (교통 흐름), Electrical network analysis (전기 회로망)</li></ul></li></ul>
+<h1 id="h-3">선형대수 02강: 행렬과 가우스 소거법</h1>
+<hr />
+<h4 id="h-4">행렬과 일차연립방정식</h4>
+<p><b>1) 행렬의 기본 용어</b></p>
+<ul><li><b>행렬(行列, matrix)</b>: 행(row)과 열(column)로 구성되는 사각형 형태로 수를 배열한 것</li><li><b>행렬의 크기(size)</b>: $(\text{행의 개수}) \times (\text{열의 개수})$, 즉 $m \times n$ 행렬</li><li><b>행렬의 원소</b>[<b>성분</b>](element): 행렬 $A$의 $i$번째 행, $j$번째 열에 위치한 수를 $a_{ij}$ ($i, j$ 원소)라 표기한다.</li></ul>
+<div class="math-block">$$
+A = \begin{bmatrix}
+a_{11} & a_{12} & \cdots & a_{1n} \\
+a_{21} & a_{22} & \cdots & a_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{m1} & a_{m2} & \cdots & a_{mn}
+\end{bmatrix}
+$$</div>
+<p><b>2) </b><b>$n$</b><b>원 일차연립방정식의 행렬 표현</b></p>
+<p>방정식이 $m$개이고 미지수가 $n$개인 일차연립방정식:</p>
+<div class="math-block">$$
+\begin{cases}
+a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1 \\
+a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n = b_2 \\
+\quad \vdots \\
+a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n = b_m
+\end{cases}
+$$</div>
+<p>이를 하나의 <b>행렬방정식</b> $AX = B$로 표현할 수 있다:</p>
+<div class="math-block">$$
+\begin{bmatrix}
+a_{11} & a_{12} & \cdots & a_{1n} \\
+a_{21} & a_{22} & \cdots & a_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{m1} & a_{m2} & \cdots & a_{mn}
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\ x_2 \\ \vdots \\ x_n
+\end{bmatrix}
+=
+\begin{bmatrix}
+b_1 \\ b_2 \\ \vdots \\ b_m
+\end{bmatrix}
+$$</div>
+<ul><li><b>$A$</b>: <b>계수행렬</b> ($m \times n$)</li><li><b>$X$</b>: <b>미지수 행렬</b> ($n \times 1$)</li><li><b>$B$</b>: <b>상수행렬</b> ($m \times 1$)</li><li><b>$(A \mid B)$</b>: <b>확대행렬(augmented matrix)</b> — 계수행렬 $A$ 오른쪽에 상수행렬 $B$를 붙여 만든 행렬</li></ul>
+<h4 id="h-4">기본행연산 (Elementary Row Operation)</h4>
+<p><b>1) 기본행연산의 정의 (정의 2.1)</b></p>
+<p>방정식에 관한 3가지 기본 연산(두 방정식 교환, 0이 아닌 상수 곱, 임의의 상수를 곱해 다른 방정식에 더하기)에 대응되는 행렬 연산:</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>번호</th><th>표기법</th><th>연산 내용</th><th>예시 적용 ($3\times 4$ 행렬)</th></tr></thead><tbody><tr><td><b>(1)</b></td><td>$R_{i,j}$</td><td>두 행($i$행과 $j$행)을 <b>교환</b>한다.</td><td>$R_{2,3}$: 2행과 3행을 서로 바꿈</td></tr><tr><td><b>(2)</b></td><td>$R_i(c)$ (단, $c \neq 0$)</td><td>$i$행에 **$0$이 아닌 상수 $c$**를 곱한다.</td><td>$R_1(2)$: 1행의 모든 원소에 2를 곱함</td></tr><tr><td><b>(3)</b></td><td>$R_{i,j}(c)$</td><td><b>$i$</b><b>행에 임의의 상수 </b><b>$c$</b><b>를 곱하여 </b><b>$j$</b><b>행에 더한다.</b></td><td>$R_{1,3}(-3)$: 1행$\times(-3)+$3행 $\\to\$ 새로운 3행</td></tr></tbody></table></div>
+<p><b>2) 행상등과 일차연립방정식의 상등</b></p>
+<ul><li><b>정의 2.2 (행상등, row-equivalent)</b>: 행렬 $A$에 일련의 기본행연산을 적용하여 행렬 $B$를 얻을 수 있는 경우($A \to A_1 \to A_2 \to \cdots \to B$), $A$와 $B$는 <b>행상등</b>하다고 말한다.</li><li><b>정리 2.1</b>: 일차연립방정식 $L_1$과 $L_2$에 대해서 각각의 확대행렬을 $A$와 $B$라 하였을 때, <b>$A$</b><b>와 </b><b>$B$</b><b>가 행상등하면 </b><b>$L_1$</b><b>과 </b><b>$L_2$</b><b>는 상등하다</b> (즉, 해집합이 같다).</li></ul>
+<p><b>3) 행제형 행렬 (Row Echelon Matrix) — 정의 2.3</b></p>
+<p>행렬이 다음 <b>3가지 조건</b>을 모두 만족할 때 **행제형 행렬(行梯形 행렬)**이라 한다.</p>
+<ol><li><b>영행의 위치</b>: 영행(모든 원소가 $0$인 행)이 있다면 그것은 영행이 아닌 행의 <b>아래</b>에 있다.</li><li><b>선도원소는 1</b>: 영행이 아닌 행의 첫 번째 $0$이 아닌 원소를 그 행의 **선도원소(leading entry)**라고 할 때, **모든 선도원소는 $1$**이다.</li><li><b>계단 형태</b>: 영행이 아닌 연속된 두 행($i$번째 행과 $i+1$번째 행)에서, $i$번째 행의 선도원소는 $i+1$번째 행의 선도원소보다 <b>왼쪽</b>에 있다 ($i \ge 1$).</li></ol>
+<p><b>4) 소거행제형 행렬 (Reduced Row Echelon Matrix) — 정의 2.4</b></p>
+<p><b>행제형 행렬</b>이면서 다음 조건을 추가로 만족하는 행렬:<br />4. $i$번째 행의 선도원소가 $j$번째 열에 있다면, **$j$번째 열의 다른 모든 원소는 $0$**이다.</p>
+<h4 id="h-4">가우스 소거법과 가우스-조르단 소거법</h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>구분</th><th>가우스 소거법 (Gaussian Elimination)</th><th>가우스-조르단 소거법 (Gauss-Jordan Elimination)</th></tr></thead><tbody><tr><td><b>목표 행렬 형태</b></td><td>확대행렬 $C$를 <b>행제형 행렬</b>로 변환</td><td>확대행렬 $C$를 <b>소거행제형 행렬</b>로 변환</td></tr><tr><td><b>해 구하는 방법</b></td><td>미지수 한 개의 해를 구한 뒤 **후진대입법(back substitution)**을 이용해 나머지 해를 구함</td><td>각 선도원소가 속한 열의 다른 원소가 모두 $0$이므로 미지수 각각에 대해 <b>직접 해</b>를 구함</td></tr></tbody></table></div>
+<h1 id="h-4">선형대수 03강: 행렬연산</h1>
+<hr />
+<h4 id="h-5">행렬의 기본 개념</h4>
+<p><b>1) 기본 용어 (정의 3.1)</b></p>
+<p>$m \times n$ 행렬 $A$에 대하여:</p>
+<ol><li>$i$번째 행의 $j$번째 원소 $\Rightarrow$ $(i, j)$ 원소[성분]: $a_{ij}$</li><li>행렬 $A$의 표현 $\Rightarrow$ $A = (a_{ij})$ ($1 \le i \le m,\; 1 \le j \le n$)</li><li>$m = n$일 때 $\Rightarrow$ $A$는 <b>$n$</b><b>차 정방행렬(square matrix of order </b><b>$n$</b><b>)</b></li><li>$A$가 정방행렬일 때 $\Rightarrow$ $a_{ii}$ ($1 \le i \le n$)를 $A$의 **주대각원소[성분]**라 한다.</li></ol>
+<p><b>2) 정방행렬의 특수 형태 (정의 3.2)</b></p>
+<p>$n$차 정방행렬 $A = (a_{ij})$에 대하여:</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>행렬 종류</th><th>원소 조건</th><th>설명</th></tr></thead><tbody><tr><td><b>대각행렬</b> (diagonal matrix)</td><td>$a_{ij} = 0$ (단, $i \neq j$)</td><td>주대각원소 외의 모든 원소가 0</td></tr><tr><td><b>스칼라 행렬</b> (scalar matrix)</td><td>대각행렬이면서 $a_{ii} = c$ ($1 \le i \le n$)</td><td>주대각원소가 모두 같은 상수 $c$</td></tr><tr><td><b>단위 행렬</b> (identity matrix)</td><td>대각행렬이면서 $a_{ii} = 1$ ($1 \le i \le n$)</td><td>주대각원소가 모두 1 ($I_n$으로 표기)</td></tr><tr><td><b>하삼각 행렬</b> (lower triangular matrix)</td><td>$a_{ij} = 0$ (단, $i < j$)</td><td>주대각선 위쪽 원소가 모두 0</td></tr><tr><td><b>상삼각 행렬</b> (upper triangular matrix)</td><td>$a_{ij} = 0$ (단, $i > j$)</td><td>주대각선 아래쪽 원소가 모두 0</td></tr></tbody></table></div>
+<p><b>3) 행렬의 상등 (정의 3.3)</b></p>
+<p>$A = (a_{ij})$와 $B = (b_{ij})$를 같은 크기 $m \times n$ 행렬이라 할 때, 모든 $i, j$ ($1 \le i \le m,\; 1 \le j \le n$)에 대해</p>
+<div class="math-block">$$
+a_{ij} = b_{ij}
+$$</div>
+<p>인 경우 $A$와 $B$는 <b>서로 같다</b> 또는 <b>상등하다</b>(동치)고 말한다.</p>
+<h4 id="h-5">행렬의 합</h4>
+<ul><li><b>정의 3.4</b>: $A = (a_{ij})$와 $B = (b_{ij})$가 <b>같은 크기</b> $m \times n$ 행렬일 때, 합 $C = A + B$는 $m \times n$ 행렬 $C = (c_{ij})$로서</li></ul>
+<div class="math-block">$$
+c_{ij} = a_{ij} + b_{ij} \quad (1 \le i \le m,\; 1 \le j \le n)
+$$</div>
+<ul><li><b>정리 3.1 (행렬의 합의 성질)</b>: $M_{mn}$을 $m \times n$ 행렬 전체의 집합이라 하고 $A, B, C \in M_{mn}$일 때 다음이 성립한다.</li></ul>
+<ol><li>$A + B = B + A$ (덧셈에 관한 교환법칙)</li><li>$A + (B + C) = (A + B) + C$ (덧셈에 관한 결합법칙)</li><li>$A + O = A$를 만족하는 유일한 행렬 $O$가 $M_{mn}$에 존재한다. ($O$: $m \times n$ 크기의 <b>영행렬(zero matrix)</b>, 덧셈의 항등원)</li><li>$A + D = O$를 만족하는 행렬 $D$가 $A$에 대해 유일하게 $M_{mn}$에 존재한다. ($D = -A$: $A$의 <b>음행렬(negative matrix)</b>, 덧셈의 역원)</li></ol>
+<ul><li><b>행렬의 차</b>: $C - A \equiv C + (-A)$</li></ul>
+<h4 id="h-5">행렬의 스칼라곱</h4>
+<ul><li><b>정의 3.5</b>: $A = (a_{ij})$가 $m \times n$ 행렬이고 $c$가 임의의 수(스칼라)일 때, 스칼라 배 $cA$는 $m \times n$ 행렬로서</li></ul>
+<div class="math-block">$$
+cA = (c a_{ij}) \quad (1 \le i \le m,\; 1 \le j \le n)
+$$</div>
+<ul><li><b>정리 3.2 (행렬의 스칼라 배의 성질)</b>: $A, B \in M_{mn}$이고 $c, d$가 임의의 수일 때:</li></ul>
+<ol><li>$(c + d)A = cA + dA$</li><li>$c(A + B) = cA + cB$</li><li>$c(dA) = (cd)A$</li><li>$1A = A$</li></ol>
+<h4 id="h-5">행렬의 곱</h4>
+<ul><li><b>정의 3.6</b>: $A = (a_{ij})$가 <b>$m \times p$</b> 행렬, $B = (b_{ij})$가 <b>$p \times n$</b> 행렬이면, 곱 $AB$는 <b>$m \times n$</b> 행렬 $C = (c_{ij})$로서</li></ul>
+<div class="math-block">$$
+c_{ij} = \sum_{k=1}^{p} a_{ik} b_{kj} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{ip}b_{pj} \quad (1 \le i \le m,\; 1 \le j \le n)
+$$</div>
+<ul><li>참고 (벡터의 내적, 정의 7.14): $A = (a_1, \dots, a_n)$, $B = (b_1, \dots, b_n)$일 때 $A \cdot B = a_1b_1 + \cdots + a_nb_n$. 즉, $AB$의 $(i,j)$ 성분 $c_{ij}$는 <b>$A$</b><b>의 </b><b>$i$</b><b>행 벡터와 </b><b>$B$</b><b>의 </b><b>$j$</b><b>열 벡터의 내적</b>이다.</li><li><b>정리 3.3 (행렬의 곱의 성질)</b>: 행렬의 곱이 정의되는 경우 임의의 수 $c$에 대해 다음이 성립한다.</li></ul>
+<ol><li>$A(B + C) = AB + AC$ (분배법칙)</li><li>$(A + B)C = AC + BC$ (분배법칙)</li><li>$A(BC) = (AB)C$ (결합법칙)</li><li>$A(cB) = c(AB) = (cA)B$</li></ol>
+<ul><li><b>행렬 곱의 항등원</b>: $A = (a_{ij})$가 $m \times n$ 행렬이라면</li></ul>
+<div class="math-block">$$
+A I_n = A, \quad I_m A = A
+$$</div>
+<p>정방행렬에 대해서는 $AI = IA = A$이므로 <b>단위행렬 </b><b>$I$</b><b>는 행렬 곱에 대한 항등원</b>이다.</p>
+<ul><li><b>행렬의 거듭제곱</b>: $n$차 정방행렬 $A$에 대하여 $AA$가 정의되고 다시 $n$차 정방행렬이므로:</li></ul>
+<div class="math-block">$$
+A^2 \equiv A \times A, \quad A^k \equiv \underbrace{A \times A \times \cdots \times A}_{k\text{번 곱함}}, \quad A^0 \equiv I_n
+$$</div>
+<p>음이 아닌 정수 $r, s$에 대해 $A^r A^s = A^{r+s}$, $(A^r)^s = A^{rs}$ 가 성립한다.</p>
+<p><b>행렬 곱의 특이 사항 (중요!)</b></p>
+<ol><li><b>$AB$</b><b>가 정의될 때 </b><b>$BA$</b><b>의 4가지 경우</b> ($A$: $m \times p$, $B$: $p \times n$):</li></ol>
+<ul><li>① $BA$가 정의되지 않는 경우 ($n \neq m$)<ul><li>② $BA$가 정의되나 $AB$와 크기가 같지 않은 경우 ($n = m, p \neq n \implies AB$는 $n\times n$, $BA$는 $p\times p$)</li><li>③ $BA$가 정의되고 크기도 같지만 $AB \neq BA$인 경우 (일반적으로 <b>교환법칙 불성립</b>)</li><li>④ $BA$가 정의되고 크기도 같으며 $AB = BA$인 경우</li></ul></li></ul>
+<ol><li><b>영인자 존재</b>: $A \neq O,\; B \neq O$ 임에도 <b>$AB = O$</b> 인 경우가 존재한다.</li></ol>
+<ul><li>연습문제 예시: $A = \begin{bmatrix} 8 & 12 \\ -2 & -3 \end{bmatrix} \neq O$, $B = \begin{bmatrix} 3 & -6 \\ -2 & 4 \end{bmatrix} \neq O$ 이지만 $AB = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix} = O$</li></ul>
+<ol><li><b>소거법칙 불성립</b>: $A \neq O,\; B \neq C$ 임에도 <b>$AB = AC$</b> 인 경우가 존재한다.</li></ol>
+<h4 id="h-5">행렬의 전치</h4>
+<ul><li><b>정의 3.7 (행렬의 전치, transpose)</b>: $A = (a_{ij})$가 $m \times n$ 행렬이라 하면, $A$의 전치행렬 $A^T = (a_{ij}^T)$는 <b>$n \times m$</b> 행렬로서 행과 열을 맞바꾼 행렬이다:</li></ul>
+<div class="math-block">$$
+a_{ij}^T = a_{ji} \quad (1 \le i \le m,\; 1 \le j \le n)
+$$</div>
+<ul><li><b>정리 3.4 (행렬의 전치의 성질)</b>: $c$가 임의의 수이고 연산이 정의될 때:</li></ul>
+<ol><li>$(A^T)^T = A$</li><li>$(A + B)^T = A^T + B^T$</li><li><b>$(AB)^T = B^T A^T$</b> (곱의 순서가 뒤바뀜!)</li><li>$(cA)^T = c A^T$</li></ol>
+<ul><li><b>대칭행렬 (symmetric matrix)</b>:</li></ul>
+<div class="math-block">$$
+A^T = A \text{ 인 행렬 } A
+$$</div>
+<ul><li>반드시 <b>정방행렬</b>이어야 하며, 모든 $i, j$에 대해 **$a_{ij} = a_{ji}$**를 만족해야 한다.</li><li>즉, 주대각 원소를 기준으로 대칭되는 위치의 원소가 서로 같다.</li></ul>
+<h1 id="h-5">선형대수 04강: 역행렬</h1>
+<hr />
+<h4 id="h-6">정칙행렬과 역행렬</h4>
+<p><b>1) 정칙행렬과 역행렬의 정의 (정의 4.1)</b></p>
+<p>$n$차 정방행렬 $A$에 대해 행렬 $B$가 존재하여</p>
+<div class="math-block">$$
+AB = BA = I_n
+$$</div>
+<p>을 만족할 때,</p>
+<ul><li>**$A$**를 <b>정칙행렬(nonsingular matrix)</b> 또는 역연산이 가능한 행렬이라고 부르며,</li><li>**$B$**를 $A$의 <b>역행렬(inverse matrix)</b> 이라고 부르고 **$B = A^{-1}$**로 표시한다.</li></ul>
+<p><b>2) 정칙행렬의 유일성과 성질</b></p>
+<ul><li><b>정리 4.1 (역행렬의 유일성)</b>: $A$가 정칙행렬이면 $A^{-1}$은 <b>유일하다</b>.<ul><li><i>증명</i>: $B, C$를 $A$의 역행렬이라 하면 $B = BI = B(AC) = (BA)C = IC = C$.</li></ul></li><li><b>행렬 거듭제곱의 정수 확장</b>: 정칙행렬 $A$에 관해 임의의 자연수 $n$에 대해 $A^{-n} = (A^{-1})^n$으로 정의하면, **임의의 정수 $r, s$**에 대해서도 $A^r A^s = A^{r+s}$, $(A^r)^s = A^{rs}$가 성립한다 (예: $A^5 A^{-3} = A^2$, $(A^5)^{-3} = A^{-15}$).</li><li><b>정리 4.2 (정칙행렬의 성질)</b>: $A$와 $B$가 $n$차 정칙행렬이라 하면 다음이 성립한다.</li></ul>
+<ol><li>$A^{-1}$도 정칙행렬이며 <b>$(A^{-1})^{-1} = A$</b></li><li>$AB$도 정칙행렬이며 <b>$(AB)^{-1} = B^{-1} A^{-1}$</b></li><li>$cA$도 정칙행렬이며 <b>$(cA)^{-1} = c^{-1} A^{-1}$</b> (단, $c \neq 0$)</li><li>$A^T$도 정칙행렬이며 <b>$(A^T)^{-1} = (A^{-1})^T$</b></li></ol>
+<ul><li><b>따름 정리</b>: $A_1, A_2, \dots, A_k$를 $k$개의 $n$차 정칙행렬이라 하면</li></ul>
+<div class="math-block">$$
+(A_1 A_2 \cdots A_k)^{-1} = A_k^{-1} A_{k-1}^{-1} \cdots A_2^{-1} A_1^{-1}
+$$</div>
+<h4 id="h-6">역행렬 구하는 방법</h4>
+<p><b>1) 기본행렬 (Elementary Matrix) — 정의 4.2</b></p>
+<p>$n$차 단위행렬 $I_n$에 기본행연산($R_{i,j}$, $R_i(c)$, $R_{i,j}(c)$)을 <b>한 번만</b> 적용하여 얻는 행렬 $E$를 <b>기본행렬</b>이라고 한다.</p>
+<ul><li>$I_n \xrightarrow{R_{i,j}} E_{i,j}$</li><li>$I_n \xrightarrow{R_i(c)} E_i(c)$</li><li>$I_n \xrightarrow{R_{i,j}(c)} E_{i,j}(c)$</li></ul>
+<p><b>2) 기본행연산과 기본행렬의 관계 (정리 4.3)</b></p>
+<p>$A$와 $B$를 $n \times p$ 행렬이라 할 때:</p>
+<ol><li>$A$에 기본행연산 $R$을 적용한 결과는 **$EA$**와 같다. (단, $E$는 $I_n$에 동일한 기본행연산 $R$을 적용하여 얻은 기본행렬)</li></ol>
+<div class="math-block">$$
+A \xrightarrow{R} B = EA
+$$</div>
+<ol><li>$A$와 $B$가 행상등하다면 유한개의 기본행렬 $E_1, E_2, \dots, E_k$가 존재하여 다음을 만족한다:</li></ol>
+<div class="math-block">$$
+A \xrightarrow{R_1, R_2, \dots, R_k} B = E_k E_{k-1} \cdots E_2 E_1 A \quad \Longleftrightarrow \quad A = E_1' E_2' \cdots E_k' B
+$$</div>
+<p><b>3) 기본행렬의 성질 (정리 4.4)</b></p>
+<p><b>모든 기본행렬은 정칙행렬</b>이며, 그 역행렬은 <b>동일한 종류의 기본행렬</b>이다.</p>
+<ol><li>$E_{i,j} E_{i,j} = I \implies (E_{i,j})^{-1} = E_{i,j}$</li><li>$E_i(c) E_i(c^{-1}) = I \implies (E_i(c))^{-1} = E_i(c^{-1})$</li><li>$E_{i,j}(c) E_{i,j}(-c) = I \implies (E_{i,j}(c))^{-1} = E_{i,j}(-c)$</li></ol>
+<p><b>4) 정칙행렬과 영행/영렬 및 기본행렬 분해</b></p>
+<ul><li><b>성질</b>: $A$가 $n$차 정칙행렬이라면 <b>$A$</b><b>에는 영행이나 영렬이 없다</b>. (영행이 있으면 어떤 행렬을 곱해도 그 행이 모두 $0$이 되어 $I_n$이 될 수 없음)</li><li><b>정리 4.5 (정칙행렬의 성질)</b>: $n$차 정방행렬 $A$에 대해 다음은 서로 동치이다.</li></ul>
+<ol><li>$A$는 정칙행렬이다.</li><li>$A$와 $I_n$은 행상등하다.</li><li>$A$는 유한개의 $n$차 기본행렬들의 곱이다.</li></ol>
+<p><b>5) 역행렬 구하는 이론 (정리 4.6)</b></p>
+<p>$n$차 정방행렬 $A, B, C$에 대해 $(A \mid I_n)$과 소거행제형 행렬 $(B \mid C)$가 행상등하면($(A \mid I_n) \xrightarrow{R_1, \dots, R_k} (B \mid C)$):</p>
+<ol><li><b>$B$</b><b>가 영행을 포함하면</b> $A$는 정칙행렬이 <b>아니다</b> (역행렬 없음).</li><li><b>만일 </b><b>$B = I_n$</b><b>이면</b> $A$는 정칙행렬이고 **$C = A^{-1}$**가 된다.</li></ol>
+<h4 id="h-6">일차연립방정식과 역행렬</h4>
+<p><b>1) 위수(Rank)와 일차연립방정식의 해</b></p>
+<ul><li><b>정의 4.3 (위수, rank)</b>: 행렬 $M$에 기본행연산을 적용하여 행제형 행렬 $R$로 만들었을 때, <b>$R$</b><b>의 영행이 아닌 행의 수</b>를 행렬 $M$의 **위수(rank)**라고 부른다.</li><li><b>정리 4.7 (일차연립방정식의 해)</b>: 방정식이 $m$개이고 미지수가 $n$개인 일차연립방정식 $AX = B$에 대하여:</li></ul>
+<ol><li><b>$A$</b><b>의 위수와 </b><b>$(A \mid B)$</b><b>의 위수가 같기 위한 필요충분조건</b>은 연립방정식이 <b>해</b>를 갖는 것이다.</li><li><b>$A$</b><b>와 </b><b>$(A \mid B)$</b><b>의 위수가 </b><b>$n$</b><b>과 같기 위한 필요충분조건</b>은 연립방정식이 <b>유일한 해</b>를 갖는 것이다.</li></ol>
+<p><b>2) 정칙행렬과 행렬방정식 / 동차연립방정식</b></p>
+<ul><li><b>정리 4.8 (행렬방정식 </b><b>$AX = B$</b><b>의 해)</b>: $A$가 $n$차 정칙행렬이면 임의의 $n \times 1$ 행렬 $B$에 대해 행렬방정식 $AX = B$는 **유일한 해 $X = A^{-1}B$**를 갖는다.</li><li><b>정리 4.9 (동차연립방정식의 해)</b>: $n$차 정방행렬 $A$가 $I_n$과 행상등하기 위한 필요충분조건은 동차연립방정식 $AX = O$이 <b>오직 자명한 해(</b><b>$X = O$</b><b>)만을 갖는 것</b>이다.</li></ul>
+<p><b>3) 정칙행렬의 성질 — 종합 (정리 4.10) ⭐</b></p>
+<p>$n$차 정방행렬 $A$에 대한 다음 성질들은 <b>모두 서로 동치</b>이다:</p>
+<ol><li>$A$는 <b>정칙행렬</b>이다.</li><li>$A$는 <b>$I_n$</b><b>과 행상등</b>하다.</li><li>$A$는 <b>유한개의 </b><b>$n$</b><b>차 기본행렬의 곱</b>이다. [정리 4.5]</li><li><b>$AX = O$</b><b>는 오직 자명한 해만을 갖는다.</b> [정리 4.9]</li><li>$n \times 1$ 행렬 $B$ 각각에 대해 <b>$AX = B$</b><b>는 유일한 해를 갖는다.</b> [정리 4.8]</li><li><i>(추가, [정리 5.9])</i> <b>행렬식 </b><b>$|A| \neq 0$</b> 이다.</li></ol>
+<h1 id="h-6">선형대수 05강: 행렬식</h1>
+<hr />
+<h4 id="h-7">행렬식 (Determinant)</h4>
+<p><b>1) 개념 및 기하학적 의미</b></p>
+<ul><li><b>행렬식</b>: 정방행렬 $A$에 <b>실수 값 하나를 대응시키는 함수</b> ($n$차 정방행렬 전체 집합 $\to$ 실수 집합)</li><li><b>표기</b>: $|A|$, $\det A$, $\det(A)$</li><li><b>기하학적 의미</b>:<ul><li>$2\times 2$ 행렬 $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$: 두 행벡터 $(a, b), (c, d)$가 만드는 <b>평행사변형의 면적</b> ($ad - bc$, 부호 포함)</li><li>$3\times 3$ 행렬 $A$: 세 행벡터 $r_1, r_2, r_3$가 만드는 <b>평행육면체의 부피</b></li></ul></li></ul>
+<p><b>2) 소행렬, 소행렬식, 여인수 (용어 정의)</b></p>
+<p>$A = (a_{ij})$를 $n$차 정방행렬이라 할 때:</p>
+<ul><li><b>$A$</b><b>의 </b><b>$(i, j)$</b><b> 소행렬</b>: $A$에서 <b>$i$</b><b>번째 행과 </b><b>$j$</b><b>번째 열을 제거</b>시켜 구성되는 $(n-1)$차 정방행렬</li><li><b>$A$</b><b>의 </b><b>$(i, j)$</b><b> 소행렬식(minor) </b><b>$M_{ij}$</b>: $A$의 $(i, j)$ 소행렬의 행렬식</li><li><b>$A$</b><b>의 </b><b>$(i, j)$</b><b> 여인수(cofactor) </b><b>$A_{ij}$</b>:</li></ul>
+<div class="math-block">$$
+A_{ij} = (-1)^{i+j} M_{ij}
+$$</div>
+<ul><li><b>부호 패턴</b> ($n=2, 3, 4$):</li></ul>
+<div class="math-block">$$
+\begin{pmatrix} + & - \\ - & + \end{pmatrix}, \quad \begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix}, \quad \begin{pmatrix} + & - & + & - \\ - & + & - & + \\ + & - & + & - \\ - & + & - & + \end{pmatrix}
+$$</div>
+<p><b>3) 행렬식의 귀납적 정의 (정의 5.1)</b></p>
+<ol><li>$1$차 정방행렬 $A = (a)$에 대해: $|A| = a$</li><li>$n \ge 2$일 때 $n$차 정방행렬 $A = (a_{ij})$에 대해:</li></ol>
+<div class="math-block">$$
+|A| = a_{11}A_{11} + a_{12}A_{12} + \cdots + a_{1n}A_{1n} = \sum_{j=1}^{n} a_{1j} A_{1j}
+$$</div>
+<ul><li>이를 1번째 행에 의한 행렬식 $|A|$의 <b>여인수 전개(cofactor expansion)</b> 또는 **라플라스 전개(Laplace expansion)**라 하며, $n$차 정방행렬의 행렬식을 $n$차 행렬식이라 한다.</li></ul>
+<p><b>4) 임의의 행·열에 관한 여인수 전개 (정리 5.1)</b></p>
+<p>$n$차 정방행렬 $A = (a_{ij})$의 행렬식은 어떤 행이나 열을 선택하여 전개해도 같은 값을 얻는다:</p>
+<ol><li><b>$i$</b><b>번째 행에 관한 여인수 전개</b>:</li></ol>
+<div class="math-block">$$
+|A| = a_{i1}A_{i1} + a_{i2}A_{i2} + \cdots + a_{in}A_{in} = \sum_{j=1}^{n} a_{ij} A_{ij}
+$$</div>
+<ol><li><b>$j$</b><b>번째 열에 관한 여인수 전개</b>:</li></ol>
+<div class="math-block">$$
+|A| = a_{1j}A_{1j} + a_{2j}A_{2j} + \cdots + a_{nj}A_{nj} = \sum_{i=1}^{n} a_{ij} A_{ij}
+$$</div>
+<p>> 💡 <b>계산 팁</b>: <b>$0$</b><b>이 가장 많이 포함된 행 또는 열</b>을 선택하여 여인수 전개하면 계산이 훨씬 간단하다.</p>
+<h4 id="h-7">행렬식의 성질</h4>
+<ul><li><b>정리 5.2 (영행과 행렬식)</b>: $n$차 정방행렬 $A = (a_{ij})$가 <b>영행</b>을 갖는다면 <b>$|A| = 0$</b> 이다.</li><li><b>정리 5.3 ~ 5.5 (행렬식과 기본행연산과의 관련성)</b>:</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>기본행연산</th><th>표기</th><th>행렬식 변화</th></tr></thead><tbody><tr><td>두 행 교환</td><td>$A \xrightarrow{R_{i,j}} B$</td><td><b>$\|B\| = -\|A\|$</b></td></tr><tr><td>한 행에 $c$ ($\neq 0$) 곱하기</td><td>$A \xrightarrow{R_i(c)} B$</td><td><b>$\|B\| = c\|A\|$</b></td></tr><tr><td>한 행에 $c$배 하여 다른 행에 더하기</td><td>$A \xrightarrow{R_{i,j}(c)} B$</td><td><b>$\|B\| = \|A\|$</b> (변화 없음)</td></tr></tbody></table></div>
+<ul><li><b>정리 5.6 (</b><b>$n$</b><b>차 삼각행렬의 행렬식)</b>: $A = (a_{ij})$가 $n$차 삼각행렬(상삼각 또는 하삼각, 대각행렬 포함)이면 행렬식은 <b>주대각원소들의 곱</b>이다:</li></ul>
+<div class="math-block">$$
+|A| = a_{11} a_{22} \cdots a_{nn} = \prod_{i=1}^{n} a_{ii}
+$$</div>
+<ul><li><b>특수한 경우 (스칼라 행렬)</b>: $A = s I_n$이라면 <b>$|A| = s^n$</b></li></ul>
+<h4 id="h-7">행렬연산과 행렬식</h4>
+<ul><li><b>정리 5.7 (</b><b>$n$</b><b>차 기본행렬의 행렬식)</b>: 기본행연산 $R_{i,j},\; R_i(c),\; R_{i,j}(c)$에 대한 $n$차 기본행렬 $E_{i,j},\; E_i(c),\; E_{i,j}(c)$에 대해:</li></ul>
+<ol><li>$|E_{i,j}| = -1$</li><li>$|E_i(c)| = c$</li><li>$|E_{i,j}(c)| = 1$</li></ol>
+<ul><li><b>정리 5.8</b>: $n$차 정방행렬 $A$에 대해:</li></ul>
+<ol><li>$E$가 $n$차 기본행렬이면 <b>$|EA| = |E|\,|A|$</b></li><li>$A$와 $B$가 행상등하면 유한개의 $n$차 기본행렬 $E_1, \dots, E_k$가 존재하여 <b>$|A| = |E_1|\,|E_2|\cdots |E_k|\,|B|$</b></li></ol>
+<ul><li><b>따름정리</b>: $E_1, \dots, E_k$가 $n$차 기본행렬이면 <b>$|E_1 E_2 \cdots E_k| = |E_1|\,|E_2|\cdots |E_k|$</b></li><li><b>정리 5.9 (정칙행렬의 필요충분조건) ⭐</b>:</li></ul>
+<div class="math-block">$$
+n\text{차 정방행렬 } A\text{가 정칙행렬이기 위한 필요충분조건은 } |A| \neq 0 \text{ 인 것이다.}
+$$</div>
+<p>(4강 <b>정리 4.10</b>의 정칙행렬 동치 조건 목록에 $|A| \neq 0$을 추가할 수 있다.)</p>
+<ul><li><b>정리 5.10 (행렬 곱 연산)</b>: $A$와 $B$가 $n$차 정방행렬이면:</li></ul>
+<div class="math-block">$$
+|AB| = |A|\,|B|
+$$</div>
+<p><i>(주의: 일반적으로 </i><i>$AB \neq BA$</i><i>이고, </i><i><b>$|A + B| \neq |A| + |B|$</b></i><i> 이다!)</i></p>
+<ul><li><b>정리 5.11 (역행렬, 스칼라 배, 전치)</b>: $n$차 정방행렬 $A$에 대해:</li></ul>
+<ol><li><b>$|A^{-1}| = \frac{1}{|A|} = |A|^{-1}$</b> (단, $A$는 정칙행렬)</li><li><b>$|cA| = c^n |A|$</b> (단, $c \neq 0$)</li><li><b>$|A^T| = |A|$</b></li></ol>
+<h1 id="h-7">선형대수 06강: 크래머 공식과 역행렬</h1>
+<hr />
+<h4 id="h-8">크래머 공식 (Cramer's rule)</h4>
+<ul><li>일차연립방정식에서 <b>방정식의 수와 미지수의 수가 서로 같을 때</b>($n \times n$ 정방 계수행렬), <b>행렬식</b>을 이용하여 각 미지수의 해를 직접 구하는 방법이다.</li></ul>
+<p><b>정리 6.1: 크래머 공식 (Cramer's rule)</b></p>
+<p>일차연립방정식</p>
+<div class="math-block">$$
+\begin{cases}
+a_{11}x_1 + a_{12}x_2 + \dots + a_{1n}x_n = b_1 \\
+a_{21}x_1 + a_{22}x_2 + \dots + a_{2n}x_n = b_2 \\
+\qquad\qquad\vdots \\
+a_{n1}x_1 + a_{n2}x_2 + \dots + a_{nn}x_n = b_n
+\end{cases}
+$$</div>
+<p>에서 계수행렬 $A$가 $|A| \neq 0$이면 <b>유일한 해</b>를 가지며, 각 미지수 $x_j$ ($j = 1, 2, \dots, n$)는 다음과 같다.</p>
+<div class="math-block">$$
+x_j = \frac{|A_j|}{|A|} = \frac{
+\begin{vmatrix}
+a_{11} & a_{12} & \dots & a_{1,j-1} & b_1 & a_{1,j+1} & \dots & a_{1n} \\
+a_{21} & a_{22} & \dots & a_{2,j-1} & b_2 & a_{2,j+1} & \dots & a_{2n} \\
+\vdots & \vdots & & \vdots & \vdots & \vdots & & \vdots \\
+a_{n1} & a_{n2} & \dots & a_{n,j-1} & b_n & a_{n,j+1} & \dots & a_{nn}
+\end{vmatrix}
+}{|A|} = \frac{b_1 A_{1j} + b_2 A_{2j} + \dots + b_n A_{nj}}{|A|}
+$$</div>
+<ul><li>여기서 $A_j$는 계수행렬 $A$의 <b>$j$</b><b>번째 열을 상수항 열벡터 </b><b>$B = (b_1, b_2, \dots, b_n)^T$</b><b>로 바꾼 행렬</b>이다.</li><li>$A_{ij}$는 $A$의 $(i, j)$ 여인수이다.</li></ul>
+<h4 id="h-8">소행렬식, 여인수, 수반행렬</h4>
+<p>$A = (a_{ij})$를 $n$차 정방행렬이라 할 때, 다음 용어를 정의한다.</p>
+<ul><li><b>$A$</b><b>의 </b><b>$(i, j)$</b><b> 소행렬식(minor) </b><b>$M_{ij}$</b>: $A$에서 $i$행과 $j$열을 제거한 $(n-1)$차 소행렬의 행렬식</li><li><b>$A$</b><b>의 </b><b>$(i, j)$</b><b> 여인수(cofactor) </b><b>$A_{ij}$</b>:</li></ul>
+<div class="math-block">$$
+A_{ij} = (-1)^{i+j} M_{ij}
+$$</div>
+<ul><li><b>$A$</b><b>의 여인수 행렬(cofactor matrix) </b><b>$B$</b>: $B = (A_{ij})$</li></ul>
+<p><b>정의 6.1: 수반행렬 (adjoint matrix)</b></p>
+<p>$n$차 정방행렬 $A = (a_{ij})$의 여인수행렬 $B = (A_{ij})$의 <b>전치행렬</b>을 $A$의 **수반행렬(adjoint matrix)**이라 하고, 기호로 $\text{adj}A$로 표기한다.</p>
+<div class="math-block">$$
+\text{adj}A = B^T = (A_{ij})^T =
+\begin{bmatrix}
+A_{11} & A_{12} & \dots & A_{1n} \\
+A_{21} & A_{22} & \dots & A_{2n} \\
+\vdots & \vdots & & \vdots \\
+A_{n1} & A_{n2} & \dots & A_{nn}
+\end{bmatrix}^T
+=
+\begin{bmatrix}
+A_{11} & A_{21} & \dots & A_{n1} \\
+A_{12} & A_{22} & \dots & A_{n2} \\
+\vdots & \vdots & & \vdots \\
+A_{1n} & A_{2n} & \dots & A_{nn}
+\end{bmatrix}
+$$</div>
+<h4 id="h-8">행렬식과 역행렬, $AX = B$의 해법</h4>
+<p><b>정리 6.2: 역행렬 구하기</b></p>
+<p>$n$차 정방행렬 $A = (a_{ij})$에 대해 $|A| \neq 0$일 때, 역행렬은 다음과 같다.</p>
+<div class="math-block">$$
+A^{-1} = \frac{\text{adj}A}{|A|}
+$$</div>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>역행렬 구하는 방법</th><th>핵심 절차</th><th>비고</th></tr></thead><tbody><tr><td><b>기본행연산 방법 (제4강)</b></td><td>$\begin{bmatrix} A & I \end{bmatrix} \longrightarrow \begin{bmatrix} I & A^{-1} \end{bmatrix}$</td><td>가우스-조단 소거법 활용</td></tr><tr><td><b>행렬식과 수반행렬 이용 (정리 6.2)</b></td><td>$\|A\|$와 $\text{adj}A$를 구해 $A^{-1} = \frac{1}{\|A\|}\text{adj}A$ 계산</td><td>$\|A\| \neq 0$일 때 성립</td></tr></tbody></table></div>
+<p><b>정리 6.3: </b><b>$AX = B$</b><b>의 유일한 해</b></p>
+<p>일차연립방정식 $AX = B$는 $|A| \neq 0$일 때 <b>유일한 해</b></p>
+<div class="math-block">$$
+X = A^{-1}B
+$$</div>
+<p>를 갖는다.</p>
+<ul><li><b>[증명 근거]</b>:<ul><li><b>[정리 4.8]</b>: $A$가 $n$차 정칙행렬이면 임의의 $n \times 1$ 행렬 $B$에 대해 행렬방정식 $AX = B$는 유일한 해 $X = A^{-1}B$를 갖는다.</li><li><b>[정리 5.9]</b>: $n$차 정방행렬 $A$가 정칙행렬이기 위한 필요충분조건은 $|A| \neq 0$인 것이다.</li></ul></li></ul>
+<h4 id="h-8">[참고] 행렬식을 이용한 삼각형의 면적 구하기</h4>
+<ul><li><b>원점과 두 점 </b><b>$(a, b), (c, d)$</b><b>가 이루는 평행사변형의 면적</b>:</li></ul>
+<div class="math-block">$$
+\text{Area of } \diamondsuit = \left| \begin{vmatrix} a & b \\ c & d \end{vmatrix} \right| = |ad - bc|
+$$</div>
+<ul><li><b>세 점 </b><b>$(x_1, y_1), (x_2, y_2), (x_3, y_3)$</b><b>을 꼭짓점으로 하는 삼각형의 면적</b>:</li></ul>
+<div class="math-block">$$
+\text{Area of } \triangle = \pm \frac{1}{2} \begin{vmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{vmatrix}
+$$</div>
+<p>(면적은 음이 될 수 없으므로 행렬식 계산 결과에 따라 $+$ 또는 $-$ 부호를 취함)</p>
+<ul><li><b>평행이동 풀이법</b>: 한 꼭짓점을 원점 $(0, 0)$으로 평행이동시킨 후, 나머지 두 점이 이루는 평행사변형 면적의 $\frac{1}{2}$을 구할 수도 있다.</li></ul>
+<h1 id="h-8">선형대수 07강: 평면벡터와 공간벡터</h1>
+<hr />
+<h4 id="h-9">$R^2, R^3, R^n$ 공간벡터</h4>
+<ul><li>$R^n$ 벡터는 <b>$1 \times n$</b><b> 행렬</b>과 같이 취급할 수 있다.</li></ul>
+<p><b>정의 7.9: 유클리드 </b><b>$n$</b><b>차원 공간 (Euclidean </b><b>$n$</b><b>-space)</b></p>
+<p>$n$개의 실수들의 순서조 전체의 집합을 <b>유클리드 </b><b>$n$</b><b>차원 공간</b>이라 한다.</p>
+<div class="math-block">$$
+R^n = \{ (x_1, x_2, \dots, x_n) \mid \forall x_i \in R,\; i = 1, 2, \dots, n \}
+$$</div>
+<ul><li>$R^2 = R \times R$ (곱집합, Cartesian product), $R^n = R \times \dots \times R$</li><li>$(x_1, x_2, \dots, x_n)$: $n$차원 공간 벡터[의 좌표]</li><li>실수 $x_i$: 벡터의 $i$번째 성분[원소]</li></ul>
+<p><b>$R^2, R^3, R^n$</b><b> 공간벡터의 기본 정의 비교</b></p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>구분</th><th>$R^2$</th><th>$R^3$</th><th>$R^n$</th></tr></thead><tbody><tr><td><b>벡터 표현</b></td><td>$A = (a_1, a_2)$</td><td>$A = (a_1, a_2, a_3)$</td><td>$A = (a_1, a_2, \dots, a_n)$</td></tr><tr><td><b>상등 (정의 7.1, 7.5, 7.10)</b></td><td>$a_1=b_1,\; a_2=b_2 \Rightarrow A=B$</td><td>$a_1=b_1,\; a_2=b_2,\; a_3=b_3 \Rightarrow A=B$</td><td>$\forall i,\; a_i=b_i \Rightarrow A=B$</td></tr><tr><td><b>크기 </b><b>$\|A\|$</b><b> (정의 7.2, 7.6, 7.11)</b></td><td>$\sqrt{a_1^2 + a_2^2}$</td><td>$\sqrt{a_1^2 + a_2^2 + a_3^2}$</td><td>$\sqrt{a_1^2 + a_2^2 + \dots + a_n^2} = \sqrt{\sum_{i=1}^n a_i^2}$</td></tr><tr><td><b>실수곱 </b><b>$kA$</b><b> (정의 7.3, 7.7, 7.12)</b></td><td>$(ka_1, ka_2)$</td><td>$(ka_1, ka_2, ka_3)$</td><td>$(ka_1, ka_2, \dots, ka_n)$</td></tr><tr><td><b>덧셈 </b><b>$A+B$</b><b> (정의 7.4, 7.8, 7.13)</b></td><td>$(a_1+b_1,\; a_2+b_2)$</td><td>$(a_1+b_1,\; a_2+b_2,\; a_3+b_3)$</td><td>$(a_1+b_1,\; a_2+b_2,\; \dots,\; a_n+b_n)$</td></tr></tbody></table></div>
+<p><b>정리 7.1, 7.2, 7.3: </b><b>$R^n$</b><b> 공간 벡터의 성질</b></p>
+<p>$A, B, C \in R^n$이고 $k, l \in R$일 때 다음 8가지 성질이 성립한다. <i>(이후 제8강 [정의 8.2] 벡터공간의 공리로 확장됨)</i></p>
+<ol><li>$A + B = B + A$ (덧셈의 교환법칙)</li><li>$A + (B + C) = (A + B) + C$ (덧셈의 결합법칙)</li><li>$A + O = O + A = A$ (덧셈의 항등원)</li><li>$A + (-A) = (-A) + A = O$ (덧셈의 역원)</li><li>$k(A + B) = kA + kB$ (실수곱의 분배법칙)</li><li>$(k + l)A = kA + lA$ (실수곱의 분배법칙)</li><li>$k(lA) = (kl)A$ (실수곱의 결합법칙)</li><li>$1A = A$ (실수곱의 항등원)</li></ol>
+<h4 id="h-9">$R^3$ 공간에서의 직선의 방정식</h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>유형</th><th>조건</th><th>벡터방정식</th><th>매개변수 / 대칭 방정식</th></tr></thead><tbody><tr><td><b>(1) 두 점을 지나는 직선</b></td><td>두 점 $P(x_1, y_1, z_1)$, $Q(x_2, y_2, z_2)$<br />(위치벡터 $A, B$, 직선 위 점 $X$의 위치벡터 $C$)</td><td>$\overrightarrow{PQ} \parallel \overrightarrow{PX} \Rightarrow C - A = k(B - A)$<br />$\therefore C = A + k(B - A)$</td><td>$\begin{cases} x = x_1 + k(x_2 - x_1) \\ y = y_1 + k(y_2 - y_1) \\ z = z_1 + k(z_2 - z_1) \end{cases}$<br />$k = \dfrac{x - x_1}{x_2 - x_1} = \dfrac{y - y_1}{y_2 - y_1} = \dfrac{z - z_1}{z_2 - z_1}$</td></tr><tr><td><b>(2) 한 점과 방향벡터</b></td><td>한 점 $P(x_1, y_1, z_1)$ (위치벡터 $B$),<br />평행한 방향벡터 $A = (x_2, y_2, z_2)$</td><td>$\overrightarrow{PX} \parallel A \Rightarrow C - B = kA$<br />$\therefore C = B + kA$</td><td>$\begin{cases} x = x_1 + kx_2 \\ y = y_1 + ky_2 \\ z = z_1 + kz_2 \end{cases}$<br />$k = \dfrac{x - x_1}{x_2} = \dfrac{y - y_1}{y_2} = \dfrac{z - z_1}{z_2}$</td></tr></tbody></table></div>
+<h4 id="h-9">벡터의 내적 (Inner / Dot Product)</h4>
+<p><b>정의 7.14: 벡터의 내적</b></p>
+<p>$R^n$ 공간의 두 벡터 $A = (a_1, a_2, \dots, a_n)$, $B = (b_1, b_2, \dots, b_n)$에 대해 <b>벡터 </b><b>$A$</b><b>와 </b><b>$B$</b><b>의 내적</b>을 다음과 같이 정의한다.</p>
+<div class="math-block">$$
+A \cdot B = a_1 b_1 + a_2 b_2 + \dots + a_n b_n
+$$</div>
+<ul><li>행렬 곱 관점: $A \cdot B = AB^T$ ($1 \times n$ 행렬 $A$와 $n \times 1$ 행렬 $B^T$의 행렬 곱)</li></ul>
+<p><b>정리 7.4: 내적의 성질</b></p>
+<p>$A, B, C \in R^n$, $k \in R$일 때 다음이 성립한다. <i>(정의 14.1 내적의 일반화로 연결)</i></p>
+<ol><li>$A \cdot B = B \cdot A$ (교환법칙)</li><li>$A \cdot (B + C) = A \cdot B + A \cdot C$ (분배법칙)</li><li>$(kA) \cdot B = k(A \cdot B) = A \cdot (kB)$ (결합법칙)</li><li>$A \cdot A = |A|^2 \ge 0$, 그리고 $A \cdot A = 0 \iff A = O$</li></ol>
+<p><b>정리 7.5 & 정의 7.15: 벡터의 내적과 사이각, 정사영벡터</b></p>
+<ul><li><b>[정리 7.5]</b> $R^2$나 $R^3$에서 벡터 $A$와 $B$의 사이각을 $\theta$라 하면 다음이 성립한다.</li></ul>
+<div class="math-block">$$
+A \cdot B = |A||B|\cos\theta \implies \cos\theta = \frac{A \cdot B}{|A||B|}
+$$</div>
+<ul><li><b>[정의 7.15]</b> $R^n$ 공간의 두 벡터 $A, B$의 사이각 $\theta$ 역시 $\cos\theta = \dfrac{A \cdot B}{|A||B|}$를 만족하는 각으로 일반화하여 정의한다.</li><li><b>단위벡터 (unit vector)</b>: $A$와 방향이 같고 크기가 $1$인 벡터</li></ul>
+<div class="math-block">$$
+u_A = \frac{A}{|A|}
+$$</div>
+<ul><li><b>정사영(正射影)벡터</b>:<ul><li>$A \cdot B = |A|(|B|\cos\theta) = (|A|\cos\theta)|B|$</li><li>벡터 $B$의 벡터 $A$로의 정사영벡터: $\overrightarrow{OH_1} = \overline{OH_1} \cdot u_A$ (크기 $|B|\cos\theta$, 방향 $u_A$)</li><li>벡터 $A$의 벡터 $B$로의 정사영벡터: $\overrightarrow{OH_2} = \overline{OH_2} \cdot u_B$ (크기 $|A|\cos\theta$, 방향 $u_B$)</li></ul></li></ul>
+<p><b>정리 7.6: 두 벡터의 수직 조건</b></p>
+<p>$R^2$나 $R^3$에서 영벡터가 아닌 두 벡터 $A, B$가 **수직($\theta = \frac{\pi}{2} = 90^\circ$)**인 것은</p>
+<div class="math-block">$$
+A \cdot B = 0
+$$</div>
+<p>인 것과 <b>동치</b>이다.</p>
+<ul><li>$R^n$ 공간에서도 두 벡터 $A, B$가 수직(직교)인 것은 $A \cdot B = 0$으로 정의한다. <i>(정의 14.2)</i></li></ul>
+<h4 id="h-9">벡터의 외적 (Outer / Cross Product)</h4>
+<ul><li><b>$R^3$</b><b> 공간</b>에서만 정의되는 연산으로, 방향은 $A$에서 $B$로 곱하는 방향으로 오른손을 감을 때 엄지손가락 방향이다(<b>오른손 법칙</b>).</li></ul>
+<p><b>정의 7.16: 벡터의 외적</b></p>
+<p>평행하지 않은 두 벡터 $A = (a_1, a_2, a_3)$, $B = (b_1, b_2, b_3)$ <b>모두에 수직인 벡터</b> 중 다음 벡터를 $A, B$의 <b>외적</b>이라 하고 $C = A \times B$로 표시한다.</p>
+<div class="math-block">$$
+A \times B = (a_2 b_3 - a_3 b_2,\; a_3 b_1 - a_1 b_3,\; a_1 b_2 - a_2 b_1)
+$$</div>
+<p>기본단위벡터 $E_1 = (1, 0, 0),\; E_2 = (0, 1, 0),\; E_3 = (0, 0, 1)$을 이용하면 행렬식으로 다음과 같이 표현된다.</p>
+<div class="math-block">$$
+A \times B = \begin{vmatrix} a_2 & a_3 \\ b_2 & b_3 \end{vmatrix} E_1 + \begin{vmatrix} a_3 & a_1 \\ b_3 & b_1 \end{vmatrix} E_2 + \begin{vmatrix} a_1 & a_2 \\ b_1 & b_2 \end{vmatrix} E_3 = \begin{vmatrix} E_1 & E_2 & E_3 \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix}
+$$</div>
+<p><b>정리 7.7: 외적의 성질</b></p>
+<p>$A, B, C \in R^3$, $k, l \in R$이면 다음이 성립한다.</p>
+<ol><li>$A \times B = -(B \times A)$ <i>(교환법칙 불성립, 부호 반대)</i></li><li>$A \times A = O$</li><li>$kA \times lB = kl(A \times B)$</li><li>$A \times (B + C) = (A \times B) + (A \times C)$</li></ol>
+<ul><li><b>[따름정리]</b>: 평행한 두 벡터의 외적은 $O$이다.</li><li><b>[유의사항]</b>: $A \times (B \times C) \neq (A \times B) \times C$ <i>(결합법칙 불성립)</i></li></ul>
+<p><b>정리 7.8 & 7.9: 외적의 크기와 기하학적 의미</b></p>
+<ul><li><b>[정리 7.8] 외적의 크기</b>:</li></ul>
+<div class="math-block">$$
+|A \times B| = |A||B|\sin\theta
+$$</div>
+<ul><li>기하학적 의미: 두 벡터 $A, B$가 이루는 <b>평행사변형의 넓이</b> $\text{Area of } \diamondsuit = |A \times B|$</li><li><b>평행육면체의 부피 & [정리 7.9] </b><b>$(A \times B) \cdot C$</b><b> 구하기</b>:<ul><li>$A = (a_1, a_2, a_3),\; B = (b_1, b_2, b_3),\; C = (c_1, c_2, c_3)$가 이루는 평행육면체의 부피:</li></ul></li></ul>
+<div class="math-block">$$
+|(A \times B) \cdot C| = |A \times B||C||\cos\theta|
+$$</div>
+<ul><li>스칼라 삼중적 계산 공식 <b>(정리 7.9)</b>:</li></ul>
+<div class="math-block">$$
+(A \times B) \cdot C = \begin{vmatrix} a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix}
+$$</div>
+<h1 id="h-9">선형대수 08강: 벡터공간</h1>
+<hr />
+<h4 id="h-10">체 (Field)</h4>
+<p>유리수 집합($Q$), 실수 집합($R$), 복소수 집합($C$)처럼 사칙연산($+, \cdot$ 및 역원에 의한 뺄셈·나눗셈)이 자유롭게 성립하는 수 체계를 일반화한 대수 구조이다.</p>
+<p><b>정의 8.1: 체 (field)</b></p>
+<p>집합 $F$의 원소를 $k, l, m$으로 표시할 때, 집합 $F$가 두 연산 <b>덧셈(</b><b>$+$</b><b>)과 곱셈(</b><b>$\cdot$</b><b>)에 대해서 닫혀있고</b> 다음 9가지 성질들을 만족하면 집합 $F$를 **체(field)**라고 하며, 체의 원소를 **스칼라(scalar)**라고 부른다.</p>
+<ol><li>$k + l = l + k$ <i>(덧셈의 교환법칙)</i></li><li>$k + (l + m) = (k + l) + m$ <i>(덧셈의 결합법칙)</i></li><li>$\forall k \in F,\; \exists 0 \in F \text{ such that } k + 0 = k$ <i>(덧셈의 항등원)</i></li><li>$\forall k \in F,\; \exists (-k) \in F \text{ such that } k + (-k) = 0$ <i>(덧셈의 역원)</i></li><li>$k \cdot l = l \cdot k$ <i>(곱셈의 교환법칙)</i></li><li>$k \cdot (l \cdot m) = (k \cdot l) \cdot m$ <i>(곱셈의 결합법칙)</i></li><li>$\forall k \in F,\; \exists 1 \in F \text{ such that } k \cdot 1 = k$ <i>(곱셈의 항등원)</i></li><li>$\forall k(\neq 0) \in F,\; \exists k^{-1} \in F \text{ such that } k \cdot k^{-1} = 1$ <i>(0이 아닌 원소의 곱셈 역원)</i></li><li>$k \cdot (l + m) = (k \cdot l) + (k \cdot m)$ <i>(분배법칙)</i></li></ol>
+<h4 id="h-10">벡터공간 (Vector Space)</h4>
+<p>$R^n$ 공간 벡터의 성질([정리 7.3])을 일반 집합 $V$와 체 $F$로 추상화·확장한 개념이다.</p>
+<p><b>정의 8.2: 벡터공간 (vector space)</b></p>
+<p>집합 $V$의 원소를 $A, B, C, \dots$로 표시하고, 체 $F$의 원소를 $k, l$로 표시할 때, 두 가지 연산(**덧셈 $+$**과 <b>스칼라 곱셈 </b><b>$\cdot$</b>)에 대하여 다음 조건을 만족하면 $V$를 <b>체 </b><b>$F$</b><b> 위에 정의된 벡터공간</b>이라고 하며, $V$의 원소를 **벡터(vector)**라고 한다.</p>
+<ul><li><b>표기</b>: $\langle V, +, \cdot, F \rangle$ 또는 $\langle V, +, \cdot \rangle \text{ over } F$</li></ul>
+<p><b>(1) </b><b>$V$</b><b>는 덧셈(</b><b>$+$</b><b>)에 관하여 닫혀있고 다음을 만족한다.</b></p>
+<ul><li>(가) $A + B = B + A$ <i>(교환법칙)</i></li><li>(나) $A + (B + C) = (A + B) + C$ <i>(결합법칙)</i></li><li>(다) $\forall A \in V,\; \exists O \in V \text{ such that } A + O = A$ <i>(항등원 / 영벡터)</i></li><li>(라) $\forall A \in V,\; \exists (-A) \in V \text{ such that } A + (-A) = O$ <i>(역원)</i></li></ul>
+<p><b>(2) </b><b>$V$</b><b>는 곱셈(</b><b>$\cdot$</b><b>, 스칼라곱)에 관하여 닫혀있고 다음을 만족한다.</b></p>
+<ul><li>(가) $(kl) \cdot A = k \cdot (l \cdot A)$ <i>(결합법칙)</i></li><li>(나) $k \cdot (A + B) = k \cdot A + k \cdot B$ <i>(분배법칙)</i></li><li>(다) $(k + l) \cdot A = k \cdot A + l \cdot A$ <i>(분배법칙)</i></li><li>(라) $1 \cdot A = A$ <i>(항등원)</i></li></ul>
+<p><b>대표적인 벡터공간의 예 (체 </b><b>$F = R$</b><b>)</b></p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>집합</th><th>정의</th><th>연산</th><th>근거 / 비고</th></tr></thead><tbody><tr><td><b>$M_{mn}(R)$</b> <i>(정리 8.1)</i></td><td>원소가 실수인 $m \times n$ 행렬 전체의 집합<br />$\{(a_{ij}) \mid a_{ij} \in R,\; 1 \le i \le m,\; 1 \le j \le n\}$</td><td>행렬의 합(3.2절)과<br />행렬의 스칼라 곱(3.3절)</td><td>제3강 정리 3.1 & 3.2에 의해 벡터공간임</td></tr><tr><td><b>$M_{1n}(R)$</b> <i>(정의 8.3 (1))</i></td><td>$M_{mn}(R)$에서 $m = 1$인 경우<br />$\{(a_1\ a_2\ \dots\ a_n) \mid a_i \in R\}$</td><td>행벡터의 합과 스칼라 곱</td><td><b>$n$</b><b>차 행벡터 공간</b> (row vector space)</td></tr><tr><td><b>$M_{m1}(R)$</b> <i>(정의 8.3 (2))</i></td><td>$M_{mn}(R)$에서 $n = 1$인 경우<br />$\left\{\begin{pmatrix} a_1 \\ \vdots \\ a_m \end{pmatrix} \;\mid\; a_j \in R\right\}$</td><td>열벡터의 합과 스칼라 곱</td><td><b>$m$</b><b>차 열벡터 공간</b> (column vector space)</td></tr><tr><td><b>$P(R)$</b> <i>(예제 8.3)</i></td><td>실수에서 정의된 다항식 전체의 집합<br />$\{p(x) \mid p(x) = a_0 + a_1 x + \dots + a_m x^m,\; a_i \in R\}$</td><td>다항식의 덧셈과 스칼라 곱</td><td>실수체 위 벡터공간</td></tr><tr><td><b>$C(R)$</b> <i>(예제 8.4)</i></td><td>정의역과 공역이 실수인 연속함수 전체의 집합<br />$\{f : R \to R \mid f\text{는 연속함수}\}$</td><td>$(f+g)(x) = f(x)+g(x)$<br />$(k \cdot f)(x) = kf(x)$</td><td>실수체 위 벡터공간</td></tr></tbody></table></div>
+<h4 id="h-10">부분공간 (Subspace)</h4>
+<p><b>정의 8.4: 부분공간 (subspace)</b></p>
+<p>$V$를 체 $F$ 위의 벡터공간이라 할 때, $V$의 부분집합 $S$ ($S \subset V$)가 $V$의 연산을 유지하면서 다음 두 가지 성질을 만족하면 집합 $S$를 벡터공간 $V$의 <b>부분공간</b>이라 한다. (기호: $S < V$)</p>
+<ol><li><b>$A, B \in S$</b><b>이면 </b><b>$A + B \in S$</b><b>이다.</b> <i>(덧셈에 관해 닫혀있음)</i></li><li><b>$A \in S,\; k \in F$</b><b>이면 </b><b>$kA \in S$</b><b>이다.</b> <i>(스칼라곱에 관해 닫혀있음)</i></li></ol>
+<ul><li><b>동치 조건(일차결합 닫힘)</b>:</li></ul>
+<div class="math-block">$$
+A, B \in S,\; k, l \in F \implies kA + lB \in S
+$$</div>
+<ul><li>$S$가 공집합이 아니면서 위 두 조건을 만족하면 $V$의 나머지 8가지 공리는 자연히 성립하므로 $\langle S, +, \cdot, F \rangle$ 자체도 벡터공간이 된다.</li></ul>
+<h1 id="h-10">선형대수 09강: 기저와 차원</h1>
+<hr />
+<h4 id="h-11">일차결합 (Linear Combination)</h4>
+<p><b>1) 스칼라 곱과 기본단위벡터의 결합</b></p>
+<ul><li>기본 벡터 $e$와 스칼라 $k$에 대해 $v = ke$는 벡터의 신축(scaling, scalar multiplication)을 의미한다. (예: $-2e, 3e$)</li><li>$\mathbb{R}^2$ 평면의 기본단위벡터 $e_1 = (1, 0), e_2 = (0, 1)$에 대해 임의의 벡터는 $v = k_1 e_1 + k_2 e_2$로 표현된다.<ul><li>예: $(-2, 3) = \begin{bmatrix} -2 \\ 3 \end{bmatrix} = -2e_1 + 3e_2$</li></ul></li><li>$\mathbb{R}^3$ 공간의 기본단위벡터 $e_1 = (1, 0, 0), e_2 = (0, 1, 0), e_3 = (0, 0, 1)$에 대해 임의의 벡터 $(a_1, a_2, a_3)$는 다음과 같이 일차결합으로 나타난다.</li></ul>
+<div class="math-block">$$
+(a_1, a_2, a_3) = (a_1, 0, 0) + (0, a_2, 0) + (0, 0, a_3) = a_1 e_1 + a_2 e_2 + a_3 e_3
+$$</div>
+<p><b>2) 일차결합과 생성원</b></p>
+<ul><li><b>정의 (일차결합, linear combination)</b>:<br />벡터공간 $V$의 벡터 $A_1, A_2, \dots, A_n \in V$와 실수체 $\mathbb{R}$의 스칼라 $k_1, k_2, \dots, k_n \in \mathbb{R}$에 대하여 다음과 같이 표현된 벡터를 $A_1, A_2, \dots, A_n$의 일차결합이라 한다.</li></ul>
+<div class="math-block">$$
+k_1 A_1 + k_2 A_2 + \dots + k_n A_n = \sum_{i=1}^{n} k_i A_i
+$$</div>
+<ul><li><b>정의 (생성원, generator)</b>:<br />$A_1, A_2, \dots, A_n \in V$, $k_1, k_2, \dots, k_n \in \mathbb{R}$에 대하여</li></ul>
+<div class="math-block">$$
+S = \{ k_1 A_1 + k_2 A_2 + \dots + k_n A_n \}
+$$</div>
+<p>일 때,</p>
+<ul><li>$S$는 $V$의 <b>부분공간</b>이다 ([예제 8.14] 참조).</li><li>$S$를 $A_1, A_2, \dots, A_n$에 의해 <b>생성된 부분공간</b>이라 한다.</li><li>집합 $\{A_1, A_2, \dots, A_n\}$을 $S$의 **생성원(generator)**이라 한다. (예: $\{e_1, e_2, e_3\}$은 $\mathbb{R}^3$의 생성원)</li></ul>
+<p><b>3) </b><b>$n$</b><b>차원 벡터의 일차결합과 행렬방정식</b></p>
+<p>$\mathbb{R}^n$의 원소 $C = (c_1, c_2, \dots, c_n)$과 $A_1 = (a_{11}, \dots, a_{1n}), \dots, A_m = (a_{m1}, \dots, a_{mn})$에 대해 $C = k_1 A_1 + k_2 A_2 + \dots + k_m A_m$은 열벡터 기반 행렬방정식으로 변환된다.</p>
+<div class="math-block">$$
+\begin{pmatrix} c_1 \\ c_2 \\ \vdots \\ c_n \end{pmatrix} = \begin{pmatrix} a_{11} & a_{21} & \dots & a_{m1} \\ a_{12} & a_{22} & \dots & a_{m2} \\ \vdots & \vdots & \ddots & \vdots \\ a_{1n} & a_{2n} & \dots & a_{mn} \end{pmatrix} \begin{pmatrix} k_1 \\ k_2 \\ \vdots \\ k_m \end{pmatrix} \iff C = \begin{pmatrix} A_1 & A_2 & \dots & A_m \end{pmatrix} K
+$$</div>
+<h4 id="h-11">벡터들의 일차독립성 (Linear Independence)</h4>
+<p><b>1) 기하학적 의미</b></p>
+<ul><li>두 벡터 $A_1, A_2$가 생성하는 평면 $\text{sp}(A_1, A_2) = \{k_1 A_1 + k_2 A_2 \mid k_1, k_2 \in \mathbb{R}\}$ 위에 $A_3 = k_1 A_1 + k_2 A_2$가 놓이면 <b>일차종속</b>이다.</li><li>임의의 $k_1, k_2 \in \mathbb{R}$에 대해 $A_4 \neq k_1 A_1 + k_2 A_2$여서 평면 밖을 향하면 <b>일차독립</b>이다.</li></ul>
+<p><b>2) 일차독립 및 일차종속의 정의</b></p>
+<ul><li><b>정의 9.1 (벡터들의 일차독립 및 일차종속)</b>:<br />벡터공간 $V$의 부분집합 $\alpha = \{A_1, A_2, \dots, A_n\} \subset V$와 $k_1, k_2, \dots, k_n \in \mathbb{R}$에 대하여 벡터방정식</li></ul>
+<div class="math-block">$$
+k_1 A_1 + k_2 A_2 + \dots + k_n A_n = O \quad \left(\sum_{i=1}^{n} k_i A_i = O\right)
+$$</div>
+<p>를 생각할 때:</p>
+<ol><li>$\forall k_i = 0$ (모든 계수가 0일 때만 성립) $\implies \alpha$는 <b>일차독립(linearly independent)</b></li><li>$\exists k_j \neq 0$ (0이 아닌 계수가 적어도 하나 존재) $\implies \alpha$는 <b>일차종속(linearly dependent)</b></li></ol>
+<p><b>3) 소행렬의 정의</b></p>
+<ul><li><b>정의 9.2 (</b><b>$i \times j$</b><b> 소행렬)</b>:<br />$M$이 $m \times n$ 행렬일 때, 행렬 $M$에서 $i$개의 행을 뽑아 $i \times n$ 행렬을 만들고, 여기에서 다시 $j$개의 열을 뽑아 만든 $i \times j$ 행렬을 행렬 $M$의 <b>$i \times j$</b><b> 소행렬</b>이라 부른다 ($1 \le i \le m,\ 1 \le j \le n$).</li></ul>
+<h4 id="h-11">벡터공간의 기저와 차원 (Basis & Dimension)</h4>
+<p><b>1) 기저와 표준기저</b></p>
+<ul><li><b>정의 9.3 (벡터공간의 기저)</b>:<br />벡터공간 $V$의 $O$이 아닌 벡터들의 집합 $\alpha = \{A_1, A_2, \dots, A_n\}$이 다음 두 조건을 만족할 때 $\alpha$를 $V$의 **기저(basis)**라 한다.</li></ul>
+<ol><li>$\alpha$의 원소는 <b>일차독립</b>이다.</li><li>$V$의 임의의 원소는 $A_1, A_2, \dots, A_n$의 <b>일차결합</b>으로 표시된다. 즉, $\alpha$는 $V$의 <b>생성원</b>이 된다.</li></ol>
+<div class="math-block">$$
+\forall A \in V,\quad A = \sum_{i=1}^{n} c_i A_i, \qquad V = \text{sp}(A_1, A_2, \dots, A_n)
+$$</div>
+<ul><li><b>정의 (</b><b>$\mathbb{R}^n$</b><b> 벡터공간의 기본단위벡터 및 표준기저)</b>:<ul><li><b>기본단위벡터(unit vector)</b>: $\mathbb{R}^n$ 벡터를 구성하는 $n$개의 각 성분 중 한 성분만 $1$이고 나머지는 모두 $0$인 벡터. (예: $\mathbb{R}^3$에서 $(0, 0, 1)$)</li><li><b>표준기저(standard basis)</b>: $\mathbb{R}^n$ 벡터공간의 기본단위벡터들의 집합 $\alpha = \{E_1, E_2, E_3, \dots, E_n\}$.</li></ul></li></ul>
+<p><b>2) 차원</b></p>
+<ul><li><b>정의 9.4 (벡터공간의 차원)</b>: 벡터공간 $V$의 **차원(dimension)**은 기저를 구성하는 벡터의 개수로 정의하고 $\dim V$로 표시한다.</li><li><b>정의 9.5 (영벡터공간의 차원)</b>: 만약 벡터공간 $V = \{O\}$이면 $\dim V = 0$으로 정의한다.</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>차원 ($\dim$)</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$\dots$</th><th>$n$</th></tr></thead><tbody><tr><td><b>벡터 표현</b></td><td>$O$</td><td>$a$</td><td>$(a_1, a_2)$</td><td>$(a_1, a_2, a_3)$</td><td>$\dots$</td><td>$(a_1, a_2, \dots, a_n)$</td></tr><tr><td><b>필요한 스칼라 수</b></td><td>-</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$\dots$</td><td>$n$</td></tr></tbody></table></div>
+<h1 id="h-11">선형대수 10강: 선형변환</h1>
+<hr />
+<h4 id="h-12">선형변환 (Linear Transformation)</h4>
+<p><b>1) 사상(함수) 및 단사 · 전사 · 전단사 복습</b></p>
+<p>사상 $f: X \to Y$에서 $X$는 <b>정의역</b>, $Y$는 <b>공역</b>, $y = f(x)$는 $x$의 <b>상</b>, $x = f^{-1}(y)$는 $y$의 <b>역상</b>, $y = f(X)$는 <b>치역</b>이다.</p>
+<ul><li><b>단사함수 (injective function, one-to-one)</b>:</li></ul>
+<div class="math-block">$$
+\forall x_1, \forall x_2 \in X,\quad x_1 \neq x_2 \implies f(x_1) \neq f(x_2)
+$$</div>
+<ul><li><b>전사함수 (surjective function, onto function)</b>:</li></ul>
+<div class="math-block">$$
+\forall y \in Y,\quad \exists x \in X,\quad f(x) = y
+$$</div>
+<p>(치역이 공역의 진부분집합인 경우는 into function으로 구분)</p>
+<ul><li><b>전단사함수 (bijective function)</b>: $f$가 전사이면서 단사일 때.</li></ul>
+<p><b>2) 선형변환의 정의와 행렬사상</b></p>
+<ul><li>**선형성(linearity)**의 직관: 미분 $\frac{d}{dx}$, 적분 $\int (\cdot)\,dx$, 행렬곱 $MA$처럼 <b>덧셈과 스칼라곱</b>을 보존하는 성질.</li><li><b>정의 (사상 </b><b>$T$</b><b>에 대응하는 행렬 / 행렬사상)</b>:<br />예: $T: \mathbb{R}^2 \to \mathbb{R}^3,\ T(x, y) = (x+y, x-y, 2x+y)$는</li></ul>
+<div class="math-block">$$
+\begin{pmatrix} 1 & 1 \\ 1 & -1 \\ 2 & 1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} x+y \\ x-y \\ 2x+y \end{pmatrix} \implies MA = T(x, y)
+$$</div>
+<p>로 표현된다. 이때 행렬 $M$을 <b>사상 </b><b>$T$</b><b>에 대응하는 행렬</b>이라 하며, 사상 $T: \mathbb{R}^m \to \mathbb{R}^n$을 행렬로 대응시킬 수 있을 때 $T$를 <b>행렬사상</b> 또는 <b>행렬변환</b>이라 한다.</p>
+<ul><li><b>정의 10.1 (선형변환)</b>:<br />$V, W$가 벡터공간이고 $T: V \to W$가 사상일 때, $\forall A, B \in V,\ \forall k \in \mathbb{R}$에 대해 다음 두 조건을 만족하면 $T$를 $V$에서 $W$로의 **선형변환(linear transformation)**이라 한다.</li></ul>
+<ol><li>$T(A + B) = T(A) + T(B)$</li><li>$T(kA) = kT(A)$</li></ol>
+<ul><li>즉, 선형변환은 두 연산(덧셈, 스칼라곱)을 보존하며, 일차결합도 보존한다:</li></ul>
+<div class="math-block">$$
+T(k_1 A + k_2 B) = T(k_1 A) + T(k_2 B) = k_1 T(A) + k_2 T(B)
+$$</div>
+<h4 id="h-12">선형변환의 성질 및 선형변환 공간 $L(V, W)$</h4>
+<ul><li><b>정의 10.2 (선형변환의 합과 스칼라곱)</b>:<br />$S, T: V \to W$가 선형변환일 때, $\forall A \in V,\ \forall k \in \mathbb{R}$에 대해 $S+T$와 $kT$를 다음과 같이 정의한다.<ul><li>$(S + T)(A) = S(A) + T(A)$</li><li>$(kT)(A) = kT(A)$</li></ul></li><li><b>정의 10.3 (</b><b>$L(V, W)$</b><b>)</b>:<br />$L(V, W)$는 $V$에서 $W$로의 선형변환 전체의 집합이다.</li></ul>
+<div class="math-block">$$
+L(V, W) = \{ T \mid T : V \to W\text{는 선형변환} \}
+$$</div>
+<h4 id="h-12">상(Image)과 핵(Kernel), 그리고 동형(Isomorphism)</h4>
+<ul><li><b>상(Image)</b>:<br />선형변환 $T: V \to W$에 의한 $V$의 상 $T(V)$를 $\text{Im}(T)$로 표기한다.</li></ul>
+<div class="math-block">$$
+\text{Im}(T) = T(V) = \{ T(A) \in W \mid A \in V \} < W
+$$</div>
+<ul><li><b>정의 10.4 (선형변환의 핵, kernel)</b>:<br />$T \in L(V, W)$일 때, 공역의 영벡터 $O$의 원상(preimage)을 $T$의 <b>핵(kernel)</b> 또는 <b>영공간</b>이라 하고 $\text{Ker}(T)$로 표기한다.</li></ul>
+<div class="math-block">$$
+\text{Ker}(T) = T^{-1}(O) = \{ A \in V \mid T(A) = O \}
+$$</div>
+<ul><li>$\{O\} < W \implies T^{-1}(O) = \text{Ker}(T) < V$ [정리 10.11]</li><li>$T(O) = O$이므로 $\text{Ker}(T)$는 항상 영벡터 $O$를 원소로 가지며 공집합이 아니다 ($T^{-1}(O) \neq \emptyset$).</li><li><b>정의 10.5 (동형변환, 동형공간)</b>:<br />$T \in L(V, W)$이 <b>전단사</b>일 때, $T$를 **동형변환(isomorphism)**이라 하고, $V$와 $W$를 **동형(isomorphic)**이라 하며 $V \approx W$로 표기한다.<ul><li><b>동형변환의 성질</b>: $T \in L(V, W)$가 동형변환이면</li></ul></li></ul>
+<ol><li>$\text{Ker}(T) = \{O\},\ \text{Im}(T) = W$</li><li>$\dim V = \dim W$</li></ol>
+<h1 id="h-12">선형대수 11강: 선형변환과 행렬</h1>
+<hr />
+<h4 id="h-13">좌표계 (Coordinate System)</h4>
+<p><b>1) 기저의 변화와 좌표의 변화</b></p>
+<ul><li>동일한 벡터 $A$라도 어떤 기저를 기준(좌표축)으로 삼느냐에 따라 좌표 값이 달라진다.</li><li><b>예시 (강의록 도입)</b>:<br />표준기저에서의 벡터 $A = (1, 2)$를 새로운 기저 $\alpha = \{(2, 1), (-1, 1)\}$로 표현하면:</li></ul>
+<div class="math-block">$$
+A = (1, 2) = c_1(2, 1) + c_2(-1, 1) \implies \begin{cases} 2c_1 - c_2 = 1 \\ c_1 + c_2 = 2 \end{cases} \implies \begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} c_1 \\ c_2 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}
+$$</div>
+<p>따라서 $c_1 = 1, c_2 = 1$이므로 $A = (1)(2, 1) + (1)(-1, 1) = (1, 1)_\alpha = A'$이다.<br />이를 행렬로 쓰면 $A = \begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 \\ 1 \end{pmatrix} = M A' \implies A' = M^{-1} A$가 된다.</p>
+<p><b>2) 일반벡터의 좌표 정의</b></p>
+<ul><li><b>정의 11.1 (일반벡터의 좌표)</b>:<br />$V$가 벡터공간이고 $\tilde{A} = \{A_1, A_2, \dots, A_n\}$이 $V$의 기저일 때, $\forall C \in V$가</li></ul>
+<div class="math-block">$$
+C = \sum_{i=1}^{n} k_i A_i
+$$</div>
+<p>로 표시되면, 다음을 기저 $\tilde{A}$로 표현한 벡터 $C$의 **좌표(coordinate)**라 한다.</p>
+<div class="math-block">$$
+C \equiv (k_1, k_2, \dots, k_n)_{\tilde{A}}
+$$</div>
+<ul><li><b>순서기저(ordered basis)</b>: 기저 원소들의 <b>순서가 바뀌면 좌표의 성분 순서도 바뀌므로</b>, 좌표를 정의할 때의 기저는 순서가 정해진 순서기저로 다룬다.</li></ul>
+<h4 id="h-13">선형변환의 행렬표현과 기저변환</h4>
+<p><b>1) 일반 기저에 대한 선형변환의 행렬</b></p>
+<ul><li><b>정의 11.2 (사상의 행렬)</b>:<br />$V, W$가 벡터공간, $T: V \to W$가 사상이고, $\tilde{A} = \{A_1, A_2, \dots, A_n\}$이 $V$의 기저, $\tilde{B} = \{B_1, B_2, \dots, B_m\}$이 $W$의 기저일 때, $T$에 의한 기저 $\tilde{A}$의 상을 기저 $\tilde{B}$로 표현한 행렬을 다음과 같이 정의한다.</li></ul>
+<div class="math-block">$$
+(T)_{\tilde{B}}^{\tilde{A}} = \begin{pmatrix} T(A_1)_{\tilde{B}} & T(A_2)_{\tilde{B}} & \dots & T(A_n)_{\tilde{B}} \end{pmatrix}
+$$</div>
+<p>(여기서 각 $T(A_j)_{\tilde{B}}$는 기저 $\tilde{B}$에 대한 좌표 열벡터이므로 $(T)_{\tilde{B}}^{\tilde{A}}$는 $m \times n$ 행렬이다.)</p>
+<p><b>2) 항등변환과 기저변환행렬</b></p>
+<ul><li><b>정의 (항등변환, identity transformation) </b><b>$I$</b>:<br />$I \in L(V, V)$이고 $\forall A \in V$에 대하여 $I(A) = A$인 선형변환.</li><li><b>정의 11.3 (기저변환행렬, </b><b>$I \in L(V, V)$</b><b>의 행렬)</b>:<br />$\tilde{A} = \{A_1, A_2, \dots, A_n\},\ \tilde{B} = \{B_1, B_2, \dots, B_n\}$이 $V$의 기저일 때:</li></ul>
+<div class="math-block">$$
+\begin{cases}
+I(A_1) = A_1 = b_{11}B_1 + b_{12}B_2 + \dots + b_{1n}B_n \\
+I(A_2) = A_2 = b_{21}B_1 + b_{22}B_2 + \dots + b_{2n}B_n \\
+\quad\vdots \\
+I(A_n) = A_n = b_{n1}B_1 + b_{n2}B_2 + \dots + b_{nn}B_n
+\end{cases}
+$$</div>
+<p>이면,</p>
+<div class="math-block">$$
+(I)_{\tilde{B}}^{\tilde{A}} = \begin{pmatrix} b_{11} & b_{21} & \dots & b_{n1} \\ b_{12} & b_{22} & \dots & b_{n2} \\ \vdots & \vdots & \ddots & \vdots \\ b_{1n} & b_{2n} & \dots & b_{nn} \end{pmatrix}
+$$</div>
+<p>를 <b>$\tilde{A}$</b><b>에서 </b><b>$\tilde{B}$</b><b>로의 기저변환행렬</b>이라 한다.</p>
+<p><b>3) 닮은 행렬 (유사행렬)</b></p>
+<ul><li><b>[정의 13.1] 닮은 행렬(유사행렬, similar matrix)</b>:<br />$n$차 정방행렬 $N, M$에 대해 $N = P M P^{-1}$를 만족하는 정칙행렬 $P$가 존재하는 경우, $N$과 $M$은 **"서로 닮았다"**고 한다.</li></ul>
+<h1 id="h-13">선형대수 12강: 고유값과 고유벡터</h1>
+<hr />
+<h4 id="h-14">선형변환 복습과 고유벡터의 도입</h4>
+<ul><li><b>좌표계</b>: 벡터공간 $V$의 기저 $\tilde{A} = \{A_1, A_2, \dots, A_n\}$에 대해 $\forall C \in V, \; C = \sum k_i A_i$일 때 $C \equiv (k_1, k_2, \dots, k_n)_{\tilde{A}}$로 표현한다.</li><li><b>선형변환의 행렬 표현</b> ([정리 11.2] $\dim V = n, \dim W = m \implies L(V, W) \approx M_{mn}(\mathbb{R})$):</li></ul>
+<div class="math-block">$$
+(T)^{\tilde{A}}_{\tilde{B}} = \begin{pmatrix} T(A_1)_{\tilde{B}} & T(A_2)_{\tilde{B}} & \cdots & T(A_n)_{\tilde{B}} \end{pmatrix}
+$$</div>
+<ul><li><b>기저 변환과 닮은 행렬</b>: 항등변환 $I \in L(V, V)$과 $V$의 두 기저 $\tilde{A}, \tilde{B}$에 대해 $(T)^{\tilde{B}}_{\tilde{B}} = (I)^{\tilde{A}}_{\tilde{B}} (T)^{\tilde{A}}_{\tilde{A}} (I)^{\tilde{B}}_{\tilde{A}}$ 형태가 되며, $N = PMP^{-1}$ 관계를 <b>닮은 행렬</b>([정의 13.1])이라 한다.</li><li><b>도입 동기</b>: $T: V \to V$에 대응하는 행렬 $M$으로 벡터 $A$를 변환하면 일반적으로 크기와 방향이 모두 변한다. 그러나 <b>특정한 벡터들은 원래 벡터와 같은 방향이거나 정반대 방향으로만 변환</b>되며($MA = kA$), 이를 고유벡터라 한다.<ul><li>예: $M = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$일 때,</li><li>$A = \begin{pmatrix} 1 \\ 1 \end{pmatrix} \implies MA = \begin{pmatrix} 4 \\ 2 \end{pmatrix} \neq kA$ (고유벡터 아님)</li><li>$B = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \implies MB = \begin{pmatrix} 3 \\ 0 \end{pmatrix} = 3B$ (고유값 $3$에 대응)</li><li>$C = \begin{pmatrix} -1 \\ 1 \end{pmatrix} \implies MC = \begin{pmatrix} -2 \\ 2 \end{pmatrix} = 2C$ (고유값 $2$에 대응)</li></ul></li></ul>
+<h4 id="h-14">고유값과 고유벡터의 정의 및 성질</h4>
+<ul><li><b>[정의 12.1] 고유값과 고유벡터</b>:<br />$M$이 $n$차 정방행렬이고 $\lambda$가 실수일 때,</li></ul>
+<div class="math-block">$$
+MA = \lambda A \quad (\text{단, } A \neq O)
+$$</div>
+<p>를 만족하는 벡터 $A$가 존재하면:</p>
+<ul><li>$\lambda$: $M$의 <b>고유값(eigenvalue)</b></li><li>$A$: $\lambda$에 대응하는 $M$의 <b>고유벡터(eigenvector)</b></li><li><b>의미</b>: 선형변환을 취했을 때 <b>고유벡터</b>는 방향은 변하지 않고 크기만 변환되는 벡터(영벡터 제외)를, <b>고유값</b>은 고유벡터가 변환되는 배율(크기)을 의미한다.</li><li><b>[정리 12.1] 고유벡터의 선형성</b>:<br />$A, B$가 정방행렬 $M$의 고유값 $\lambda$에 대응하는 고유벡터이면, $A + B$와 $kA$($k \neq 0$, 영벡터가 아닌 경우)도 $\lambda$에 대응하는 고유벡터이다.<ul><li><b>증명</b>:</li></ul></li></ul>
+<div class="math-block">$$
+M(A + B) = MA + MB = \lambda A + \lambda B = \lambda(A + B)
+$$</div>
+<div class="math-block">$$
+M(kA) = kMA = k(\lambda A) = \lambda(kA)
+$$</div>
+<ul><li><b>[정리 12.1 따름정리] 고유공간 (eigenspace)</b>:<br />$\lambda$가 $n$차 정방행렬 $M$의 고유값일 때,</li></ul>
+<div class="math-block">$$
+\{\lambda\text{에 대응하는 모든 고유벡터들}\} \cup \{O\}
+$$</div>
+<p>는 $\mathbb{R}^n$ 공간의 <b>부분공간</b>이 되며, 이를 고유값 $\lambda$에 대응하는 $M$의 **고유공간(eigenspace)**이라 한다.</p>
+<ul><li><b>[정리 12.2] 고유값과 고유벡터의 일차독립성</b>:<br />$M$이 $n$차 정방행렬이고 $\lambda_1, \lambda_2, \dots, \lambda_n$이 $M$의 <b>서로 다른 고유값</b>, $A_i$가 $\lambda_i$에 대응하는 고유벡터이면,</li></ul>
+<div class="math-block">$$
+A_1, A_2, \dots, A_n\text{들은 일차독립이다.}
+$$</div>
+<h4 id="h-14">특성방정식과 삼각행렬의 고유값</h4>
+<ul><li><b>[정의] 특성방정식 (characteristic equation)</b>:<br />$\lambda$가 정방행렬 $M$의 고유값일 조건은 다음과 같다:</li></ul>
+<div class="math-block">$$
+\lambda\text{가 } M\text{의 고유값} \iff MA = \lambda A \; (A \neq O) \iff (M - \lambda I)A = O \; (A \neq O) \iff |M - \lambda I| = 0
+$$</div>
+<p>이때 $|M - \lambda I| = 0$을 행렬 $M$의 <b>특성방정식</b>이라 한다.</p>
+<ul><li><b>핵심 근거 [정리 4.10]</b>: 동차연립방정식 $AX = O$가 오직 자명한 해만 가질 필요충분조건은 $|A| \neq 0$이다. 따라서 $(M - \lambda I)A = O$가 $O$이 아닌 해 $A$를 가질 필요충분조건은 $|M - \lambda I| = 0$이다.</li><li><b>[정리 12.3] 고유값과 특성방정식</b>:<br />$M$이 $n$차 정방행렬일 때,</li></ul>
+<div class="math-block">$$
+\text{실수 } \lambda\text{가 } M\text{의 고유값} \iff \lambda\text{가 } M\text{의 특성방정식 } |M - \lambda I_n| = 0\text{의 해}
+$$</div>
+<ul><li>$|M - \lambda I_n| = 0$은 $\lambda$에 관한 <b>$n$</b><b>차 실계수방정식</b>이다.</li><li>복소수 고유값이 존재할 수 있으나, 본 강의에서는 <b>실수 고유값만 취급</b>하므로 실수 고유값은 <b>$n$</b><b>개 이하</b>이다.</li><li><b>[정리 12.3 관련] 삼각행렬의 고유값</b>:<br />$M$이 $n$차 삼각행렬이면, <b>$M$</b><b>의 주대각원소들이 </b><b>$M$</b><b>의 고유값</b>이다.<ul><li>근거 ([정리 5.6]): $n$차 삼각행렬 $A = (a_{ij})$의 행렬식은 $|A| = a_{11}a_{22}\cdots a_{nn}$이므로, $|M - \lambda I_n| = (a_{11}-\lambda)(a_{22}-\lambda)\cdots(a_{nn}-\lambda) = 0$.</li></ul></li></ul>
+<h1 id="h-14">선형대수 13강: 행렬의 대각화</h1>
+<hr />
+<h4 id="h-15">대각행렬(diagonal matrix)의 5가지 특성</h4>
+<p>$M, N$이 $n$차 대각행렬($M = \operatorname{diag}(a_{11}, \dots, a_{nn}), \; N = \operatorname{diag}(b_{11}, \dots, b_{nn})$)일 때:</p>
+<ol><li><b>곱셈</b>: $MN$도 대각행렬이며 주대각원소는 $a_{ii}b_{ii}$이다.</li><li><b>행렬식</b> ([정리 5.6]): $|M| = a_{11} a_{22} \cdots a_{nn}$.</li><li><b>역행렬</b>: 모든 $a_{ii} \neq 0$이면 $M^{-1} = \operatorname{diag}(a_{11}^{-1}, a_{22}^{-1}, \dots, a_{nn}^{-1})$.</li><li><b>고유값</b>: 특성방정식 $|M - \lambda I| = \prod_{i=1}^n (a_{ii} - \lambda) = 0$이므로 고유값은 <b>주대각원소</b>이다.</li><li><b>거듭제곱</b>: $M^k = \operatorname{diag}(a_{11}^k, a_{22}^k, \dots, a_{nn}^k)$로 매우 쉽게 계산된다.</li></ol>
+<h4 id="h-15">닮은 행렬과 대각화 가능</h4>
+<ul><li><b>[정의 13.1] 닮은 행렬과 대각화 가능</b>:<br />$n$차 정방행렬 $M, N$에 대해:</li></ul>
+<ol><li>$M = PNP^{-1}$ (또는 $N = PMP^{-1}$)를 만족하는 정칙행렬 $P$가 존재하면 **"$M$과 $N$은 유사하다(similar)"**라고 하며, $M$과 $N$을 <b>닮은 행렬</b> 또는 <b>유사행렬</b>이라 한다.</li><li>$M$이 대각행렬 $D$와 유사한 경우, 즉 **$M = PDP^{-1}$**인 정칙행렬 $P$와 대각행렬 $D$가 존재하면 **"$M$이 대각화 가능하다(diagonalizable)"**라고 한다.</li></ol>
+<ul><li><b>대각화를 이용한 거듭제곱</b>:<br />$M = PDP^{-1}$이면,</li></ul>
+<div class="math-block">$$
+M^k = (PDP^{-1})^k = \underbrace{(PDP^{-1})(PDP^{-1})\cdots(PDP^{-1})}_{k\text{개}} = PD^k P^{-1}
+$$</div>
+<ul><li>[예제 13.1(a)]: $M = \begin{pmatrix} 7 & 2 \\ -4 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ -1 & -2 \end{pmatrix}\begin{pmatrix} 5 & 0 \\ 0 & 3 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ -1 & -1 \end{pmatrix} \implies M^{100} = PD^{100}P^{-1} = \begin{pmatrix} 1 & 1 \\ -1 & -2 \end{pmatrix}\begin{pmatrix} 5^{100} & 0 \\ 0 & 3^{100} \end{pmatrix}\begin{pmatrix} 2 & 1 \\ -1 & -1 \end{pmatrix}$.</li><li>[예제 13.1(b)]: $M = \begin{pmatrix} -1 & -1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 0 & -2 \end{pmatrix}\begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1/2 \\ 0 & -1/2 \end{pmatrix} \implies M^{100} = PD^{100}P^{-1} = PI_2 P^{-1} = I_2$.</li></ul>
+<h4 id="h-15">대각화 가능 조건과 정리</h4>
+<ul><li><b>[정리 13.1] 대각화 가능</b>:<br />$n$차 정방행렬 $M$이 <b>서로 일차독립인 </b><b>$n$</b><b>개의 고유벡터</b>를 가지면 $M$은 대각화 가능하다.<br />즉, $M$의 고유값 $\lambda_1, \lambda_2, \dots, \lambda_n$에 각각 대응하는 고유벡터 $A_1, A_2, \dots, A_n$이 서로 일차독립이면 정칙행렬 $P$와 대각행렬 $D$가 존재하여 $M = PDP^{-1}$를 만족한다:</li></ul>
+<div class="math-block">$$
+P = \begin{pmatrix} A_1 & A_2 & \cdots & A_n \end{pmatrix} \text{ (eigenvector matrix)}, \qquad D = \begin{pmatrix} \lambda_1 & 0 & \cdots & 0 \\ 0 & \lambda_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & \lambda_n \end{pmatrix} \text{ (eigenvalue matrix)}
+$$</div>
+<p>(원리: $MP = \begin{pmatrix} MA_1 & \cdots & MA_n \end{pmatrix} = \begin{pmatrix} \lambda_1 A_1 & \cdots & \lambda_n A_n \end{pmatrix} = PD \implies M = PDP^{-1}$).</p>
+<ul><li><b>[정리 13.1 따름 정리]</b>:<br />$n$차 정방행렬 $M$이 <b>$n$</b><b>개의 서로 다른 고유값</b>을 가지면 $M$은 대각화 가능하다.<ul><li><b>증명</b>: $M$이 $n$개의 서로 다른 고유값을 가지면 [정리 12.2]에 의해 서로 일차독립인 $n$개의 고유벡터를 가지므로, [정리 13.1]에 의해 대각화 가능하다.</li></ul></li><li><b>[정리 13.2] 대각화 가능 [정리 13.1의 역]</b>:<br />$n$차 정방행렬 $M$이 대각화 가능하면 $M$은 $n$개의 일차독립인 고유벡터를 가진다.<br />구체적으로 정칙행렬 $P$와 대각행렬 $D = \operatorname{diag}(d_1, d_2, \dots, d_n)$가 존재하여 $M = PDP^{-1}$를 만족하면:<ul><li>$d_1, d_2, \dots, d_n$은 $M$의 <b>고유값</b>이고,</li><li>$P$의 $i$번째 열벡터 $A_i$는 $d_i$에 대응하는 $M$의 <b>고유벡터</b>이다.</li><li><b>핵심 동치 관계</b>: [정리 13.1] $\iff$ [정리 13.2]</li></ul></li></ul>
+<div class="math-block">$$
+M\text{이 대각화 가능} \iff M\text{이 } n\text{개의 일차독립인 고유벡터를 가짐}
+$$</div>
+<ul><li><b>대각화 불가능한 예</b>:<ul><li>[예제 13.2]: $M = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$에 대해 $D = PMP^{-1}$가 성립한다고 가정하면 $a = c = 0$이 되어 $|P| = ad - bc = 0$, 즉 정칙행렬 $P$가 존재하지 않는다.</li><li>[예제 13.5]: $M = \begin{pmatrix} 2 & 0 \\ 1 & 2 \end{pmatrix}$는 $|M - \lambda I| = (2-\lambda)^2 = 0 \implies \lambda = 2$(중근). $(M - 2I)A = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ x \end{pmatrix} = O \implies A = k\begin{pmatrix} 0 \\ 1 \end{pmatrix}$. 일차독립인 고유벡터가 오직 1개뿐이므로 대각화 불가능.</li></ul></li></ul>
+<h1 id="h-15">선형대수 14강: 내적공간과 직교벡터</h1>
+<hr />
+<h4 id="h-16">일반 내적공간과 벡터의 크기·사이각</h4>
+<ul><li><b>$\mathbb{R}^n$</b><b>의 내적 복습 ([정의 7.14], [정리 7.4])</b>: $A=(a_1,\dots,a_n), B=(b_1,\dots,b_n)$에 대해 $A \cdot B = a_1b_1 + \dots + a_nb_n$ ($= AB^T$).</li><li><b>[정의 14.1] 일반 벡터공간에서의 내적</b>:<br />벡터공간 $V$의 임의의 두 벡터 $A, B$에 대해 실수 $\langle A, B \rangle$를 대응시키는 관계가 다음 4가지 조건을 만족하면($A, B, C \in V, \; k \in \mathbb{R}$) $\langle A, B \rangle$를 $A$와 $B$의 <b>내적</b>이라 한다:</li></ul>
+<ol><li>$\langle A, B \rangle = \langle B, A \rangle$ (교환법칙/대칭성)</li><li>$\langle A, B + C \rangle = \langle A, B \rangle + \langle A, C \rangle$ (분배법칙)</li><li>$\langle kA, B \rangle = k\langle A, B \rangle$ (결합/동차성)</li><li>$\langle A, A \rangle \ge 0$이고, $\langle A, A \rangle = 0 \iff A = O$ (양의 정부호성)</li></ol>
+<ul><li><b>[정의] 내적공간 (inner product space)</b>: 내적 $\langle \cdot, \cdot \rangle$이 정의된 벡터공간 $V$를 $\{V, \langle \cdot, \cdot \rangle\}$로 표시한다 ($\mathbb{R}^n$은 $\{\mathbb{R}^n, \cdot\}$).</li><li><b>[정의] 내적공간의 벡터 크기</b>:<ul><li>$\{\mathbb{R}^n, \cdot\}$: $|A| \equiv \sqrt{A \cdot A} = \sqrt{a_1^2 + a_2^2 + \dots + a_n^2}$</li><li>일반 내적공간 $\{V, \langle \cdot, \cdot \rangle\}$: $\|A\| \equiv \sqrt{\langle A, A \rangle}$</li></ul></li><li><b>[정리 14.1] Cauchy-Schwarz 부등식</b>:<br />내적공간 $\{V, \langle \cdot, \cdot \rangle\}$의 임의의 벡터 $A, B \in V$에 대하여</li></ul>
+<div class="math-block">$$
+|\langle A, B \rangle| \le \|A\|\|B\|
+$$</div>
+<ul><li><b>증명</b>: $\forall x \in \mathbb{R}$에 대해 $\langle xA+B, xA+B \rangle = \langle A,A \rangle x^2 + 2\langle A,B \rangle x + \langle B,B \rangle \ge 0$이므로 판별식 $D = 4\langle A,B \rangle^2 - 4\langle A,A \rangle\langle B,B \rangle \le 0 \implies \langle A,B \rangle^2 \le \|A\|^2\|B\|^2$.</li><li><b>[정의] 벡터 사이의 각 (사이각)</b>:<br />$O$ 벡터가 아닌 $A, B$에 대해 $-1 \le \frac{\langle A, B \rangle}{\|A\|\|B\|} \le 1$이므로,</li></ul>
+<div class="math-block">$$
+\cos\theta \equiv \frac{\langle A, B \rangle}{\|A\|\|B\|} \qquad (0 \le \theta \le \pi)
+$$</div>
+<h4 id="h-16">직교벡터, 단위직교집합, 직교보공간</h4>
+<ul><li><b>[정의 14.2] 벡터의 직교</b>: $\langle A, B \rangle = 0$이면 $A, B$는 **직교(orthogonal)**한다.</li><li><b>[정리 14.2] 직교벡터들의 일차독립성</b>:<br />내적공간 $\{V, \langle \cdot, \cdot \rangle\}$에서 $A_1, A_2, \dots, A_n$ (단, $A_i \neq O$)이 서로 직교하면 이 벡터들은 <b>서로 일차독립</b>이다.</li><li><b>[정의] 직교집합과 단위직교집합</b>:</li></ul>
+<ol><li><b>직교집합 (orthogonal set)</b>: 서로 직교인 $O$ 아닌 벡터들의 집합</li><li><b>단위직교집합 (orthonormal set)</b>: 길이가 1인 직교벡터들의 집합</li></ol>
+<ul><li><b>정규화 과정 (normalization)</b>: $B_i = \frac{A_i}{|A_i|}$ (또는 $\frac{A_i}{\|A_i\|}$)</li><li><b>[정의 14.3] 직교보공간 (orthogonal complement)</b>:<br />벡터 $A$가 $V$의 부분공간 $U$의 모든 벡터들과 직교하면 $A$를 $U$와 직교한다고 하며, $U$와 직교하는 $V$의 모든 벡터들의 집합을 $U$의 <b>직교보공간</b>이라 한다:</li></ul>
+<div class="math-block">$$
+U^{\perp} = \{A \in V \mid \forall B \in U, \; \langle A, B \rangle = 0\}
+$$</div>
+<ul><li><b>[정리 14.3] 직교보공간의 성질</b>: 내적공간 $\{V, \langle \cdot, \cdot \rangle\}$에서 $U$가 $V$의 부분공간일 때:</li></ul>
+<ol><li>$U^{\perp} < V$ ($U^{\perp}$도 $V$의 부분공간)</li><li>$U \cap U^{\perp} = \{O\}$</li><li>$(U^{\perp})^{\perp} = U$</li><li>$A \in U^{\perp} \iff A$가 $U$의 기저와 직교</li></ol>
+<h4 id="h-16">직교행렬과 대칭행렬의 대각화</h4>
+<ul><li><b>[정의 14.4] 직교행렬 (orthogonal matrix)</b>:<br />$n$차 정칙행렬 $M$이 <b>$M^{-1} = M^T$</b> (즉, $MM^T = M^T M = I_n$)을 만족하면 $M$을 <b>직교행렬</b>이라 한다.<ul><li>특징: $M$의 행벡터 $A_i$에 대해 $\langle A_i, A_j \rangle = \begin{cases} 1 & (i = j) \\ 0 & (i \neq j) \end{cases}$.</li></ul></li><li><b>[정리 14.4] 단위직교벡터와의 관련성</b>:</li></ul>
+<div class="math-block">$$
+n\text{차 정방행렬 } M\text{이 직교행렬} \iff M\text{의 열벡터 또는 행벡터들이 단위직교벡터}
+$$</div>
+<ul><li><b>[정리 14.5] 직교행렬의 행렬식</b>:<br />$M$이 직교행렬이면 **$M$의 행렬식은 $1$ 또는 $-1$**이다.<ul><li><b>증명</b>: $M^T M = I \implies |M^T M| = |M^T||M| = |M|^2 = 1$ ([정리 5.10], [정리 5.11(3)]).</li></ul></li><li><b>[정리 14.6] 2차 직교행렬의 특성</b>:<br />2차 정방행렬 $M$이 직교행렬이면, $M$은 평면에서의 <b>회전변환</b> 또는 <b>대칭변환</b>에 대응하는 행렬이다.<ul><li>$|M| = 1 \implies$ 회전변환: $M = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$</li><li>$|M| = -1 \implies$ 대칭변환: $N = \begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix}$</li></ul></li><li><b>[정리 14.7] 대칭행렬의 대각화</b>:<br /><b>대칭행렬 </b><b>$M$</b><b>은 직교행렬에 의해 대각화된다.</b> (즉, 정규화된 고유벡터들로 구성한 직교행렬 $P$를 사용하여 $M = PDP^{-1} = PDP^T$로 대각화 가능).</li></ul>
+<h4 id="h-16">직교변환</h4>
+<ul><li><b>[정의 14.5] 직교변환 (orthogonal transformation)</b>:<br />$\{V, \langle \cdot, \cdot \rangle\}$에서의 선형변환 $T$가 벡터의 크기를 보존하면, 즉 **$\|T(A)\| = \|A\|$**이면 $T$를 <b>직교변환</b>이라 한다.</li><li><b>[정리 14.8] 직교변환의 성질</b>:<br />내적공간 $\{V, \langle \cdot, \cdot \rangle\}, \{W, \langle \cdot, \cdot \rangle\}$ 사이의 선형변환 $T: V \to W$에 대하여 다음 4가지는 <b>모두 동치</b>이다:</li></ul>
+<ol><li>$T$가 직교변환이다 ($\|T(A)\| = \|A\|$).</li><li>$\forall A, B \in V, \; \langle T(A), T(B) \rangle = \langle A, B \rangle$ (내적을 보존한다).</li><li>$V$의 단위직교기저 $\{A_i\}$에 대해 $\{T(A_i)\}$는 $W$의 단위직교집합이다.</li><li>단위직교기저에 의한 $T$에 대응하는 행렬 $M$은 $M^T M = I$를 만족한다 ($\dim V = \dim W = n$이면 $M$은 직교행렬).</li></ol>
+<ul><li><b>길이와 각의 보존</b>: $M^T M = I$인 직교변환 $T(A) = MA$는 길이($\|MA\|^2 = A^T M^T M A = \|A\|^2$)뿐만 아니라 두 벡터 사이의 각도 보존한다($\cos\theta_T = \frac{(MB)^T(MA)}{\|MA\|\|MB\|} = \frac{B^T M^T M A}{\|A\|\|B\|} = \cos\theta$).</li></ul>
+<h1 id="h-16">선형대수 15강: 직교화 과정과 최소자승법</h1>
+<hr />
+<h4 id="h-17">직교기저를 이용한 일차결합과 푸리에 계수</h4>
+<ul><li><b>[정리 15.1] 벡터의 일차결합 표현</b>:<br />내적공간 $\{V, \langle \cdot, \cdot \rangle\}$에서 $\tilde{A} = \{A_1, A_2, \dots, A_n\}$이 직교집합이고 $U$가 $\tilde{A}$로 생성되는 부분공간일 때, $\forall B \in U$는 다음과 같이 표현된다:</li></ul>
+<div class="math-block">$$
+B = \frac{\langle B, A_1 \rangle}{\langle A_1, A_1 \rangle} A_1 + \frac{\langle B, A_2 \rangle}{\langle A_2, A_2 \rangle} A_2 + \dots + \frac{\langle B, A_n \rangle}{\langle A_n, A_n \rangle} A_n
+$$</div>
+<p>특히 $\tilde{A}$가 <b>단위직교기저</b>($\langle A_i, A_i \rangle = 1$)이면:</p>
+<div class="math-block">$$
+B = \langle B, A_1 \rangle A_1 + \langle B, A_2 \rangle A_2 + \dots + \langle B, A_n \rangle A_n
+$$</div>
+<ul><li><b>[정의] 방향성분과 푸리에(Fourier) 계수</b>:<ul><li><b>$B$</b><b>의 </b><b>$A_i$</b><b> 방향성분</b> (component of $B$ along $A_i$):</li></ul></li></ul>
+<div class="math-block">$$
+\operatorname{Comp}_{A_i} B = \frac{\langle B, A_i \rangle}{\langle A_i, A_i \rangle} A_i
+$$</div>
+<ul><li><b>$B$</b><b>의 </b><b>$A_i$</b><b>에 대한 푸리에(Fourier) 계수</b>: $\frac{\langle B, A_i \rangle}{\langle A_i, A_i \rangle}$</li><li>기하학적 의미: $\overrightarrow{OH} = |B|\cos\theta \frac{A_i}{|A_i|} = \frac{|B||A_i|\cos\theta}{|A_i|^2} A_i = \frac{\langle B, A_i \rangle}{\langle A_i, A_i \rangle} A_i$.</li></ul>
+<h4 id="h-17">그램-슈미트(Gram-Schmidt) 직교화와 직합</h4>
+<ul><li><b>[정리 15.2] Gram-Schmidt 직교화과정</b>:<br />내적공간 $\{V, \langle \cdot, \cdot \rangle\}$의 부분공간 $U < V$의 임의의 기저 $\tilde{A} = \{A_1, A_2, \dots, A_k\}$로부터 다음 과정을 통해 $U$의 <b>직교기저</b> $\tilde{B} = \{B_1, B_2, \dots, B_k\}$를 구할 수 있다:</li></ul>
+<div class="math-block">$$
+B_1 = A_1
+$$</div>
+<div class="math-block">$$
+B_2 = A_2 - \frac{\langle A_2, B_1 \rangle}{\langle B_1, B_1 \rangle} B_1
+$$</div>
+<div class="math-block">$$
+B_3 = A_3 - \frac{\langle A_3, B_1 \rangle}{\langle B_1, B_1 \rangle} B_1 - \frac{\langle A_3, B_2 \rangle}{\langle B_2, B_2 \rangle} B_2
+$$</div>
+<div class="math-block">$$
+\vdots
+$$</div>
+<div class="math-block">$$
+B_k = A_k - \frac{\langle A_k, B_1 \rangle}{\langle B_1, B_1 \rangle} B_1 - \dots - \frac{\langle A_k, B_{k-1} \rangle}{\langle B_{k-1}, B_{k-1} \rangle} B_{k-1}
+$$</div>
+<ul><li><b>[정리 15.3] 단위직교기저의 존재</b>:<br />내적공간 $\{V, \langle \cdot, \cdot \rangle\}$의 부분공간 $U$는 <b>단위직교기저</b>를 갖는다.<br />(근거: [정리 15.2]로 직교기저 $\{B_i\}$를 구한 뒤 정규화 $\frac{B_i}{\|B_i\|}$ 수행).</li><li><b>[정리 15.4] 직합 (direct sum)</b>:<br />내적공간 $\{V, \langle \cdot, \cdot \rangle\}$의 부분공간 $U$에 대해</li></ul>
+<div class="math-block">$$
+U \cap U^{\perp} = \{O\}, \qquad V = U + U^{\perp}
+$$</div>
+<p>이 성립하며, $V$가 $U$와 $U^{\perp}$의 **직합(direct sum)**으로 이루어졌다고 하고 **$V = U \oplus U^{\perp}$**로 표시한다.</p>
+<h4 id="h-17">정사영벡터 (Orthogonal Projection)</h4>
+<ul><li><b>[정리 15.5] 정사영벡터 분해</b>:<br />내적공간 $\{V, \langle \cdot, \cdot \rangle\}$, $W < V \; (W \neq \{O\})$일 때,</li></ul>
+<div class="math-block">$$
+\forall A \in V \implies A = A_W + A^{\perp} \quad (A_W \in W, \; A^{\perp} \in W^{\perp})
+$$</div>
+<p>만일 $\tilde{B} = \{B_1, B_2, \dots, B_k\}$가 $W$의 직교기저라면:</p>
+<div class="math-block">$$
+A_W = \sum_{i=1}^{k} \frac{\langle A, B_i \rangle}{\langle B_i, B_i \rangle} B_i, \qquad A^{\perp} = A - A_W
+$$</div>
+<p>이때 $A_W$를 $A$에 대한 $W$로의 **정사영벡터(orthogonal projection)**라 한다.</p>
+<ul><li><b>[정리 15.6] 정사영벡터 - 가장 가까운 벡터 (the best approximation)</b>:<br />내적공간 $\{V, \langle \cdot, \cdot \rangle\}$, $\{O\} \neq W < V$일 때, $\forall A \in V, \; \forall B \in W$에 대하여</li></ul>
+<div class="math-block">$$
+\|A - A_W\| \le \|A - B\|
+$$</div>
+<p>즉, $A_W$는 부분공간 $W$에서 $A$와 <b>가장 가까운 벡터</b>이다.</p>
+<h4 id="h-17">최소자승법 (Least Squares Method)</h4>
+<ul><li><b>도입</b>: 연립방정식 $MB = A$($M$: $m \times n$ 행렬, $A \in \mathbb{R}^m$)에서 $A$가 $M$의 열공간 $W = L\{A_1, \dots, A_n\}$에 속하지 않아 해가 존재하지 않을 때($A \notin W$), $A$에 가장 가까운 $W$의 벡터 $A_W = M\hat{B}$를 찾는 문제이다.</li><li><b>[정의 15.1] 최소자승해 (least squares solution)</b>:<br />$M$: $m \times n$ 행렬, $A \in \mathbb{R}^m$일 때, 모든 $B \in \mathbb{R}^n$에 대하여</li></ul>
+<div class="math-block">$$
+\|A - M\hat{B}\| \le \|A - MB\|
+$$</div>
+<p>를 만족하는 $\hat{B} \in \mathbb{R}^n$을 방정식 $MB = A$의 <b>최소자승해</b>라 한다.</p>
+<ul><li><b>[정의] 정규방정식 (normal equation) 및 유도</b>:<br />$A^{\perp} = A - A_W = A - M\hat{B}$는 $W = L\{A_1, \dots, A_n\}$과 직교하므로 $M$의 모든 열벡터 $A_i$와 직교한다:</li></ul>
+<div class="math-block">$$
+A_i \cdot (A - M\hat{B}) = A_i^T (A - M\hat{B}) = 0 \; (\forall i) \implies M^T(A - M\hat{B}) = O \implies M^T M \hat{B} = M^T A
+$$</div>
+<p>따라서 $MB = A$에 대한 <b>정규방정식</b>은 다음과 같다:</p>
+<div class="math-block">$$
+M^T M B = M^T A
+$$</div>
+<ul><li><b>[정리 15.7] 최소자승해와 정규방정식</b>:<br />$M$: $m \times n$ 행렬, $A \in \mathbb{R}^m, \; \hat{B} \in \mathbb{R}^n$에 대해:</li></ul>
+<div class="math-block">$$
+\hat{B}\text{는 } MB = A\text{의 최소자승해} \iff \hat{B}\text{는 } MB = A\text{의 정규방정식}(M^T M B = M^T A)\text{의 해}
+$$</div>
+<ul><li><b>[정리 15.8] 최소자승해 공식</b>:<br />$M$이 $m \times n$ 행렬이고 **$M$의 위수(rank) $= n$**이면 $M^T M$($n$차 정방행렬)은 정칙행렬이 되어 최소자승해는 다음과 같이 유일하게 구해진다:</li></ul>
+<div class="math-block">$$
+\hat{B} = (M^T M)^{-1} M^T A
+$$</div>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="../index.html#portfolio">← PORTPOLIO 목록으로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      // Mermaid
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      // KaTeX auto-render
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      // Lightbox on images
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

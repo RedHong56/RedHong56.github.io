@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C++ 자료구조 &amp; 알고리즘 | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=5" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        
+        <span class="crumb-cur">C++ 자료구조 &amp; 알고리즘</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">🧮</span>
+        <h1 class="page-h1">C++ 자료구조 &amp; 알고리즘</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-pink">Lecture</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2026</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout red_bg"><div class="callout-icon">✍️</div><div class="callout-body"><p><b>100% 손수 구현한 C++ 자료구조 & 알고리즘 — AI 0% (Handcrafted From Scratch)</b></p>
+<p><b>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</b><br />STL을 가져다 쓰는 수준을 넘어 <b><code>List</code></b><b> · </b><b><code>String</code></b><b> · </b><b><code>Vector</code></b><b> · </b><b><code>Stack/Queue</code></b><b> · </b><b><code>Heap</code></b>과 핵심 탐색·그래프 알고리즘을 <b>AI 도움 없이 백지 상태에서 손수 구현</b>하고, <b>Visual Studio 디버거(</b><b><code>F10</code></b><b>)</b>로 힙 할당·포인터 연결·재귀 호출 스택을 직접 추적·검증했습니다.<br />아래 인라인 데이터베이스는 기존 과외 아카이브에서 <b>자료구조 직접구현 · 기초/고급 알고리즘 영역만 분리</b>해 정리한 기록입니다.</p></div></div>
+<ul><li><b>구분</b>: C++ 자료구조 직접 구현 & 기초·고급 알고리즘 1:1 과외 학습 프로젝트 (얌얌 코딩)</li><li><b>기간</b>: 2026.08 ~ 진행 중 (2026.12 기준 고급 알고리즘 LV07 완료)</li><li><b>사용 기술</b>: C++, C++ STL, Visual Studio (64-bit), <code>struct Layout 2022</code>(메모리 패딩 분석)</li><li><b>원본 학습 아카이브</b>: <span class="mention-chip">얌얌코딩</span> / <span class="mention-chip">얌얌 학습기록</span></li></ul>
+<hr />
+<h2 id="h-1">1. 프로젝트 개요 (README)</h2>
+<p>게임 클라이언트에서 프레임 드랍과 메모리 단편화를 피하기 위해서는 <b>자료구조의 내부 메모리 레이아웃과 시간·공간 복잡도</b>를 정확히 이해해야 합니다.<br />본 프로젝트는 <b>Part 1. 자료구조 (직접 구현 중심)</b>와 <b>Part 2. 알고리즘 (기초 → 고급)</b>으로 나누어, 게임 로직(2D 그리드 이동, UI 스택, 이벤트 큐, 워프 그래프, 최소 비용 경로 탐색 등)과 직결되는 핵심 CS 역량을 순수 C++ 코드로 체화한 기록입니다.</p>
+<hr />
+<h2 id="h-2">2. Part 1 — 자료구조 (직접 구현 & 메모리 원리)</h2>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>영역</th><th>핵심 구현 내용</th><th>게임 클라이언트 관점 핵심 인사이트</th></tr></thead><tbody><tr><td><b>커스텀 컨테이너 구현</b></td><td><code>ya::List</code> (양방향 연결 리스트, <code>clear</code>/<code>count</code> 등 직접 구현), <code>ya::String</code> (<code>memset</code>/<code>memcpy</code>, <code>[]</code> 참조 반환), <code>ya::Vector</code> (복사 생성자·대입 연산자·재할당)</td><td>빈번한 <code>new</code>/<code>delete</code> 비용 방지를 위한 버퍼 사전 확보(Capacity) 및 오브젝트 풀링 개념 이해; C# 문자열 <code>+</code>/<code>Split</code> 재할당 비용 비교</td></tr><tr><td><b>선형 자료구조</b></td><td><b>Stack</b> (배열 vs 연결 리스트 구현 비교), <b>Queue</b></td><td>UI 팝업 히스토리(Stack)는 자원 낭비가 적고 캐시에 유리한 배열 기반 우선 고려, 대기열·이벤트 처리(Queue) 구조 이해</td></tr><tr><td><b>해시 & DAT</b></td><td><b>Direct Addressing Table (DAT)</b>, Hash Table, Counting Sort 응용, 마스킹·다중 플래그</td><td>값을 인덱스로 써서 $O(1)$ 접근 달성, 버킷 메모리 트레이드오프와 해시 충돌 이슈 파악; <code>unordered_map</code> vs C# <code>Dictionary</code> 동작 비교</td></tr><tr><td><b>비선형 자료구조</b></td><td><b>Binary Tree</b> (1차원 배열 표현 <code>2*n</code>/<code>2*n+1</code>), <b>BST</b>, <b>Min/Max Heap</b> (직접 구현, $O(1)$ 최솟/최댓값 조회), <b>Union-Find</b>, <b>Graph</b> (인접 행렬·상삼각 행렬 최적화 / 인접 리스트)</td><td>고정 맵·노선도에서는 인접 행렬 + 대칭(상삼각) 최적화 활용, Union-Find로 DFS/BFS 반복 탐색 비용을 <code>for</code>문 수준으로 절감</td></tr><tr><td><b>메모리 패딩 & 레이아웃</b></td><td><code>struct Layout 2022</code>로 바이트 패딩(Byte Padding) 분석</td><td>CPU 메모리 정렬 원리 이해 및 네트워크 패킷 직렬화 시 패딩 이슈 인식</td></tr></tbody></table></div>
+<hr />
+<h2 id="h-3">3. Part 2 — 알고리즘 (기초 → 고급)</h2>
+<h3 id="h-4">완료 트랙 (2026.12 기준)</h3>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>트랙</th><th>단계</th><th>핵심 주제</th><th>구현 및 핵심 학습 포인트</th></tr></thead><tbody><tr><td><b>기초 알고리즘</b></td><td>LV04 ~ LV08</td><td>Direct 기법, 2D 패턴 탐색, 재귀 & 백트래킹</td><td>상하좌우/대각선 2D 오프셋 이동 + 경계(Range Check) 안전 처리(범퍼 배열), 재귀 호출 스택 시각화, 가지치기(Pruning) & <b>N-Queen</b>, 전화번호 문자 조합 백트래킹</td></tr><tr><td><b>기초 알고리즘</b></td><td>LV15 ~ LV19</td><td>그래프 탐색 & 설계 코딩테스트</td><td><b>DFS</b>(재귀/스택), <b>BFS</b>(레벨 순회 및 노드 내 방문 경로 복사 기록), <b>최소 여행 비용 탐색</b>, 틱택토 등 설계형 문제 구현</td></tr><tr><td><b>고급 알고리즘</b></td><td>LV01 ~ LV04</td><td>복잡도 분석, STL, BST·Union-Find, Heap·이분탐색</td><td>빅오($O(1)$, $O(\log N)$, $O(N)$) 판단 기준(고정 상수 크기 = $O(1)$), STL Iterator·<code>set</code>·<code>unordered_map</code>, 병합 정렬·이분 탐색, <b>힙 직접 구현</b></td></tr><tr><td><b>고급 알고리즘</b></td><td>LV05 ~ LV07</td><td>길찾기, 순열 최적화, 가중치 그래프, MST</td><td><b>DFS 재귀 순열의 연산 한계 → 반복문 기반 </b><b><code>NextPermutation</code></b><b> 알고리즘으로 최적화</b>, BFS 노드별 가중치 갱신, <b>최소 신장 트리(MST) · 크루스칼 + Union-Find</b></td></tr></tbody></table></div>
+<h3 id="h-5">진행 예정 트랙 (로드맵)</h3>
+<ul><li><b>LV08 ~ LV14</b>: 완전탐색·플러드 필, 수학/기타 코테, 비트연산자+BFS, 정렬 알고리즘, 동적 프로그래밍(DP)</li><li><b>LV15 ~ LV21</b>: <code>unordered_map</code>·계수정렬, 퀵 정렬, 꼬리 재귀, 다익스트라, AVL 트리, 레드-블랙 트리, 종합 복습</li></ul>
+<hr />
+<h2 id="h-6">4. 대표 구현 코드 하이라이트 — 재귀 DFS 순열 vs <code>NextPermutation</code></h2>
+<p>재귀 호출 기반 순열 생성의 스택·연산 부담을 줄이기 위해, 사전식 다음 순열을 제자리(In-place)에서 계산하는 <code>NextPermutation</code>을 직접 구현해 비교했습니다.</p>
+<pre class="code-block"><code class="lang-c++">int NextPermutation(int* data, int n)
+{
+    int i = n - 1;
+    while (i &gt; 0 &amp;&amp; data[i - 1] &gt;= data[i]) i -= 1;
+    if (i &lt;= 0) return 0;
+
+    int j = n - 1;
+    while (data[j] &lt;= data[i - 1]) j -= 1;
+
+    int temp = data[i - 1];
+    data[i - 1] = data[j];
+    data[j] = temp;
+
+    j = n - 1;
+    while (i &lt; j)
+    {
+        temp = data[i];
+        data[i] = data[j];
+        data[j] = temp;
+        i += 1;
+        j -= 1;
+    }
+    return 1;
+}</code></pre>
+<hr />
+<div class="inline-db-box"><div class="inline-db-title">C++ 자료구조 &amp; 알고리즘 손수 구현 기록 (AI 0%) (39건)</div><div class="table-wrap"><table class="notion-table"><thead><tr><th>LV / 주제</th><th>트랙</th><th>수업일</th><th>완료</th><th>핵심 메모</th></tr></thead><tbody><tr><td>LV03 Direct Addressing Table, Hash Table, 패턴 찾기</td><td><span class="ntag">자료구조 직접구현</span></td><td>2026-09-06</td><td style="text-align:center">✅</td><td>복습문제 12 연산자 오버로딩 활용</td></tr><tr><td>LV04 Direct Method, Double Pointers, 2D Array Pattern Finding</td><td><span class="ntag">기초 알고리즘</span></td><td>2026-09-06</td><td style="text-align:center">✅</td><td>연습문제 10 stoi와 split, 복습문제 2</td></tr><tr><td>LV05 Recursive Function</td><td><span class="ntag">기초 알고리즘</span></td><td>2026-09-13</td><td style="text-align:center">✅</td><td></td></tr><tr><td>LV06 cstring, Recursion Depth/Width</td><td><span class="ntag">기초 알고리즘</span></td><td>2026-09-13</td><td style="text-align:center">✅</td><td>복습문제 4 디버깅 변수와 필드 변수 일치 확인</td></tr><tr><td>LV07 Recursion Traversal Order</td><td><span class="ntag">기초 알고리즘</span></td><td>2026-09-20</td><td style="text-align:center">✅</td><td></td></tr><tr><td>LV08 Recursion Pruning (N-Queen)</td><td><span class="ntag">기초 알고리즘</span></td><td>2026-09-20</td><td style="text-align:center">✅</td><td></td></tr><tr><td>LV09 Pointer, Struct</td><td><span class="ntag">자료구조 직접구현</span></td><td>2026-10-11</td><td style="text-align:center">✅</td><td></td></tr><tr><td>LV10 Heap, Linked List</td><td><span class="ntag">자료구조 직접구현</span></td><td>2026-10-11</td><td style="text-align:center">✅</td><td></td></tr><tr><td>LV12 Implement List Class (ya::List 직접 구현)</td><td><span class="ntag">자료구조 직접구현</span></td><td>2026-10-18</td><td style="text-align:center">✅</td><td></td></tr><tr><td>LV13_1 Implement String Class (ya::String 직접 구현)</td><td><span class="ntag">자료구조 직접구현</span></td><td>2026-10-18</td><td style="text-align:center">✅</td><td>[] 인덱스 오퍼레이터가 참조값 반환을 하는 이유</td></tr><tr><td>LV13_2 Implement Vector Class (ya::Vector 직접 구현)</td><td><span class="ntag">자료구조 직접구현</span></td><td>2026-10-18</td><td style="text-align:center">✅</td><td>복사 생성자·대입 연산자, memset 대신 반복문 복사</td></tr><tr><td>LV14 Stack, Queue</td><td><span class="ntag">자료구조 직접구현</span></td><td>2026-11-01</td><td style="text-align:center">✅</td><td>문제 13 (배열 vs 연결 리스트 스택 비교)</td></tr><tr><td>LV15 Graph (인접 행렬 · 인접 리스트)</td><td><span class="ntag">자료구조 직접구현</span></td><td>2026-11-01</td><td style="text-align:center">✅</td><td>문제 11, 문제 15</td></tr><tr><td>LV16 DFS</td><td><span class="ntag">기초 알고리즘</span></td><td>2026-11-08</td><td style="text-align:center">✅</td><td>힙 할당 초기화 주의</td></tr><tr><td>LV17 BFS</td><td><span class="ntag">기초 알고리즘</span></td><td>2026-11-08</td><td style="text-align:center">✅</td><td></td></tr><tr><td>LV18 Path Search, Min Travel Cost</td><td><span class="ntag">기초 알고리즘</span></td><td>2026-11-15</td><td style="text-align:center">✅</td><td>복습 6번 (BFS 노드별 경로 복사 기록)</td></tr><tr><td>LV19_1 CodingTest Prep: Design</td><td><span class="ntag">기초 알고리즘</span></td><td>2026-11-15</td><td style="text-align:center">✅</td><td></td></tr><tr><td>LV19_2 CodingTest Design</td><td><span class="ntag">기초 알고리즘</span></td><td>2026-11-15</td><td style="text-align:center">✅</td><td>2. 틱택토, 4. set 설계</td></tr><tr><td>고급 LV01 시간복잡도, 공간 복잡도 &amp; 메모리 패딩</td><td><span class="ntag">고급 알고리즘</span></td><td>2026-11-22</td><td style="text-align:center">✅</td><td></td></tr><tr><td>고급 LV02 C++ STL 활용</td><td><span class="ntag">고급 알고리즘</span></td><td>2026-11-22</td><td style="text-align:center">✅</td><td>연습문제 10</td></tr><tr><td>고급 LV03 이진 탐색 트리, 유니온 파인드</td><td><span class="ntag">고급 알고리즘</span></td><td>2026-11-29</td><td style="text-align:center">✅</td><td></td></tr><tr><td>고급 LV04 최소·최대 힙과 이진 탐색 (힙 직접 구현)</td><td><span class="ntag">고급 알고리즘</span></td><td>2026-11-29</td><td style="text-align:center">✅</td><td>연습문제 4</td></tr><tr><td>고급 LV05 DFS 길찾기·순열·조합</td><td><span class="ntag">고급 알고리즘</span></td><td>2026-12-13</td><td style="text-align:center">✅</td><td>연습문제 5, 연습문제 10</td></tr><tr><td>고급 LV06 순열(NextPermutation)·DFS·가중치 그래프 탐색</td><td><span class="ntag">고급 알고리즘</span></td><td>2026-12-20</td><td style="text-align:center">✅</td><td></td></tr><tr><td>고급 LV07 최소 신장 트리(MST)·크루스칼 알고리즘</td><td><span class="ntag">고급 알고리즘</span></td><td>2026-12-20</td><td style="text-align:center">✅</td><td></td></tr><tr><td>고급 LV08 완전탐색·백트래킹·플러드 필</td><td><span class="ntag">고급 알고리즘</span></td><td>2026-12-27</td><td style="text-align:center">✅</td><td></td></tr><tr><td>고급 LV09 코딩테스트 준비 (수학)</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr><tr><td>고급 LV10 코딩테스트 준비 (기타 유형)</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr><tr><td>고급 LV11 비트연산자와 BFS 조합</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr><tr><td>고급 LV12 정렬 알고리즘</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr><tr><td>고급 LV13 동적 프로그래밍(DP)</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr><tr><td>고급 LV14 코딩테스트 준비 (동적 프로그래밍)</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr><tr><td>고급 LV15 C++ unordered_map·계수정렬</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr><tr><td>고급 LV16 퀵 정렬(Quick Sort)</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr><tr><td>고급 LV17 꼬리 재귀</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr><tr><td>고급 LV18 다익스트라 알고리즘</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr><tr><td>고급 LV19 AVL 균형 이진 탐색 트리</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr><tr><td>고급 LV20 레드-블랙 트리</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr><tr><td>고급 LV21 고급 알고리즘 종합 복습</td><td><span class="ntag">고급 알고리즘</span></td><td></td><td style="text-align:center"></td><td></td></tr></tbody></table></div></div>
+<hr />
+<h2 id="h-7">5. 방송통신대 CS 연계 정리 — 자료구조 (01강 ~ 15강)</h2>
+<p>직접 구현 실습과 함께 <b>한국방송통신대학교 컴퓨터과학과 〈자료구조〉 15강 전 과정</b>을 정리하며 선형 구조(배열·스택·큐·연결 리스트)부터 승자/패자 선택 트리, 심화 균형 트리(Splay·AVL·BB·B/B*/B+·2-3-4·Red-Black), 그래프 표현(인접 행렬 vs 인접 리스트)·DFS/BFS·MST(Prim/Kruskal/Sollin)까지 이론 계통을 연결했습니다.</p>
+<figure class="notion-figure"><img src="../assets/img/cs_ds_tree.png" alt="자료구조 심화 트리 계통도(이진·멀티웨이·RB) 및 그래프 표현 · 탐색 · MST" loading="lazy" /><figcaption>자료구조 심화 트리 계통도(이진·멀티웨이·RB) 및 그래프 표현 · 탐색 · MST</figcaption></figure>
+<a class="subpage-link" href="knou-ds.html">📄 자료구조 (방송통신대 01~15강) →</a>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="../index.html#portfolio">← PORTPOLIO 목록으로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      // Mermaid
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      // KaTeX auto-render
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      // Lightbox on images
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

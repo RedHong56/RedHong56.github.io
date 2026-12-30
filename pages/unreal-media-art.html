@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>언리얼 활용 미디어 아트 (안성 3.1운동 기념관 · 고양시 파사드) | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇰🇷</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=5" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        
+        <span class="crumb-cur">언리얼 활용 미디어 아트 (안성 3.1운동 기념관 · 고양시 파사드)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">🇰🇷</span>
+        <h1 class="page-h1">언리얼 활용 미디어 아트 (안성 3.1운동 기념관 · 고양시 파사드)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-default">Media Art</span><span class="ntag ntag-brown">Unreal</span><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2023</div></div><div class="doc-prop-row"><div class="doc-prop-k">Video</div><div class="doc-prop-v"><a href="https://www.youtube.com/watch?v=lxRaecEu7Zs" target="_blank" rel="noopener">https://www.youtube.com/watch?v=lxRaecEu7Zs</a></div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout blue_bg"><div class="callout-icon">🇰🇷</div><div class="callout-body"><p><b>언리얼 엔진 활용 미디어 아트 — 인터랙티브 전시 & 야간 미디어 파사드</b></p>
+<p>Unreal Engine 5의 실시간 렌더링·UMG UI·OSC 네트워크 통신·3D 메쉬 모션 그래픽을 실제 전시장과 야외 건축물 파사드 투사 환경에 적용한 미디어 아트 프로젝트 2종입니다.<br /><b>① 안성 3.1운동 기념관 상설 전시 (UE5 UMG · OSC · 3면 프로젝션)</b> · <b>② 고양시 야간 미디어 파사드 (UE 모션 그래픽 · 3D 메쉬 맵핑)</b></p></div></div>
+<h2 id="h-1">Part 1. 안성 3.1운동 기념관 인터랙티브 전시 (UE5 UMG UI & OSC 클라이언트)</h2>
+<ul><li><b>구분</b>: 산학협력 / 비즈캡스톤디자인 팀 프로젝트 (안성 3.1운동 기념관 실전시, 2023.09 ~ 12)</li><li><b>담당 역할</b>: <b>Unreal Engine UMG UI/UX 로직 구현</b> / <b>OSC 실시간 통신 클라이언트 구축</b> / 3면 프로젝터 매핑·시스템 세팅</li><li><b>사용 기술</b>: <code>Unreal Engine 5 (Blueprint, UMG, OSC Plugin)</code>, <code>Surface Pro</code>, <code>NVIDIA Surround / Immersive</code>, <code>Multi-Projector (4800×1920)</code></li><li><b>시연 영상</b>: <a href="https://www.youtube.com/watch?v=lxRaecEu7Zs" target="_blank" rel="noopener">YouTube 전시 시연 영상</a></li></ul>
+<figure class="notion-figure"><div class="yt-wrap"><iframe src="https://www.youtube.com/embed/lxRaecEu7Zs?rel=0" title="안성 3.1운동 기념관 인터랙티브 전시 시연" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>안성 3.1운동 기념관 인터랙티브 전시 시연</figcaption></figure>
+<figure class="notion-figure"><img src="../assets/img/anseong_hall.jpg" alt="안성 3.1운동 기념관 실제 전시 현장 — Surface Pro 터치 키오스크와 3면 인터랙티브 프로젝션 월" loading="lazy" /><figcaption>안성 3.1운동 기념관 실제 전시 현장 — Surface Pro 터치 키오스크와 3면 인터랙티브 프로젝션 월</figcaption></figure>
+<hr />
+<h2 id="h-2">1. 시스템 아키텍처 (README)</h2>
+<div class="mermaid-wrap"><pre class="mermaid">flowchart LR
+    USER[&quot;관람객\n(One-Touch 입력)&quot;] --&gt; TAB[&quot;Surface Pro (터치 키오스크)\nUE5 UMG UI · OSC Client&quot;]
+    TAB --&gt;|&quot;OSC / UDP (Port 7001)\n/foo01/slider3 + State String&quot;| PC[&quot;Main Display GPU Render PC\nUE5 OSC Server · Switch on String&quot;]
+    PC --&gt;|&quot;NVIDIA Surround 4800×1920\n(Side 960 + Center 2668 + Side 960)&quot;| PROJ[&quot;3면 다중 프로젝터 투사\n(Immersive Edge Blending)&quot;]
+    PC --&gt;|&quot;무입력 Timeout (Actor Timer)&quot;| RESET[&quot;초기 대기 화면 자동 복귀\n(키오스크 ↔ 메인 스크린 동기화)&quot;]</pre></div>
+<hr />
+<h2 id="h-3">2. 핵심 구현 내용 & 문제 해결</h2>
+<h3 id="h-4">2-1. 전 연령대 관람객을 위한 One-Touch UMG UI/UX 설계</h3>
+<ul><li><b>문제</b>: 기념관을 찾는 어린이·고령층 등 다양한 연령대의 관람객에게 스와이프·멀티터치 같은 복잡한 제스처는 조작 장벽과 상호작용 지연을 유발.</li><li><b>해결</b>: <b>단일 터치(One-Touch)</b>만으로 4대 핵심 콘텐츠(① 안성과 3.1운동 ② 이 달의 독립운동가 ③ 독립운동가 만나기 포토월 ④ 항일운동 알아보기 디오라마)를 모두 제어할 수 있도록 UMG 위젯과 Blueprint 이벤트를 설계.<ul><li>타이틀 깜빡임 유도, 메인 메뉴 슬라이드/확대·컬러 강조, 비선택 버튼 투명도 처리 등 즉각적인 시각 피드백과 사운드(<code>Play Sound 2D</code>) 결합.</li><li>독립운동가 포토월은 <code>ㄱ~ㅎ</code> 초성 필터 + 페이지네이션으로 누구나 인물 카드를 빠르게 탐색하도록 구성.</li></ul></li><li><b>성과</b>: 별도의 안내문 없이도 관람객이 즉각 조작 가능한 직관적 키오스크 클라이언트 환경 구축.</li></ul>
+<div class="notion-columns" style="--cols:2"><div class="notion-column"><figure class="notion-figure"><img src="../assets/img/anseong_menu.jpg" alt="UE5 UMG 4대 콘텐츠 메인 메뉴 화면 (안성과 3.1운동 · 이달의 독립운동가 · 독립운동가 만나기 · 항일운동 알아보기)" loading="lazy" /><figcaption>UE5 UMG 4대 콘텐츠 메인 메뉴 화면 (안성과 3.1운동 · 이달의 독립운동가 · 독립운동가 만나기 · 항일운동 알아보기)</figcaption></figure></div><div class="notion-column"><figure class="notion-figure"><img src="../assets/img/anseong_photo.jpg" alt="UE5 UMG 독립운동가 만나기 포토월 UI — 초성 필터(ㄱ~ㅎ) 및 카드 페이징" loading="lazy" /><figcaption>UE5 UMG 독립운동가 만나기 포토월 UI — 초성 필터(ㄱ~ㅎ) 및 카드 페이징</figcaption></figure></div></div>
+<h3 id="h-5">2-2. 이벤트 기반 OSC 통신 & Tick 최소화 최적화</h3>
+<ul><li><b>문제</b>: 기기 간 실시간 신호 송수신과 고해상도 3면 렌더링이 동시에 돌아가면서 매 프레임 폴링 시 UI 반응 지연 및 프레임 드랍 우려.</li><li><b>해결</b>:<ul><li>매 프레임(<code>Event Tick</code>) 연산을 배제하고, 버튼 입력 변화 시에만 <code>Create OSCClient → Make OSCMessage → Send OSCMessage (Port 7001)</code>을 발송하도록 <b>이벤트 기반(Event-Driven)</b>으로 구현.</li><li>메인 렌더 PC에서는 <code>Create OSCServer (Port 7001)</code> + <code>Bind Event to On Osc Message Received</code> → <code>Switch on String</code>(<code>L1~L4</code>, 지역 코드 <code>GS/GG/DD/MY/...</code>, <code>Main/Open/Close</code>)으로 수신 즉시 상태(State) 전환.</li><li><b>무인 전시 안정화(</b><b><code>Actor Timer</code></b><b>)</b>: 모든 버튼 말단에 <code>Clear and Invalidate Timer by Handle</code> → <code>Set Timer by Event</code>를 연결해 일정 시간 무입력 시 키오스크와 메인 스크린을 동시에 초기화면으로 자동 복귀.</li><li><b>렌더링 최적화</b>: UMG <code>DPI Curve</code>를 1로 고정해 태블릿 해상도와 1:1 매칭하고, 에셋별 <code>Maximum Texture Size</code> 조정(Texture Streaming 최적화)으로 드로우 콜 및 VRAM 부하 절감.</li></ul></li><li><b>성과</b>: 실제 기념관 상설 운영 환경에서 프레임 드랍과 입력 지연 없는 안정적인 인터랙티브 전시 클라이언트 완성.</li></ul>
+<div class="notion-columns" style="--cols:2"><div class="notion-column"><figure class="notion-figure"><img src="../assets/img/anseong_osc_srv.jpg" alt="UE5 OSC Server 수신 블루프린트 (Port 7001 바인딩 및 Switch on String 상태 분기)" loading="lazy" /><figcaption>UE5 OSC Server 수신 블루프린트 (Port 7001 바인딩 및 Switch on String 상태 분기)</figcaption></figure></div><div class="notion-column"><figure class="notion-figure"><img src="../assets/img/anseong_osc_cli.jpg" alt="UE5 OSC Client 송신 및 Actor Timer 연동 블루프린트 (자동 리셋·디오라마 종료 제어)" loading="lazy" /><figcaption>UE5 OSC Client 송신 및 Actor Timer 연동 블루프린트 (자동 리셋·디오라마 종료 제어)</figcaption></figure></div></div>
+<h3 id="h-6">2-3. 다중 프로젝터 현장 캘리브레이션 & 시스템 세팅</h3>
+<ul><li>NVIDIA Surround 디스플레이 스팬(<code>4800×1920</code>)과 Immersive 와핑/엣지 블렌딩을 통해 정면(<code>2668×1920</code>)과 양측면(<code>960×1920 × 2</code>) 3면 투사면을 하나의 연속된 언리얼 뷰포트로 통합 세팅했습니다.</li></ul>
+<figure class="notion-figure"><img src="../assets/img/anseong_calib.jpg" alt="전시장 3면 프로젝터 해상도·투사면 캘리브레이션 및 Surface Pro 키오스크 현장 설치" loading="lazy" /><figcaption>전시장 3면 프로젝터 해상도·투사면 캘리브레이션 및 Surface Pro 키오스크 현장 설치</figcaption></figure>
+<hr />
+<h2 id="h-7">Part 2. 고양시 관광정보센터 미디어 파사드 (Unreal Engine 모션 그래픽 & 3D 메쉬 맵핑)</h2>
+<ul><li><b>구분</b>: 대학 프로젝트 / 야간 건축물 미디어 파사드 (고양시)</li><li><b>사용 기술</b>: <code>Unreal Engine (Motion Graphics)</code>, <code>3D Mesh Mapping</code></li><li><b>주요 내용</b>: 건축물 외벽 규격에 맞춘 3D 메쉬 모델링 및 언리얼 모션 그래픽 기반 야간 미디어 파사드 제작·현장 투사</li></ul>
+<figure class="notion-figure"><div class="yt-wrap"><iframe src="https://www.youtube.com/embed/1MCgM0hAYfE?rel=0" title="고양시 미디어 파사드 YouTube 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>고양시 미디어 파사드 YouTube 영상</figcaption></figure>
+<figure class="notion-figure"><video class="local-video" controls preload="metadata" playsinline src="../assets/vid/goyang_facade_clip.mp4"></video><figcaption>고양시 미디어 파사드 야간 현장 투사 영상</figcaption></figure>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="../index.html#portfolio">← PORTPOLIO 목록으로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      // Mermaid
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      // KaTeX auto-render
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      // Lightbox on images
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
