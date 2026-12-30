@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>홍순규 | 게임 클라이언트 프로그래머 포트폴리오</title>
-  <meta name="description" content="Unity 6 · Unreal Engine 5 · C++ · C# — OS 커널(PintOS)과 100% 손수 구현한 C++ 기본기 위에 스토어 출시 게임과 인터랙티브 미디어 아트를 완성하는 게임 클라이언트 프로그래머 홍순규의 포트폴리오입니다." />
-  <meta property="og:title" content="홍순규 | Game Client Programmer Portfolio" />
-  <meta property="og:description" content="Unity 6 1인 출시(Starry Tarot) · PintOS OS Kernel · X-FLOW · Unreal Engine 5 · C++ Handcrafted" />
+  <title>홍순규 | 게임 프로그래머 포트폴리오</title>
+  <meta name="description" content="홍순규 | 게임 프로그래머 포트폴리오 — Unity 6 · Unreal Engine 5 · C++ · C# · PintOS · Xflow · 미디어 아트" />
+  <meta property="og:title" content="홍순규 | 게임 프로그래머 포트폴리오" />
+  <meta property="og:description" content="Unity 6 · Unreal Engine 5 · C++ · C# — 홍순규 게임 프로그래머 포트폴리오" />
   <meta property="og:image" content="https://redhong56.github.io/assets/thumbs/thumb_starry.jpg" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
@@ -21,11 +21,12 @@
     <div class="container nav-inner">
       <a href="#top" class="brand" id="brandHome">
         <span class="brand-dot"></span>
-        <span>HONG SUN KYU</span>
-        <span class="brand-role">Game Client Dev</span>
+        <span>홍순규</span>
+        <span class="brand-role">게임 프로그래머</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#profile">Profile</a>
+        <a href="#education">Education</a>
         <a href="#skills">Skills</a>
         <a href="#portfolio">Portfolio</a>
         <a href="https://github.com/RedHong56" target="_blank" rel="noopener">GitHub ↗</a>
@@ -37,120 +38,116 @@
   </header>
 
   <main id="top">
-    <!-- Hero / Profile Section -->
+    <!-- Hero / Profile Section (Notion PORTPOLIO 2-Column Layout) -->
     <section id="profile" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-photo-col">
-          <div class="profile-frame">
-            <img src="assets/profile.jpg" alt="홍순규 프로필 사진" loading="eager" />
-          </div>
-          <div class="contact-card">
-            <div class="contact-row">
-              <span class="contact-ico">📞</span>
-              <a href="tel:010-4819-4258">010-4819-4258</a>
-            </div>
-            <div class="contact-row">
-              <span class="contact-ico">📩</span>
-              <a href="mailto:redhong9956@gmail.com">redhong9956@gmail.com</a>
-            </div>
-            <div class="contact-row">
-              <span class="contact-ico">🎂</span>
-              <span>1999.05.06</span>
-            </div>
-          </div>
-          <div class="social-row">
-            <a class="social-btn" href="https://github.com/RedHong56" target="_blank" rel="noopener">GitHub</a>
-            <a class="social-btn" href="https://www.youtube.com/@%ED%99%8D%EC%88%9C-g2i" target="_blank" rel="noopener">YouTube</a>
-            <a class="social-btn" href="https://velog.io/@hong_sun_kyu/posts" target="_blank" rel="noopener">Velog</a>
-          </div>
+      <div class="container">
+        <div class="page-heading-bar">
+          <span class="pill pill-accent">🎮 PORTPOLIO</span>
+          <h1 class="hero-title">홍순규 <span class="hero-sep">|</span> <span class="hero-role-text">게임 프로그래머</span></h1>
         </div>
 
-        <div class="hero-info-col">
-          <div class="hero-badge-row">
-            <span class="pill pill-accent">🎮 Game Client Programmer</span>
-            <span class="pill">Unity 6 · Unreal Engine 5 · C++ · C#</span>
+        <div class="hero-grid">
+          <!-- Left Column: Photo -> Contact -> Socials (Exact Notion Order) -->
+          <div class="hero-photo-col">
+            <div class="profile-frame">
+              <img src="assets/profile.jpg" alt="홍순규 프로필 사진" loading="eager" />
+            </div>
+
+            <div class="side-section">
+              <h2 class="side-title">Contact</h2>
+              <div class="contact-card">
+                <div class="contact-row">
+                  <span class="contact-ico">📞</span>
+                  <a href="tel:010-4819-4258">010-4819-4258</a>
+                </div>
+                <div class="contact-row">
+                  <span class="contact-ico">📩</span>
+                  <a href="mailto:redhong9956@gmail.com">redhong9956@gmail.com</a>
+                </div>
+                <div class="contact-row">
+                  <span class="contact-ico">🎂</span>
+                  <span>1999.05.06</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="side-section">
+              <h2 class="side-title">Socials</h2>
+              <div class="social-stack">
+                <a class="social-link-card" href="https://github.com/RedHong56" target="_blank" rel="noopener">
+                  <span>💻</span> <strong>Git Hub</strong> <span class="ext-arrow">↗</span>
+                </a>
+                <a class="social-link-card" href="https://www.youtube.com/@%ED%99%8D%EC%88%9C-g2i" target="_blank" rel="noopener">
+                  <span>▶️</span> <strong>Youtube</strong> <span class="ext-arrow">↗</span>
+                </a>
+                <a class="social-link-card" href="https://velog.io/@hong_sun_kyu/posts" target="_blank" rel="noopener">
+                  <span>📝</span> <strong>Blog</strong> <span class="ext-arrow">↗</span>
+                </a>
+              </div>
+            </div>
           </div>
-          <h1 class="hero-title">홍순규 <span class="hero-en">Hong Sun Kyu</span></h1>
-          <p class="hero-lead">
-            <strong>OS 커널(PintOS)</strong>과 <strong>AI 0% 순수 직접 구현 C++ 기본기</strong> 위에,
-            <strong>Unity 6 모바일 앱 1인 스토어 출시(Starry Tarot)</strong>부터
-            <strong>Unreal Engine 5 인터랙티브 전시·사운드·시네마틱</strong>까지 끝까지 완성해내는 클라이언트 개발자입니다.
-          </p>
 
-          <div class="kpi-strip">
-            <div class="kpi-item">
-              <div class="kpi-num">Google Play</div>
-              <div class="kpi-label">Unity 6 앱 1인 개발·출시</div>
-            </div>
-            <div class="kpi-item">
-              <div class="kpi-num">PintOS · X-FLOW</div>
-              <div class="kpi-label">크래프톤 정글 11기 수료</div>
-            </div>
-            <div class="kpi-item">
-              <div class="kpi-num">AI 0% C++</div>
-              <div class="kpi-label">OOP·자료구조·알고리즘 손수 구현</div>
-            </div>
-            <div class="kpi-item">
-              <div class="kpi-num">UE5 · Media Art</div>
-              <div class="kpi-label">UMG·OSC·MetaSound·Niagara 실전</div>
-            </div>
-          </div>
+          <!-- Right Column: Education -> License -> Skills (Exact Notion Order) -->
+          <div class="hero-info-col">
+            <div class="notion-stack">
+              <!-- 1. Education -->
+              <div class="bento-card" id="education">
+                <h2 class="bento-title bento-green">Education</h2>
+                <ul class="timeline-list">
+                  <li>
+                    <span class="tl-date">2026.09 - ing</span>
+                    <div>
+                      <strong>재학</strong> | <strong class="school-blue">방송통신대학교 (Korea Open University)</strong>
+                      <div class="tl-sub">컴퓨터과학과 (학사, GPA : 3.5 , 재학중)</div>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="tl-date">2025.09 - 2026.02</span>
+                    <div>
+                      <strong>수료</strong> | <strong class="school-blue">크래프톤 정글 11기</strong>
+                      <div class="tl-sub">CSAPP · PintOS(OS Kernel) · Xflow 최종 팀 프로젝트</div>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="tl-date">2021.02 - 2024.02</span>
+                    <div>
+                      <strong>졸업</strong> | <strong class="school-blue">한국영상대학교</strong>
+                      <div class="tl-sub">음향제작과 (학사, GPA : 3.77, 졸업)</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
 
-          <!-- Education & License Bento -->
-          <div class="info-bento">
-            <div class="bento-card">
-              <h2 class="bento-title">🎓 Education</h2>
-              <ul class="timeline-list">
-                <li>
-                  <span class="tl-date">2026.09 – 현재</span>
-                  <div>
-                    <strong>한국방송통신대학교 (KNOU)</strong> <span class="tag-inline">재학</span>
-                    <div class="tl-sub">컴퓨터과학과 학사 · GPA 3.5</div>
-                  </div>
-                </li>
-                <li>
-                  <span class="tl-date">2025.09 – 2026.02</span>
-                  <div>
-                    <strong>크래프톤 정글 11기</strong> <span class="tag-inline">수료</span>
-                    <div class="tl-sub">CSAPP · PintOS(OS Kernel) · X-FLOW 팀 프로젝트</div>
-                  </div>
-                </li>
-                <li>
-                  <span class="tl-date">2021.02 – 2024.02</span>
-                  <div>
-                    <strong>한국영상대학교</strong> <span class="tag-inline">졸업</span>
-                    <div class="tl-sub">음향제작과 학사 · GPA 3.77</div>
-                  </div>
-                </li>
-              </ul>
-            </div>
+              <!-- 2. License -->
+              <div class="bento-card" id="license">
+                <h2 class="bento-title bento-green">License</h2>
+                <ul class="license-list">
+                  <li><span class="chip-gold-inline">자격</span> <strong>정보 처리 기사</strong></li>
+                  <li><span class="chip-muted-inline">자격</span> <strong>Pro Tools 110 License</strong> — Sound Edit / Mix</li>
+                </ul>
+              </div>
 
-            <div class="bento-card" id="skills">
-              <h2 class="bento-title">🛠️ Skills & License</h2>
-              <div class="skill-groups">
-                <div class="skill-row">
-                  <span class="skill-cat">Engine</span>
-                  <div class="skill-chips">
-                    <span>Unity 6</span><span>Unreal Engine 5</span><span>Blueprint</span><span>UMG</span><span>MetaSound</span><span>Niagara</span>
+              <!-- 3. Skills -->
+              <div class="bento-card" id="skills">
+                <h2 class="bento-title bento-green">Skills</h2>
+                <div class="skill-groups">
+                  <div class="skill-row">
+                    <span class="skill-cat">Engine</span>
+                    <div class="skill-chips">
+                      <span>Unity 6</span><span>Unreal Engine 5</span><span>Blueprint</span><span>UMG</span><span>MetaSound</span>
+                    </div>
                   </div>
-                </div>
-                <div class="skill-row">
-                  <span class="skill-cat">Language</span>
-                  <div class="skill-chips">
-                    <span>C++</span><span>C#</span><span>C</span><span>Python</span>
+                  <div class="skill-row">
+                    <span class="skill-cat">Language</span>
+                    <div class="skill-chips">
+                      <span>C++</span><span>C#</span><span>C</span><span>Python</span>
+                    </div>
                   </div>
-                </div>
-                <div class="skill-row">
-                  <span class="skill-cat">Tools &amp; Infra</span>
-                  <div class="skill-chips">
-                    <span>Visual Studio</span><span>Git / GitHub</span><span>Docker</span><span>FastAPI</span><span>MongoDB</span><span>PostgreSQL</span>
-                  </div>
-                </div>
-                <div class="skill-row">
-                  <span class="skill-cat">License</span>
-                  <div class="skill-chips">
-                    <span class="chip-gold">정보처리기사</span>
-                    <span>Pro Tools 110 License (Sound Edit/Mix)</span>
+                  <div class="skill-row">
+                    <span class="skill-cat">Tools &amp; Infra</span>
+                    <div class="skill-chips">
+                      <span>Visual Studio</span><span>VSCode</span><span>Git / GitHub</span><span>Docker</span><span>FastAPI</span><span>PostgreSQL / MongoDB</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -160,7 +157,7 @@
       </div>
     </section>
 
-    <!-- Portfolio Gallery Section -->
+    <!-- Portfolio Gallery Section (Exact Notion Views & Order) -->
     <section id="portfolio" class="portfolio-section">
       <div class="container">
         <div class="section-header">
@@ -173,12 +170,12 @@
           </div>
         </div>
 
-        <!-- Category Tabs -->
+        <!-- Category Tabs (Exact Notion View Names & Order) -->
         <div class="filter-bar">
           <div class="cat-tabs" id="catTabs" role="tablist">
             <button class="cat-tab active" data-cat="All">All <span class="tab-count" id="cntAll">12</span></button>
             <button class="cat-tab" data-cat="Projects">Projects <span class="tab-count" id="cntProjects">6</span></button>
-            <button class="cat-tab" data-cat="Lecture">CS &amp; Lectures <span class="tab-count" id="cntLecture">5</span></button>
+            <button class="cat-tab" data-cat="Lectures">Lectures <span class="tab-count" id="cntLectures">5</span></button>
             <button class="cat-tab" data-cat="Others">Others <span class="tab-count" id="cntOthers">1</span></button>
           </div>
           <div class="tag-filters" id="tagFilters">
@@ -200,11 +197,11 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© 2026 Hong Sun Kyu · Game Client Programmer Portfolio</p>
+      <p>© 2026 Hong Sun Kyu · Game Programmer Portfolio</p>
       <div class="footer-links">
         <a href="https://github.com/RedHong56" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.youtube.com/@%ED%99%8D%EC%88%9C-g2i" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://velog.io/@hong_sun_kyu/posts" target="_blank" rel="noopener">Velog</a>
+        <a href="https://velog.io/@hong_sun_kyu/posts" target="_blank" rel="noopener">Blog</a>
         <a href="mailto:redhong9956@gmail.com">Email</a>
       </div>
     </div>

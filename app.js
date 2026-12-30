@@ -2,6 +2,42 @@
 (() => {
   const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
 
+  // Exact Notion Gallery View order per tab (All / Projects / Lectures / Others)
+  const VIEW_ORDER = {
+    All: [
+      "cpp-ds-algo",
+      "cpp-basic-oop",
+      "knou-linear-algebra",
+      "knou-programming-languages",
+      "starry-tarot",
+      "xflow",
+      "pintos",
+      "unreal-sound-design",
+      "unreal-media-art",
+      "media-art-hardware",
+      "unreal-blender-animations",
+      "audio-operating"
+    ],
+    Projects: [
+      "starry-tarot",
+      "xflow",
+      "pintos",
+      "media-art-hardware",
+      "unreal-media-art",
+      "unreal-blender-animations"
+    ],
+    Lectures: [
+      "cpp-ds-algo",
+      "cpp-basic-oop",
+      "unreal-sound-design",
+      "knou-linear-algebra",
+      "knou-programming-languages"
+    ],
+    Others: [
+      "audio-operating"
+    ]
+  };
+
   // DOM refs
   const cardGrid = document.getElementById("cardGrid");
   const emptyState = document.getElementById("emptyState");
@@ -88,13 +124,13 @@
   function updateCategoryCounts() {
     const cntAll = document.getElementById("cntAll");
     const cntProjects = document.getElementById("cntProjects");
-    const cntLecture = document.getElementById("cntLecture");
+    const cntLectures = document.getElementById("cntLectures");
     const cntOthers = document.getElementById("cntOthers");
 
-    if (cntAll) cntAll.textContent = String(projects.length);
-    if (cntProjects) cntProjects.textContent = String(projects.filter((p) => p.category === "Projects").length);
-    if (cntLecture) cntLecture.textContent = String(projects.filter((p) => p.category === "Lecture").length);
-    if (cntOthers) cntOthers.textContent = String(projects.filter((p) => p.category === "Others").length);
+    if (cntAll) cntAll.textContent = String(VIEW_ORDER.All.length);
+    if (cntProjects) cntProjects.textContent = String(VIEW_ORDER.Projects.length);
+    if (cntLectures) cntLectures.textContent = String(VIEW_ORDER.Lectures.length);
+    if (cntOthers) cntOthers.textContent = String(VIEW_ORDER.Others.length);
   }
 
   function matchesTag(project, selectedTag) {
@@ -127,9 +163,18 @@
       .every((term) => haystack.includes(term));
   }
 
+  function getOrderedProjectsForCategory(cat) {
+    const bySlug = new Map(projects.map((p) => [p.slug, p]));
+    const order = VIEW_ORDER[cat];
+    if (order) {
+      return order.map((slug) => bySlug.get(slug)).filter(Boolean);
+    }
+    return projects;
+  }
+
   function getFilteredProjects() {
-    return projects.filter((p) => {
-      if (state.category !== "All" && p.category !== state.category) return false;
+    const ordered = getOrderedProjectsForCategory(state.category);
+    return ordered.filter((p) => {
       if (!matchesTag(p, state.tag)) return false;
       if (!matchesQuery(p, state.query)) return false;
       return true;
@@ -156,12 +201,14 @@
           })
           .join("");
 
+        const yearBadge = p.year ? `<span class="card-year">${escapeHtml(p.year)}</span>` : "";
+
         return `
           <article class="project-card" data-slug="${escapeHtml(p.slug)}" tabindex="0" role="button" aria-label="${escapeHtml(p.title)} 상세 보기">
             <div class="card-thumb">
               <img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.title)} 썸네일" loading="lazy" />
               <span class="card-cat-badge">${escapeHtml(p.categoryLabel)}</span>
-              <span class="card-year">${escapeHtml(p.year)}</span>
+              ${yearBadge}
             </div>
             <div class="card-body">
               <h3 class="card-title">${escapeHtml(p.title)}</h3>
@@ -384,7 +431,7 @@
   function closeProjectModal(updateHash) {
     if (projectModal.hidden) return;
     projectModal.hidden = true;
-    modalBody.innerHTML = ""; // stops embedded YouTube playback immediately
+    modalBody.innerHTML = "";
     document.body.classList.remove("modal-open");
     state.activeSlug = null;
 
