@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 5 (C 자료구조) | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="jungle-til.html">일지 (Algorithm · 자료구조 · PintOS)</a><span class="crumb-sep">/</span>
+        <span class="crumb-cur">Week 5 (C 자료구조)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">⚙️</span>
+        <h1 class="page-h1">Week 5 (C 자료구조)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2025</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout gray_bg"><div class="callout-icon">⚙️</div><div class="callout-body"><p><b>Week 5 — C 언어 입문 · 포인터 · 자료구조 구현 & CSAPP Ch.6</b><br /><b>주요 학습</b>: C 포인터/동적 메모리 · LinkedList/Stack/Queue/BST · CSAPP 메모리 계층/캐시 · 문자열 탐색 | <b>출처</b>: Tistory TIL 이관</p></div></div>
+<nav class="notion-toc"><a class="toc-h3" href="#h-1">🖥️ WebAssembly (간단 메모)</a><a class="toc-h3" href="#h-2">💻 C 언어 핵심 개념</a><a class="toc-h3" href="#h-3">🧩 C 언어 핵심 개념 정리</a><a class="toc-h3" href="#h-4">🧱 LinkedList 삽입 정렬 구현 도전기</a><a class="toc-h3" href="#h-5">🧠 파이썬 vs C 문법 비교 요약</a><a class="toc-h3" href="#h-6">⚙️ 테스터 코드 메모</a><a class="toc-h3" href="#h-7">📘 백준 문제로 C 문법 익히기</a><a class="toc-h3" href="#h-8">🐳 Docker란?</a><a class="toc-h3" href="#h-9">⚙️ Makefile이란?</a><a class="toc-h3" href="#h-10">🔗 링크드 리스트 — 구조체 선언</a><a class="toc-h3" href="#h-11">🔹 주요 링크드 리스트 문제</a><a class="toc-h3" href="#h-12">💽 CSAPP 6.1 — 디스크 동작 원리 요약</a><a class="toc-h3" href="#h-13">🧩 C 언어 — 스택(Stack) &amp; 큐(Queue) 구조체와 원리</a><a class="toc-h3" href="#h-14">🧮 실습 과제 1: 홀수 item 걸러내기 → 큐에 enqueue</a><a class="toc-h3" href="#h-15">🧮 실습 과제 2: 짝수 item 걸러내기 → 스택화</a><a class="toc-h3" href="#h-16">💾 CSAPP 6.1 — SSD와 블록 단위 저장</a><a class="toc-h3" href="#h-17">⚙️ CSAPP 6.2 — 지역성 (Locality)</a><a class="toc-h3" href="#h-18">🧮 CSAPP 6.3 — 메모리 계층구조</a><a class="toc-h3" href="#h-19">✅ 오늘의 핵심 요약</a><a class="toc-h3" href="#h-20">📚 학습 목차</a><a class="toc-h3" href="#h-21">🧠 1️⃣ CSAPP 6.4 — 캐시 메모리 (Cache Memory)</a><a class="toc-h3" href="#h-22">⚡ 2️⃣ CSAPP 6.5 — 캐시 성능 향상 기법</a><a class="toc-h3" href="#h-23">🧩 3️⃣ C 언어 — 스택·큐 실습 정리</a><a class="toc-h3" href="#h-24">🧾 마무리 요약</a><a class="toc-h3" href="#h-25">📚 학습 목차</a><a class="toc-h3" href="#h-26">🌲 1️⃣ Binary Tree 구조체</a><a class="toc-h3" href="#h-27">🧩 2️⃣ Binary_Tree 실습 문제</a><a class="toc-h3" href="#h-28">🌲 Binary Search Tree (BST) 구조체와 원리</a><a class="toc-h3" href="#h-29">🌳 BST의 레벨 순회 (Level Order Traversal)</a><a class="toc-h3" href="#h-30">✅ 학습 요약</a><a class="toc-h3" href="#h-31">📚 자료구조 핵심 요약</a><a class="toc-h3" href="#h-32">💾 C 언어 핵심 개념 복습</a><a class="toc-h3" href="#h-33">🔤 문자열 탐색 알고리즘 정리</a><a class="toc-h3" href="#h-34">🧩 검증과 개발 방법론</a><a class="toc-h3" href="#h-35">📘 오늘의 요약</a><a class="toc-h1" href="#h-36">📅 Daily</a></nav>
+<hr />
+<details class="notion-toggle"><summary>📌 핵심 키워드 요약</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">키워드</th><th>핵심 내용</th></tr></thead><tbody><tr><td class="col-nowrap"><b>C 언어 기초 & 포인터</b></td><td>초기화·증감(<code>++</code>/<code>--</code>)·비트 연산·<code>&</code>(주소)/<code>*</code>(역참조)·<code>static</code>/<code>extern</code>·<code>enum</code>/<code>union</code>·<code>typedef struct</code></td></tr><tr><td class="col-nowrap"><b>동적 메모리 관리</b></td><td>힙 영역 할당 <code>malloc()</code>/<code>calloc()</code>/<code>realloc()</code> 및 <code>free()</code> 반환 (스택 변수 vs 힙 변수 구분)</td></tr><tr><td class="col-nowrap"><b>LinkedList 구현</b></td><td><code>insertSortedLL()</code>(정렬 삽입), 병합(Merge), 홀/짝 분리, <code>slow</code>/<code>fast</code> 분할, 재귀 반전(<code>reverse</code>)</td></tr><tr><td class="col-nowrap"><b>Stack & Queue</b></td><td>LIFO(<code>push</code>/<code>pop</code>) · FIFO(<code>enqueue</code>/<code>dequeue</code>) 구조체 구현, 큐 반전(스택/재귀), 괄호 검사</td></tr><tr><td class="col-nowrap"><b>Binary Tree & BST</b></td><td>재귀 기반 트리 연산(비교·높이·반전·최솟값), BST 삽입(<code>평균 O(log N)</code>), 큐 기반 레벨 순회(BFS)</td></tr><tr><td class="col-nowrap"><b>CSAPP Ch.6 (메모리 계층 & 캐시)</b></td><td>디스크(Seek/Rotation/Transfer)·SSD(NAND/GC/Wear Leveling)·지역성(시간/공간)·L1/L2/L3 캐시 최적화</td></tr><tr><td class="col-nowrap"><b>문자열 탐색 & 개발 환경/검증</b></td><td>Brute Force · KMP(<code>O(n + m)</code>) · Boyer–Moore · Karp–Rabin, Docker/Makefile, V-Model/TDD/DDD/디자인 패턴</td></tr></tbody></table></div></div></details>
+<hr />
+<h1 id="h-36">📅 Daily</h1>
+<details class="notion-toggle"><summary>📅 목 — C 언어 기초 · WebAssembly · 비트 연산</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/28" target="_blank" rel="noopener">정글(5주차) TIL-목(start C)</a></p>
+<h3 id="h-1">🖥️ WebAssembly (간단 메모)</h3>
+<ul><li><b>WebAssembly</b>: 브라우저에서 C/C++/Rust 같은 언어로 작성한 코드를 <b>고속 실행</b>하기 위한 이진 포맷.</li><li><b>특징</b>:<ul><li>자바스크립트보다 빠른 성능</li><li>플랫폼 독립적 실행 (브라우저/서버 모두 가능)</li><li>게임, 영상 처리, 고성능 연산에 활용됨</li></ul></li></ul>
+<hr />
+<h3 id="h-2">💻 C 언어 핵심 개념</h3>
+<h4 id="h-3">1. 변수 초기화</h4>
+<ul><li>C는 변수를 선언만 하고 초기화하지 않으면 **가비지 값(쓰레기 값)**이 들어간다.</li></ul>
+<pre class="code-block"><code class="lang-c">int a;
+printf(&quot;%d&quot;, a); // 예측 불가한 값 출력</code></pre>
+<ul><li>반드시 선언과 함께 초기화하기: <code>int a = 0;</code></li></ul>
+<hr />
+<h4 id="h-3">2. 공백 / 띄어쓰기 중요성</h4>
+<ul><li>C는 <b>구문 기반 언어</b>이지만, <b>토큰 사이의 공백</b>은 문법상 필요할 때가 있음.</li><li>예: <code>int* p;</code>와 <code>int *p;</code> → 의미 같지만 가독성 달라짐.</li></ul>
+<hr />
+<h4 id="h-3">3. 증감 연산자 (<code>++</code>, <code>--</code>)</h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">연산자</th><th class="col-nowrap">설명</th><th class="col-nowrap">예시</th></tr></thead><tbody><tr><td class="col-nowrap"><code>i++</code></td><td class="col-nowrap">후위 증가: 먼저 값 사용 후 <code>+1</code></td><td class="col-nowrap"><code>int i = 12; printf("%d", i++);</code> // <code>12</code> → <code>i = 13</code></td></tr><tr><td class="col-nowrap"><code>++i</code></td><td class="col-nowrap">전위 증가: 먼저 <code>+1</code> 후 값 사용</td><td class="col-nowrap"><code>int i = 12; printf("%d", ++i);</code> // <code>13</code></td></tr><tr><td class="col-nowrap"><code>i--</code></td><td class="col-nowrap">후위 감소</td><td class="col-nowrap"><code>num--</code></td></tr><tr><td class="col-nowrap"><code>--i</code></td><td class="col-nowrap">전위 감소</td><td class="col-nowrap"><code>--num</code></td></tr></tbody></table></div>
+<p>> ✅ <b>예:</b> <code>(num--) + 2</code> → 현재 <code>num</code> 값 <code>+ 2</code> 먼저 계산, 이후 <code>num</code>이 <code>1</code> 감소.</p>
+<hr />
+<h4 id="h-3">4. 입력 / 출력</h4>
+<pre class="code-block"><code class="lang-c">int a;
+scanf(&quot;%d&quot;, &amp;a); // &amp; → 변수의 주소 전달 (참조)
+printf(&quot;%d&quot;, a);</code></pre>
+<ul><li><code>scanf</code>에서 **주소 연산자(<code>&</code>)**를 꼭 붙여야 입력값이 변수에 저장됨.</li></ul>
+<hr />
+<h4 id="h-3">5. 참조값 (주소)</h4>
+<ul><li>C는 변수의 메모리 주소를 <code>&</code>로 참조.</li></ul>
+<pre class="code-block"><code class="lang-c">int x = 10;
+printf(&quot;%p&quot;, &amp;x); // x의 메모리 주소 출력</code></pre>
+<hr />
+<h4 id="h-3">6. 비트 연산자</h4>
+<ul><li>하드웨어 제어, 플래그 관리 등에 자주 사용.</li></ul>
+<pre class="code-block"><code class="lang-c">&amp;   // AND
+|   // OR
+^   // XOR
+~   // NOT
+&lt;&lt;  // 왼쪽 시프트
+&gt;&gt;  // 오른쪽 시프트</code></pre>
+<hr />
+<h4 id="h-3">7. 나눗셈 오류</h4>
+<ul><li><code>0</code>으로 나누면 <b>런타임 에러(Divide by 0)</b> 발생.</li></ul>
+<pre class="code-block"><code class="lang-c">int a = 5 / 0; // 실행 시 오류</code></pre>
+<hr />
+<h4 id="h-3">8. 아스키 코드</h4>
+<ul><li>문자와 정수값의 매핑:<ul><li><code>'A'</code> = <code>65</code>, <code>'a'</code> = <code>97</code></li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">printf(&quot;%d&quot;, &#x27;A&#x27;); // 65
+printf(&quot;%d&quot;, &#x27;a&#x27;); // 97</code></pre>
+<hr />
+<h4 id="h-3">9. 리터럴 / 상수</h4>
+<ul><li><b>리터럴</b>: 코드에서 직접 쓰인 값 (ex. <code>3.14</code>, <code>'A'</code>, <code>100</code>).</li><li><b>상수 선언</b>:</li></ul>
+<pre class="code-block"><code class="lang-c">const double PI = 3.14159;</code></pre>
+<hr />
+<h4 id="h-3">10. <code>switch</code> 문</h4>
+<pre class="code-block"><code class="lang-c">switch (num) {
+    case 1:
+        printf(&quot;one&quot;);
+        break;
+    case 2:
+        printf(&quot;two&quot;);
+        break;
+    default:
+        printf(&quot;etc&quot;);
+}</code></pre>
+<ul><li><code>break</code>를 사용해 <b>fall-through(연속 실행)</b> 방지.</li><li><code>default</code>는 선택적이며, 모든 <code>case</code>에 해당하지 않을 때 실행.</li></ul>
+<hr />
+<div class="notion-callout blue_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>정리</b></p>
+<ul><li>C는 <b>저수준 메모리 제어</b>가 가능하기 때문에 **주소(<code>&</code>)**와 <b>비트 연산</b> 이해가 중요.</li><li><b>초기화</b>를 잊으면 가비지 값 문제 발생.</li><li>증감 연산자의 <b>전위/후위 차이</b>를 명확히 알고 있어야 디버깅 시 혼란을 줄일 수 있음.</li><li><code>switch</code>와 <code>const</code>를 적절히 활용해 가독성과 안정성을 높이기.</li></ul></div></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 추석특집 — C 핵심 개념 · LinkedList 삽입 정렬 구현</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/29" target="_blank" rel="noopener">정글(5주차) TIL-추석특집</a></p>
+<h3 id="h-3">🧩 C 언어 핵심 개념 정리</h3>
+<h4 id="h-4">🔹 선언(Declaration) vs 정의(Definition)</h4>
+<ul><li><b>선언</b>: “이게 있다”고 알리는 것 → 메모리 할당 X</li><li><b>정의</b>: 실제로 메모리 공간을 만드는 것</li></ul>
+<pre class="code-block"><code class="lang-c">extern int x; // 선언
+int x = 10;   // 정의</code></pre>
+<ul><li>함수 선언은 헤더(<code>.h</code>), 정의는 <code>.c</code> 파일에 위치</li></ul>
+<hr />
+<h4 id="h-4">🔹 전방 선언 (Forward Declaration)</h4>
+<ul><li>구조체, 함수 등을 <b>아직 정의되지 않은 상태에서 미리 알려주는 선언</b></li></ul>
+<pre class="code-block"><code class="lang-c">struct Node; // 전방 선언
+void print(struct Node *n);</code></pre>
+<hr />
+<h4 id="h-4">🔹 <code>static</code> / <code>extern</code></h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">키워드</th><th class="col-nowrap">의미</th><th class="col-nowrap">용도</th></tr></thead><tbody><tr><td class="col-nowrap"><code>static</code></td><td class="col-nowrap">파일 내부에서만 접근 가능</td><td class="col-nowrap">전역 변수 은닉, 함수 범위 제한</td></tr><tr><td class="col-nowrap"><code>extern</code></td><td class="col-nowrap">외부 파일의 변수/함수 사용</td><td class="col-nowrap">여러 <code>.c</code> 파일 연결 시 활용</td></tr></tbody></table></div>
+<hr />
+<h4 id="h-4">🔹 <code>enum</code> / <code>union</code></h4>
+<ul><li><b><code>enum</code></b>: 이름 붙인 상수 집합</li></ul>
+<pre class="code-block"><code class="lang-c">enum Color { RED, GREEN, BLUE };</code></pre>
+<ul><li><b><code>union</code></b>: 여러 멤버가 <b>같은 메모리 공간</b>을 공유</li></ul>
+<pre class="code-block"><code class="lang-c">union Data {
+    int i;
+    float f;
+};</code></pre>
+<hr />
+<h4 id="h-4">🔹 포인터와 메모리</h4>
+<ul><li>포인터는 <b>주소를 저장하는 변수</b></li><li><code>malloc()</code>: 힙 영역에 동적 메모리 할당</li><li><code>free()</code>: 힙 메모리 반환</li></ul>
+<hr />
+<h4 id="h-4">🔹 Call by Value vs Call by Reference</h4>
+<ul><li><b>Value</b>: 인자 복사 → 원본 영향 없음</li><li><b>Reference</b>: 주소 전달 → 원본 변경 가능</li></ul>
+<pre class="code-block"><code class="lang-c">void add(int *p) {
+    (*p)++;
+}</code></pre>
+<hr />
+<h4 id="h-4">🔹 전처리기 명령어 & <code>typedef</code></h4>
+<ul><li><code>#include</code>: 코드 포함</li><li><code>#define</code>: 매크로 정의</li><li><code>typedef</code>: 별칭 정의 (C 키워드)</li></ul>
+<pre class="code-block"><code class="lang-c">typedef struct Node {
+    int x;
+} Node;</code></pre>
+<hr />
+<h4 id="h-4">🔹 Bit 연산자</h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">연산</th><th class="col-nowrap">기호</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap">AND</td><td class="col-nowrap"><code>&</code></td><td class="col-nowrap">둘 다 1일 때 1</td></tr><tr><td class="col-nowrap">OR</td><td class="col-nowrap"><code>\|</code></td><td class="col-nowrap">하나라도 1일 때 1</td></tr><tr><td class="col-nowrap">XOR</td><td class="col-nowrap"><code>^</code></td><td class="col-nowrap">다를 때 1</td></tr><tr><td class="col-nowrap">NOT</td><td class="col-nowrap"><code>~</code></td><td class="col-nowrap">비트 반전</td></tr><tr><td class="col-nowrap">Shift</td><td class="col-nowrap"><code><<</code>, <code>>></code></td><td class="col-nowrap">비트 이동</td></tr></tbody></table></div>
+<hr />
+<h3 id="h-4">🧱 LinkedList 삽입 정렬 구현 도전기</h3>
+<h4 id="h-5">함수: <code>insertSortedLL()</code></h4>
+<p>> <b>목표</b>: 정렬된 상태로 노드를 삽입하는 함수</p>
+<h4 id="h-5">🔸 1. 첫 시도 (스택 변수 실수)</h4>
+<pre class="code-block"><code class="lang-c">// 1. 아이템 값을 받아서 노드를 생성
+///// 이건 스택에 생기는 임시 변수기 때문에 함수가 끝나면 자동으로 사라짐 malloc으로 힙에 동적 할당 해야함
+ListNode node_1;       // 구조체 변수 생성
+node_1.item = item;    // item 전달
+///// 리스트 연결할때 next가 중요함 삽입 위치가 어디든 기존 노드들과 링크 되어야 함
+// node_1.next 아직 비어있음
+
+// 2. 그 노드를 리스트 안에서 올바른 위치에 연결
+///// ll-&gt;head 는 ListNode를 가리키는 포인터인데 node_1은 구조체 그 자체라 주소가 아닌 값을 넣은거라 타입이 맞지 않음
+ll-&gt;head = node_1;
+
+// 3. 리스트 크기 업데이트
+ll-&gt;size += 1;         // 노드의 갯수 추가</code></pre>
+<hr />
+<h4 id="h-5">🔸 2. 1차 수정 버전 (정렬 삽입)</h4>
+<pre class="code-block"><code class="lang-c">ListNode *pre = NULL, *cur = ll-&gt;head;
+int index = 0; // 삽입 인덱스 반환, 추적용 ////////////////////////////// GPT
+
+// 1. 아이템 값을 받아서 노드를 생성
+ListNode *node = malloc(sizeof(ListNode)); // 포인터 변수에 동적 할당 // 노드의 인덱스를 표현하는 것이 아님
+if (node == NULL) return -1; // 메모리 실패 대비
+
+node-&gt;item = item;
+node-&gt;next = NULL; // 기본은 NULL로 노드 만들기
+
+// 2. 그 노드를 리스트 안에서 올바른 위치에 연결(즉, 정렬)
+// 리스트가 비어 있으면 첫 노드로 설정
+if (ll-&gt;head == NULL) {
+    ll-&gt;head = node;
+    ll-&gt;size++;
+    return 0; // 첫 번째 인덱스에 삽입
+}
+// 리스트가 비어 있지 않을 때도 갱신
+
+// 정렬
+while (cur != NULL &amp;&amp; cur-&gt;item &lt; item) {
+    pre = cur;        // cur의 발자취 남기기
+    cur = cur-&gt;next;  // cur 한 칸 점프
+    index++;
+}
+
+// 중복 값 삽입 X
+if (cur != NULL &amp;&amp; cur-&gt;item == item) {
+    return -1;
+}
+
+// 맨 앞에 삽입 (가장 작은 값이기에)
+if (pre == NULL) {
+    node-&gt;next = ll-&gt;head;
+    ll-&gt;head = node;
+    return 0;
+}
+
+// 중간이나 끝에 삽입
+node-&gt;next = cur; // 새 노드가 현재 노드를 가리키게 함
+pre-&gt;next = node; // 이전 노드가 새 노드를 가리키게 함
+
+// 3. 리스트 크기 업데이트
+ll-&gt;size++;
+return index;</code></pre>
+<h4 id="h-5">🔸 3. 최종 수정 버전 (이미 검증된 기능 재사용 - 최적화)</h4>
+<pre class="code-block"><code class="lang-c">int insertSortedLL(LinkedList *ll, int item) // input (&amp;ll, i)
+{
+    ListNode *cur; // 이 두 개의 노드는 항상 힙(동적)에서 놀기 때문에
+
+    // 1. 헤드가 없는 리스트라면 첫 노드를 insert 함수를 통해 만든다
+    if (ll-&gt;head == NULL) {
+        insertNode(ll, 0, item); // list, index, item
+    } else {
+        int index = 0;
+        cur = ll-&gt;head;
+
+        // 2.0 생성하려는 노드가 어느 index인지 계산
+        while (cur != NULL &amp;&amp; (cur-&gt;item) &lt; item) {
+            cur = cur-&gt;next;
+            index++;
+        }
+        // while(cur-&gt;next != NULL) : cur (마지막 노드 멈춤)
+        // while(cur != NULL)       : cur (NULL에서 멈춤)
+
+        // 3. 이때 같은 item 값이 있다면 return -1; 한다
+        if (cur != NULL &amp;&amp; cur-&gt;item == item)
+            return -1;
+
+        // 4. 그게 아니라면 위치에 맞게 insert 함수로 노드를 만들어 준다.
+        if (insertNode(ll, index, item) == 0)
+            return index;
+
+        return -1;
+    }
+}</code></pre>
+<div class="notion-callout blue_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>핵심 포인트</b></p>
+<ul><li>동적 메모리(<code>malloc</code>) 사용</li><li>연결(<code>pre->next</code>, <code>node->next</code>) 순서 중요</li><li>삽입 위치 판단 시 <code>pre</code>, <code>cur</code> 병행 이동</li></ul></div></div>
+<hr />
+<h4 id="h-5">🔹 구조체와 <code>typedef</code>의 조합</h4>
+<pre class="code-block"><code class="lang-c">typedef struct _listnode {
+    int item;
+    struct _listnode *next;
+} ListNode;</code></pre>
+<ul><li><code>_listnode</code>: 구조체 내부에서 <b>자기 자신을 참조하기 위한 태그</b></li><li><code>ListNode</code>: 외부에서 <code>struct</code> 없이 바로 사용 가능하게 하는 <b>별칭</b></li></ul>
+<hr />
+<h3 id="h-5">🧠 파이썬 vs C 문법 비교 요약</h3>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">개념</th><th>Python</th><th class="col-nowrap">C</th></tr></thead><tbody><tr><td class="col-nowrap">문자열 입력</td><td><code>input()</code></td><td class="col-nowrap"><code>scanf("%s", str)</code></td></tr><tr><td class="col-nowrap">문자열 → 정수</td><td><code>int("123")</code></td><td class="col-nowrap"><code>atoi(str)</code></td></tr><tr><td class="col-nowrap">리스트</td><td>동적</td><td class="col-nowrap">배열은 고정 길이</td></tr><tr><td class="col-nowrap">메모리 관리</td><td>자동</td><td class="col-nowrap">수동 (<code>malloc</code>/<code>free</code>)</td></tr><tr><td class="col-nowrap">함수 인자 전달</td><td>참조형(객체)</td><td class="col-nowrap">값 복사 or 포인터</td></tr><tr><td class="col-nowrap">반복문</td><td><code>for i in range()</code></td><td class="col-nowrap"><code>for (int i = 0; i < n; i++)</code></td></tr></tbody></table></div>
+<hr />
+<h3 id="h-6">⚙️ 테스터 코드 메모</h3>
+<ul><li><code>make build</code>: 빌드 자동화 및 의존성 제거</li><li>3주차쯤 <b>테스트 케이스 자동 실행용</b> 스크립트 작성 예정</li></ul>
+<hr />
+<h3 id="h-7">📘 백준 문제로 C 문법 익히기</h3>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">분류</th><th class="col-nowrap">예제</th><th>핵심 문법</th></tr></thead><tbody><tr><td class="col-nowrap">입출력</td><td class="col-nowrap">2557, 1000, 2884</td><td><code>printf</code>, <code>scanf</code></td></tr><tr><td class="col-nowrap">반복문</td><td class="col-nowrap">2739, 15552, 2562</td><td><code>for</code>, <code>while</code></td></tr><tr><td class="col-nowrap">문자열</td><td class="col-nowrap">2675, 1157, 2908</td><td>포인터, <code>char[]</code></td></tr><tr><td class="col-nowrap">함수/재귀</td><td class="col-nowrap">10872, 10870, 17478</td><td><code>return</code>, 재귀 호출</td></tr><tr><td class="col-nowrap">변환함수</td><td class="col-nowrap">-</td><td><code>atoi</code>, 아스키(<code>65</code>, <code>97</code>)</td></tr></tbody></table></div>
+<hr />
+<div class="notion-callout blue_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>정리</b></p>
+<ul><li>연결 리스트 구현은 “<b>스택 변수 vs 힙 변수</b>” 개념을 명확히 구분하는 계기가 됨.</li><li>구조체 선언 방식(<code>typedef</code> + 태그명)은 <b>자기 참조 구조 설계의 핵심 패턴</b>.</li><li>C 언어는 <b>파이썬보다 훨씬 명시적</b>이므로, <b>메모리 관리와 자료형 선언</b>에 항상 주의.</li></ul></div></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 금 — Docker · Makefile · LinkedList 문제 · CSAPP 6.1 디스크</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/30" target="_blank" rel="noopener">정글(5주차) 금-TIL</a></p>
+<h3 id="h-8">🐳 Docker란?</h3>
+<p><b>Docker</b>는 프로그램을 독립된 환경(컨테이너)에서 실행하기 위한 <b>가상화 플랫폼</b>.<br />“개발 환경을 어디서든 동일하게 재현”하는 게 핵심 목적.</p>
+<h4 id="h-9">🔹 특징</h4>
+<ul><li>OS 전체가 아닌 <b>애플리케이션 단위</b>로 격리.</li><li>**이미지(image)**를 기반으로 <b>컨테이너(container)</b> 실행.</li><li>개발 → 테스트 → 배포까지 동일 환경 유지.</li></ul>
+<h4 id="h-9">🔹 구성 개념</h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>구성요소</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td><b>Image</b></td><td class="col-nowrap">실행 환경의 설계도 (코드 + 설정 + 의존성)</td></tr><tr><td><b>Container</b></td><td class="col-nowrap">실제 실행되는 인스턴스 (Image 기반)</td></tr><tr><td><b>Dockerfile</b></td><td class="col-nowrap">이미지를 자동으로 빌드하기 위한 스크립트</td></tr><tr><td><b>Docker Hub</b></td><td class="col-nowrap">이미지 저장소 (깃허브처럼)</td></tr></tbody></table></div>
+<h4 id="h-9">🔹 장점</h4>
+<ul><li>환경 차이로 인한 오류 최소화</li><li>배포 단순화</li><li>빠른 테스트 / 롤백 가능</li></ul>
+<hr />
+<h3 id="h-9">⚙️ Makefile이란?</h3>
+<p><b>Makefile</b>은 컴파일 과정을 자동화하는 스크립트 파일.<br /><code>make</code> 명령어로 실행되며, <b>컴파일 의존성 관리</b>를 자동으로 처리.</p>
+<h4 id="h-10">🔹 기본 구조</h4>
+<pre class="code-block"><code class="lang-mk">target: dependencies
+	command</code></pre>
+<h4 id="h-10">🔹 예시</h4>
+<pre class="code-block"><code class="lang-mk">app: main.c
+	gcc -Wall -o app main.c
+
+clean:
+	rm -f app</code></pre>
+<div class="notion-callout blue_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>핵심</b></p>
+<ul><li>변경된 파일만 다시 컴파일</li><li><code>make clean</code>으로 빌드 파일 정리</li></ul></div></div>
+<hr />
+<h3 id="h-10">🔗 링크드 리스트 — 구조체 선언</h3>
+<h4 id="h-11">구조체 정의</h4>
+<pre class="code-block"><code class="lang-c">typedef struct _listnode {
+    int item;
+    struct _listnode *next;
+} ListNode;
+
+typedef struct _linkedlist {
+    ListNode *head;
+    int size;
+} LinkedList;</code></pre>
+<hr />
+<h3 id="h-11">🔹 주요 링크드 리스트 문제</h3>
+<h4 id="h-12">1️⃣ 두 개의 링크드 리스트 병합 (Merge)</h4>
+<ul><li><b>아이디어:</b> 두 리스트의 <code>head</code>부터 비교하며 작은 값부터 차례로 연결.</li><li><b>핵심 포인트:</b> 새로운 <code>head</code> 생성 시, <code>tail</code> 포인터로 관리.</li></ul>
+<h4 id="h-12">2️⃣ 홀수 값 분리</h4>
+<ul><li>리스트 순회하면서 <code>item % 2 != 0</code>인 노드만 추출.</li><li>새 리스트로 append 연결.</li></ul>
+<h4 id="h-12">3️⃣ 짝수 값 분리</h4>
+<ul><li>홀수 분리와 동일하되 <code>item % 2 == 0</code> 조건.</li></ul>
+<h4 id="h-12">4️⃣ 중간 분리 (Split)</h4>
+<ul><li><code>slow</code>, <code>fast</code> 포인터 활용.</li><li><code>fast</code>가 2칸, <code>slow</code>가 1칸씩 → <code>slow</code>가 중간 도착 시 split 지점.</li></ul>
+<h4 id="h-12">5️⃣ 가장 큰 값 앞으로 이동</h4>
+<ul><li>전체 순회하며 <code>max</code> 노드 찾기.</li><li>연결을 끊고 <code>head</code> 앞으로 재연결.</li></ul>
+<h4 id="h-12">6️⃣ 재귀로 순서 반전 (Reverse)</h4>
+<ul><li><b>Base:</b> 노드가 <code>NULL</code> 또는 <code>next == NULL</code>이면 반환.</li><li><b>Recursive:</b> 다음 노드부터 역순 연결.</li></ul>
+<pre class="code-block"><code class="lang-c">void reverse(ListNode **head) {
+    if (*head == NULL || (*head)-&gt;next == NULL) return;
+    ListNode *rest = (*head)-&gt;next;
+    reverse(&amp;rest);
+    (*head)-&gt;next-&gt;next = *head;
+    (*head)-&gt;next = NULL;
+    *head = rest;
+}</code></pre>
+<hr />
+<h3 id="h-12">💽 CSAPP 6.1 — 디스크 동작 원리 요약</h3>
+<h4 id="h-13">🔹 저장장치의 기본 단위: 블록(block)</h4>
+<ul><li>디스크는 데이터를 <b>블록 단위</b>로 저장 (보통 <code>512B ~ 4KB</code>)</li><li>**논리 블록 주소(LBA)**를 통해 접근</li></ul>
+<h4 id="h-13">🔹 디스크 구조</h4>
+<ol><li><b>플래터(Platter)</b> — 자기 물질로 코팅된 회전판</li><li><b>트랙(Track)</b> — 동심원 형태의 저장 경로</li><li><b>섹터(Sector)</b> — 실제 데이터 저장 단위</li><li><b>실린더(Cylinder)</b> — 여러 플래터의 동일 트랙 집합</li></ol>
+<hr />
+<h4 id="h-13">🔹 디스크 접근 과정</h4>
+<ol><li><b>탐색(Seek)</b> — 헤드를 목표 트랙으로 이동</li><li><b>회전 지연(Rotational Latency)</b> — 섹터가 헤드 아래 도착할 때까지 대기</li><li><b>전송(Transfer)</b> — 데이터 읽기/쓰기 수행</li></ol>
+<p>> 💡 전체 접근 시간 = 탐색 시간 + 회전 지연 + 전송 시간</p>
+<hr />
+<h4 id="h-13">🔹 캐싱 & 버퍼링</h4>
+<ul><li>디스크 접근은 느리기 때문에, **캐시 메모리(DRAM)**를 사용해 자주 쓰는 블록을 보관.</li><li>OS는 **버퍼 캐시(buffer cache)**로 디스크 입출력 성능 향상.</li></ul>
+<hr />
+<div class="notion-callout blue_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>오늘의 핵심 정리</b></p>
+<ul><li>Docker와 Makefile은 “<b>환경과 빌드의 자동화</b>” 도구.</li><li>Linked List는 포인터와 메모리 구조의 핵심 학습 포인트.</li><li>디스크는 물리적 동작(탐색, 회전, 전송)을 이해해야 메모리 계층구조(Cache–Disk–RAM–CPU)로 연결됨.</li></ul></div></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 토 (10.11) — 스택/큐 구현 · CSAPP 6.1~6.3(SSD · 지역성 · 메모리 계층)</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/31" target="_blank" rel="noopener">정글(5주차) 토-TIL</a></p>
+<h3 id="h-13">🧩 C 언어 — 스택(Stack) & 큐(Queue) 구조체와 원리</h3>
+<h4 id="h-14">🔹 스택 (Stack)</h4>
+<ul><li><b>후입선출(LIFO, Last In First Out)</b> 구조</li><li><code>push()</code>: 데이터 삽입</li><li><code>pop()</code>: 데이터 제거</li><li><b>응용:</b> 함수 호출, 재귀, 괄호 검사 등</li></ul>
+<h4 id="h-14">✅ 구조체 예시</h4>
+<pre class="code-block"><code class="lang-c">typedef struct _stackNode {
+    int item;
+    struct _stackNode *next;
+} StackNode;
+
+typedef struct _stack {
+    StackNode *top;
+    int size;
+} Stack;</code></pre>
+<h4 id="h-14">✅ 기본 연산</h4>
+<pre class="code-block"><code class="lang-c">void push(Stack *s, int item);
+int pop(Stack *s);
+int peek(Stack *s);</code></pre>
+<hr />
+<h4 id="h-14">🔹 큐 (Queue)</h4>
+<ul><li><b>선입선출(FIFO, First In First Out)</b> 구조</li><li><code>enqueue()</code>: 데이터 추가</li><li><code>dequeue()</code>: 데이터 제거</li><li><b>응용:</b> BFS, 프로세스 스케줄링, 버퍼 관리</li></ul>
+<h4 id="h-14">✅ 구조체 예시</h4>
+<pre class="code-block"><code class="lang-c">typedef struct _queueNode {
+    int item;
+    struct _queueNode *next;
+} QueueNode;
+
+typedef struct _queue {
+    QueueNode *front;
+    QueueNode *rear;
+    int size;
+} Queue;</code></pre>
+<h4 id="h-14">✅ 기본 연산</h4>
+<pre class="code-block"><code class="lang-c">void enqueue(Queue *q, int item);
+int dequeue(Queue *q);
+int isEmpty(Queue *q);</code></pre>
+<hr />
+<h3 id="h-14">🧮 실습 과제 1: 홀수 <code>item</code> 걸러내기 → 큐에 <code>enqueue</code></h3>
+<p><b>문제 의도:</b><br />주어진 <code>LinkedList</code>에서 <b>홀수 </b><b><code>item</code></b><b>만 큐에 삽입</b>하는 프로그램 구현.</p>
+<h4 id="h-15">💡 접근 원리</h4>
+<p>1️⃣ 링크드 리스트 순회<br />2️⃣ <code>item % 2 != 0</code>인 항목만 선별<br />3️⃣ <code>enqueue(q, item)</code></p>
+<pre class="code-block"><code class="lang-c">ListNode *cur = ll-&gt;head;
+while (cur != NULL) {
+    if (cur-&gt;item % 2 != 0) {
+        enqueue(q, cur-&gt;item);
+    }
+    cur = cur-&gt;next;
+}</code></pre>
+<p>✅ <b>결과:</b> 원본 리스트는 유지, 큐에는 홀수 값만 순서대로 저장.</p>
+<hr />
+<h3 id="h-15">🧮 실습 과제 2: 짝수 <code>item</code> 걸러내기 → 스택화</h3>
+<p><b>조건:</b> 임시 스택 or 재귀 활용</p>
+<h4 id="h-16">💡 접근 원리 (임시 스택 버전)</h4>
+<p>1️⃣ 리스트 순회하면서 <code>item % 2 == 0</code> 값만 <code>push()</code><br />2️⃣ 임시 스택을 다시 <code>pop</code>해서 원본 순서 유지</p>
+<pre class="code-block"><code class="lang-c">ListNode *cur = ll-&gt;head;
+Stack temp, result;
+initStack(&amp;temp);
+initStack(&amp;result);
+
+while (cur != NULL) {
+    if (cur-&gt;item % 2 == 0)
+        push(&amp;temp, cur-&gt;item);
+    cur = cur-&gt;next;
+}
+
+while (!isEmpty(&amp;temp))
+    push(&amp;result, pop(&amp;temp));</code></pre>
+<h4 id="h-16">💡 접근 원리 (재귀 버전)</h4>
+<ul><li>리스트의 끝까지 들어간 뒤 역순으로 짝수만 <code>push</code> → 자연스럽게 순서 반전</li></ul>
+<hr />
+<h3 id="h-16">💾 CSAPP 6.1 — SSD와 블록 단위 저장</h3>
+<h4 id="h-17">🔹 SSD 구조</h4>
+<ul><li><b>NAND 플래시 메모리</b> 기반 저장 장치</li><li>디스크처럼 보이지만 <b>기계적 회전이 없음</b></li><li>구성요소:<ul><li>셀(Cell): 1비트를 저장</li><li>페이지(Page): <code>4KB</code> 정도</li><li>블록(Block): 64~256개의 페이지로 구성 (쓰기 단위)</li><li>플래터 대신 <b>컨트롤러 + 플래시 칩 어레이</b>로 구성</li></ul></li></ul>
+<h4 id="h-17">🔹 쓰기 제약</h4>
+<ul><li>덮어쓰기 불가능 → 덮기 전에 <b>블록 단위 삭제(erase)</b> 필요</li><li>이로 인해 <b>가비지 컬렉션(GC)</b>, <b>웨어 레벨링(Wear leveling)</b> 필요</li></ul>
+<hr />
+<h3 id="h-17">⚙️ CSAPP 6.2 — 지역성 (Locality)</h3>
+<p><b>프로그램은 “특정 메모리 영역을 집중적으로 반복 사용”하는 경향</b>이 있다.<br />→ <b>캐시 메모리의 효율성</b>을 결정하는 핵심 개념.</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">유형</th><th class="col-nowrap">설명</th><th class="col-nowrap">예시</th></tr></thead><tbody><tr><td class="col-nowrap"><b>시간 지역성 (Temporal Locality)</b></td><td class="col-nowrap">최근 접근한 데이터는 곧 다시 접근될 가능성 ↑</td><td class="col-nowrap"><code>for (i = 0; i < 100; i++) sum += a[i];</code></td></tr><tr><td class="col-nowrap"><b>공간 지역성 (Spatial Locality)</b></td><td class="col-nowrap">접근한 메모리 근처 데이터도 곧 접근될 가능성 ↑</td><td class="col-nowrap">배열 순차 접근</td></tr></tbody></table></div>
+<p>📌 <b>CPU 캐시(Cache)</b> 설계의 이론적 근거가 되는 개념.</p>
+<hr />
+<h3 id="h-18">🧮 CSAPP 6.3 — 메모리 계층구조</h3>
+<p>컴퓨터의 모든 메모리는 <b>“속도 ↔ 용량 ↔ 비용”의 트레이드오프</b>로 구성됨.</p>
+<h4 id="h-19">🔹 계층 구조</h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">계층</th><th class="col-nowrap">위치</th><th class="col-nowrap">크기</th><th class="col-nowrap">속도</th><th class="col-nowrap">비용</th><th>지역성 활용</th></tr></thead><tbody><tr><td class="col-nowrap"><b>레지스터</b></td><td class="col-nowrap">CPU 내부</td><td class="col-nowrap">수십 B</td><td class="col-nowrap">매우 빠름</td><td class="col-nowrap">높음</td><td>시간</td></tr><tr><td class="col-nowrap"><b>L1/L2/L3 캐시</b></td><td class="col-nowrap">CPU 칩 내부</td><td class="col-nowrap">수십 KB~수 MB</td><td class="col-nowrap">매우 빠름</td><td class="col-nowrap">높음</td><td>시간·공간</td></tr><tr><td class="col-nowrap"><b>메인 메모리 (RAM)</b></td><td class="col-nowrap">DRAM</td><td class="col-nowrap">수 GB</td><td class="col-nowrap">중간</td><td class="col-nowrap">중간</td><td>공간</td></tr><tr><td class="col-nowrap"><b>SSD / HDD</b></td><td class="col-nowrap">보조 기억장치</td><td class="col-nowrap">수백 GB~TB</td><td class="col-nowrap">느림</td><td class="col-nowrap">저렴</td><td>적음</td></tr><tr><td class="col-nowrap"><b>네트워크/클라우드</b></td><td class="col-nowrap">원격</td><td class="col-nowrap">무한대</td><td class="col-nowrap">매우 느림</td><td class="col-nowrap">매우 낮음</td><td>거의 없음</td></tr></tbody></table></div>
+<h4 id="h-19">🔹 데이터 흐름</h4>
+<ul><li>자주 사용하는 데이터는 <b>상위 계층으로 캐싱</b></li><li>하위 계층은 <b>대용량, 저속 저장</b></li></ul>
+<hr />
+<h3 id="h-19">✅ 오늘의 핵심 요약</h3>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">분야</th><th>핵심 포인트</th></tr></thead><tbody><tr><td class="col-nowrap"><b>자료구조</b></td><td>스택(LIFO) / 큐(FIFO) 구조와 동작 원리 직접 구현</td></tr><tr><td class="col-nowrap"><b>실습 응용</b></td><td>홀수는 큐, 짝수는 스택 — 포인터 조작 & 메모리 흐름 이해</td></tr><tr><td class="col-nowrap"><b>CSAPP 6.1–6.3</b></td><td>디스크~메모리~CPU까지의 데이터 이동 구조와 지역성의 원리 학습</td></tr><tr><td class="col-nowrap"><b>핵심 통찰</b></td><td>캐시 효율 = 지역성 + 계층 구조 최적화</td></tr></tbody></table></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 월 — CSAPP 6.4~6.5(캐시) · 스택/큐 실습 5선</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/32" target="_blank" rel="noopener">정글(5주차) 월-TIL</a></p>
+<h3 id="h-20">📚 학습 목차</h3>
+<p>1️⃣ CSAPP 6.4 캐시 메모리<br />2️⃣ CSAPP 6.5 메모리 계층의 성능 향상<br />3️⃣ C 언어 — 스택·큐 실습<br />• 절댓값 함수 <code>abs()</code><br />• 스택을 이용한 큐 반전<br />• 재귀를 이용한 큐 반전<br />• 스택에서 원하는 지점까지 <code>pop</code><br />• 괄호 검사 문제</p>
+<hr />
+<h3 id="h-21">🧠 1️⃣ CSAPP 6.4 — 캐시 메모리 (Cache Memory)</h3>
+<p>**캐시(Cache)**는 <b>CPU와 메인 메모리 사이의 속도 차이를 줄이는 고속 임시 저장 장치</b>다.</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">계층</th><th class="col-nowrap">위치</th><th>접근 속도</th><th class="col-nowrap">특징</th></tr></thead><tbody><tr><td class="col-nowrap">L1 Cache</td><td class="col-nowrap">CPU 내부</td><td>가장 빠름</td><td class="col-nowrap">명령어·데이터 분리</td></tr><tr><td class="col-nowrap">L2 Cache</td><td class="col-nowrap">CPU 내부</td><td>중간</td><td class="col-nowrap">L1 보조용</td></tr><tr><td class="col-nowrap">L3 Cache</td><td class="col-nowrap">CPU 외부</td><td>느림</td><td class="col-nowrap">멀티코어 공유</td></tr></tbody></table></div>
+<h4 id="h-22">🔹 캐시의 기본 원리</h4>
+<ul><li><b>시간 지역성(Temporal Locality)</b>: 최근 접근한 데이터 다시 접근</li><li><b>공간 지역성(Spatial Locality)</b>: 인접한 데이터 접근 가능성 높음</li></ul>
+<h4 id="h-22">🔹 캐시 동작 방식</h4>
+<ol><li><b>CPU가 메모리 요청</b></li><li>해당 데이터가 캐시에 있으면 → <b>Cache Hit</b></li><li>없으면 → <b>Cache Miss</b> → 메인 메모리에서 읽고 캐시에 저장</li></ol>
+<hr />
+<h3 id="h-22">⚡ 2️⃣ CSAPP 6.5 — 캐시 성능 향상 기법</h3>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">기법</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap"><b>Blocking</b></td><td class="col-nowrap">데이터 접근 패턴을 묶어 지역성 향상</td></tr><tr><td class="col-nowrap"><b>Prefetching</b></td><td class="col-nowrap">CPU가 필요할 데이터를 미리 읽어둠</td></tr><tr><td class="col-nowrap"><b>Associativity 향상</b></td><td class="col-nowrap">캐시 충돌을 줄이기 위해 한 블록을 여러 캐시에 매핑</td></tr><tr><td class="col-nowrap"><b>Replacement Policy</b></td><td class="col-nowrap">자주 쓰이는 데이터는 유지 (LRU, LFU 등)</td></tr></tbody></table></div>
+<div class="notion-callout yellow_bg"><div class="callout-icon">💡</div><div class="callout-body"><p><b>핵심 요약</b><br />캐시 최적화의 본질은 “CPU가 자주 접근할 데이터를 최대한 가까운 곳에 두는 것”.</p></div></div>
+<hr />
+<h3 id="h-23">🧩 3️⃣ C 언어 — 스택·큐 실습 정리</h3>
+<h4 id="h-24">✅ ① 스택·큐 3 — <code>abs()</code> 절댓값</h4>
+<p>C에서 음수 값을 양수로 바꾸는 함수.</p>
+<pre class="code-block"><code class="lang-c">#include &lt;stdlib.h&gt;
+
+int x = -7;
+printf(&quot;%d&quot;, abs(x)); // 출력: 7</code></pre>
+<p>> 📌 헤더: <code>stdlib.h</code> — 음수를 양수로 바꾸는 간단한 수학 함수.</p>
+<hr />
+<h4 id="h-24">✅ ② 스택·큐 4 — 스택을 활용해 큐 반전</h4>
+<p><b>아이디어:</b> 큐의 원소를 스택에 모두 <code>push</code>했다가 다시 큐로 <code>enqueue</code>.</p>
+<pre class="code-block"><code class="lang-c">while (!isEmptyQueue(q)) {
+    push(&amp;s, dequeue(q));
+}
+while (!isEmptyStack(s)) {
+    enqueue(q, pop(&amp;s));
+}</code></pre>
+<p>➡ FIFO → LIFO → FIFO 구조로 <b>순서가 완전히 반전</b>됨.</p>
+<hr />
+<h4 id="h-24">✅ ③ 스택·큐 5 — 재귀로 큐 반전하기</h4>
+<p><b>아이디어:</b> 재귀를 이용해 큐의 맨 앞을 꺼내고, 나머지를 뒤집은 뒤 마지막에 다시 삽입.</p>
+<pre class="code-block"><code class="lang-c">void reverseQueue(Queue *q) {
+    if (isEmptyQueue(q)) return;
+    int data = dequeue(q);
+    reverseQueue(q);
+    enqueue(q, data);
+}</code></pre>
+<p>➡ 스택 없이 <b>콜스택</b>을 활용해 순서 반전 구현.</p>
+<hr />
+<h4 id="h-24">✅ ④ 스택·큐 6 — 스택에서 원하는 지점까지 <code>pop</code></h4>
+<pre class="code-block"><code class="lang-c">void popUntil(Stack *s, int target) {
+    while (!isEmptyStack(s) &amp;&amp; top(s) != target) {
+        pop(s);
+    }
+}</code></pre>
+<p>> 특정 값이 나올 때까지 스택을 비워내는 구조.<br />재귀로도 구현 가능 (<code>if (top() != target) { pop(); popUntil(...); }</code>).</p>
+<hr />
+<h4 id="h-24">✅ ⑤ 스택·큐 7 — 괄호 문제 (Bracket Checker)</h4>
+<p><b>핵심 아이디어</b></p>
+<ol><li>여는 괄호는 <code>push()</code></li><li>닫는 괄호가 나오면 <code>pop()</code></li><li>모든 문자열 검사 후 스택이 비어 있으면 <b>균형(OK)</b></li></ol>
+<pre class="code-block"><code class="lang-c">bool isBalanced(char *expr) {
+    Stack s;
+    initStack(&amp;s);
+    for (int i = 0; expr[i]; i++) {
+        if (expr[i] == &#x27;(&#x27;) push(&amp;s, &#x27;(&#x27;);
+        else if (expr[i] == &#x27;)&#x27;) {
+            if (isEmptyStack(s)) return false;
+            pop(&amp;s);
+        }
+    }
+    return isEmptyStack(s);
+}</code></pre>
+<p>➡ 괄호 짝이 안 맞으면 바로 <code>false</code> 반환.</p>
+<hr />
+<h3 id="h-24">🧾 마무리 요약</h3>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th>핵심 내용</th></tr></thead><tbody><tr><td class="col-nowrap"><b>CSAPP 6.4~6.5</b></td><td>캐시의 구조와 최적화 원리 이해</td></tr><tr><td class="col-nowrap"><b>스택·큐 실습</b></td><td>구조체 기반 구현 및 응용 (반전, 필터, 괄호 검사)</td></tr><tr><td class="col-nowrap"><b>C 함수 활용</b></td><td><code>abs()</code>로 절댓값 처리</td></tr><tr><td class="col-nowrap"><b>핵심 키워드</b></td><td>Cache, Locality, Stack, Queue, Recursive Reverse</td></tr></tbody></table></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 화 — Binary Tree 실습 7선 · BST & 레벨 순회(BFS)</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/33" target="_blank" rel="noopener">정글(5주차) 화-TIL</a></p>
+<h3 id="h-25">📚 학습 목차</h3>
+<p>1️⃣ Binary Tree 구조체<br />2️⃣ <code>Binary_Tree</code> 실습 문제<br />• 같은 트리 비교<br />• 트리 높이 구하기<br />• 하나의 자식만 가진 노드 수<br />• 홀수 노드의 합<br />• 트리 반전<br />• 특정 값 이하 출력<br />• 최솟값 탐색<br />3️⃣ BST (Binary Search Tree)<br />• 레벨 순회 (Level Order Traversal)<br />• BFS (Queue) 활용</p>
+<hr />
+<h3 id="h-26">🌲 1️⃣ Binary Tree 구조체</h3>
+<pre class="code-block"><code class="lang-c">typedef struct _treeNode {
+    int item;
+    struct _treeNode *left;
+    struct _treeNode *right;
+} TreeNode;</code></pre>
+<div class="notion-callout blue_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>핵심 요약</b></p>
+<ul><li>각 노드는 <b>데이터(</b><b><code>item</code></b><b>)</b>, <b>왼쪽 자식(</b><b><code>left</code></b><b>)</b>, **오른쪽 자식(<code>right</code>)**으로 구성됨</li><li>재귀 호출로 순회 및 계산을 수행함</li></ul></div></div>
+<hr />
+<h3 id="h-27">🧩 2️⃣ <code>Binary_Tree</code> 실습 문제</h3>
+<h4 id="h-28">🌿 <code>Binary_Tree1</code> — 서로 같은 이진 트리인가?</h4>
+<p><b>접근법:</b><br />1️⃣ 루트부터 비교<br />2️⃣ <code>item</code>, <code>left</code>, <code>right</code> 전부 같아야 동일</p>
+<pre class="code-block"><code class="lang-c">int isSame(TreeNode *a, TreeNode *b) {
+    if (a == NULL &amp;&amp; b == NULL) return 1;
+    if (a == NULL || b == NULL) return 0;
+    if (a-&gt;item != b-&gt;item) return 0;
+    return isSame(a-&gt;left, b-&gt;left) &amp;&amp; isSame(a-&gt;right, b-&gt;right);
+}</code></pre>
+<hr />
+<h4 id="h-28">🌿 <code>Binary_Tree2</code> — 트리의 높이</h4>
+<p><b>접근법:</b> 재귀적으로 왼쪽과 오른쪽의 높이 중 큰 값에 <code>+ 1</code></p>
+<pre class="code-block"><code class="lang-c">int getHeight(TreeNode *node) {
+    if (node == NULL) return 0;
+    int left = getHeight(node-&gt;left);
+    int right = getHeight(node-&gt;right);
+    return (left &gt; right ? left : right) + 1;
+}</code></pre>
+<hr />
+<h4 id="h-28">🌿 <code>Binary_Tree3</code> — 하나 가진 노드의 수</h4>
+<p><b>접근법:</b> 왼쪽 XOR 오른쪽 자식이 <code>NULL</code>일 때 <code>count + 1</code></p>
+<pre class="code-block"><code class="lang-c">int countSingleChild(TreeNode *node) {
+    if (node == NULL) return 0;
+    int count = 0;
+    if ((node-&gt;left == NULL) != (node-&gt;right == NULL))
+        count = 1;
+    return count + countSingleChild(node-&gt;left) + countSingleChild(node-&gt;right);
+}</code></pre>
+<hr />
+<h4 id="h-28">🌿 <code>Binary_Tree4</code> — 홀수 노드의 합</h4>
+<p><b>접근법:</b> <code>item % 2 != 0</code>인 노드만 합산</p>
+<pre class="code-block"><code class="lang-c">int sumOdd(TreeNode *node) {
+    if (node == NULL) return 0;
+    int sum = (node-&gt;item % 2 != 0) ? node-&gt;item : 0;
+    return sum + sumOdd(node-&gt;left) + sumOdd(node-&gt;right);
+}</code></pre>
+<hr />
+<h4 id="h-28">🌿 <code>Binary_Tree5</code> — 트리 반전</h4>
+<p><b>접근법:</b> 좌우 자식을 서로 교환</p>
+<pre class="code-block"><code class="lang-c">void invert(TreeNode *node) {
+    if (node == NULL) return;
+    TreeNode *tmp = node-&gt;left;
+    node-&gt;left = node-&gt;right;
+    node-&gt;right = tmp;
+    invert(node-&gt;left);
+    invert(node-&gt;right);
+}</code></pre>
+<hr />
+<h4 id="h-28">🌿 <code>Binary_Tree6</code> — 특정 값보다 낮은 값 출력</h4>
+<p><b>접근법:</b> 재귀 순회하면서 조건 만족 시 출력</p>
+<pre class="code-block"><code class="lang-c">void printLessThan(TreeNode *node, int limit) {
+    if (node == NULL) return;
+    if (node-&gt;item &lt; limit)
+        printf(&quot;%d &quot;, node-&gt;item);
+    printLessThan(node-&gt;left, limit);
+    printLessThan(node-&gt;right, limit);
+}</code></pre>
+<hr />
+<h4 id="h-28">🌿 <code>Binary_Tree7</code> — 가장 작은 값 찾기</h4>
+<p><b>접근법:</b> 왼쪽 자식이 <code>NULL</code>이 될 때까지 이동</p>
+<pre class="code-block"><code class="lang-c">int findMin(TreeNode *root) {
+    if (root == NULL) return -1;
+    while (root-&gt;left != NULL)
+        root = root-&gt;left;
+    return root-&gt;item;
+}</code></pre>
+<hr />
+<h3 id="h-28">🌲 Binary Search Tree (BST) 구조체와 원리</h3>
+<h4 id="h-29">✅ BST란?</h4>
+<p>**BST (Binary Search Tree)**는 이진 트리(Binary Tree)의 한 종류로,<br /><b>모든 노드가 “왼쪽 </b><b><code><</code></b><b> 루트 </b><b><code><</code></b><b> 오른쪽” 규칙을 만족</b>하는 구조입니다.</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap"><b>왼쪽 서브트리</b></td><td class="col-nowrap">루트보다 작은 값들로만 구성</td></tr><tr><td class="col-nowrap"><b>오른쪽 서브트리</b></td><td class="col-nowrap">루트보다 큰 값들로만 구성</td></tr><tr><td class="col-nowrap"><b>탐색 시간 복잡도</b></td><td class="col-nowrap">평균 <code>O(log N)</code>, 최악 <code>O(N)</code> (편향 트리일 경우)</td></tr></tbody></table></div>
+<hr />
+<h4 id="h-29">✅ BST 구조체 정의 예시</h4>
+<pre class="code-block"><code class="lang-c">typedef struct _bstNode {
+    int key;
+    struct _bstNode *left;
+    struct _bstNode *right;
+} BSTNode;</code></pre>
+<p>> ⚙️ <code>key</code>는 탐색의 기준이 되는 값이고,<br /><code>left</code> / <code>right</code> 포인터는 각각 왼쪽과 오른쪽 자식을 가리킵니다.</p>
+<hr />
+<h4 id="h-29">✅ BST 삽입 원리</h4>
+<p>1️⃣ 루트 노드부터 시작<br />2️⃣ 삽입할 값이 <b>작으면 왼쪽</b>, <b>크면 오른쪽</b>으로 이동<br />3️⃣ 빈 자리(<code>NULL</code>)를 만나면 새 노드 생성</p>
+<pre class="code-block"><code class="lang-c">BSTNode* insert(BSTNode* root, int key) {
+    if (root == NULL) {
+        BSTNode* node = malloc(sizeof(BSTNode));
+        node-&gt;key = key;
+        node-&gt;left = node-&gt;right = NULL;
+        return node;
+    }
+    if (key &lt; root-&gt;key)
+        root-&gt;left = insert(root-&gt;left, key);
+    else if (key &gt; root-&gt;key)
+        root-&gt;right = insert(root-&gt;right, key);
+    return root;
+}</code></pre>
+<p>➡ 트리 형태가 커질수록 “값 크기에 따라 분기되는 탐색 구조”를 자동으로 형성합니다.</p>
+<hr />
+<h3 id="h-29">🌳 BST의 레벨 순회 (Level Order Traversal)</h3>
+<h4 id="h-30">✅ 레벨 순회란?</h4>
+<p>트리의 **같은 깊이(Depth)**에 있는 노드들을 <b>왼쪽 → 오른쪽</b> 순서로 탐색하는 방법입니다.<br />예를 들어 아래 트리가 있다면 👇</p>
+<pre class="code-block"><code class="lang-txt">      8
+    /   \
+   3     10
+  / \      \
+ 1   6      14
+    / \    /
+   4   7  13</code></pre>
+<p>➡ 레벨 순회 결과: <b>8 → 3 → 10 → 1 → 6 → 14 → 4 → 7 → 13</b></p>
+<hr />
+<h4 id="h-30">✅ 왜 큐(Queue)를 사용하는가?</h4>
+<p>레벨 순회는 **BFS (너비 우선 탐색, Breadth First Search)**의 대표적인 형태이기 때문입니다.</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">개념</th><th class="col-nowrap">이유</th></tr></thead><tbody><tr><td class="col-nowrap"><b>BFS의 핵심</b></td><td class="col-nowrap">“가까운 노드(현재 레벨)”부터 탐색</td></tr><tr><td class="col-nowrap"><b>큐의 특성 (FIFO)</b></td><td class="col-nowrap">먼저 방문한 노드를 먼저 처리하기 때문에, 트리의 “레벨 순서” 유지 가능</td></tr><tr><td class="col-nowrap"><b>스택과의 차이</b></td><td class="col-nowrap">스택은 후입선출(LIFO)이라 DFS 탐색에 적합</td></tr></tbody></table></div>
+<hr />
+<h4 id="h-30">✅ 코드 예시</h4>
+<pre class="code-block"><code class="lang-c">void levelOrder(BSTNode *root) {
+    if (root == NULL) return;
+    Queue q;
+    initQueue(&amp;q);
+    enqueue(&amp;q, root);
+
+    while (!isEmptyQueue(&amp;q)) {
+        BSTNode *cur = dequeue(&amp;q);
+        printf(&quot;%d &quot;, cur-&gt;key);
+
+        if (cur-&gt;left != NULL)
+            enqueue(&amp;q, cur-&gt;left);
+        if (cur-&gt;right != NULL)
+            enqueue(&amp;q, cur-&gt;right);
+    }
+}</code></pre>
+<p>➡ <code>enqueue()</code>로 방문 대기 노드를 저장하고, <code>dequeue()</code>로 꺼내며 출력하면 <b>위에서 아래로, 왼쪽에서 오른쪽으로</b> 순회됩니다.</p>
+<div class="notion-callout blue_bg"><div class="callout-icon">🎯</div><div class="callout-body"><p><b>BFS 큐 동작 핵심</b><br />큐는 “방문 순서를 기억하는 저장소” 역할을 하며 트리를 레벨 단위로 탐색하게 만들어줍니다.</p></div></div>
+<hr />
+<h3 id="h-30">✅ 학습 요약</h3>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th>핵심 개념</th></tr></thead><tbody><tr><td class="col-nowrap"><b>Binary Tree 구조체</b></td><td><code>item</code>, <code>left</code>, <code>right</code> 구성</td></tr><tr><td class="col-nowrap"><b>주요 함수</b></td><td>높이, 합, 반전, 최솟값, 비교</td></tr><tr><td class="col-nowrap"><b>트리 순회 방식</b></td><td>DFS (재귀) / BFS (큐)</td></tr><tr><td class="col-nowrap"><b>BST 원리</b></td><td><code>왼쪽 < 루트 < 오른쪽</code></td></tr><tr><td class="col-nowrap"><b>BST 구조체</b></td><td><code>key</code>, <code>left</code>, <code>right</code> 포인터</td></tr><tr><td class="col-nowrap"><b>탐색/삽입</b></td><td>재귀 구조, 평균 <code>O(log N)</code></td></tr><tr><td class="col-nowrap"><b>레벨 순회</b></td><td>BFS 기반 탐색 (큐 필수)</td></tr><tr><td class="col-nowrap"><b>큐의 역할</b></td><td>노드 탐색 순서를 유지 (FIFO)</td></tr></tbody></table></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 수 — 자료구조 총정리 · 포인터/동적 메모리 · 문자열 탐색 · 개발 방법론</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/34" target="_blank" rel="noopener">정글(5주차) 수-TIL</a></p>
+<h3 id="h-31">📚 자료구조 핵심 요약</h3>
+<p>**자료구조(Data Structure)**는 데이터를 효율적으로 저장하고 관리하기 위한 구조입니다.</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구조</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap"><b>배열(Array)</b></td><td class="col-nowrap">인덱스로 접근 가능한 고정 크기 데이터 구조</td></tr><tr><td class="col-nowrap"><b>연결 리스트(Linked List)</b></td><td class="col-nowrap">노드 간 포인터로 연결된 유연한 구조</td></tr><tr><td class="col-nowrap"><b>스택(Stack)</b></td><td class="col-nowrap">LIFO(후입선출), 함수 호출 관리, 괄호 검사 등에 사용</td></tr><tr><td class="col-nowrap"><b>큐(Queue)</b></td><td class="col-nowrap">FIFO(선입선출), BFS 탐색, 프로세스 관리 등</td></tr><tr><td class="col-nowrap"><b>트리(Tree)</b></td><td class="col-nowrap">계층적 데이터 구조, 탐색 효율성 높음</td></tr><tr><td class="col-nowrap"><b>그래프(Graph)</b></td><td class="col-nowrap">정점(Vertex)과 간선(Edge)으로 관계 표현</td></tr><tr><td class="col-nowrap"><b>힙(Heap)</b></td><td class="col-nowrap">우선순위 기반 트리 구조</td></tr><tr><td class="col-nowrap"><b>B-Tree</b></td><td class="col-nowrap">데이터베이스 인덱스에 사용되는 다진 탐색 트리</td></tr><tr><td class="col-nowrap"><b>Trie</b></td><td class="col-nowrap">문자열 탐색/자동완성에 최적화된 트리 구조</td></tr></tbody></table></div>
+<hr />
+<h3 id="h-32">💾 C 언어 핵심 개념 복습</h3>
+<h4 id="h-33">✅ 포인터 (Pointer)</h4>
+<p>변수의 <b>메모리 주소를 저장하는 변수</b> — C 언어에서 가장 중요한 개념 중 하나.</p>
+<pre class="code-block"><code class="lang-c">int a = 10;
+int *p = &amp;a;
+printf(&quot;%d&quot;, *p); // 10 출력 (역참조)</code></pre>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">기호</th><th class="col-nowrap">의미</th></tr></thead><tbody><tr><td class="col-nowrap"><code>*</code></td><td class="col-nowrap">역참조 (포인터가 가리키는 주소의 값 참조)</td></tr><tr><td class="col-nowrap"><code>&</code></td><td class="col-nowrap">변수의 주소를 가져옴</td></tr></tbody></table></div>
+<hr />
+<h4 id="h-33">✅ 포인터의 연산</h4>
+<p>포인터는 배열처럼 <b>주소 단위로 이동 가능</b>합니다.</p>
+<pre class="code-block"><code class="lang-c">int arr[3] = {1, 2, 3};
+int *p = arr;
+printf(&quot;%d&quot;, *(p + 1)); // 2 출력</code></pre>
+<p>> <code>p + 1</code>은 다음 <code>int</code>형 메모리 주소로 이동함 (4바이트 단위)</p>
+<hr />
+<h4 id="h-33">✅ 동적 메모리 할당</h4>
+<p>프로그램 실행 중 필요한 메모리를 <b>heap 영역</b>에 할당함.</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">함수</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap"><code>malloc(size)</code></td><td class="col-nowrap">메모리만 할당, 초기화 없음</td></tr><tr><td class="col-nowrap"><code>calloc(n, size)</code></td><td class="col-nowrap">메모리 할당 + <code>0</code>으로 초기화</td></tr><tr><td class="col-nowrap"><code>realloc(ptr, size)</code></td><td class="col-nowrap">기존 메모리 크기 조정</td></tr><tr><td class="col-nowrap"><code>free(ptr)</code></td><td class="col-nowrap">동적 할당 해제</td></tr></tbody></table></div>
+<pre class="code-block"><code class="lang-c">int *arr = malloc(5 * sizeof(int));
+free(arr);</code></pre>
+<hr />
+<h3 id="h-33">🔤 문자열 탐색 알고리즘 정리</h3>
+<p>문자열 탐색은 주어진 텍스트 내에서 <b>특정 패턴의 위치를 찾는 알고리즘</b>입니다.</p>
+<h4 id="h-34">1️⃣ Brute Force (완전 탐색)</h4>
+<p>모든 인덱스에서 <b>첫 글자부터 차례로 비교</b> → 단순하지만 비효율적 (<code>O(nm)</code>)</p>
+<pre class="code-block"><code class="lang-txt">for i in 0..N:
+    for j in 0..M:
+        if text[i + j] != pattern[j]:
+            break</code></pre>
+<hr />
+<h4 id="h-34">2️⃣ KMP (Knuth–Morris–Pratt)</h4>
+<p>**불일치 시 이동량을 미리 계산한 테이블(LPS)**을 활용 → 부분 일치 정보를 통해 <b>중복 비교를 줄임</b></p>
+<ul><li>전처리: LPS(Longest Prefix Suffix) 배열 생성</li><li>탐색: 불일치 발생 시 테이블 참고하여 점프</li><li>⏱️ 시간 복잡도: <code>O(n + m)</code></li></ul>
+<hr />
+<h4 id="h-34">3️⃣ Boyer–Moore</h4>
+<p>뒤에서부터 비교하며 <b>“나쁜 문자” 규칙</b>과 <b>“좋은 접미부” 규칙</b>으로 점프 폭을 계산. 긴 문자열에서 매우 효율적.</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">규칙</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap"><b>Bad Character Rule</b></td><td class="col-nowrap">불일치 문자가 나타나면 해당 문자가 패턴 내 어디 있는지 기준으로 점프</td></tr><tr><td class="col-nowrap"><b>Good Suffix Rule</b></td><td class="col-nowrap">이미 일치한 접미부를 기준으로 이동 거리 결정</td></tr></tbody></table></div>
+<hr />
+<h4 id="h-34">4️⃣ Karp–Rabin (Rolling Hash)</h4>
+<p>문자열의 <b>해시값을 이용한 비교</b> → 문자열 전체를 직접 비교하지 않고, <b>숫자 비교</b>로 빠르게 처리.</p>
+<ul><li>윈도우 크기 = 패턴 길이</li><li>문자열을 이동시키며 <b>해시 재계산 (롤링 해시)</b></li><li>해시가 일치할 때만 실제 문자열 비교 수행</li><li>⏱️ 시간 복잡도: 평균 <code>O(n + m)</code>, 최악 <code>O(nm)</code></li></ul>
+<hr />
+<h3 id="h-34">🧩 검증과 개발 방법론</h3>
+<h4 id="h-35">✅ 왜 검증(Validation)이 필요한가?</h4>
+<p>코드는 <b>의도대로 동작하는지, 오류 없이 구현되었는지</b> 확인해야 함.<br />→ 이를 자동화·체계화한 개념이 <b>소프트웨어 검증 모델</b>입니다.</p>
+<hr />
+<h4 id="h-35">✅ V-Model (검증 중심 개발 모델)</h4>
+<p>개발(왼쪽) ↔ 테스트(오른쪽)를 대응시켜 모든 단계에서 <b>검증·검사 체계적 수행</b></p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>개발 단계</th><th>검증 단계</th></tr></thead><tbody><tr><td>요구사항 분석</td><td>인수 테스트</td></tr><tr><td>시스템 설계</td><td>시스템 테스트</td></tr><tr><td>모듈 설계</td><td>통합 테스트</td></tr><tr><td>구현</td><td>단위 테스트</td></tr></tbody></table></div>
+<hr />
+<h4 id="h-35">✅ 개발 방법론 키워드</h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">용어</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap"><b>TDD (Test Driven Development)</b></td><td class="col-nowrap">테스트 코드를 먼저 작성하고 개발을 진행하는 방식</td></tr><tr><td class="col-nowrap"><b>DDD (Domain Driven Design)</b></td><td class="col-nowrap">도메인(업무 규칙)에 초점을 맞춘 설계 방식</td></tr><tr><td class="col-nowrap"><b>ODD (Object Driven Design)</b></td><td class="col-nowrap">객체 중심의 설계 패턴, 캡슐화와 재사용성 강조</td></tr><tr><td class="col-nowrap"><b>폭포수 모델</b></td><td class="col-nowrap">순차적 개발(요구→설계→구현→테스트)</td></tr><tr><td class="col-nowrap"><b>애자일(Agile)</b></td><td class="col-nowrap">반복적·유연한 개발, 팀 커뮤니케이션 중심</td></tr></tbody></table></div>
+<hr />
+<h4 id="h-35">✅ 디자인 패턴 (Design Pattern)</h4>
+<p>소프트웨어 설계의 <b>재사용 가능한 해법</b></p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">분류</th><th class="col-nowrap">예시</th></tr></thead><tbody><tr><td class="col-nowrap"><b>생성 패턴</b></td><td class="col-nowrap">Singleton, Factory</td></tr><tr><td class="col-nowrap"><b>구조 패턴</b></td><td class="col-nowrap">Adapter, Composite</td></tr><tr><td class="col-nowrap"><b>행위 패턴</b></td><td class="col-nowrap">Observer, Strategy</td></tr></tbody></table></div>
+<hr />
+<h3 id="h-35">📘 오늘의 요약</h3>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th>핵심 개념</th></tr></thead><tbody><tr><td class="col-nowrap">포인터</td><td>주소를 저장하는 변수, <code>*</code> 역참조, <code>&</code> 주소 연산</td></tr><tr><td class="col-nowrap">동적 메모리</td><td><code>malloc</code>/<code>calloc</code>/<code>realloc</code>/<code>free</code></td></tr><tr><td class="col-nowrap">문자열 탐색</td><td>Brute Force, KMP, Boyer–Moore, Karp–Rabin</td></tr><tr><td class="col-nowrap">개발 검증</td><td>V-Model, TDD/DDD/ODD</td></tr><tr><td class="col-nowrap">디자인 패턴</td><td>코드 재사용과 유지보수 향상</td></tr></tbody></table></div></div></details>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="jungle-til.html">← 일지 (Algorithm · 자료구조 · PintOS) 로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

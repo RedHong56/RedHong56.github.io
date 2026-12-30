@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 6 (Red-Black Tree) | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="jungle-til.html">일지 (Algorithm · 자료구조 · PintOS)</a><span class="crumb-sep">/</span>
+        <span class="crumb-cur">Week 6 (Red-Black Tree)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">⚙️</span>
+        <h1 class="page-h1">Week 6 (Red-Black Tree)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2025</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout gray_bg"><div class="callout-icon">⚙️</div><div class="callout-body"><p><b>Week 6 — Red-Black Tree 구현 & CSAPP Ch.7–9 (링킹 · 예외 제어 흐름 · 가상 메모리)</b><br /><b>주요 학습</b>: RB Tree 삽입/삭제/회전, 링킹(Linking), 프로세스·시그널(ECF), 가상 메모리(VM) | <b>핵심 구현</b>: C언어 RB-Tree 라이브러리</p></div></div>
+<nav class="notion-toc"><a class="toc-h2" href="#h-1">⚙️ 핸들러가 어려운 이유 (3가지)</a><a class="toc-h3" href="#h-2">🔹 예시: 안전한 핸들러 버전 (Figure 8.35)</a><a class="toc-h2" href="#h-3">💣 시그널 큐잉 문제 (Non-Queued Signals)</a><a class="toc-h3" href="#h-4">🧩 예시: signal1.c (문제 있는 코드)</a><a class="toc-h3" href="#h-5">✅ 수정된 버전: signal2.c</a><a class="toc-h2" href="#h-6">⚙️ Portable Signal Handling (휴대성 문제)</a><a class="toc-h3" href="#h-7">💡 이 래퍼의 특징</a><a class="toc-h1" href="#h-8">📅 Daily</a><a class="toc-h1" href="#h-9">📅 목 — RB Tree 기초</a><a class="toc-h1" href="#h-10">📅 금 — RB Tree · Makefile · assert</a><a class="toc-h1" href="#h-11">📅 토 — RB Tree 구현 &amp; 디버깅</a><a class="toc-h1" href="#h-12">📅 월 — CSAPP Ch.7 Linking</a><a class="toc-h1" href="#h-13">📅 화 — CSAPP Ch.8 예외 제어 흐름 &amp; 시그널</a><a class="toc-h2" href="#h-14">CSAPP Chapter.8 Exceptions Control Flow</a><a class="toc-h2" href="#h-15">예외 상황과 예외 처리</a><a class="toc-h2" href="#h-16">프로세스: 사적 주소 공간과 추상화</a><a class="toc-h2" href="#h-17">시스템 콜의 에러 처리</a><a class="toc-h2" href="#h-18">프로세스의 제어</a><a class="toc-h2" href="#h-19">Signal (시그널)</a><a class="toc-h2" href="#h-20">Nonlocal Jumps(비지역성 점프)</a><a class="toc-h2" href="#h-21">활용 예시</a><a class="toc-h3" href="#h-22">✅ 1) 깊게 중첩된 함수에서 오류 복구 (Figure 8.43)</a><a class="toc-h3" href="#h-23">✅ 2) 시그널 처리 후 재시작 (Figure 8.44)</a><a class="toc-h2" href="#h-24">프로세스 조작을 위한 도구</a><a class="toc-h2" href="#h-25">⚠️ Trouble</a><a class="toc-h1" href="#h-26">📅 수 — CSAPP Ch.9 가상 메모리 (Virtual Memory)</a><a class="toc-h3" href="#h-27">CSAPP Chapter.9 Virtual Memory(지금 9.3.5)</a></nav>
+<hr />
+<details class="notion-toggle"><summary>🎯 발제</summary><div class="toggle-body"><p>메모리 누수에 관해 잘 고민해볼 것</p></div></details>
+<details class="notion-toggle"><summary>📋 과제</summary><div class="toggle-body"><ul><li>Red-Black Tree</li><li>CSAPP Ch.7, 8, 9</li></ul></div></details>
+<hr />
+<details class="notion-toggle"><summary>📚 Keyword 정리</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">키워드</th><th>핵심 정리</th></tr></thead><tbody><tr><td class="col-nowrap"><b>포인터 (Pointer)</b></td><td>메모리 주소를 저장하는 변수. 간접 참조(<code>*</code>)와 주소 연산(<code>&</code>)으로 메모리 직접 제어</td></tr><tr><td class="col-nowrap"><b>가상화 (Virtualization)</b></td><td>OS와 MMU가 각 프로세스에게 독립된 가상 주소 공간을 제공하여 메모리 보호 및 관리 단순화</td></tr><tr><td class="col-nowrap"><b>GCC (GNU Compiler Collection)</b></td><td>전처리(<code>.i</code>) → 컴파일(<code>.s</code>) → 어셈블(<code>.o</code>) → 링킹(실행파일)을 수행하는 컴파일 드라이버</td></tr><tr><td class="col-nowrap"><b>포인터의 연산</b></td><td>포인터 덧셈/뺄셈 시 가리키는 자료형 크기(<code>sizeof(T)</code>) 단위로 주소 이동 (<code>void*</code>는 역참조 불가)</td></tr><tr><td class="col-nowrap"><b>동적 메모리 할당</b></td><td>런타임에 힙(Heap) 영역에서 필요한 크기만큼 메모리를 할당·해제 (메모리 누수·dangling pointer 주의)</td></tr><tr><td class="col-nowrap"><b>이진 탐색 트리 (BST)</b></td><td>왼쪽 서브트리 < 루트 < 오른쪽 서브트리 성질을 갖는 트리. 편향 시 탐색이 $O(N)$으로 악화</td></tr><tr><td class="col-nowrap"><b>레드 블랙 트리 삽입/삭제</b></td><td>5가지 색 규칙과 회전(Left/Right Rotate)·재색칠(Recoloring)로 균형을 유지해 $O(\log N)$ 보장</td></tr><tr><td class="col-nowrap"><b><code>malloc</code></b><b> / </b><b><code>calloc</code></b><b> / </b><b><code>realloc</code></b></td><td><code>malloc</code>: 초기화 없이 할당 / <code>calloc</code>: 0으로 초기화 후 할당 / <code>realloc</code>: 기존 블록 크기 조정</td></tr></tbody></table></div></div></details>
+<hr />
+<h1 id="h-8">📅 Daily</h1>
+<h1 id="h-9">📅 목 — RB Tree 기초</h1>
+<details class="notion-toggle"><summary>RB_Tree</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><ul><li>1</li><li>2</li></ul></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>1</li></ul></div></details>
+<hr />
+<h1 id="h-10">📅 금 — RB Tree · Makefile · assert</h1>
+<details class="notion-toggle"><summary>RB_Tree</summary><div class="toggle-body"><details class="notion-toggle"><summary>Trouble</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>결과지</summary><div class="toggle-body"></div></details></div></details>
+<details class="notion-toggle"><summary>Makefile</summary><div class="toggle-body"><ul><li>1</li><li>2</li></ul></div></details>
+<details class="notion-toggle"><summary>assert 라이브러리</summary><div class="toggle-body"><ul><li>1</li></ul></div></details>
+<hr />
+<h1 id="h-11">📅 토 — RB Tree 구현 & 디버깅</h1>
+<details class="notion-toggle"><summary>RB_Tree</summary><div class="toggle-body"><details class="notion-toggle"><summary>Trouble</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>결과지</summary><div class="toggle-body"></div></details></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><ul><li>1</li><li>2</li></ul></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>1</li></ul></div></details>
+<hr />
+<h1 id="h-12">📅 월 — CSAPP Ch.7 Linking</h1>
+<details class="notion-toggle"><summary>CSAPP Chapter.7 Linking</summary><div class="toggle-body"><details class="notion-toggle"><summary><b>서론</b></summary><div class="toggle-body"><ul><li>Linking 이란? : 여러 개의 코드와 데이터를 모아서 연결하여 <b>메모리에 로드</b> 될 수 있고 <b>실행될 수 있는</b> 한 개의 파일로 만드는 작업</li><li>현대 시스템의 링킹은 '<b>링커</b>’ 라고 부르는 프로그램에 의해서 자동으로 수행</li><li>링커의 중요한 역할: 독립적인 컴파일을 가능하게 한다.<ul><li>하나의 소스 파일(.c)가 아닌 더 작은 모듈로 나누고 응용</li></ul></li><li>이번 장에서 정적 링크, 로드, 동적 링크, 고유 라이브러리, 공유 라이브러리 알아 볼 것</li></ul></div></details>
+<details class="notion-toggle"><summary><b>컴파일 드라이버</b></summary><div class="toggle-body"><ul><li>컴파일 시스템은 (그림)과 같은 컴파일 드라이버를 제공</li></ul>
+<ul><li><span discussion-urls="discussion://299fee75-3fc3-80ca-9e04-db8c48b9904a/299fee75-3fc3-80f5-b0e0-ce1ea483e830/299fee75-3fc3-803a-907f-001cae5a0111">명령을 </span><span discussion-urls="discussion://299fee75-3fc3-80ca-9e04-db8c48b9904a/299fee75-3fc3-80f5-b0e0-ce1ea483e830/299fee75-3fc3-803a-907f-001cae5a0111,discussion://299fee75-3fc3-80ca-9e04-db8c48b9904a/299fee75-3fc3-80f5-b0e0-ce1ea483e830/299fee75-3fc3-8086-ade1-001cf939e150">쉘</span><span discussion-urls="discussion://299fee75-3fc3-80ca-9e04-db8c48b9904a/299fee75-3fc3-80f5-b0e0-ce1ea483e830/299fee75-3fc3-803a-907f-001cae5a0111">에 입력하여 GCC 드라이버 호출 가능</span></li></ul>
+<p><ul><br/><li><br/><b>쉘(Shell)</b> 은 <b>사용자 ↔ 운영체제 사이를 연결해주는 인터페이스(Kernel(핵심)</b> 을 감싸고 있는 <b>껍데기(Shell)</b> <b>)</b><br/></li><br/><li><br/>구조 : 사용자 → 쉘 → 커널(운영체제) → 하드웨어’<br/></li><br/></ul></p>
+<p><code>linux> gcc -Og -o prog main.c sum.c</code></p>
+<ul><li>정적 링킹</li></ul>
+<ul><li>아까 설명대로 컴파일 드라이버에서 .O 재배치 목적파일로 만든 후 링커가 <b>‘</b><b><span discussion-urls="discussion://299fee75-3fc3-80ca-9e04-db8c48b9904a/299fee75-3fc3-8008-8d58-c677839a4ceb/299fee75-3fc3-800b-b89f-001c301bab65">ld</span></b><b>’</b>를 실행하여 실행 가능 목적 파일을 생성하기 위해 main.o와 sum.o를 <b>연결</b><ul><li><i><b>쉘은 로더(loader)라고 부르는 운영체제 내의 함수를 호출하며 로더는 실행파일의 코드와 데이터를 메모리로 복사하고, 제어를 프로그램의 시작 부분으로 전환</b></i></li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary><b>목적 파일</b></summary><div class="toggle-body"><ul><li>Relocatable object file(재배치 가능 목적파일)<ul><li>컴파일 할 때 실행 가능 목적파일을 생성하기 위해 다른 재구성가능 목적파일들과 결합될 수 있는 바이너리 코드와 데이터(Sections) 포함</li><li>ELF 재배치 가능 목적파일의 포맷</li></ul></li></ul>
+<details class="notion-toggle"><summary>(그림 7.3) 설명</summary><div class="toggle-body"><ul><li>ELF 헤더 : 재배치 가능 파일을 생성한 워드 크기, 시스템의 바이트 순서를 나타내는 바이트로 이루어진 배열<ul><li>ELF 헤드의 나머지 : 목적 파일 구문 분석, 해석하는 정보(Sessions)</li><li>.text:  컴파일된 머신 코드</li><li>.rodata print: 문자의 포맷 스트링(점프 데이터 같은 읽기-허용데이터)</li><li>.data: 초기화 된 C 전역변수 및 정적 변수(지역변수는 런타임에 스택에 저장)</li><li>.bss: 초기화되지 않은 전역변수와 정적변수 그리고 0으로 초기화된 전역 변수 및 정적변수</li><li>.symtab: 심볼 테이블(테이블 정보 -g 옵션)</li><li>.rel.text: 다른 파일과 연결할 때 수정되어야하는 .text</li><li>.<a href="http://rel.data" target="_blank" rel="noopener">rel.data</a>: 재배치 정보</li><li>.debug: 디버깅 심볼 테이블</li><li>.line: 머신 코드 인스트럭션 라인 매핑</li><li>.strtab .strtab . debug: 심볼 테이블과 섹션 헤더들에 있는 섹션 이름들을 위한 스트링 테이블</li></ul></li></ul></div></details>
+<ul><li>Executable object file(실행 가능 목적파일)<ul><li>실행 가능 목적파일의 포맷</li></ul></li></ul>
+<ul><li>실행 가능 목적파일의 로딩<ul><li>Loader(로더) 메모리 상주 운영체제 코드를 호출해서 프로그램 실행</li><li>execve 함수 호출 해서 로더를 호출</li></ul></li></ul>
+<ul><li>로더가 돌아갈 때, 유사한 메모리 이미지를 생성<ul><li>실행파일 내부의 프로그램 헤더 테이블에 따라 실행파일의 덩어리를 코드와 데이터 세그먼트로 복사</li><li>그 다음 로더는 프로그램의 엔트리 포인트로 점프하며 _start 함수의 주소가 된다.</li></ul></li><li>Shared object file(공유 목적파일)</li></ul></div></details>
+<details class="notion-toggle"><summary><b>Static Linking (정적 연결)</b></summary><div class="toggle-body"><ul><li><i><b>기능 :</b></i> 재배치 가능한 목적파일들과 명령줄 인자들을 입력으로 받아들여 로드될 수 있고 실행 될 수 있는 완전히 링크된 실행 가능 목적파일을 출력으로 생성</li><li><i><b>2 가지 주요 작업 :</b></i><ul><li><i><b>1단계: 심볼 해석</b></i></li><li>링커는 재배치 가능 목적파일들의 심볼 테이블로부터 정확히 <i><b>한 개의 심볼 정의에 각 참조를 연결</b></i> 시켜서 심볼 참조를 해석</li></ul></li></ul>
+<details class="notion-toggle"><summary>Example</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">      // 중복으로 정의된 전역 심볼 해결하는 법
+      void foo(void);
+
+      int main() {
+      foo();
+      return 0;
+      }</code></pre></div></details>
+<ul><li>중복으로 정의된 전역 심볼 해결법<ul><li><규칙></li><li>규칙 1: 동일한 이름을 갖는 복수의 강한 심볼은 허용 X</li><li>규칙 2: 동일한 이름의 강한 심볼과 다수의 약한 심볼들이 있으면 강한 심볼을 선택</li><li>규칙 3: 동일한 이름의 여러 개의, 약한 심볼이 있으면 아무런 약한 심볼 선택</li><li>강한 심볼: 함수들과 초기화된 전역변수들 (심볼 테이블에 묵시적으로 인코딩)</li><li>약한 심볼: 비초기화된 전역변수들</li></ul></li></ul>
+<ul><li>심볼 테이블:  재배치 목적 가능 모듈 m은 m에 의해서 정의되고 참조되는 심볼들에 대한 정보를 포함하는 <b>심볼 테이블</b>을 가지고 있다.</li></ul>
+<details class="notion-toggle"><summary>ELF 심볼 테이블 엔트리(type과 binding은 각각 4비트)</summary><div class="toggle-body"><p>name: 스트링 테이블 내 바이트 오프셋</p>
+<p>value: 심볼 주소</p>
+<p>size : 객체의 크기</p>
+<p>type: 데이터 또는 함수(의사 섹션)</p>
+<ul><li>ABS: 재배치 X<ul><li>COMMON: 할당 X, 초기화 X 데이터 객체</li><li>UNDEF: 정의 X 심볼</li></ul></li></ul>
+<p>binding: 지역인지 전역인지</p></div></details>
+<ul><li>심볼의 종류</li></ul>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap"></td><td>전역 심볼</td><td>외부 심볼</td><td>지역 심볼</td></tr><tr><td class="col-nowrap">정의</td><td>모듈</td><td>다른 모듈</td><td>모듈에서 배타적</td></tr><tr><td class="col-nowrap">참조</td><td>다른 모듈</td><td>모듈</td><td>모듈에서 배타적</td></tr></tbody></table></div>
+<ul><li>지역 심볼: static, 지역 변수와 같지 않다는 것</li></ul>
+<ul><li><i><b>2단계: 재배치</b></i></li></ul>
+<p><ul><br/><li><br/>심볼 참조로 정확히 한 개의 심볼 정의에 연결(모듈의 코드와 섹션들의 정확한 크기를 알고 있다)<br/></li><br/><li><br/><i><b>재배치 2단계 절차:</b></i></p>
+<ul><li>1단계: <i><b>섹션과 심볼 정의를 재배치: </b></i>한개의 .data 섹션으로 합쳐진다<ul><li>2단계: 섹션 내 <i><b>심볼 참조를 재배치: </b></i>섹션들 내의 모든 심볼 참조들을 수정해서 런타임 주소를 가리키도록(재배치 엔트리에 의존)</li></ul></li></ul>
+<p></li><br/><li><br/>재배치 엔트리: 코드와 데이터가 메모리 어디에 위치하는지</p>
+<ul><li>어셈블러가 자신의 위치를 알지 못하는 객체로의 참조를 만나면 링커에게 이 참조를 어떻게 수정하는지 알려주는 재배치 엔트리 생성<ul><li>.rel.data에 저장</li></ul></li></ul>
+<p></li><br/><li><br/>심볼 참조의 재배치:</p>
+<ul><li>다른 모듈(다른 .o 파일) 안에 정의된 심볼의 주소를 정해주는 재배치<ul><li>main.c   →   main.o<br />util.c   →   util.o   (여기에 foo() 정의)</li></ul></li></ul>
+<p></li><br/><li><br/>PC-상대 참조의 재배치:</p>
+<ul><li>점프·호출 명령이 <b>“현재 명령의 주소(PC)”를 기준으로 오프셋을 기록하는 방식</b><ul><li>call foo<br />jmp label</li></ul></li></ul>
+<p></li><br/><li><br/>절대 참조의 재배치:</p>
+<ul><li>변수/데이터의 주소를 “메모리 절대 주소”로 직접 저장해야 할 때<ul><li>int x = 3;<br />int *p = &x;   // x의 <b>주소 값 자체</b>가 필요함</li></ul></li></ul>
+<p></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary><b>정적 라이브러리 링크</b></summary><div class="toggle-body"><p><ul><br/><li><br/>왜 정적이라 부를까?</p>
+<p><b>실행 파일에 코드가 복사되기 때문에 실행 시 라이브러리가 필요 없음.</b></p>
+<p>→ 실행 파일 <b>크기는 커지고</b>, 하지만 <b>배포는 쉬움</b>.</p>
+<p></li><br/><li><br/>정적 라이브러리(.a)는 오브젝트 파일(.o)들의 묶음이고, 링커(ld)는 프로그램에서 필요한 심볼만 골라 <i><b>.o 단위로 실행파일에 복사</b></i>한다.(링커는 응용프로그램이 참조하는 라이브러리 내의 객체 모듈만을 복사)</p>
+<p></li><br/><li><br/>링커가 참조를 해석하기 위해 정적 라이브러리를 사용하는 방법:</p>
+<ul><li>라이브러리 일반적인 규칙 : 명령줄 마지막에 두는 것</li><li>이로써 다 심볼 참조하고 충돌 가능성 다운</li></ul>
+<p></li><br/><li><br/>정적 라이브러리 문제점</p>
+<ul><li>라이브러리 업데이트 → 갱신 → 재링크</li><li>세그먼트 복사 → 자원 낭비</li></ul>
+<p></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary><b>공유 라이브러리 동적 링크</b></summary><div class="toggle-body"><ul><li>공유 라이브러리: 런타임이나 로드타임에 임의의 메모리 주소에서 로드</li><li>동적 링크: 메모리에서 프로그램으로 연결될 수 있는 목적 모듈</li></ul>
+<ul><li>위치-독립성 코드(PIC)<ul><li>다수의 프로세스들이 동일한 라이브러리 코드를 공유 가능한 이유</li><li>PIC 데이터 참조: 어떤 목적 모듈을 로드할지라도 데이터 세그먼트는 항상 코드 세그먼트로 부터 동일한 거리에 위치</li></ul></li></ul>
+<ul><li>PIC 함수 호출<ul><li>지연 바인딩(lazy binding): 각 프로시져 주소의 확정을 이 프로시져가 처음 호출될 때까지 지연</li><li>GOT(Global Offset Table): 외부 주소들을 저장하는 테이블</li><li>GOT 안에 진짜 printf 주소는 실행 시 동적 로더가 채워 넣는다</li><li>PLT(Procedure Linkage Table): 처음 호출은 동적 로더에게 물어보는 중계</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary><b>라이브러리 삽입</b></summary><div class="toggle-body"><p><ul><br/><li><br/>컴파일할 때 삽입: 실행파일만 있으면 실행가능 But 실행 파일 크기 커짐<br/></li><br/><li><br/>링크 시 삽입<br/></li><br/><li><br/>런타임 삽입: 동적 로더가 라이브러리를 메모리에 올림But 실행시 오버헤드 존재<br/></li><br/><li></li><br/></ul></p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th>언제 주소가 결정됨?</th><th>대상 라이브러리</th><th class="col-nowrap">특징</th></tr></thead><tbody><tr><td class="col-nowrap"><b>컴파일 시 삽입</b></td><td>컴파일러가 직접 코드에 포함</td><td><b>없음</b> (라이브러리는 컴파일 단계에서 사용되지 않음)</td><td class="col-nowrap">라이브러리 관련 X</td></tr><tr><td class="col-nowrap"><b>링크 시 삽입</b></td><td>실행파일을 만들 때 주소 확정</td><td><b>정적 라이브러리 (.a)</b></td><td class="col-nowrap">실행파일 안에 <b>라이브러리 코드 복사됨</b></td></tr><tr><td class="col-nowrap"><b>런타임 삽입</b></td><td>프로그램 실행 중 동적 로더가 주소 결정</td><td><b>공유 라이브러리 (.so)</b></td><td class="col-nowrap"><b>주소는 실행 중 결정 → GOT/PLT 사용</b></td></tr></tbody></table></div></div></details></div></details>
+<details class="notion-toggle"><summary>정리(그림)</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><ul><li><b>공유 라이브러리 = offset으로 해결, </b>GOT/PLT를 통한 런타임 재배치</li><li>session과 재배치 엔트리의 역할 과 구조</li><li>extern 참조의 주소는 링크 시 확정</li></ul></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>1</li></ul></div></details>
+<hr />
+<h1 id="h-13">📅 화 — CSAPP Ch.8 예외 제어 흐름 & 시그널</h1>
+<h2 id="h-14">CSAPP Chapter.8 Exceptions Control Flow</h2>
+<ul><li><b>서론</b><ul><li>ECF(예외적인 제어 흐름): 제어 흐름의 갑작스런 변화를 만드는 방법으로 상황에 반응</li><li>하드웨어에 의해서 검출되는 이벤트들은 예외 핸들러로 갑작스러운 제어 이동을 발생</li></ul></li></ul>
+<h2 id="h-15">예외 상황과 예외 처리</h2>
+<ul><li>예외 상황: 어떤 프로세서 상태의 변화에 대한 대응</li><li>제어 흐름의 기본 아이디어: 예외 상황 처리 후 다음 인스트럭션부터 실행 or 종료</li></ul>
+<details class="notion-toggle"><summary>(그림) 설명</summary><div class="toggle-body"><p>프로세서 상태의 변화는 응용 프로그램에서 예외처리 핸들러로 급격한 제어이동을 촉발시킨다. 처리가 끝나면 핸들러는 제어를 중단되었던 프로그램으로 돌려주거나 실행을 중단한다.</p></div></details>
+<ul><li>예외 테이블: 예외 테이블 엔트리 k들은 예외 k에 대한 핸들러 코드의 주소를 가지고 있는 일종의 점프 테이블<ul><li>시스템 부팅 시 OS가 예외 테이블을 할당하고 초기화</li></ul></li></ul>
+<ul><li>예외 번호는 설계자가 할당<ul><li>프로세서 설계자: divide by zero, page fault, 메모리 접근 위반, breakpoint, 산술 연산 오버플로우</li><li>커널 설계자: <i><b>시스템 콜</b></i>, 외부 I/O, 디바이스로부터의 <i><b>시그널</b></i></li></ul></li><li>예외 핸들러</li></ul>
+<p><ul><br/><li><br/>(그림) 테이블을이용하여 핸들러 주소를 어떻게 만드는지</p>
+<ul><li>예외 테이블 시작주소: <i><b>특별한 CPU 레지스터(예외 테이블 베이스 레지스터) </b></i>에 저장</li></ul>
+<p></li><br/></ul></p>
+<ul><li>프로시저 콜, 예외처리의 차이점<ul><li>스택의 차이점</li></ul></li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">이름</th><th>정확한 용어</th><th>어디에 있는가?</th><th>언제 사용되는가?</th></tr></thead><tbody><tr><td class="col-nowrap"><b>시스템 스택</b>이라고 네가 부른 것</td><td><b>유저 스택 (User Stack)</b></td><td>사용자 프로세스 주소 공간</td><td>프로시저 콜(함수 호출), 지역변수, return address 저장</td></tr><tr><td class="col-nowrap"><b>커널 스택</b></td><td><b>Kernel Stack</b></td><td>커널 주소 공간 (프로세스마다 따로 존재)</td><td>예외/인터럽트/시스템콜로 커널 모드 진입 시 사용</td></tr></tbody></table></div>
+<ul><li>프로시저 콜과 예외 처리 차이점</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>비교 항목</th><th><b>프로시저 콜 (call)</b></th><th><b>예외 / 인터럽트 / 시스템콜</b></th></tr></thead><tbody><tr><td>누가 호출?</td><td>프로그램 스스로</td><td><b>하드웨어 or OS</b></td></tr><tr><td>전환되는 모드</td><td>user → user (같은 모드)</td><td><b>user → kernel</b> (권한 모드 변경)</td></tr><tr><td>사용하는 스택</td><td><b>유저 스택</b></td><td><b>커널 스택</b></td></tr><tr><td>저장하는 정보</td><td>return address 만 push</td><td><b>return address + CS + EFLAGS</b> 모두 push</td></tr><tr><td>목적</td><td>함수 실행</td><td>OS 개입 (시스템콜/인터럽트/예외 처리)</td></tr></tbody></table></div>
+<ul><li><i><b>예외의 종류</b></i>: *Faulting instruction(트랩, 오류, 중단)</li></ul>
+<ul><li>Interrupt(인터럽트): 외부에서 CPU를 깨우는 신호<ul><li>비동기적(인스트럭션 실행해서 발생한게 아니기 때문)</li></ul></li></ul>
+<ul><li>입출력 디바이스 시그널 → 인터럽트 발생 → 디바이스 식별하는 예외번호를 시스템 버스에 보냄<ul><li>프로세서는 인터럽트 핀이 high로 올라간 것을 발견 → 시스템 버스에서 예외번호를 읽음</li><li>적절한 인터럽 핸들러를 호출</li><li>핸들러 리턴 할 때, 제어를 다음 인스트럭션으로 돌려준다.</li></ul></li></ul>
+<ul><li>Trap / System call(트랩과 시스템 콜): 프로그램이 커널 호출을 위해 일부러 발생시키는 예외 (System Call)<ul><li>의도적인 예외 상황</li><li>어떤 인스트럭션을 실행한 결과로 발생</li></ul></li></ul>
+<ul><li><i><b>시스템 콜(System Call): </b></i>프로그램과 커널 사이의 프로시저와 유사한 인터페이스 제공(사용자 프로그램이 커널에게 권한 높은 작업을 요청하는 방법)<ul><li>프로그램이 커널에게 요청할 때</li><li>read: 파일을 읽거나</li><li>fork: 새로운 프로세스 만듦</li><li>execve : 프로그램 로드</li><li>syscall 인스트럭션 실행 → 인자를 해독 → 적절한 커널 루틴 호출 → 예외 핸들러</li><li>사용자 모드 VS 커널 모드</li></ul></li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>비교 항목</th><th><b>사용자 모드 (User Mode)</b></th><th><b>커널 모드 (Kernel Mode)</b></th></tr></thead><tbody><tr><td>실행 주체</td><td>일반 프로그램 (ex: a.out)</td><td>운영체제 커널 (ex: Linux kernel)</td></tr><tr><td>메모리 접근 권한</td><td>제한됨 (커널 메모리 접근 불가)</td><td>시스템 전체 메모리 접근 가능</td></tr><tr><td>CPU 명령 사용</td><td><b>특권 명령 사용 불가</b></td><td><b>특권 명령(Interrupt Disable 등) 사용 가능</b></td></tr><tr><td>오류 발생 시</td><td>Segmentation Fault 등으로 종료</td><td>커널에서 처리 후 제어 지속</td></tr><tr><td>스택</td><td><b>User Stack 사용</b></td><td><b>Kernel Stack 사용 (프로세스마다 따로 있음)</b></td></tr><tr><td>전환 방법</td><td>직접 전환 불가</td><td><b>시스템콜, 트랩, 인터럽트, 예외</b> 를 통해 전환 가능</td></tr></tbody></table></div>
+<ul><li>Fault(오류): 오류지만 고칠 수 있어서 재실행 가능<ul><li>Fault는 Error와 다르다</li></ul></li></ul>
+<ul><li>핸들러가 에러 조건을 정정할 수 있다면, 제어를 오류를 발생시킨 인스트럭션으로 돌려주어서 거기서부터 재실행한다. 그렇지 않으면 핸들러는 커널 내부의 abort 루틴으로 리턴해서 프로그램 종료</li><li>Abort(중단): 복구 불가 → 프로그램 죽음<ul><li>DRAM 이나 SRAM이 고장났을때 치명적인 에러 → 중단 루틴</li></ul></li></ul>
+<h2 id="h-16">프로세스: 사적 주소 공간과 추상화</h2>
+<ul><li>프로세스 : OS 커널이 제공할 수 있게 하는 기본 구성 블록<ul><li>고전적 정의: 실행 프로그램의 인스턴스</li><li>프로그램은 프로세스의 <i><b>Context</b></i>에서 돌아간다.</li><li>쉘에 입력해서 프로그램을 돌릴 때마다 프로세스를 생성</li><li>실행 목적 파일을 그 프로세스의 문맥에서 실행</li><li>응용 프로그램은 새로운 프로세스를 만들 수 있다</li><li>새 프로세스의 문맥 내에서 자신의 코드나 다른 응용 코드를 돌릴 수 있다.</li><li><i><b>논리 흐름</b></i>: 동적으로 런타임에 링크된 공유 객체 내의 인스트럭션들에게 일련의 프로그램 PC 값들이 대응하는 PC 값들의 배열</li></ul></li></ul>
+<p><ul><br/><li><br/>프로세서가 정지 할 때마다 프로그램의 메모리 위치나 레지스터의 내용에 변경되는 사항 없이 프로그램 실행은 순차적으로 다시 실행</p>
+<p></li><br/><li><br/>동시성 흐름:</p>
+<ul><li>멀티태스킹: 타임 슬라이스<ul><li>병렬 흐름: 코어</li></ul></li></ul>
+<p></li><br/></ul></p>
+<ul><li>사적 주소 공간 :  프로세스가 사적 주소 공간을 제공</li></ul>
+<ul><li>시스템의 주소 공간을 혼자서 사용한다는 착각을 불러일으키는(가상화)<ul><li>사용자 및 커널 모드제어 레지스터 → 모드 비트 제공</li><li><i><b>Context Switch(문맥 전환)</b></i></li></ul></li></ul>
+<p><ul><br/><li><br/>제어 흐름의 상위 수준 형태, 각 프로세스 마다 컨텍스트를 유지</p>
+<ul><li>(1) 현재 프로세스의 컨텍스트를 저장<ul><li>(2) 이전에 선점된 프로세스의 저장된 컨텍스트를 복원</li><li>(3) 제어를 복원된 프로세스로 전달</li></ul></li></ul>
+<p></li><br/><li><br/>시스템 콜을 실행하고 있을 때 문맥 전환이 일어날 수 있다.</p>
+<ul><li>Block → 현재 프로세스를 sleep 시키고 다른 프로세스로 전환</li></ul>
+<p></li><br/><li><br/>문맥 전환은 인터럽트의 결과로 발생할 수 있다.<br/></li><br/><li><br/>컨텍스트는 커널이 선점된 프로세스를 다시 시작하기 위해 필요로 하는 상태</p>
+<details class="notion-toggle"><summary>context</summary><div class="toggle-body"><p>범용 레지스터, 부동소수점 레지스터, PC, 사용자 스택, 상태 레지스터, 커널 스택, 여러 가지 커널 자료구조같은-주소공간을 규정하는 페이지 테이블, 현재 프로세스에 관한 정보를 가지고 있는 프로세스 테이블, 프로세스가 오픈한 파일에 관한 정보를 저장하는 파일 테이블 같은-객체들의 값들로 구성</p></div></details>
+<p></li><br/></ul></p>
+<h2 id="h-17">시스템 콜의 에러 처리</h2>
+<ul><li>error-handling wrapper(에러 핸들링 래퍼)</li></ul>
+<p><ul><br/><li><br/>시스템 콜이나 라이브러리 함수 호출 후, 에러가 발생했는지 검사하고 적절히 처리하는 "포장된 함수”<br/></li><br/><li><br/>왜 필요? : C에서 시스템 콜은 실패 시 <b>-1을 반환</b>하고, 실패 원인은 <b>errno</b> 전역 변수에 저장됨. 그러면 매번 이런 코드를 손으로 써야 함<br/></li><br/><li></li><br/></ul></p>
+<pre class="code-block"><code class="lang-c">  // 매번 써야함
+  int n;
+  if ((n = read(fd, buf, size)) &lt; 0) {
+  perror(&quot;read error&quot;);
+  exit(1);
+  }
+
+  // 그래서 래퍼를 만든다
+  ssize_t Read(int fd, void *buf, size_t size) {
+      ssize_t n;
+      if ((n = read(fd, buf, size)) &lt; 0) {
+          perror(&quot;read error&quot;);
+          exit(1);
+      }
+      return n;
+  }
+  // 확인할때 이제 부터는
+  Read(fd, buf, 10); // 오류 검사 + 메시지 + 종료 끝!!!!</code></pre>
+<h2 id="h-18">프로세스의 제어</h2>
+<ul><li>C 프로그램으로부터 프로세스를 제어하기 위해 많은 시스템 콜을 제공</li><li>프로세스 ID 가져오기<ul><li>PID(process ID); 각각의 프로세스가 가지고있음</li><li><span class="nc-yellow">getpid 함수</span>: 호출하는 프로세스의 PID를 리턴</li><li>getppid 함수 : 자신의 부모의 PID를 리턴</li></ul></li><li><i><b>프로세스의 생성과 종료</b></i></li></ul>
+<details class="notion-toggle"><summary>프로세스 생성(getpid, fork, exit)</summary><div class="toggle-body"><p><ul><br/><li><br/><span class="nc-yellow">fork함수</span>: 부모 프로세스는 이 함수를 불러 자식 프로세스를 생성</p>
+<ul><li>생성된 자식 프로세스는 부모와 거의 동일하다<ul><li>분리된 부모의 사용자 수준 가상 주소공간과 동일한 복사본을 가진다.</li><li>자식과 부모는 서로 다른 PID를 가진다.</li><li>한번 호출시 2번 리턴 (부모 PID, 자식의 PID)</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">    int main()
+    {
+    pid_t pid;
+    int x = 1;
+
+    pid = Fork(); // 자식 생성
+    if (pid == 0) { //Child
+    	printf(&quot;child : x=%d\n&quot;, ++x);
+    	exit(0);
+    }
+
+    / Parent */
+    printf(&quot;parent: x=%d\n&quot;, --x);
+    exit(0);
+    }</code></pre>
+<details class="notion-toggle"><summary>(그림, 코드 설명)</summary><div class="toggle-body"><ul><li><b>프로세스 시작 시</b><ul><li><code>x = 1</code></li><li><code>pid_t pid</code>는 자식의 PID를 저장할 변수</li><li><b><code>Fork()</code></b><b> 호출 시점</b></li><li>OS가 현재 프로세스(부모)의 <b>복사본을 만들어 자식 프로세스 생성</b></li><li>이때 <b>코드, 데이터, 스택이 전부 복제됨 (Copy-On-Write 방식)</b></li><li>즉, <b>부모와 자식 모두 x = 1인 상태에서 시작함</b></li><li><code>Fork()</code>의 리턴값이 다름:</li><li>부모에게는 <b>자식의 PID (양수)</b></li><li>자식에게는 <b>0</b></li></ul></li></ul></div></details>
+<ul><li>해당 프로세스 그래프에서 꼭짓점들의 위상적 정렬</li></ul>
+<p></li><br/><li><br/>프로세스의 3가지 상태<br/></li><br/><li><br/>Running:</p>
+<ul><li>CPU가 실행하고 있거나 실행을 기다리고 있으며,<ul><li>궁극적으로 커널에 의해서 스케줄</li></ul></li></ul>
+<p></li><br/><li><br/>Stopped:</p>
+<ul><li>실행은 정지한 상태이고 스케줄되지 않는다<ul><li>SIGSTOP, SIGTSTP, SIGTTIN, SIGTTOU로 정지</li><li>SIGCONT. 받을 떄까지 정지 상태로 남있다가 다시 실행</li></ul></li></ul>
+<p></li><br/><li><br/>Terminated</p>
+<p><ul><br/><li><br/>프로세스는 영구적으로 정지<br/></li><br/><li><br/>종료 방법:</p>
+<p><ul><br/><li><br/>종료 시그널,<br/></li><br/><li><br/>메인 루틴에서 리턴<br/></li><br/><li><br/><i><b>exit 함수 호출 시</b></i><br/></li><br/></ul><br/></li><br/></ul><br/></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>자식 프로세스의 청소(waitpid)</summary><div class="toggle-body"><ul><li>부모가 청소할 때까지 종료된 상태로 남아 있는다.<ul><li>부모가 종료된 자식을 청소할 때 커널은 자식의 exit 상태를 부모에게 전달 그 후 종료된 프로세스를 없앤다</li><li>종료 되었지만 청소되지 않은 프로세스를 <i><b>좀비</b></i> (종료되어도 시스템 메모리 자원을 먹어치우는)라고 한다</li><li>부모 프로세스가 종료할 때, 커널은 init 프로세스(PID 1번)로 하여금 모든 고아가 된 자식들의 입양 부모가 된 후 청소</li><li>init 프로세스: 시스템의 초기화 과정에서 커널에 의해 생성되고, 결코 종료되지 않으며 , 모든 프로세스의 조상</li><li><i><b><span class="nc-yellow">waitpid 함수</span></b></i>: 자식들이 종료되거나 정지되기를 기다림</li><li>대기하는 집합 내의 하나의 자식 프로세스가 종료할 때까지 호출한 프로세스의 실행을 정지, 이미 종료한 상태라면 즉시 리턴</li><li>자신을 리턴하게 만든 종료된 자식의 PID를 리턴</li><li>대기 집합 멤버 결정하기</li><li>pid > 0 는 PID가 pid와 동일한 단독 자식 프로세스</li><li>pid > -1 대기 집합은 부모의 모든 자식 프로세스</li><li>기본 동작 수정(옵션),</li></ul></li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">옵션</th><th class="col-nowrap">의미</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap"><code>0</code></td><td class="col-nowrap">기본 동작</td><td class="col-nowrap">자식 중 하나가 종료될 때까지 <b>블록(block)</b> 상태로 기다림</td></tr><tr><td class="col-nowrap"><code>WNOHANG</code></td><td class="col-nowrap">논블로킹(non-blocking)</td><td class="col-nowrap">자식이 아직 종료되지 않았다면 <b>즉시 리턴 (0 반환)</b></td></tr><tr><td class="col-nowrap"><code>WUNTRACED</code></td><td class="col-nowrap">중단된 자식도 감시</td><td class="col-nowrap"><code>SIGSTOP</code>, <code>SIGTSTP</code> 등으로 <b>중단된 자식 프로세스</b>의 상태도 리턴</td></tr><tr><td class="col-nowrap"><code>WCONTINUED</code></td><td class="col-nowrap">재개된 자식 감시</td><td class="col-nowrap"><code>SIGCONT</code> 신호로 <b>중단에서 재개된 자식</b>의 상태도 리턴</td></tr><tr><td class="col-nowrap"><code>WEXITED</code></td><td class="col-nowrap">(리눅스 전용)</td><td class="col-nowrap">종료된 자식만 감시 (다른 상태는 무시)</td></tr><tr><td class="col-nowrap"><code>WSTOPPED</code></td><td class="col-nowrap">(리눅스 전용)</td><td class="col-nowrap">중단된 자식만 감시</td></tr></tbody></table></div>
+<ul><li>청소된 자식의 exit 상태 체크 확인 매크로(status 인자 해석용)</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">매크로</th><th class="col-nowrap">의미</th><th class="col-nowrap">조건</th><th class="col-nowrap">동작</th></tr></thead><tbody><tr><td class="col-nowrap"><code>WIFEXITED(status)</code></td><td class="col-nowrap">정상 종료 여부</td><td class="col-nowrap">자식이 <code>exit()</code> 또는 <code>return</code>으로 종료</td><td class="col-nowrap">참이면 <code>WEXITSTATUS(status)</code> 사용 가능</td></tr><tr><td class="col-nowrap"><code>WEXITSTATUS(status)</code></td><td class="col-nowrap">종료 코드 반환</td><td class="col-nowrap">위 조건이 참일 때</td><td class="col-nowrap"><code>exit(n)</code>에서의 <code>n</code> 값 반환</td></tr><tr><td class="col-nowrap"><code>WIFSIGNALED(status)</code></td><td class="col-nowrap">시그널로 종료 여부</td><td class="col-nowrap">예: <code>SIGKILL</code>, <code>SIGSEGV</code> 등</td><td class="col-nowrap">참이면 <code>WTERMSIG(status)</code>로 시그널 번호 확인</td></tr><tr><td class="col-nowrap"><code>WTERMSIG(status)</code></td><td class="col-nowrap">종료시 시그널 번호</td><td class="col-nowrap">위 조건이 참일 때</td><td class="col-nowrap">예: <code>9</code>(SIGKILL), <code>11</code>(SIGSEGV)</td></tr><tr><td class="col-nowrap"><code>WIFSTOPPED(status)</code></td><td class="col-nowrap">중단 여부</td><td class="col-nowrap"><code>SIGSTOP</code>, <code>SIGTSTP</code> 등</td><td class="col-nowrap">참이면 <code>WSTOPSIG(status)</code>로 시그널 번호 확인</td></tr><tr><td class="col-nowrap"><code>WSTOPSIG(status)</code></td><td class="col-nowrap">중단 원인 시그널</td><td class="col-nowrap">위 조건이 참일 때</td><td class="col-nowrap">어떤 시그널로 중단됐는지 확인</td></tr><tr><td class="col-nowrap"><code>WIFCONTINUED(status)</code></td><td class="col-nowrap">재개 여부</td><td class="col-nowrap"><code>SIGCONT</code>로 다시 실행된 경우</td><td class="col-nowrap">참이면 자식이 재개됨을 의미</td></tr></tbody></table></div>
+<ul><li>에러 조건<ul><li>호출하는 <b>자식이 없다면</b> -1을 리턴하며 errno : ECHILD로 설정</li><li>어떤 <b>시그널</b>에 의해 중단되었다면 -1을 리턴하며 errno: EINTR</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>프로세스 재우기(sleep, pause)</summary><div class="toggle-body"><ul><li>sleep 함수<ul><li>일정 기간 동안 프로세스를 정지</li><li>요청한 시간이 경과하면 0 리턴</li><li>그렇지 않은 경우에는 남은 시간 동안 잠을 잔다</li><li>시그널에 의해 중단되어 완료되지 못한 채로 리턴 된다면  잠자기 가능</li><li>pause함수 : 호출하는 함수를 시그널이 프로세스에 의해 수신될 때까지 잠을 재우는 함수</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>프로그램의 로딩과 실행(execve)</summary><div class="toggle-body"><ul><li>execve 함수<ul><li>filename, argv, envp(파일명, 인자리스트, 환경변수) 사용해서 로드하고 실행</li><li>인자 리스트 구성(포인터 배열)</li></ul></li></ul>
+<ul><li>환경변수 리스트의 구성(name = value 한 쌍)</li></ul>
+<ul><li>getenv 함수<ul><li>절대 리턴 안 함 한번 호출</li><li>Error : 파일 이름을 찾을 수 없을 때 프로그램으로 리턴</li></ul></li></ul></div></details>
+<h2 id="h-19">Signal (시그널)</h2>
+<ul><li>프로세스와 커널이 다른 프로세스를 중단 하도록 한다.</li><li>작은 메세지 형태( <span class="nc-yellow">프로세스</span>에게 시스탬 내에 <i><b>어떤 종류의 이벤트가 일어났다는 것</b></i>을 알려줌)</li><li>각 시그널 타입은 특정 종류의 시스템 이벤트에 대응</li></ul>
+<details class="notion-toggle"><summary>시그널 종류</summary><div class="toggle-body"></div></details>
+<ul><li>하위 수준 하드웨어 예외는 커널의 예외 핸들러에 의해 처리</li><li>시그널 보내기, 받기:<ul><li>시그널을 목적지 프로세스로 전달하는 두 단계</li></ul></li></ul>
+<details class="notion-toggle"><summary>1단계: 시그널 보내기</summary><div class="toggle-body"><ul><li>커널은 목적지 프로세스의 컨텍스트 내에 있는 일부 상태를 갱신하여 시그널을 목적지 프로세스로 보낸다.<ul><li>배달의 이유</li><li>커널이 0으로 나누기나 자식 프로세스의 종료 같은 이벤트 감지</li><li>어떤 프로세스가 커널에 명시적으로 kill 함수 호출</li><li>프로세스는 시그널을 자기 자신에게 보낼 수 있다.</li><li><b><span class="nc-yellow">프로세스 그룹(process group)</span></b></li></ul></li></ul>
+<p><ul><br/><li><br/>여러 프로세스를 하나의 <b>작업 단위(job)</b> 로 묶기 위해 존재하는 ID<br/></li><br/><li><br/><b>대표 프로세스(leader)</b> 의 PID가 바로 PGID로 사용<br/></li><br/><li><br/>모든 프로세스는 정확히 한개의 프로세스 그룹에 속한다<br/></li><br/><li><br/>getpgrp 함수: 현재 프로세스의 pgid를 반환</p>
+<pre class="code-block"><code class="lang-c">      #include &lt;unistd.h&gt;
+      pid_t getpgrp(void);
+      Returns: process group ID of calling process</code></pre>
+<p></li><br/><li><br/>setpgid 함수:</p>
+<pre class="code-block"><code class="lang-c">      #include &lt;unistd.h&gt;
+      int setpgid(pid_t pid, pid_t pgid);
+      Returns: 0 on success, −1 on error</code></pre>
+<p></li><br/><li><br/>kill 함수로 시그널 보내기</p>
+<details class="notion-toggle"><summary>Foreground process</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">특징</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap">⌨️ 입력</td><td class="col-nowrap">터미널로부터 직접 입력을 받음 (ex. 키보드)</td></tr><tr><td class="col-nowrap">🖥 출력</td><td class="col-nowrap">실행 결과를 바로 터미널에 표시</td></tr><tr><td class="col-nowrap">🕒 실행 중에는</td><td class="col-nowrap">쉘이 <b>다른 명령을 입력받을 수 없음</b> (대기 상태)</td></tr><tr><td class="col-nowrap">종료 후</td><td class="col-nowrap">제어권이 다시 쉘로 돌아감</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>Background process</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">특징</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap">⌨️ 입력</td><td class="col-nowrap">터미널 입력을 받지 않음</td></tr><tr><td class="col-nowrap">🖥 출력</td><td class="col-nowrap">보통 표준출력을 버리거나 로그로 남김</td></tr><tr><td class="col-nowrap">쉘 상태</td><td class="col-nowrap"><b>즉시 제어권이 돌아와</b> 다음 명령 입력 가능</td></tr><tr><td class="col-nowrap">관리</td><td class="col-nowrap">쉘이 <b>작업 제어(job control)</b> 로 관리 (<code>jobs</code>, <code>fg</code>, <code>bg</code> 등)</td></tr></tbody></table></div></div></details>
+<pre class="code-block"><code class="lang-c">      #include &lt;sys/types.h&gt;
+      #include &lt;signal.h&gt;
+      int kill(pid_t pid, int sig);
+      Returns: 0 if OK, −1 on error</code></pre>
+<ul><li>pid > 0 시그널 번호 sig를 프로세스 pid로 보낸다<ul><li>pid = 0 이면 kill은 호출하는 프로세스 자신을 포함해서 프로세스 그룹 내 모든 프로세스에 sig를 보낸다</li></ul></li></ul>
+<p></li><br/><li><br/>alarm 함수로 시그널 보내기</p>
+<pre class="code-block"><code class="lang-c">      #include &lt;unistd.h&gt;
+      unsigned int alarm(unsigned int secs);
+      Returns: remaining seconds of previous alarm, or 0 if no previous alarm</code></pre>
+<ul><li>커널이 sec초마다 프로세스로 SIGALRM 시그널을 보내도록</li></ul>
+<p></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>2단계: 시그널 받기</summary><div class="toggle-body"><ul><li>목적지 프로세스는 배달된 신호에 대해 커널이 어떤 방식으로 반응해야 할 때 목적지 프로세스는 시그널을 받는다.<ul><li>커널이 프로세스를 다시 유저 모드로 전환할 때,즉 시스템 콜이 끝나거나 문맥 전환(context switch)이 끝날 때 시그널 전달</li></ul></li></ul>
+<p>“펜딩된 시그널 중 블록되지 않은 것”이 있는지 확인</p>
+<ul><li><b><span class="nc-yellow">시그널 핸들러 </span></b>라는 함수로 시그널을 무시, 종료, 획득 할 수 있다.</li></ul>
+<ul><li><i><b>Pending 시그널: </b></i></li></ul>
+<p><ul><br/><li><br/>프로세스가 아직 처리하지 못한 시그널을 <b>커널이 잠시 보관해두는 상태</b><br/></li><br/><li><br/>언제 펜딩이 생기나?</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">상황</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap"><b>시그널이 블록(block)</b> 되어 있을 때</td><td class="col-nowrap">프로세스가 <code>sigprocmask()</code>로 특정 시그널을 차단 중이면, 해당 시그널은 즉시 처리되지 않고 “펜딩 집합”에 저장됨.</td></tr><tr><td class="col-nowrap"><b>핸들러 실행 중 동일한 시그널 발생</b></td><td class="col-nowrap">같은 시그널이 또 발생하면, 이미 처리 중이라 “대기 상태”로 쌓임.</td></tr></tbody></table></div>
+<p><ul><br/><li><br/>“펜딩 시그널 집합”의 의미:</p>
+<ul><li>프로세스마다 커널이 관리하는 <b>비트 마스크 집합</b> 형태의 구조체</li></ul>
+<pre class="code-block"><code class="lang-txt">        예: (32비트 기준)
+        신호 번호 →   1 2 3 4 5 6 7 8 ...
+        비트 마스크 →  0 1 0 0 1 0 0 1 ...</code></pre>
+<p></li><br/></ul><br/></li><br/></ul></p>
+<ul><li>시그널의 기본 동작</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>기본 동작</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td>① Terminate</td><td class="col-nowrap">프로세스 종료</td></tr><tr><td>② Terminate + core dump</td><td class="col-nowrap">종료 후 메모리 상태를 파일로 남김</td></tr><tr><td>③ Stop</td><td class="col-nowrap">프로세스 일시 정지 (<code>SIGSTOP</code>)</td></tr><tr><td>④ Ignore</td><td class="col-nowrap">시그널 무시 (<code>SIGCHLD</code> 기본 동작 등)</td></tr></tbody></table></div>
+<ul><li><code>SIGKILL</code> → 기본 동작: <b>프로세스 종료</b><ul><li><code>SIGCHLD</code> → 기본 동작: <b>무시</b></li><li>다른 핸들러에 의해 중단</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>핸들러(handler)</summary><div class="toggle-body"><details class="notion-toggle"><summary>설명</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">단계</th><th class="col-nowrap">용어</th><th class="col-nowrap">의미</th></tr></thead><tbody><tr><td class="col-nowrap">1️⃣</td><td class="col-nowrap"><b>핸들러(handler)</b></td><td class="col-nowrap">시그널이 발생했을 때 실행될 함수</td></tr><tr><td class="col-nowrap">2️⃣</td><td class="col-nowrap"><b>핸들러 설치(install)</b></td><td class="col-nowrap"><code>signal()</code>로 내 함수를 등록함</td></tr><tr><td class="col-nowrap">3️⃣</td><td class="col-nowrap"><b>시그널 잡기(catch)</b></td><td class="col-nowrap">커널이 내 핸들러를 호출한 순간</td></tr><tr><td class="col-nowrap">4️⃣</td><td class="col-nowrap"><b>시그널 처리(handle)</b></td><td class="col-nowrap">핸들러 함수가 실행되는 과정</td></tr></tbody></table></div></div></details>
+<ul><li>핸들러: 사용자가 정의한 함수의 시그널 핸들러라고 부르는 주소<ul><li>핸들러를 설치한다: 핸들러의 주소를 signal함수로 넘겨주는 방법은 기본 동작을 변경하는 것</li><li>시그널을 잡는다: 핸들러의 호출</li><li>시그널을 처리한다: 핸들러의 실행</li></ul></li></ul>
+<details class="notion-toggle"><summary>시그널 핸들러 작성하기 (8.5.5)</summary><div class="toggle-body"><details class="notion-toggle"><summary>전체 개요</summary><div class="toggle-body"><p>시그널 핸들러(signal handler)는</p>
+<p>“시그널이 발생했을 때 커널이 대신 실행시켜주는 <b>사용자 정의 함수</b>”야.</p>
+<p>그런데 문제는 이 핸들러가 <b>프로그램과 동시에(비동기적으로)</b> 실행되기 때문에,</p>
+<p>잘못 작성하면 <b>동시성 오류(concurrency bug)</b> 가 쉽게 생겨.</p>
+<p>→ 그래서 이 장에서는 “안전하게(signal-safe)” 작성하는 방법을 알려주는 거야.</p></div></details>
+<details class="notion-toggle"><summary>핸들러가 어려운 이유</summary><div class="toggle-body"><h2 id="h-1">⚙️ <b>핸들러가 어려운 이유 (3가지)</b></h2>
+<p>1️⃣ <b>핸들러는 메인 프로그램과 동시에 돌아감</b></p>
+<p>→ 전역 변수나 같은 자료구조를 동시에 접근하면 <b>데이터 깨짐 (race condition)</b></p>
+<p>2️⃣ <b>시그널 도착 시점이 예측 불가</b></p>
+<p>→ 언제 인터럽트될지 모르니까, 코드가 “순서대로” 안 돌아감.</p>
+<p>3️⃣ <b>운영체제마다 동작이 조금씩 다름</b></p>
+<p>→ 어떤 OS는 시스템 콜을 중단시키고, 어떤 OS는 자동 재시작함.</p></div></details>
+<details class="notion-toggle"><summary>안전한 시그널 핸들러 작성 지침 (Guidelines)</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">번호</th><th class="col-nowrap">규칙</th><th>의미와 이유</th></tr></thead><tbody><tr><td class="col-nowrap"><b>G0</b></td><td class="col-nowrap"><b>핸들러는 짧고 단순하게!</b></td><td>복잡한 로직 넣지 말고, 예를 들어 “flag만 세우고 끝내기”. 복잡한 처리는 main 루프에서 flag 확인 후 처리.</td></tr><tr><td class="col-nowrap"><b>G1</b></td><td class="col-nowrap"><b>async-signal-safe 함수만 호출</b></td><td>핸들러 안에서는 <b>안전한 함수(write 등)</b> 만 사용 가능. <code>printf</code>, <code>malloc</code>, <code>exit</code> 등은 위험 (내부적으로 전역 자료구조 접근함).</td></tr><tr><td class="col-nowrap"><b>G2</b></td><td class="col-nowrap"><b>errno 저장 후 복원</b></td><td>핸들러가 실행 중 <code>errno</code> 값을 바꾸면, main 함수가 쓰던 오류 상태가 깨짐. 그래서 <code>int olderrno = errno; ... errno = olderrno;</code> 이렇게 처리.</td></tr><tr><td class="col-nowrap"><b>G3</b></td><td class="col-nowrap"><b>공유 데이터 접근 시 시그널 차단</b></td><td><code>sigprocmask()</code>로 시그널 잠깐 막고(global data 접근), 끝나면 다시 열기.</td></tr><tr><td class="col-nowrap"><b>G4</b></td><td class="col-nowrap"><b>공유 전역 변수는 volatile로 선언</b></td><td>컴파일러가 레지스터 캐싱하지 않도록 강제. 핸들러에서 바뀐 값이 main에서 항상 보이게 함.</td></tr><tr><td class="col-nowrap"><b>G5</b></td><td class="col-nowrap"><b>플래그는 sig_atomic_t로 선언</b></td><td>원자적(atomic) 접근 보장. <code>flag++</code>은 여러 명령으로 쪼개질 수 있어서 위험, 대신 <code>flag = 1</code> 처럼 단순한 대입만 안전.</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>예시와 문제점</summary><div class="toggle-body"><h3 id="h-2">🔹 예시: 안전한 핸들러 버전 (Figure 8.35)</h3>
+<pre class="code-block"><code class="lang-c">    void sigint_handler(int sig) {
+        Sio_puts(&quot;Caught SIGINT!\n&quot;); // Safe I/O (write 기반)
+        _exit(0);                     // 안전한 종료 (exit 아님!)
+    }</code></pre>
+<blockquote class="notion-quote"><p>Sio_puts는 CSAPP 저자가 만든 Safe I/O 패키지</p>
+<p>내부적으로 <code>write()</code>만 사용해서 안전함.</p>
+<p><code>_exit()</code>은 <code>exit()</code>의 안전 버전 (핸들러 내에서 사용 가능).</p></blockquote>
+<hr />
+<h2 id="h-3">💣 시그널 큐잉 문제 (Non-Queued Signals)</h2>
+<p>> “같은 종류의 시그널은 한 번에 하나만 대기할 수 있다.”</p>
+<p>즉, <code>SIGCHLD</code> 같은 시그널이 여러 번 오면,</p>
+<p>“펜딩 집합”에는 한 비트만 켜지기 때문에</p>
+<p>두 번째, 세 번째 신호는 <b>버려짐(discarded)</b>.</p>
+<hr />
+<h3 id="h-4">🧩 예시: <code>signal1.c</code> (문제 있는 코드)</h3>
+<pre class="code-block"><code class="lang-c">    void handler1(int sig) {
+        waitpid(-1, NULL, 0);   // 자식 하나만 reap
+        Sleep(1);               // 느림 → 그 사이 다른 SIGCHLD 오면 버려짐
+    }</code></pre>
+<p>→ 자식이 3개였는데, SIGCHLD 3번 중 1~2번만 잡혀서 <b>좀비 남음</b>.</p>
+<p>→ 왜냐면 <b>SIGCHLD는 큐잉되지 않기 때문!</b></p>
+<hr />
+<h3 id="h-5">✅ 수정된 버전: <code>signal2.c</code></h3>
+<pre class="code-block"><code class="lang-c">    void handler2(int sig) {
+        while (waitpid(-1, NULL, 0) &gt; 0) { // 남은 자식 전부 reap
+            Sio_puts(&quot;Handler reaped child\n&quot;);
+        }
+    }</code></pre>
+<p>→ 이렇게 하면 “한 번의 SIGCHLD”로도 <b>모든 좀비를 정리 가능.</b></p>
+<hr />
+<h2 id="h-6">⚙️ Portable Signal Handling (휴대성 문제)</h2>
+<p>운영체제마다 시그널 동작이 다르기 때문에,</p>
+<p>CSAPP에서는 <b><code>Signal()</code></b><b> 래퍼 함수</b>를 만들어 쓰라고 해 👇</p>
+<pre class="code-block"><code class="lang-c">    handler_t *Signal(int signum, handler_t *handler) {
+        struct sigaction action, old_action;
+        action.sa_handler = handler;
+        sigemptyset(&amp;action.sa_mask);
+        action.sa_flags = SA_RESTART;  // 시스템 콜 자동 재시작
+        sigaction(signum, &amp;action, &amp;old_action);
+        return (old_action.sa_handler);
+    }</code></pre>
+<h3 id="h-7">💡 이 래퍼의 특징</h3>
+<ul><li>현재 처리 중인 시그널만 일시 차단<ul><li>시그널 큐잉은 없음 (기본 Unix 동작)</li><li><b>시스템 콜 자동 재시작 (SA_RESTART)</b></li></ul></li></ul>
+<p>→ <code>read</code>, <code>wait</code> 같은 “slow system call”이 <code>EINTR</code>로 깨지지 않음</p>
+<ul><li>핸들러는 <b>한 번 설치하면 유지됨</b></li></ul></div></details>
+<details class="notion-toggle"><summary>비동기 안전한 함수들</summary><div class="toggle-body"></div></details></div></details></div></details>
+<details class="notion-toggle"><summary><i><b>Blocked: 현재 차단 중인 시그널</b></i></summary><div class="toggle-body"><ul><li>블록 하기: (묵시적이고 명시적인 방법을 제시)<ul><li>묵시적: 모든 대기 시그널의 처리를 막는다 , 핸들러가 리턴 하기 전까지는 수신할 수 없다.</li><li>명시적: sigprocmask 함수, 도움 함수를 사용해서 시그널을 명시적으로 블록하거나 해제</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">        #include &lt;signal.h&gt;
+        int sigprocmask(int how, const sigset_t *set, sigset_t *oldset);
+        int sigemptyset(sigset_t *set);
+        int sigfillset(sigset_t *set);
+        int sigaddset(sigset_t *set, int signum);
+        int sigdelset(sigset_t *set, int signum);
+        Returns: 0 if OK, −1 on error
+        int sigismember(const sigset_t *set, int signum);
+        Returns: 1 if member, 0 if not, −1 on error
+        //////////////////////////////////////////////////
+        SIG_BLOCK. Add the signals in set to blocked (blocked = blocked | set).
+        SIG_UNBLOCK. Remove the signals in set from blocked (blocked =
+        blocked &amp; ~set).
+        SIG_SETMASK. blocked = set.</code></pre></div></details>
+<details class="notion-toggle"><summary>동기화 하기</summary><div class="toggle-body"><ul><li>시그널 핸들러와 메인 프로그램이 <b>동시에 실행</b>되면 <br />“addjob ↔ deletejob”처럼 <b>순서 꼬임(race condition)</b> 이 생길 수 있다<ul><li>경쟁 조건(race)</li></ul></li></ul>
+<p>1️⃣ 부모가 fork() 직후 CPU 제어권을 잃음</p>
+<p>2️⃣ 커널이 먼저 자식 프로세스를 실행시킴</p>
+<p>3️⃣ 자식이 즉시 종료 → 커널이 부모에게 SIGCHLD 보냄</p>
+<p>4️⃣ 부모가 아직 addjob() 안 했는데, SIGCHLD 핸들러(deletejob) 먼저 실행됨</p>
+<p>5️⃣ 나중에 부모가 addjob() 호출 → 잘못된 데이터가 job list에 남음</p>
+<p>→ 즉, <b>deletejob이 addjob보다 먼저 실행</b>되는 꼬임 발생.</p></div></details>
+<details class="notion-toggle"><summary>대기</summary><div class="toggle-body"><ul><li>메인 프로그램이 “특정 시그널이 오기를 기다려야 할 때”<ul><li>(예: 포그라운드 작업이 끝날 때까지 쉘이 대기해야 함)</li><li>일시적으로 블록 집합을 <code>mask</code>로 교체하고 <br />시그널을 받을 때까지 <b>원자적으로 잠듦.</b></li></ul></li></ul></div></details>
+<h2 id="h-20">Nonlocal Jumps(비지역성 점프)</h2>
+<ul><li>다른 함수로 직접 점프할 수 있게 해주는 기능(호출, 리턴 과정을 모두 건너 뜀)</li><li>주요 함수</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">함수</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap"><code>int setjmp(jmp_buf env);</code></td><td class="col-nowrap">현재 호출 환경(PC, SP, 레지스터 상태)을 <code>env</code>에 저장하고 0 반환</td></tr><tr><td class="col-nowrap"><code>void longjmp(jmp_buf env, int val);</code></td><td class="col-nowrap"><code>env</code>에 저장된 환경으로 되돌아가 <code>setjmp</code>가 <code>val</code>을 반환한 것처럼 함</td></tr><tr><td class="col-nowrap"><code>int sigsetjmp(sigjmp_buf env, int savesigs);</code></td><td class="col-nowrap">시그널 마스크를 함께 저장 (<code>savesigs=1</code>이면 현재 시그널 블록 상태까지 저장)</td></tr><tr><td class="col-nowrap"><code>void siglongjmp(sigjmp_buf env, int val);</code></td><td class="col-nowrap">저장된 환경과 시그널 마스크 복원</td></tr></tbody></table></div>
+<ul><li>주의 사항</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">위험</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap">🔁 스택 프레임 무시</td><td class="col-nowrap">중간 함수의 정리 코드(<code>free</code>, <code>close</code>)가 실행되지 않음 → 메모리 누수 위험</td></tr><tr><td class="col-nowrap">⚡ 지역 변수</td><td class="col-nowrap"><code>setjmp</code> 이후 변경된 <b>auto 변수 값 보장 X</b> → <code>volatile</code> 선언 필요</td></tr><tr><td class="col-nowrap">🧱 스레드 X</td><td class="col-nowrap"><code>jmp_buf</code>는 스레드 간 공유 불가</td></tr><tr><td class="col-nowrap">🧩 시그널 핸들러</td><td class="col-nowrap">시그널 중단 복귀용으로 사용 가능 (<code>sigsetjmp</code>/<code>siglongjmp</code>)</td></tr></tbody></table></div>
+<h2 id="h-21">활용 예시</h2>
+<h3 id="h-22">✅ 1) 깊게 중첩된 함수에서 오류 복구 (Figure 8.43)</h3>
+<pre class="code-block"><code class="lang-c">if (setjmp(buf) == 0) foo();
+else printf(&quot;error!\n&quot;);</code></pre>
+<p>→ <code>foo()</code>나 그 내부 함수에서 <code>longjmp(buf, 1);</code> 호출 시</p>
+<p>곧바로 <code>setjmp</code>로 점프 → 에러 복구 루틴 실행.</p>
+<h3 id="h-23">✅ 2) 시그널 처리 후 재시작 (Figure 8.44)</h3>
+<pre class="code-block"><code class="lang-c">if (!sigsetjmp(buf, 1)) Signal(SIGINT, handler);
+else printf(&quot;restarting\n&quot;);</code></pre>
+<p>→ Ctrl+C(SIGINT) 발생 시 handler에서 <code>siglongjmp(buf,1)</code> →</p>
+<p>프로그램이 초기 루프로 되돌아가 재시작됨.</p>
+<h2 id="h-24">프로세스 조작을 위한 도구</h2>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>도구 / 함수</th><th class="col-nowrap">분류</th><th>기능 / 설명</th><th>사용 예시</th></tr></thead><tbody><tr><td><code>strace</code></td><td class="col-nowrap">CLI</td><td><span class="nc-yellow">실행 중 프로그램이 호출하는 </span><b><span class="nc-yellow">시스템 콜 추적</span></b></td><td><code>strace ./a.out</code></td></tr><tr><td><code>ps</code></td><td class="col-nowrap">CLI</td><td><span class="nc-yellow">현재 실행 중인 프로세스 목록 출력</span></td><td><code>ps aux</code>, <code>ps -ef</code></td></tr><tr><td><code>top</code></td><td class="col-nowrap">CLI</td><td><span class="nc-yellow">실시간 CPU, 메모리, 프로세스 상태 모니터링</span></td><td><code>top</code></td></tr><tr><td><code>pmap</code></td><td class="col-nowrap">CLI</td><td><span class="nc-yellow">특정 프로세스의 메모리 매핑 정보 표시</span></td><td><code>pmap PID</code></td></tr><tr><td><code>/proc</code> 파일시스템</td><td class="col-nowrap">가상 FS</td><td>커널 내부 정보 조회 (loadavg, meminfo, pid 상태 등)</td><td><code>cat /proc/loadavg</code>, <code>/proc/[pid]/maps</code></td></tr><tr><td><code>kill()</code></td><td class="col-nowrap">시스템콜</td><td>특정 프로세스(또는 그룹)에 시그널 전송</td><td><code>kill(pid, SIGTERM)</code></td></tr><tr><td><code>fork()</code></td><td class="col-nowrap">시스템콜</td><td>프로세스 복제 → 부모/자식 생성</td><td><code>pid=fork();</code></td></tr><tr><td><code>execve()</code> 계열</td><td class="col-nowrap">시스템콜</td><td>현재 프로세스 이미지 교체 (프로그램 실행)</td><td><code>execl("/bin/ls","ls",NULL)</code></td></tr><tr><td><code>wait()</code> / <code>waitpid()</code></td><td class="col-nowrap">시스템콜</td><td>자식 종료 대기 / 좀비 프로세스 회수</td><td><code>waitpid(-1,&status,0)</code></td></tr><tr><td><code>getpid()</code> / <code>getppid()</code></td><td class="col-nowrap">시스템콜</td><td>자기 / 부모 프로세스 PID 반환</td><td><code>getpid(); getppid();</code></td></tr><tr><td><code>setpgid()</code> / <code>getpgrp()</code></td><td class="col-nowrap">시스템콜</td><td>프로세스 그룹 제어 (Job control용)</td><td><code>setpgid(0,0);</code></td></tr><tr><td><code>sigprocmask()</code></td><td class="col-nowrap">시스템콜</td><td>시그널 블록 / 해제</td><td><code>sigprocmask(SIG_BLOCK, &mask, NULL);</code></td></tr><tr><td><code>sigsuspend()</code></td><td class="col-nowrap">시스템콜</td><td>시그널 대기 (race 없는 안전한 일시정지)</td><td><code>sigsuspend(&prev);</code></td></tr><tr><td><code>setjmp()</code> / <code>longjmp()</code></td><td class="col-nowrap">라이브러리</td><td>비지역적 제어 흐름 (오류 복구 등)</td><td><code>setjmp(env); longjmp(env,1);</code></td></tr><tr><td><code>sigsetjmp()</code> / <code>siglongjmp()</code></td><td class="col-nowrap">라이브러리</td><td>시그널 마스크 저장 포함 버전</td><td>시그널 핸들러용</td></tr><tr><td><code>ptrace</code></td><td class="col-nowrap">시스템콜</td><td>디버깅용 프로세스 추적 (register 접근 등)</td><td><code>ptrace(PTRACE_ATTACH,pid,...)</code></td></tr><tr><td><code>gdb</code></td><td class="col-nowrap">CLI</td><td>디버깅 도구 (breakpoint, step, backtrace 등)</td><td><code>gdb ./a.out</code></td></tr><tr><td><code>lsof</code></td><td class="col-nowrap">CLI</td><td>프로세스가 연 파일 / 소켓 목록</td><td><code>lsof -p PID</code></td></tr><tr><td><code>nice</code> / <code>renice</code></td><td class="col-nowrap">CLI</td><td>프로세스 우선순위 조정</td><td><code>nice -n 10 ./prog</code></td></tr><tr><td><code>nohup</code></td><td class="col-nowrap">CLI</td><td>터미널 종료 후에도 실행 유지</td><td><code>nohup ./server &</code></td></tr></tbody></table></div>
+<h2 id="h-25">⚠️ Trouble</h2>
+<ul><li>용어 정리</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">단어</th><th class="col-nowrap">한국어</th><th>무엇인가?</th><th class="col-nowrap">비유</th></tr></thead><tbody><tr><td class="col-nowrap"><b>Processor</b></td><td class="col-nowrap">프로세서</td><td><b>명령어를 실제로 실행하는 하드웨어 (CPU)</b></td><td class="col-nowrap">일꾼</td></tr><tr><td class="col-nowrap"><b>Process</b></td><td class="col-nowrap">프로세스</td><td><b>실행 중인 프로그램(메모리 + 레지스터 + 상태 포함)</b></td><td class="col-nowrap">일하는 작업 현장</td></tr><tr><td class="col-nowrap"><b>Procedure</b></td><td class="col-nowrap">프로시저(서브루틴/함수)</td><td><b>코드 상의 함수 / 호출 가능한 로직 조각</b></td><td class="col-nowrap">작업 매뉴얼 한 장</td></tr></tbody></table></div>
+<ul><li>DMA(Direct Memory Access) 전송이란? : 하드웨어 장치가 CPU를 거치지 않고 메모리와 직접 데이터를 주고받는 방식(CPU 바쁘니 지시 해줄테니 알아서 일하고 있어!!!)</li></ul>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>1</li></ul></div></details>
+<hr />
+<h1 id="h-26">📅 수 — CSAPP Ch.9 가상 메모리 (Virtual Memory)</h1>
+<h3 id="h-27">CSAPP Chapter.9 Virtual Memory(지금 9.3.5)</h3>
+<ul><li>서론<ul><li>가상 메모리가 생긴 이유</li></ul></li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">문제</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap"><b>Out of memory</b></td><td class="col-nowrap">물리 메모리가 부족하면 일부 프로그램은 아예 실행 불가</td></tr><tr><td class="col-nowrap"><b>Memory corruption</b></td><td class="col-nowrap">다른 프로세스의 메모리를 잘못 덮어쓸 수 있음 (버그, 보안 문제)</td></tr></tbody></table></div>
+<p><ul><br/><li><br/>해결책 : Virtual memory</p>
+<ul><li>운영체제(OS)와 하드웨어(MMU)가 협력하여<ul><li><b>각 프로세스에게 “자기만의 가상 주소 공간”을 주는 기술</b></li></ul></li></ul>
+<p></li><br/></ul></p>
+<ul><li>VM의 목적</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">목적</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap"><b>효율적 메모리 사용</b></td><td class="col-nowrap">실제 메모리(DRAM)를 “캐시처럼” 사용 → 자주 쓰는 데이터만 올려둠</td></tr><tr><td class="col-nowrap"><b>단순한 메모리 관리</b></td><td class="col-nowrap">프로세스마다 똑같은 주소 구조 제공 (코드, 힙, 스택 구조 동일)</td></tr><tr><td class="col-nowrap"><b>보호 (Protection)</b></td><td class="col-nowrap">다른 프로세스가 내 메모리를 못 건드림</td></tr></tbody></table></div>
+<ul><li>물리 및 가상주소 방식<ul><li><b><span class="nc-yellow">PA(물리 주소)</span></b></li></ul></li></ul>
+<p><ul><br/><li><br/>메인 메모리는 M개의 연속적인 바이트 크기 셀의 배열로 구성되며 각 바이트는 고유의 물리 주소를 가진다<br/></li><br/><li><br/>물리 주소 방식:</p>
+<p><ul><br/><li><br/>CPU가 메모리에 접근하는 가장 자연스러운 방식은 물리 주소를 사용하는 것<br/></li><br/><li><br/>초기의 PC들은 물리 주소 방식을 사용했다.<br/></li><br/><li><br/>CPU가 로드 인스트럭션 실행할 때 유효 물리 주소를 생성 → 메모리 버스를 거쳐서 메인 메모리로 전달</p>
+<p></li><br/></ul><br/></li><br/></ul></p>
+<ul><li><b><span class="nc-yellow">VA(가상  주소)</span></b><ul><li>CPU가 가상주소지정으로 가상주소(VA)를 생성하여 메인 메모리에 접근</li><li>주소 번역: 메모리로 보내지기 전에 적절한 물리 주소로 변환</li><li>MMU(메모리 관리 유닛)</li><li>CPU → [Virtual Address] → MMU(주소 변환) → [Physical Address] → DRAM</li><li>메인 메모리에 저장된(참조 테이블을 사용하여 가상주소를 번역)</li></ul></li></ul>
+<details class="notion-toggle"><summary>주소 공간</summary><div class="toggle-body"><ul><li>주소공간 : 데이터객체와 그들의 특성(주소들)들 간에 명확한 구별을 해주기 때문</li><li>가상 주소 공간은 : n-비트 주소공간</li></ul></div></details>
+<details class="notion-toggle"><summary>캐싱 도구(효율적 메모리)로서의 VM</summary><div class="toggle-body"><ul><li>가상메모리 : 디스크에 저장된 N개의 바이트 크기의 셀 배열로 구성<ul><li>각 바이트는 특정한 가상주소를 가지며, 배열의 인덱스로 작용</li><li>디스크 안에 배열 정보는 메인 메모리에 캐시</li><li>메모리 계층구조 안에 있는 캐시는 블록 단위로 분할 된다</li><li>캐시는 디스크와 메인 메모리 사이에 징검다리 역할을 한다</li></ul></li></ul>
+<ul><li>VM system</li></ul>
+<p><ul><br/><li><br/>가상메모리를규정된 사이즈 블록 단위(가상 페이지)로 분할하여 관리</p>
+<p><ul><br/><li><br/>가상 페이지</p>
+<p><ul><br/><li><br/>$P = 2^p$ 바이트의 크기를 갖는다<br/></li><br/><li><br/>물리 메모리도 물리 페이지(물리 프레임)로 분할되어 사용<br/></li><br/><li><br/>가상 페이지의 집합(중첩되지 않는 부분집합)</p>
+<ul><li>Unallocated: Vm 시스템에 의해 아직까지 할당되지 않은 페이지들(비할당된 블록들은 이들과 관련된 데이터를 하나도 가지고 있지 않으며, 디스크 상에 어떤 공간도 차지하지 않는다.)<ul><li>Caches: 현재 물리 메모리에 캐시되어 할당된 페이지들</li><li>Uncached: 물리 메모리에 캐시되지 않은 할당된 페이지들</li></ul></li></ul>
+<p></li><br/></ul></p>
+<p></li><br/></ul><br/></li><br/></ul></p>
+<ul><li>DRAM 캐시의 구성<ul><li>CPU - 메인 메모리 : SRAM 캐시</li><li>DRAM 캐시 : 메인 메모리 ← 가상 페이지 캐싱(VM 시스템 캐시)</li><li>DRAM 캐시 미스는 SRAM 캐시 미스보다 값이 매우 비싸다</li><li>SRAM캐시 미스는 DRAM에서 기반 이기 때문에 DRAM 캐시의 구성은 엄청난 자원 낭비가 될 수 있다.</li></ul></li><li><b><span class="nc-yellow">페이지 테이블</span></b></li><li>VM 시스템이 가상페이지가 DRAM 어디에 캐시되었는지 결정하기 위한 방법<ul><li>어떤 물리페이지를 캐싱했는지 결정</li><li>페이지 테이블: 물리 메모리에 저장된 자료구조의 조합</li><li>PTE 배열(한 개의 유효비트, n비트의 주소 필드)</li><li>유효비트: 캐싱 상태</li></ul></li></ul>
+<details class="notion-toggle"><summary>(그림 9.4) 설명</summary><div class="toggle-body"><ul><li>캐시: vp 1, vp 2, vp 4, vp 7</li><li>할당 X : vp 0, vp 5</li><li>할당 O, 캐시 X: vp 3, vp 6</li></ul></div></details>
+<ul><li>DRAM 캐시: 완전 결합성(fully associative) : 물리 페이지가 모든 가상 페이지를 포함 가능</li><li>페이지 적중</li></ul>
+<ul><li>CPU가 DRAM 캐시를 읽는 과정(VP 2 워드 읽는 과정):<ul><li>주소 번역 하드웨어는 PTE 2를 찾기 위해 인덱스로 가상주소를 사용</li><li>이것을 메모리에서 읽는다</li><li>유효비트가 세트되어 있기 때문에 주소 번역 하드웨어는 VP2가 메모리에 캐시되어 있다는걸 알고 있다.</li><li>PTE 내의 물리 메모리 주소를 사용해서 해당 워드의 물리 주소를 구성한다.</li></ul></li><li>페이지 오류(Page fault)</li></ul>
+<p><ul><br/><li><br/>페이지 오류 예외를 유발</p>
+<ul><li>예시 ) VP 3 내의 워드를 참조<ul><li>VM 페이지 오류(이전)</li></ul></li></ul>
+<ul><li>VM 페이지 오류(이후)</li></ul>
+<p></li><br/><li><br/>Swapping(페이징): 디스크와 메모리 사이에 페이지를 전송하는 동작<br/></li><br/><li><br/>Demand paging(요구 페이징): 미스가 발생할 때 하나의 페이지로 스와핑되어 들어오는 마지막 순간까지 기다리는 전략<br/></li><br/></ul></p>
+<ul><li>페이지의 할당(VP 5)</li></ul>
+<ul><li>지역성<ul><li>Working set(동작 집합)</li><li>Resident set(거주 집합)</li><li>Thrashing</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>메모리 보호를 위한 도구로서의 VM</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>주소의 번역</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>리눅스 메모리 시스템</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>메모리 매핑</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>동적 메모리 할당</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>가비지 컬렉션</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>공통된 메모리 관련 버그</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><ul><li>결합도(associativity) 란?<ul><li>캐시에서 어떤 데이터(블록)가 어느 캐시 슬롯(라인)에 들어갈 수 있는가를 의미함.</li><li>종류:</li><li><b>직접 매핑(direct-mapped)</b>: 한 주소는 <b>딱 한 슬롯</b>에만 가능.</li><li><b>집합-결합(set-associative)</b>: 여러 개의 슬롯 중 일부(set)만 가능.</li><li><b>완전 결합(fully associative)</b>: <b>아무 슬롯에나</b> 들어갈 수 있음.</li></ul></li><li>2</li></ul></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>1</li></ul></div></details>
+<hr />
+<hr />
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="jungle-til.html">← 일지 (Algorithm · 자료구조 · PintOS) 로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

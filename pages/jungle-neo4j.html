@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neo4j 리서치 | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕸️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="jungle-domain.html">나만무 도메인 학습</a><span class="crumb-sep">/</span>
+        <span class="crumb-cur">Neo4j 리서치</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">🕸️</span>
+        <h1 class="page-h1">Neo4j 리서치</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2025</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout gray_bg"><div class="callout-icon">🕸️</div><div class="callout-body"><p><b>하이브리드 데이터 리니지 설계 및 Neo4j 학습 노트</b><br /><b>"상세 메타데이터는 MongoDB에, 관계 그래프는 Neo4j에"</b> 저장하는 Polyglot 아키텍처의 구현 계획서, 진행 체크리스트, FastAPI 명세, 그리고 Graph DB 도입 근거를 정리한 문서입니다.</p></div></div>
+<nav class="notion-toc"><a class="toc-h2" href="#h-1">1. 구현 계획서: 하이브리드 데이터 리니지</a><a class="toc-h3" href="#h-2">🏗 아키텍처 개요</a><a class="toc-h3" href="#h-3">📅 단계별 구현 상세</a><a class="toc-h2" href="#h-4">2. 구현 체크리스트 (Hybrid Data Lineage)</a><a class="toc-h2" href="#h-5">3. API 명세 요약</a><a class="toc-h2" href="#h-6">4. 핵심 개념 정리 (Why? &amp; What?)</a></nav>
+<hr />
+<h2 id="h-1">1. 구현 계획서: 하이브리드 데이터 리니지</h2>
+<h3 id="h-2">🏗 아키텍처 개요</h3>
+<p><b>"상세 정보는 MongoDB에, 관계 정보는 Neo4j에"</b> — 두 데이터베이스의 장점을 결합한 하이브리드(Polyglot) 아키텍처로 데이터 카탈로그와 리니지를 구축합니다.</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th class="col-nowrap">저장소</th><th class="col-nowrap">역할</th><th>저장 데이터 예시</th></tr></thead><tbody><tr><td class="col-nowrap"><b>Catalog</b></td><td class="col-nowrap"><b>MongoDB</b></td><td class="col-nowrap">메타데이터 저장소 (Schema Registry)</td><td>테이블 명세, 컬럼 타입, 소유자, 테이블 설명, 통계 정보</td></tr><tr><td class="col-nowrap"><b>Lineage</b></td><td class="col-nowrap"><b>Neo4j</b></td><td class="col-nowrap">관계 저장소 (Graph Engine)</td><td>노드 간 연결(<code>Source -> Target</code>), 데이터 흐름, 파이프라인 의존성</td></tr></tbody></table></div>
+<h3 id="h-3">📅 단계별 구현 상세</h3>
+<details class="notion-toggle"><summary>1단계: 인프라 구성 (Docker)</summary><div class="toggle-body"><ul><li><b>목표</b>: 로컬에서 한 번의 명령(<code>docker-compose up</code>)으로 모든 DB와 백엔드 서버를 실행</li><li><b>주요 구성</b>:<ul><li><code>mongo</code> (v6.0), <code>mongo-express</code> 컨테이너 추가</li><li><code>backend</code> 컨테이너가 <code>mongo</code>, <code>neo4j</code> 양쪽에 의존성을 갖도록 설정</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>2단계: 백엔드 API 설계 (FastAPI)</summary><div class="toggle-body"><h4 id="h-1">A. Data Models (Pydantic)</h4>
+<pre class="code-block"><code class="lang-py">from typing import List
+from pydantic import BaseModel
+
+
+class MetadataCreate(BaseModel):
+    name: str            # 테이블/데이터셋 이름
+    type: str            # &quot;DB&quot;, &quot;Table&quot;, &quot;AirflowTask&quot; 등
+    description: str     # 상세 설명
+    columns: List[dict]  # 컬럼 정보 (MongoDB에만 저장)
+
+
+class LineageConnect(BaseModel):
+    source_name: str
+    target_name: str
+    relation_type: str   # &quot;FLOWS_TO&quot;, &quot;DEPENDS_ON&quot;</code></pre>
+<h4 id="h-1">B. API Endpoints</h4>
+<ol><li><b><code>POST /api/metadata</code></b><b> (생성 & 동기화)</b></li></ol>
+<ul><li><b>1차 (MongoDB)</b>: <code>metadata</code> 컬렉션에 전체 JSON 저장 (<code>_id</code> 발급)<ul><li><b>2차 (Neo4j)</b>: 노드 생성 <code>CREATE (n:Table {mongo_id: "...", name: "..."})</code></li><li><b>목적</b>: 두 DB 간의 ID 매핑을 유지하여 노드 클릭 시 MongoDB 상세 정보를 조회할 수 있도록 연결</li></ul></li></ul>
+<ol><li><b><code>GET /api/metadata</code></b><b> (목록 조회)</b></li></ol>
+<ul><li>MongoDB <code>find()</code> 쿼리로 빠르게 목록 반환 (리니지 그래프 그리기 전 좌측 사이드바 목록용)</li></ul>
+<ol><li><b><code>POST /api/lineage/connect</code></b><b> (관계 연결)</b></li></ol>
+<ul><li>Neo4j에서 두 노드를 찾아 <code>MERGE</code> 구문으로 관계(Edge) 연결</li></ul>
+<ol><li><b><code>GET /api/lineage</code></b><b> (그래프 조회)</b></li></ol>
+<ul><li>Neo4j 그래프를 조회하여 React Flow 포맷(<code>{ nodes: [], edges: [] }</code>)으로 변환 후 반환</li></ul></div></details>
+<details class="notion-toggle"><summary>3단계: 프론트엔드 연동 (React)</summary><div class="toggle-body"><ul><li><b>좌측 패널</b>: MongoDB에서 가져온 데이터 목록 (Drag & Drop 소스)</li><li><b>중앙 캔버스</b>: Neo4j 데이터를 시각화한 리니지 그래프</li><li><b>우측 패널</b>: 노드 클릭 시 MongoDB에서 가져온 상세 정보(컬럼 명세 등) 표시</li></ul></div></details>
+<hr />
+<h2 id="h-4">2. 구현 체크리스트 (Hybrid Data Lineage)</h2>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span><b>Infrastructure Setup (Docker)</b></span></li><li class="todo-item"><span class="todo-box">☑</span><span>Create <code>docker-compose.yml</code> with Mongo, Mongo-Express, Neo4j, Backend (in <code>docker-compose.yml</code>)</span></li><li class="todo-item"><span class="todo-box">☑</span><span>Configure networks(연결망) and volumes(데이터 저장소) (in <code>docker-compose.yml</code>)</span></li><li class="todo-item"><span class="todo-box">☑</span><span>Verify container startup</span></li><li class="todo-item"><span class="todo-box">☑</span><span><b>Backend Initialization (FastAPI)</b></span></li><li class="todo-item"><span class="todo-box">☑</span><span>Setup <code>requirements.txt</code> and <code>Dockerfile</code></span></li><li class="todo-item"><span class="todo-box">☑</span><span>Implement DB connection modules (<code>db_mongo.py</code>, <code>db_neo4j.py</code>)</span></li><li class="todo-item"><span class="todo-box">☑</span><span>Create <code>main.py</code> with health checks</span></li><li class="todo-item"><span class="todo-box">☑</span><span><b>Metadata Ingestion API (데이터 저장 & 자동 Neo4j 생성)</b></span></li><li class="todo-item"><span class="todo-box">☑</span><span>Define Pydantic models for Metadata</span></li><li class="todo-item"><span class="todo-box">☑</span><span>Implement <code>POST /api/metadata</code> (Mongo insert)</span></li><li class="todo-item"><span class="todo-box">☑</span><span>Implement <code>GET /api/metadata</code> (Mongo find)</span></li><li class="todo-item"><span class="todo-box">☑</span><span><b>Lineage & Relationship API</b></span></li><li class="todo-item"><span class="todo-box">☑</span><span>Implement Dual-Write logic (<code>Mongo save -> Neo4j node create</code>)</span></li><li class="todo-item"><span class="todo-box">☑</span><span>Implement <code>POST /api/lineage/connect</code> (Neo4j relationship)</span></li><li class="todo-item"><span class="todo-box">☑</span><span>Implement <code>GET /api/lineage</code> (Graph query)</span></li><li class="todo-item"><span class="todo-box">☑</span><span><b>Validation & Testing</b></span></li><li class="todo-item"><span class="todo-box">☑</span><span>Verify API with Swagger UI</span></li><li class="todo-item"><span class="todo-box">☑</span><span>E2E test with Frontend (<code>DataLineage.jsx</code> API 수정)</span></li><li class="todo-item"><span class="todo-box">☐</span><span><b>Airflow & Automation (Final Phase)</b></span></li><li class="todo-item"><span class="todo-box">☐</span><span><b>Setup Simulated Source DB</b></span></li><li class="todo-item"><span class="todo-box">☐</span><span>Add <code>mysql</code> service to <code>docker-compose</code> (Fake Source)</span></li><li class="todo-item"><span class="todo-box">☐</span><span>Create initial SQL script (Create dummy tables: <code>Users</code>, <code>Orders</code>)</span></li><li class="todo-item"><span class="todo-box">☐</span><span><b>Airflow Setup</b></span></li><li class="todo-item"><span class="todo-box">☐</span><span>Add <code>airflow</code> services to <code>docker-compose</code> (Webserver, Scheduler, Triggerer)</span></li><li class="todo-item"><span class="todo-box">☐</span><span>Create <code>dags/metadata_ingestion.py</code></span></li><li class="todo-item"><span class="todo-box">☐</span><span>Task 1: Fetch tables from MySQL</span></li><li class="todo-item"><span class="todo-box">☐</span><span>Task 2: Call <code>POST /api/metadata</code> for each table</span></li><li class="todo-item"><span class="todo-box">☐</span><span><b>End-to-End Verification</b></span></li><li class="todo-item"><span class="todo-box">☐</span><span>Trigger Airflow DAG</span></li><li class="todo-item"><span class="todo-box">☐</span><span>Verify data appears in Frontend / Neo4j automatically</span></li></ul>
+<hr />
+<h2 id="h-5">3. API 명세 요약</h2>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>카테고리</th><th>Method & Endpoint</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td><b>Metadata Ingestion</b></td><td><code>POST /api/metadata</code></td><td class="col-nowrap">메타데이터 생성 (MongoDB 저장 + Neo4j 노드 생성 Dual-Write)</td></tr><tr><td><b>Metadata Ingestion</b></td><td><code>GET /api/metadata</code></td><td class="col-nowrap">저장된 메타데이터 목록 조회 (from MongoDB)</td></tr><tr><td><b>Lineage & Relationship</b></td><td><code>POST /api/lineage/connect</code></td><td class="col-nowrap">두 테이블 간 관계 연결 (Neo4j Edge 생성)</td></tr><tr><td><b>Lineage & Relationship</b></td><td><code>GET /api/lineage</code></td><td class="col-nowrap">전체 리니지 그래프 조회 (<code>nodes</code>  • <code>edges</code>)</td></tr></tbody></table></div>
+<hr />
+<h2 id="h-6">4. 핵심 개념 정리 (Why? & What?)</h2>
+<details class="notion-toggle"><summary>왜 RDB 대신 Neo4j + MongoDB 하이브리드를 사용하는가?</summary><div class="toggle-body"><p>Neo4j는 <b>"화살표(관계)"를 저장하고 탐색하기 위해 설계된 Graph DB</b>입니다. RDB 대신 Neo4j와 MongoDB를 조합하는 핵심 이유는 다음과 같습니다.</p>
+<h4 id="h-1">1. "JOIN"이 아니라 "HOP" (성능의 차이)</h4>
+<ul><li><b>RDB (MySQL, PostgreSQL 등)</b>: 테이블 A와 테이블 B를 연결하려면 <code>JOIN</code> 연산이 필요합니다.<ul><li><i>문제점</i>: 데이터 리니지가 길어지면 (<code>A -> B -> C -> D -> E...</code>) 연속적인 다중 <code>JOIN</code>이 발생하며, 데이터가 많아질수록 성능이 기하급수적으로 저하됩니다.</li></ul></li><li><b>Neo4j (Graph DB)</b>: 각 노드 자체가 **"다음 연결 노드의 주소(Pointer)"**를 직접 참조합니다 (<b>Index-Free Adjacency</b>).<ul><li><i>장점</i>: 비교 연산 없이 포인터를 따라 바로 건너뛰어(<b>Hop</b>) 탐색하므로, 5단계·10단계로 깊어져도 탐색 속도가 거의 느려지지 않습니다.</li></ul></li></ul>
+<h4 id="h-1">2. 쿼리의 직관성 (복잡도 해결)</h4>
+<ul><li><b>RDB</b>: "A 테이블에서 파생된 모든 하위 테이블 탐색" 시 복잡한 재귀 쿼리(<code>Recursive CTE</code>)가 필요합니다.</li><li><b>Neo4j (Cypher)</b>: 단 한 줄로 직관적인 다단계 리니지 추적이 가능합니다.</li></ul>
+<pre class="code-block"><code class="lang-javascript">MATCH (a)-[:FLOWS_TO*]-&gt;(b)
+RETURN b</code></pre>
+<h4 id="h-1">3. 왜 Hybrid인가? (MongoDB의 역할)</h4>
+<ul><li><b>Neo4j</b>는 관계 탐색에 특화되어 있지만, <b>큰 JSON 형태의 메타데이터 문서</b>를 저장·검색하는 데는 MongoDB보다 비효율적입니다.</li><li><b>"복잡한 상세 메타데이터는 MongoDB"</b>, **"빠른 관계 추적은 Neo4j"**로 역할을 분리해 각 DB의 강점을 극대화하는 것이 현대적인 <b>Polyglot(다중 저장소) 아키텍처</b>입니다.</li></ul></div></details>
+<details class="notion-toggle"><summary>Dockerfile vs docker-compose 차이</summary><div class="toggle-body"><details class="notion-toggle"><summary><b>Dockerfile: 이미지 생성 (Build)</b></summary><div class="toggle-body"><p>하나의 이미지를 어떻게 구성할지 정의하는 설정 파일입니다. 컨테이너 실행에 필요한 <b>설치 파일과 런타임 환경</b>을 구성합니다.</p>
+<ul><li><b>주요 역할</b><ul><li>베이스 운영체제(OS) 결정</li><li>언어, 라이브러리, 의존성 패키지 설치</li><li>소스 코드를 컨테이너 내부로 복사</li><li>컨테이너 시작 시 실행할 기본 명령어 지정</li></ul></li><li><b>결과물</b>: Docker 이미지 (<code>Image</code>)</li><li><b>관련 명령어</b>: <code>docker build</code></li></ul></div></details>
+<details class="notion-toggle"><summary><b>docker-compose: 컨테이너 실행 및 관리 (Run)</b></summary><div class="toggle-body"><p>하나 이상의 컨테이너를 어떻게 실행하고 서로 연결할지 정의하는 설정 파일(<code>docker-compose.yml</code>)입니다.</p>
+<ul><li><b>주요 역할</b><ul><li><code>Dockerfile</code>로 빌드된 이미지 또는 기존 이미지를 가져와 실행</li><li>다수의 컨테이너(웹 서버, DB, 캐시 서버 등)를 한 번에 실행·종료</li><li>컨테이너 간 네트워크 연결, 포트 포워딩, 볼륨(데이터 저장소) 관리</li><li>환경 변수(Environment Variables) 주입</li></ul></li><li><b>결과물</b>: 실행 중인 컨테이너 서비스 묶음</li><li><b>관련 명령어</b>: <code>docker-compose up</code></li></ul></div></details>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th>Dockerfile</th><th>docker-compose</th></tr></thead><tbody><tr><td class="col-nowrap"><b>핵심 목적</b></td><td><b>이미지 빌드</b> (소프트웨어 설치 및 환경 구성)</td><td><b>컨테이너 실행</b> (네트워크, 볼륨, 실행 옵션 설정)</td></tr><tr><td class="col-nowrap"><b>대상 범위</b></td><td>단일 컨테이너(이미지)</td><td>다중 컨테이너 (서비스 전체)</td></tr><tr><td class="col-nowrap"><b>실행 시점</b></td><td>애플리케이션 배포를 위해 준비하는 단계</td><td>애플리케이션을 실제로 구동하는 단계</td></tr><tr><td class="col-nowrap"><b>상호 관계</b></td><td><code>docker-compose</code>가 <code>Dockerfile</code>을 읽어 빌드를 수행할 수 있음</td><td><code>Dockerfile</code>은 <code>docker-compose</code>의 설정을 알지 못함</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>사용 Python 라이브러리 목록 (<code>requirements.txt</code>)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-txt">fastapi
+uvicorn
+pymongo
+neo4j
+py2neo</code></pre></div></details>
+<details class="notion-toggle"><summary>추가 학습 키워드 메모 (TBD)</summary><div class="toggle-body"><details class="notion-toggle"><summary>docker-compose의 스켈레톤 프레임</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>Pydantic</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>Airflow</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>DAG</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>Flow</summary><div class="toggle-body"></div></details></div></details>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="jungle-domain.html">← 나만무 도메인 학습 로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

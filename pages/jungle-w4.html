@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 4 (DP · 그리디 · 최단경로) | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="jungle-til.html">일지 (Algorithm · 자료구조 · PintOS)</a><span class="crumb-sep">/</span>
+        <span class="crumb-cur">Week 4 (DP · 그리디 · 최단경로)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">🐍</span>
+        <h1 class="page-h1">Week 4 (DP · 그리디 · 최단경로)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2025</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout gray_bg"><div class="callout-icon">🐍</div><div class="callout-body"><p><b>Week 4 — 동적 프로그래밍(DP) · 그리디 · 최단 경로 · MST</b><br /><b>주요 학습</b>: DP(Top-Down/Bottom-Up) · 그리디 · 최단 경로 · MST · CSAPP 점프 테이블 | <b>출처</b>: Tistory TIL 이관</p></div></div>
+<nav class="notion-toc"><a class="toc-h3" href="#h-1">🧩 오늘의 핵심 키워드</a><a class="toc-h3" href="#h-2">📊 알고리즘</a><a class="toc-h3" href="#h-3">💻 CS Core</a><a class="toc-h3" href="#h-4">💻 CS (Core Time)</a><a class="toc-h3" href="#h-5">📊 알고리즘</a><a class="toc-h3" href="#h-6">📊 알고리즘 — DP 문제 접근법</a><a class="toc-h3" href="#h-7">🧩 DP 구현 방식</a><a class="toc-h3" href="#h-8">💻 코어타임</a><a class="toc-h3" href="#h-9">🐍 파이썬</a><a class="toc-h3" href="#h-10">💡 알고리즘</a><a class="toc-h3" href="#h-11">💡 알고리즘 — DP(Dynamic Programming) 집중</a><a class="toc-h1" href="#h-12">📅 Daily</a></nav>
+<hr />
+<details class="notion-toggle"><summary>📌 핵심 키워드 요약</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">키워드</th><th>핵심 내용</th></tr></thead><tbody><tr><td class="col-nowrap"><b>그리디 (Greedy)</b></td><td>Greedy Choice Property + Optimal Substructure 충족 시 적용; <code>lambda</code> 복합 정렬과 조합해 최적해 도출</td></tr><tr><td class="col-nowrap"><b>DP 조건 & 구현</b></td><td>Optimal Substructure + Overlapping Subproblems; Top-Down(재귀+메모) vs Bottom-Up(반복문+테이블)</td></tr><tr><td class="col-nowrap"><b>대표 DP 유형</b></td><td>Grid · Bitmask · Knapsack · Interval(구간) · Dual-sequence(LCS) · LIS/LDS · Kadane 연속합</td></tr><tr><td class="col-nowrap"><b>최단 경로</b></td><td>다익스트라(<code>O(E log V)</code>, 음수 X) · 플로이드–와샬(<code>O(N³)</code>, 모든 쌍) · 벨만–포드(<code>V - 1</code>회 완화, 음수 사이클 판별)</td></tr><tr><td class="col-nowrap"><b>최소 신장 트리 (MST)</b></td><td>크루스칼(간선 정렬 + Union-Find, <code>O(E log E)</code>) vs 프림(노드 중심 + 우선순위 큐, <code>O(E log V)</code>)</td></tr><tr><td class="col-nowrap"><b>그래프 & 트리 자료구조</b></td><td>DFS 간선 분류(Back Edge = 사이클), 위상 정렬(DAG), Heap(<code>O(N)</code> Heapify), Trie(<code>O(L)</code>), B-Tree(DB 인덱스)</td></tr><tr><td class="col-nowrap"><b>CSAPP 3.6 & 파이썬 팁</b></td><td>PC-Relative 점프·Jump Table(<code>.rodata</code>) 최적화; 파이썬 <code>re</code>, <code>lambda</code>, <code>eval()</code> 보안 주의(<code>ast.literal_eval()</code>)</td></tr></tbody></table></div></div></details>
+<hr />
+<h1 id="h-12">📅 Daily</h1>
+<details class="notion-toggle"><summary>📅 목 — 그리디 · DP · DFS 간선 분류 · 트라이 · B-Tree</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/22" target="_blank" rel="noopener">정글(4주차) TIL-목</a></p>
+<h3 id="h-1">🧩 오늘의 핵심 키워드</h3>
+<p>그래프 알고리즘 · 동적 프로그래밍(DP) · 그리디 · 트라이 · 트리 · 힙 · DB 인덱스(B-Tree)</p>
+<hr />
+<h3 id="h-2">📊 알고리즘</h3>
+<h4 id="h-3">✅ 그리디 (Greedy)</h4>
+<ul><li><b>Greedy choice property</b>: 각 단계에서 <b>지역적으로 최적</b>의 선택이 <b>전체 최적해</b>로 이어짐.</li><li><b>Optimal substructure</b>: 큰 문제의 최적해가 작은 문제들의 최적해로부터 구성될 수 있음. → 매 단계 선택이 이후 해를 해치지 않을 때 사용.</li></ul>
+<hr />
+<h4 id="h-3">✅ DP (Dynamic Programming)</h4>
+<ul><li><b>사용 조건 2가지</b></li></ul>
+<ol><li><b>Optimal Substructure</b> – 작은 문제 최적해를 모아 큰 문제 해결 가능</li><li><b>Overlapping Subproblems</b> – 같은 부분 문제를 여러 번 해결하는 구조</li></ol>
+<ul><li><b>접근법</b><ul><li><b>Top-down</b>: 재귀 + 메모이제이션</li><li><b>Bottom-up</b>: 작은 해부터 테이블 채우기</li></ul></li></ul>
+<hr />
+<h4 id="h-3">✅ DFS & 간선 분류</h4>
+<ul><li><b>Tree Edge</b>: DFS가 새 정점을 처음 방문할 때 생김</li><li><b>Back Edge</b>: 현재 정점 → 조상으로 가는 간선 → <b>사이클 존재 의미</b></li><li><b>Forward Edge</b>: 현재 정점 → 이미 방문한 자손으로 가는 간선</li><li><b>Cross Edge</b>: 다른 서브트리로 가는 간선<ul><li><b>Non-tree edge</b> = Back + Forward + Cross</li><li><b>Back Edge 발견 시</b>: 사이클 존재 확인 가능</li></ul></li></ul>
+<hr />
+<h4 id="h-3">✅ 위상 정렬 (Topological Sort)</h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">방식</th><th class="col-nowrap">특징</th></tr></thead><tbody><tr><td class="col-nowrap"><b>DFS</b></td><td class="col-nowrap">재귀/스택 기반, 구현 직관적</td></tr><tr><td class="col-nowrap"><b>Kahn 알고리즘 (BFS)</b></td><td class="col-nowrap">진입 차수(<code>indegree</code>) 사용, 사이클 감지 쉬움</td></tr></tbody></table></div>
+<ul><li><b>가능 조건</b>: DAG(방향 비순환 그래프)만 가능</li><li><b>Kahn 알고리즘</b></li></ul>
+<ol><li>각 노드 진입 차수 계산</li><li>진입 차수 <code>0</code> → 큐 삽입</li><li>큐에서 꺼내며 간선 제거</li><li>새로 <code>0</code>이 된 노드 큐 추가 → 큐 순서 = 위상 정렬 결과</li></ol>
+<hr />
+<h4 id="h-3">✅ 힙 (Heap)</h4>
+<ul><li><b>Heapify</b>: <code>O(N)</code></li><li><b>Heap Up / Down</b>: 삽입·삭제 시 트리 재정렬</li><li><b>우선순위 큐</b> 구현 시 사용 (최대힙/최소힙)</li></ul>
+<hr />
+<h4 id="h-3">✅ 트라이 (Trie)</h4>
+<ul><li>문자열을 저장·검색하는 트리 기반 자료구조</li><li>각 노드가 문자 하나를 나타냄 → 문자열 검색/자동완성 등에 활용</li><li><b>Insert / Search</b> 연산 효율적 (<code>O(L)</code>, <code>L</code> = 문자열 길이)</li></ul>
+<hr />
+<h4 id="h-3">✅ B-Tree (DB 인덱스)</h4>
+<ul><li><b>디스크 접근 최소화</b> 위해 설계된 M-ary 트리</li><li>한 노드가 디스크의 한 페이지와 대응 → 한 번 읽을 때 많은 키 로딩</li><li><b>검색 / 삽입 / 삭제</b>: <code>O(log N)</code></li><li>범위 검색과 정렬 지원 → 데이터베이스 인덱스에 적합</li></ul>
+<hr />
+<h3 id="h-3">💻 CS Core</h3>
+<ul><li><b>RDB & 콜 스택 이해 필요</b>: 함수 호출 시 스택 구조 및 동작 복습</li><li><b>객체(Object)</b>: 데이터(속성) + 동작(메서드)을 하나로 묶은 추상화</li><li><b>AVL / Red-Black Tree</b>: 균형 이진 검색 트리의 종류 → 탐색 <code>O(log N)</code></li></ul>
+<hr />
+<div class="notion-callout blue_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>정리</b></p>
+<ul><li>오늘은 <b>그래프 알고리즘 전체 흐름 + DFS 간선 분류</b>를 완전히 이해.</li><li><b>DP와 Greedy 조건</b>을 구체적으로 정리했고,</li><li><b>B-Tree가 DB 인덱스에서 쓰이는 이유</b>를 이해함.</li><li>트라이·힙·균형 트리 개념도 정리 완료.</li></ul></div></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 금 — 점프/스위치 최적화 · 최단 경로 · MST</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/23" target="_blank" rel="noopener">정글(4주차) TIL-금</a></p>
+<h3 id="h-4">💻 CS (Core Time)</h3>
+<h4 id="h-5">3.6 CSAPP — 점프 & 스위치</h4>
+<ul><li><b>PC-Relative 주소 지정</b>: 현재 명령어 포인터(PC, <code>%rip</code>)를 기준으로 상대 위치 계산 → 짧은 범위 점프(near jump) 구현에 사용</li><li><b>Guard & Two Jump to Middle</b>: 분기 최적화를 위해 조건 분기 → 중간 지점으로 점프하는 방식</li><li><b>Switch문 최적화</b><ul><li><b>Jump Table</b> + <code>lea</code> + <code>.rodata</code> 활용</li><li><code>case</code> 문을 <b>테이블 인덱스</b>로 매핑해 <code>O(1)</code>에 가까운 분기 실행</li></ul></li></ul>
+<hr />
+<h3 id="h-5">📊 알고리즘</h3>
+<h4 id="h-6">✅ 최단 경로 알고리즘</h4>
+<h4 id="h-6">🔹 다익스트라 (Dijkstra)</h4>
+<ul><li><b>한 시작점 → 모든 정점</b> 최단 거리</li><li><b>음수 가중치 X</b></li><li><b>우선순위 큐(</b><b><code>heapq</code></b><b>)</b> 기반: <code>O(E log V)</code></li><li>동작</li></ul>
+<ol><li>시작점 거리 = <code>0</code>, 나머지 = <code>∞</code></li><li>가장 가까운 정점부터 꺼내 인접 노드 갱신</li><li>모든 노드 방문 시 종료</li></ol>
+<h4 id="h-6">🔹 플로이드–와샬 (Floyd–Warshall)</h4>
+<ul><li><b>모든 정점 쌍 최단 거리</b> (<code>O(N³)</code>)</li><li><b>음수 가중치 가능</b> (단, 음수 사이클 X)</li><li>동작: 3중 루프</li></ul>
+<pre class="code-block"><code class="lang-py">for k in 모든_정점:       # 경유지
+    for i in 모든_정점:   # 출발지
+        for j in 모든_정점:  # 도착지
+            dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])</code></pre>
+<hr />
+<h4 id="h-6">✅ 최소 신장 트리 (MST)</h4>
+<h4 id="h-6">🔹 크루스칼 (Kruskal)</h4>
+<ul><li>간선 <b>가중치 기준 정렬 → 작은 것부터 선택</b></li><li><b>Union-Find</b>로 사이클 방지</li><li>시간 복잡도: <code>O(E log E)</code> (간선 정렬)</li></ul>
+<h4 id="h-6">🔹 프림 (Prim)</h4>
+<ul><li><b>노드</b>를 기준으로 확장</li><li>시작 노드에서 가장 <b>가중치 낮은 간선</b> 선택</li><li>우선순위 큐 사용 → <code>O(E log V)</code></li></ul>
+<hr />
+<div class="notion-callout blue_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>정리</b></p>
+<ul><li>오늘은 <b>최단 경로 알고리즘</b>을 정리하면서 <b>다익스트라 vs 플로이드–와샬</b> 차이를 이해함.</li><li><b>MST(크루스칼, 프림)</b> 비교를 통해 <b>간선 중심 vs 노드 중심</b> 접근 방식을 구분.</li><li>CSAPP에서는 <b>점프 테이블</b>과 <b>PC-relative 주소 지정</b>으로 분기 최적화 방식을 공부함.</li></ul></div></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 토 — DP 핵심 문제 7선 · Top-Down vs Bottom-Up</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/24" target="_blank" rel="noopener">정글(4주차) TIL-토</a></p>
+<h3 id="h-6">📊 알고리즘 — DP 문제 접근법</h3>
+<h4 id="h-7">🟢 1. 피보나치 수 2</h4>
+<ul><li>작은 문제(이전 두 항)를 합쳐 다음 값을 만드는 <b>가장 기본적인 DP 패턴</b></li><li>단순 재귀는 중복 호출이 많아 비효율적 → <b>메모이제이션(Top-Down) 또는 배열(Bottom-Up)</b> 사용</li></ul>
+<hr />
+<h4 id="h-7">🟢 2. 01타일</h4>
+<ul><li>끝이 <b><code>1</code></b><b>로 끝나는 경우</b>와 <b><code>00</code></b><b>으로 끝나는 경우</b>로 나누어 생각</li><li>마지막 상태를 기준으로 경우를 쪼개서 <b>작은 문제를 합쳐 큰 문제 해결</b></li></ul>
+<hr />
+<h4 id="h-7">🟢 3. 동전 (Coin Change)</h4>
+<ul><li><b>현재 금액</b>을 만들기 위해 <b>이전에 만든 금액 + 현재 코인</b>을 생각</li><li>코인 하나씩 돌며 경우의 수를 누적 → <b>중복 계산 방지</b> 위해 코인 루프를 바깥에 둔다.</li></ul>
+<hr />
+<h4 id="h-7">🟢 4. LCS (최장 공통 부분 수열)</h4>
+<ul><li>두 문자열의 <b>끝 문자를 비교</b><ul><li>같으면 → 이전 부분 문제 결과 <code>+ 1</code></li><li>다르면 → 두 방향(왼쪽/위쪽) 중 더 긴 결과 선택</li></ul></li><li>2차원 테이블을 채우며 <b>문자열 비교를 단계적으로 축소</b></li></ul>
+<hr />
+<h4 id="h-7">🟢 5. 평범한 배낭 (0/1 Knapsack)</h4>
+<ul><li>물건을 <b>넣을지/안 넣을지</b> 두 가지 경우로 나눔</li><li>용량이 초과되지 않는 범위에서 최대 가치를 저장</li><li>배열을 뒤에서부터 갱신하면 메모리 절약 가능</li></ul>
+<hr />
+<h4 id="h-7">🟢 6. 행렬 곱셈 순서</h4>
+<ul><li>**연산 순서를 어디서 끊을지(<code>k</code> 지점 선택)**를 고민</li><li>구간을 나눠가며 <b>부분 문제 최소 연산 횟수</b>를 조합 → 구간 DP</li></ul>
+<hr />
+<h4 id="h-7">🟢 7. 가장 긴 증가하는 부분 수열 (LIS)</h4>
+<ul><li>현재 값보다 작은 이전 값 중 <b>가장 긴 증가 부분 수열 </b><b><code>+ 1</code></b></li><li><code>O(N²)</code>: 모든 이전 값 탐색</li><li><code>O(N log N)</code>: <b>이진 탐색</b>으로 최적 위치를 빠르게 찾는 방식 가능</li></ul>
+<hr />
+<h3 id="h-7">🧩 DP 구현 방식</h3>
+<h4 id="h-8">Top-Down (재귀 + 메모이제이션)</h4>
+<ul><li>큰 문제를 재귀적으로 쪼개면서 <b>필요할 때만 계산</b></li><li>이미 계산된 값은 저장 후 재사용</li><li>코드가 직관적이고 이해하기 쉬움</li><li>단점: <b>재귀 호출 깊어질 때 스택 오버플로</b> 가능</li></ul>
+<h4 id="h-8">Bottom-Up (반복문 + 테이블)</h4>
+<ul><li><b>가장 작은 문제부터 차례로 테이블을 채우는 방식</b></li><li>불필요한 재귀 호출이 없고 메모리 사용 예측 가능</li><li>속도 안정적이고 스택 부담 없음</li><li>단점: 초기 테이블 구성과 순서를 잘 정해야 함</li></ul>
+<hr />
+<div class="notion-callout blue_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>정리</b></p>
+<ul><li><b>DP 접근</b>은 “큰 문제를 어떻게 작은 문제로 쪼갤 것인가?”를 먼저 고민해야 함.</li><li><b>Top-Down</b>은 직관적이고 빠른 구현, <b>Bottom-Up</b>은 안정적이고 메모리 관리가 쉬움.</li><li>오늘 문제들은 모두 <b>작은 상태 정의</b>와 **상태 전이(이전 결과 활용)**가 핵심이었다.</li></ul></div></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 월 — 그래프 표현 · 벨만–포드 · DP 유형 · 파이썬(<code>re</code>/<code>lambda</code>/<code>eval</code>)</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/25" target="_blank" rel="noopener">정글(4주차) TIL-월</a></p>
+<h3 id="h-8">💻 코어타임</h3>
+<h4 id="h-9">🔹 그래프</h4>
+<ul><li><b>인접 리스트 (Adjacency List)</b><ul><li>각 정점이 연결된 정점들의 리스트를 저장</li><li>메모리 효율적 (희소 그래프에 적합)</li></ul></li><li><b>인접 행렬 (Adjacency Matrix)</b><ul><li><code>N × N</code> 배열로 간선 존재 여부(<code>0</code>/<code>1</code> 또는 가중치) 저장</li><li>밀집 그래프에 효율적 (접근 <code>O(1)</code>, 메모리 <code>O(N²)</code>)</li></ul></li><li><b>희소 그래프 vs 밀집 그래프</b><ul><li><b>희소(Sparse):</b> 간선 수가 <code>O(V)</code> 수준 (ex. 트리) → 인접 리스트 추천</li><li><b>밀집(Dense):</b> 간선 수가 <code>O(V²)</code>에 가까움 → 인접 행렬 추천</li></ul></li><li><b>그래프 순회</b><ul><li><b>DFS:</b> 깊이 우선 탐색</li><li><b>BFS:</b> 너비 우선 탐색</li><li><b>Level Order:</b> BFS 기반으로 레벨별 방문 순서를 기록</li></ul></li><li><b>DAG (Directed Acyclic Graph)</b><ul><li>사이클이 없는 방향 그래프</li><li><b>스케줄링, 파이프라인 시스템</b> 등에 활용 (작업 순서 정하기)</li></ul></li><li><b>힙 (Heap)</b><ul><li><b>Heapify:</b> 주어진 배열을 힙 구조로 만드는 과정 (<code>O(N)</code>)</li><li>삽입/삭제 시 <code>heap up</code>, <code>heap down</code>으로 재정렬</li></ul></li><li><b>벨만–포드 (Bellman–Ford)</b><ul><li><b>음수 가중치 허용</b></li><li>간선 개수 <code>V - 1</code>번 반복(relaxation) → 최단 거리 갱신</li><li>음수 사이클 존재 여부도 판별 가능</li></ul></li></ul>
+<hr />
+<h4 id="h-9">🔹 DP (Dynamic Programming)</h4>
+<ul><li><b>Grid DP</b>: 2차원 격자 문제 (예: 경로 수 세기, 최단 경로)</li><li><b>Bit Masking DP</b>: 상태를 비트로 표현 (예: 방문 여부)</li><li><b>Knapsack DP</b>: 용량 제한 + 최대 가치 구하기</li><li><b>Interval DP</b>: 구간을 쪼개며 최적값 찾기 (예: 행렬 곱셈 순서)</li><li><b>Dual-sequence DP</b>: 두 문자열/시퀀스를 비교 (예: LCS, 편집 거리)</li><li><b>Transition (상태 전이)</b> → 현재 상태를 만들기 위해 이전 상태에서 어떻게 넘어오는지 정의</li><li><b>Base State (기저 상태)</b> → 더 이상 쪼갤 수 없는 최소 문제의 값 (예: <code>dp[0] = 0</code>)</li></ul>
+<hr />
+<h4 id="h-9">🔹 Greedy (그리디)</h4>
+<ul><li><b>Greedy Choice Property</b>: 각 단계에서 <b>지역 최적(Local Optimal)</b> 선택이 <b>전체 최적(Global Optimal)</b> 해로 이어지는 성질</li><li>문제 설계 시 항상 <b>Optimal Substructure</b>와 함께 확인해야 함.</li></ul>
+<hr />
+<h3 id="h-9">🐍 파이썬</h3>
+<h4 id="h-10">🔹 <code>re</code> 라이브러리</h4>
+<ul><li><b>정규 표현식(Regex)</b> 처리</li><li>문자열 패턴 검색, 치환 등에 사용</li><li>예:</li></ul>
+<pre class="code-block"><code class="lang-py">import re
+
+pattern = re.compile(r&#x27;\d+&#x27;)
+print(pattern.findall(&quot;abc123def45&quot;))  # [&#x27;123&#x27;, &#x27;45&#x27;]</code></pre>
+<h4 id="h-10">🔹 <code>lambda</code></h4>
+<ul><li>간단한 익명 함수 정의</li><li>예: <code>lambda x: x * 2</code> → <code>f(x) = x * 2</code></li></ul>
+<h4 id="h-10">🔹 <code>eval()</code></h4>
+<ul><li><b>문자열을 코드로 실행</b></li><li>보안상 위험 (사용자가 입력한 문자열이 그대로 실행됨) → 악성 코드 실행, 시스템 명령 호출 등 가능</li><li>대안: <code>ast.literal_eval()</code> (안전한 리터럴 평가)</li></ul>
+<hr />
+<div class="notion-callout blue_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>정리</b></p>
+<ul><li>그래프 표현법(인접 리스트/행렬)과 <b>희소 vs 밀집 그래프</b> 차이를 정리함.</li><li>**DP 유형(Grid / Bitmask / Interval / Knapsack)**을 패턴별로 재정리하고,</li><li><b>Greedy Choice → Global Optimal</b> 개념을 다시 확인.</li><li>파이썬 <code>eval()</code>은 보안 위험으로 사용 지양해야 함을 알게 됨.</li></ul></div></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 화 — 그리디 핵심 문제 4선 · <code>lambda</code> 정렬</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/26" target="_blank" rel="noopener">정글(4주차) TIL-화</a></p>
+<h3 id="h-10">💡 알고리즘</h3>
+<h4 id="h-11">🔹 그리디(Greedy) 정의</h4>
+<p>> 매 단계에서 <b>가장 좋아 보이는(국소적 최적, Local Optimal)</b> 선택을 하여 전체 해(전역 최적, Global Optimal)에 도달하려는 알고리즘.</p>
+<ul><li><b>조건</b></li></ul>
+<ol><li><b>Greedy Choice Property</b>: 각 단계의 최적 선택이 전체 최적해로 이어져야 함.</li><li><b>Optimal Substructure</b>: 큰 문제의 최적해가 작은 문제의 최적해로부터 구성될 수 있어야 함.</li></ol>
+<ul><li><b>장점</b>: 구현이 간단하고 빠름 (<code>O(N log N)</code> 또는 <code>O(N)</code>)</li><li><b>단점</b>: 항상 최적해를 보장하지는 않음 → 위 두 조건이 만족될 때만 사용</li></ul>
+<hr />
+<h4 id="h-11">🔹 정렬에서 <code>lambda</code> 활용</h4>
+<ul><li><code>lambda</code>를 사용하면 <b>여러 기준으로 손쉽게 정렬</b> 가능.</li><li><code>sort()</code>는 리스트를 <b>제자리 정렬</b>, <code>sorted()</code>는 <b>새 리스트 반환</b>.</li></ul>
+<hr />
+<h4 id="h-11">🔹 문제 접근법</h4>
+<h4 id="h-11">1) 동전 0</h4>
+<ul><li><b>아이디어:</b> 가장 큰 동전부터 최대한 사용 → 잔돈을 줄임</li><li><b>이유:</b> 동전 가치가 배수 관계일 때 Greedy Choice가 전체 최적임</li><li><b>접근:</b></li></ul>
+<ol><li>동전 배열을 내림차순 정렬</li><li>큰 값부터 <code>k</code>를 초과하지 않는 만큼 나누어 개수를 센다</li></ol>
+<hr />
+<h4 id="h-11">2) 잃어버린 괄호</h4>
+<ul><li><b>아이디어:</b> 뺄셈(<code>-</code>)이 나오면 뒤쪽 수는 전부 한 번에 빼면 최솟값이 된다.</li><li><b>접근:</b></li></ul>
+<ol><li>문자열을 <code>'-'</code> 기준으로 <code>split</code></li><li>첫 그룹은 더하고, 이후 그룹은 모두 빼기 처리</li><li><code>sum(map(int, part.split('+')))</code>로 각 그룹 합산</li></ol>
+<hr />
+<h4 id="h-11">3) 회의실 배정</h4>
+<ul><li><b>아이디어:</b> <b>빨리 끝나는 회의부터 선택</b> → 다음 회의를 최대한 많이 배치 가능</li><li><b>접근:</b></li></ul>
+<ol><li>회의를 <code>(끝나는 시간, 시작 시간)</code> 기준으로 정렬</li><li>이전 회의 종료 시간보다 시작 시간이 같거나 크면 선택</li><li><code>count += 1</code> 하며 갱신</li></ol>
+<hr />
+<h4 id="h-11">4) 신입사원</h4>
+<ul><li><b>아이디어:</b> 서류/면접 두 점수 중 한 기준으로 정렬 후, 다른 기준에서 <b>지금까지의 최고 성적보다 낮으면 탈락</b></li><li><b>접근:</b></li></ul>
+<ol><li>한 기준(예: 서류 성적)으로 오름차순 정렬</li><li>면접 점수를 보며, 현재까지의 최고 점수보다 낮으면 불합격</li><li><code>min_score</code>를 갱신하며 카운트</li></ol>
+<hr />
+<div class="notion-callout blue_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>정리</b></p>
+<ul><li>그리디는 항상 최적해를 보장하지 않으므로 **조건(Greedy Choice + Optimal Substructure)**을 확인해야 함.</li><li>정렬 시 <code>lambda</code>를 활용하면 <b>복합 기준 정렬</b>을 쉽게 구현할 수 있음.</li><li>오늘 푼 문제들은 모두 <b>정렬 + Greedy</b> 조합으로 해결 가능했음.</li></ul></div></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 수 — DP 집중 풀이 (LIS · Kadane · RGB · 동전 · 바이토닉)</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/27" target="_blank" rel="noopener">정글(4주차) TIL-수</a></p>
+<h3 id="h-11">💡 알고리즘 — DP(Dynamic Programming) 집중</h3>
+<p>오늘은 다양한 <b>DP 문제</b>를 풀면서 <b>탑다운 / 바텀업의 차이</b>와 <b>중복 계산 최적화</b>를 체감했습니다.</p>
+<hr />
+<h4 id="h-12">🔹 DP 문제 접근 공통 패턴</h4>
+<ol><li><b>문제 쪼개기</b></li></ol>
+<ul><li>큰 문제를 작은 부분 문제로 나누어 점화식(state & transition)을 세운다.</li></ul>
+<ol><li><b>기저 조건(Base Case)</b></li></ol>
+<ul><li>더 이상 나눌 수 없는 가장 작은 문제에 대한 값을 정의한다.</li></ul>
+<ol><li><b>메모이제이션 or 테이블 채우기</b></li></ol>
+<ul><li><b>Top-Down</b>: 재귀 + 메모이제이션<ul><li><b>Bottom-Up</b>: 반복문으로 테이블 채우기</li></ul></li></ul>
+<hr />
+<h4 id="h-12">🔹 Top-Down vs Bottom-Up</h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">비교</th><th>Top-Down (재귀 + 메모)</th><th>Bottom-Up (반복문)</th></tr></thead><tbody><tr><td class="col-nowrap">구현 난이도</td><td>직관적, 코드 짧음</td><td>설계가 필요하지만 반복문만 사용</td></tr><tr><td class="col-nowrap">메모리</td><td>재귀 스택 사용</td><td>스택 사용 X</td></tr><tr><td class="col-nowrap">시간 효율</td><td>중복 호출 시 느려질 수 있음</td><td>더 빠르고 안정적</td></tr><tr><td class="col-nowrap">디버깅</td><td>함수 호출 추적 쉬움</td><td>테이블 갱신 흐름 파악 필요</td></tr><tr><td class="col-nowrap">주의</td><td><b>재귀 깊이 → </b><b><code>sys.setrecursionlimit()</code></b><b> 필요</b></td><td>테이블 크기 설계 주의</td></tr></tbody></table></div>
+<div class="notion-callout yellow_bg"><div class="callout-icon">💡</div><div class="callout-body"><p><b>실전 팁</b><br />Top-Down으로 풀다가 <b>시간초과</b>가 나면 <b>Bottom-Up</b>으로 전환하는 게 안정적입니다.</p></div></div>
+<hr />
+<h4 id="h-12">🔹 문제별 접근법</h4>
+<h4 id="h-12">1) 전깃줄 (LIS 변형)</h4>
+<ul><li>두 전봇대 연결 정보를 정렬 후 <b>LIS(가장 긴 증가하는 부분 수열)</b> 길이 계산.</li><li><code>전체 길이 - LIS</code> = 최소 제거 수.</li></ul>
+<h4 id="h-12">2) 연속합 (Kadane 알고리즘)</h4>
+<ul><li>현재까지의 연속합: <code>dp[i] = max(arr[i], dp[i - 1] + arr[i])</code></li><li>이전 합보다 현재 값이 더 크면 새로 시작.</li></ul>
+<h4 id="h-12">3) RGB 거리</h4>
+<ul><li>각 집마다 색칠 비용이 다름 → 바로 전 집과 같은 색이면 안 됨.</li><li><code>dp[i][R] = min(dp[i - 1][G], dp[i - 1][B]) + cost[R]</code> 형태.</li><li><b>파이썬 팁:</b> <code>dp[i][0] = cost[i][0] + min(dp[i - 1][1], dp[i - 1][2])</code>처럼 <code>min()</code>과 <code>if</code>문을 한 줄에 묶어 깔끔히 표현 가능.</li></ul>
+<h4 id="h-12">4) 동전 1</h4>
+<ul><li><b>Top-Down</b>: 경우의 수 중복 호출 많아 <b>시간초과</b> 발생.</li><li><b>개선</b>: <b>Bottom-Up</b> + 1차원 DP 테이블 활용 → 메모리 절약 + 중복 계산 방지.</li></ul>
+<pre class="code-block"><code class="lang-py">dp = [0] * (M + 1)
+dp[0] = 1
+for coin in coins:
+    for j in range(coin, M + 1):
+        dp[j] += dp[j - coin]</code></pre>
+<h4 id="h-12">5) 가장 긴 바이토닉 부분 수열</h4>
+<ul><li><b>LIS + LDS</b> 조합.<ul><li>왼쪽에서 LIS, 오른쪽에서 LDS 계산 후 <code>LIS[i] + LDS[i] - 1</code> 최댓값.</li></ul></li></ul>
+<hr />
+<div class="notion-callout blue_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>정리</b></p>
+<ul><li><b>DP는 점화식 → 기저 조건 → 메모이제이션</b>의 패턴을 먼저 잡는 게 중요.</li><li><b>Top-Down</b>은 설계가 쉽지만 재귀 깊이 & 시간 초과 주의.</li><li><b>Bottom-Up</b>은 설계만 잘하면 안정적이고 빠름.</li><li><b>동전 문제</b>처럼 <b>중복 상태가 많을 때는 1차원 테이블로 메모리와 시간 절약</b> 가능.</li></ul></div></div>
+<div class="notion-callout gray_bg"><div class="callout-icon">💡</div><div class="callout-body"><p><b>추천 다음 학습</b></p>
+<ul><li>DP에서 <b>경우의 수</b>와 <b>최소/최댓값</b> 문제를 구분해 보는 연습.</li><li>LIS / 바이토닉처럼 <b>2번 DP</b>를 조합하는 문제를 더 풀어보기.</li></ul></div></div></div></details>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="jungle-til.html">← 일지 (Algorithm · 자료구조 · PintOS) 로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

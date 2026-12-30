@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 8 (Web / Proxy Server) | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="jungle-til.html">일지 (Algorithm · 자료구조 · PintOS)</a><span class="crumb-sep">/</span>
+        <span class="crumb-cur">Week 8 (Web / Proxy Server)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">⚙️</span>
+        <h1 class="page-h1">Week 8 (Web / Proxy Server)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2025</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout gray_bg"><div class="callout-icon">⚙️</div><div class="callout-body"><p><b>Week 8 — 네트워크 프로그래밍 · Tiny Web Server · Proxy Server (CSAPP Ch.11–12)</b><br /><b>주요 학습</b>: TCP/IP · 소켓 · HTTP · RIO 버퍼 · 동시성(멀티스레드) | <b>핵심 구현</b>: Echo / Tiny Web Server / Concurrent Proxy</p></div></div>
+<nav class="notion-toc"><a class="toc-h3" href="#h-1">1. int rio_fd (수도꼭지)</a><a class="toc-h3" href="#h-2">2. char rio_buf[RIO_BUFSIZE] (물통 본체)</a><a class="toc-h3" href="#h-3">3. int rio_cnt (남은 물의 양)</a><a class="toc-h3" href="#h-4">4. char *rio_bufptr (물 따르는 꼭지)</a><a class="toc-h3" href="#h-5">파일 타입 판별(테스트) 매크로</a><a class="toc-h3" href="#h-6">파일 타입 비트마스크(참조용)</a><a class="toc-h3" href="#h-7">퍼미션 비트(소유자/그룹/기타)</a><a class="toc-h3" href="#h-8">특수 비트</a><a class="toc-h3" href="#h-9">일반 변수 (e.g., int n;, char buf[])</a><a class="toc-h3" href="#h-10">2. 환경변수 (e.g., QUERY_STRING)</a><a class="toc-h3" href="#h-11">1. fd (파일 식별자, 번호표)</a><a class="toc-h3" href="#h-12">2. filename (파일 경로)</a><a class="toc-h2" href="#h-13">🚀 프로세스 방식의 장점</a><a class="toc-h3" href="#h-14">1. 높은 안정성 (견고함)</a><a class="toc-h3" href="#h-15">2. 구현의 단순성</a><a class="toc-h2" href="#h-16">⚠️ 프로세스 방식의 단점</a><a class="toc-h3" href="#h-17">1. 높은 자원 소모 (메모리 및 CPU)</a><a class="toc-h3" href="#h-18">2. 느린 컨텍스트 스위칭 (Context Switching)</a><a class="toc-h2" href="#h-19">🚀 핵심 원리: 1:1 매핑</a><a class="toc-h2" href="#h-20">🤔 비트 벡터를 사용하는 이유 (장점)</a><a class="toc-h3" href="#h-21">1. ⚡️ 압도적으로 빠른 조회 (O(1))</a><a class="toc-h3" href="#h-22">2. ⚡️ 빠른 추가 / 삭제 (O(1))</a><a class="toc-h3" href="#h-23">3. ⚡️ 빠른 집합 연산</a><a class="toc-h3" href="#h-24">1. FD_ZERO(fd_set *set)</a><a class="toc-h3" href="#h-25">2. FD_SET(int fd, fd_set *set)</a><a class="toc-h3" href="#h-26">3. FD_CLR(int fd, fd_set *set)</a><a class="toc-h3" href="#h-27">4. FD_ISSET(int fd, fd_set *set)</a><a class="toc-h2" href="#h-28">🍽️ 레스토랑 비유</a><a class="toc-h3" href="#h-29">만약 다른 상황이었다면?</a><a class="toc-h2" href="#h-30">🚀 결론</a><a class="toc-h3" href="#h-31">1. select() 호출 (커널의 역할)</a><a class="toc-h3" href="#h-32">2. select() 반환 후 (프로그램의 역할)</a><a class="toc-h2" href="#h-33">☕ 자판기 비유 (가장 완벽한 상태 머신)</a><a class="toc-h3" href="#h-34">1. 노드(Node) = 상태 (State)</a><a class="toc-h3" href="#h-35">2. 화살표(Arrow) = 이벤트 (Event) / 방향 (Direction)</a><a class="toc-h2" href="#h-36">🖥️ 서버에 적용하기</a><a class="toc-h3" href="#h-37">1. 이벤트 기반 프로그램 (Event-Driven Program)</a><a class="toc-h3" href="#h-38">2. 상태 머신 (State Machine)</a><a class="toc-h3" href="#h-39">3. 노드 (Node) = 서버의 상태 (State)</a><a class="toc-h3" href="#h-40">4. 화살표 (Arrow) = I/O 이벤트 (Event)</a><a class="toc-h2" href="#h-41">🚀 결론</a><a class="toc-h1" href="#h-42">📅 Daily</a><a class="toc-h1" href="#h-43">📅 목 — 발표 피드백 &amp; CSAPP 11.1~11.3 네트워크 기초</a><a class="toc-h1" href="#h-44">📅 금 — CSAPP 11.4~11.5 소켓 인터페이스 &amp; Web Server</a><a class="toc-h1" href="#h-45">📅 토 — CSAPP 11.6 Tiny Web Server 구현</a><a class="toc-h1" href="#h-46">📅 월 — Tiny Server 완성 &amp; Proxy 시작</a><a class="toc-h1" href="#h-47">📅 화 — Proxy Server 구현 &amp; 디버깅</a><a class="toc-h1" href="#h-48">📅 수 — CSAPP 12.1~12.3 동시성 &amp; Concurrent Proxy</a></nav>
+<hr />
+<details class="notion-toggle"><summary>🎯 발제</summary><div class="toggle-body"><ul><li><span class="nc-yellow">소켓</span>이 무엇인지 공부해봅니다.</li><li>소켓을 이용하여, 요청과 응답을 하는 간단한 <span class="nc-yellow">클라이언트/서버</span>를 만들어봅니다.</li><li>HTTP 프로토콜를 이해하고, 클라이언트의 request를 받고, response를 내어주는 웹서버를 만들어봅니다.<ul><li>웹서버는 어떤 기능들의 모음일까요?</li></ul></li><li>'컴퓨터 시스템' 교재의 11장을 보면서 차근 차근 만들어주세요.(기본 코드는 모두 있습니다!)</li><li>웹 서버를 완성했으면 프록시(<a href="https://jungle-compass.krafton.com/mod/page/view.php?id=7066" target="_blank" rel="noopener">proxy</a>) 서버 과제에 도전합니다.<ul><li><a href="http://csapp.cs.cmu.edu/3e/proxylab.pdf" target="_blank" rel="noopener">http://csapp.cs.cmu.edu/3e/proxylab.pdf</a> (출처: CMU 카네기멜론)</li><li>주요기능</li><li>브라우저와 웹서버 사이의 중간에 위치 (브라우저 - 웹프록시 - 웹서버)</li><li>브라우저는 프록시에 접속하고, 브라우저의 요청을 웹서버로 포워딩(전달)</li><li>웹서버가 프록시에 응답하면, 프록시는 브라우저에 응답을 전달</li><li>과제</li></ul></li></ul>
+<ol><li>순차적 요청 처리</li><li>병렬적 요청 처리</li><li>요청 캐시</li></ol></div></details>
+<details class="notion-toggle"><summary>📋 과제</summary><div class="toggle-body"><ul><li><b>CSAPP Ch.11 Echo Server & Tiny Web Server 구현</b>: 정적/동적 콘텐츠 제공, CGI(<code>adder</code>), HTTP/1.1 및 <code>HEAD</code> 메서드 확장</li><li><b>Proxy Lab 구현</b>: ① 순차적 요청 처리(Sequential) ② 병렬적 요청 처리(Concurrent — POSIX 스레드) ③ 웹 오브젝트 캐싱(Caching — LRU & 동기화)</li><li><b>CSAPP Ch.12 동시성 프로그래밍</b>: 프로세스 · I/O 다중화(<code>select</code>) · 멀티스레드(<code>Pthreads</code>) 비교 학습</li></ul></div></details>
+<details class="notion-toggle"><summary>🔗 참고 자료</summary><div class="toggle-body"><ul><li><a href="https://www.youtube.com/watch?v=LtXEMwSG5-8&amp;t=8s" target="_blank" rel="noopener">https://www.youtube.com/watch?v=LtXEMwSG5-8&t=8s</a> (<b>Socket Programming Tutorial In C For Beginners | Part 1 | Eduonix)</b></li><li><a href="https://youtu.be/V6CohFrRNTo" target="_blank" rel="noopener">https://youtu.be/V6CohFrRNTo</a>(TCP / IP in C)</li></ul>
+<details class="notion-toggle"><summary>요약</summary><div class="toggle-body"><ul><li><b>초간단 설명 (25년 이상 안 바뀜)</b><ul><li>TCP/IP : network layer, TCP 위의 HTTP, TCP 옆의 UDP</li><li>Sockets : the low level endpoint used for processing information across a network</li><li>Server:</li><li>Create a socket with the socket()</li><li>Bind the socket to an address using the bind()</li><li>Listen for connections with the listen()</li><li>Accept a connection with the accept()</li><li>To send and receive data, use the write() and read()</li><li>Client:</li><li>Create a socket with the socket()</li><li>Connect the socket to the address of the server using the connect()</li><li>To send and receive data, use the write() and read()</li></ul></li><li><b>[요약]</b></li></ul>
+<ol><li>서버와 클라이언트의 통신 (CS:APP 그림 11.12)</li></ol>
+<ul><li>서버쪽<ul><li>socket() : 연결 통로 준비</li><li>bind() : 특정IP와 연결</li><li>listen() : 연결 후 요청을 기다리기</li><li>accept() : read/write 또는 receive/send 메소드를 짝으로 사용하여 요청/응답 처리. 단, listen()에서의 스레드와 다른 스레드를 만들어 진행한다.→ 스레드 분리 이유: 서버는 여러 요청을 받아야 하기에, listen() 스레드는(母) 놔두고 계속 기다리게 하고, accept() 스레드는 (子) 요청을 처리하도록 만들어 둠→ 단, 우리 <a href="https://jungle-compass.krafton.com/mod/page/view.php?id=7017" target="_blank" rel="noopener">과제</a>에서는 멀티프로세싱까지 다루지는 않음</li><li>클라이언트</li><li>socket() : 연결 통로 준비</li><li>connect() : 연결. 끝. 스레드 분리하지 않음</li></ul></li></ul>
+<ol><li>HTTP / TCP / IP 통신 등</li></ol>
+<ul><li>IP 위에 → TCP 위에 → HTTP 가 있음. 모두 P. 즉 protocol. 규약=약속→ Physical 레이어에 가까울 수록 밑에 있다고 표현<ul><li>IP단으로 갈 수록 하드웨어 환경(와이파이, LTE, 랜선, ...) 레이어를 나눠서 설계하는 이유는, 각 단계 별 환경이 변할 수 있고, 다양한 이종의 장치들이 나올 수 있기 때문→ 한번에 설계하면 다 바꿔야 하니까, 레이어를 나눠서 약속을 정해둔 것</li><li>TCP는 패킷 받는 게 보장됨 vs UDP는 패킷 받는 게 보장 안됨. 그냥 쏘는 것→ 요새 동영상 스트리밍 같은 곳에 UDP 많이 씀. 중간에 화질 저하돼도 보는 데 문제 없으니까→ 참고로 11장은 TCP 소켓으로 만들어지게 되어 있음. 2kb를 주면 2kb를 받는 구조.</li><li>HTTP가 처음 나왔을 때 뜬 이유: 사람이 읽을 수 있어서</li></ul></li></ul></div></details></div></details>
+<hr />
+<details class="notion-toggle"><summary>📚 Keyword 정리</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">키워드</th><th>핵심 요약</th></tr></thead><tbody><tr><td class="col-nowrap"><b>네트워크 계층 (OSI 7 / TCP/IP)</b></td><td>물리·데이터링크(이더넷/MAC) → 네트워크(IP) → 전송(TCP/UDP) → 응용(HTTP)으로 역할을 분리해 이기종 네트워크 간 표준 통신을 보장</td></tr><tr><td class="col-nowrap"><b>클라이언트-서버 모델</b></td><td>1개의 서버와 1개 이상의 클라이언트 프로세스가 <b>요청(Request) → 리소스 처리 → 응답(Response)</b>의 트랜잭션 단위로 상호작용</td></tr><tr><td class="col-nowrap"><b>소켓 인터페이스</b></td><td>네트워크 통신의 끝점(Endpoint). 서버는 <code>socket → bind → listen → accept</code>, 클라이언트는 <code>socket → connect</code> 후 <code>read/write → close</code> 수행</td></tr><tr><td class="col-nowrap"><b>파일 디스크립터 (FD)</b></td><td>OS 커널이 열린 파일·소켓·파이프를 식별하기 위해 프로세스마다 부여하는 정수 ID (예: <code>listenfd</code>, <code>connfd</code>)</td></tr><tr><td class="col-nowrap"><b>Stream vs Datagram Socket</b></td><td><b>Stream(TCP, </b><b><code>SOCK_STREAM</code></b><b>)</b>: 연결 지향·순서/신뢰성 보장·바이트 스트림 / <b>Datagram(UDP, </b><b><code>SOCK_DGRAM</code></b><b>)</b>: 비연결·메시지 경계 유지·비신뢰적</td></tr><tr><td class="col-nowrap"><b>CGI / Web Server / MIME Type</b></td><td>웹 서버는 정적 파일 또는 CGI(<code>fork</code>  • <code>dup2</code>  • <code>execve</code>  • <code>QUERY_STRING</code>)로 생성한 동적 콘텐츠를 MIME 타입(<code>text/html</code> 등)과 함께 응답</td></tr><tr><td class="col-nowrap"><b>HTTP (요청·응답·메서드·상태코드)</b></td><td>텍스트 기반 요청 라인·헤더·빈 줄(<code>\r\n</code>)·본문 구조. <code>GET</code>은 리소스 전체, <code>HEAD</code>는 본문 없이 헤더만 반환 (<code>200</code>/<code>403</code>/<code>404</code>/<code>501</code> 등)</td></tr><tr><td class="col-nowrap"><b>Proxy Server</b></td><td>클라이언트와 원격 서버 사이에서 요청/응답을 중계하는 서버. 순차 처리 → 멀티스레드 병렬 처리(<code>pthread</code>) → LRU 캐싱으로 확장</td></tr></tbody></table></div></div></details>
+<hr />
+<h1 id="h-42">📅 Daily</h1>
+<h1 id="h-43">📅 목 — 발표 피드백 & CSAPP 11.1~11.3 네트워크 기초</h1>
+<details class="notion-toggle"><summary>발표 피드백</summary><div class="toggle-body"><ol><li>자료: 듣는사람고려: 폰트 ,TV: 10피트 ui</li><li>얘기하는 화면의 강조, 스크립 줄이기</li></ol></div></details>
+<details class="notion-toggle"><summary>CSAPP 11.1~11.3 — 네트워크 프로그래밍</summary><div class="toggle-body"><details class="notion-toggle"><summary>서론</summary><div class="toggle-body"><p>클라이언트 - 서버 프로그래밍 모델</p>
+<p>클라이언트- 서버 프로그램 작성 방법</p>
+<p>Tiny 웹 서버 개발</p></div></details>
+<details class="notion-toggle"><summary><클라이언트-서버 프로그래밍 모델></summary><div class="toggle-body"><details class="notion-toggle"><summary>클라이언트와 서버는 <span class="nc-yellow">프로세스 </span>이다</summary><div class="toggle-body"><ul><li><b>클라이언트와 서버는 프로세스(소프트웨어)</b><ul><li>하드웨어가 아니라 실행 중인 프로그램이 역할을 한다.</li></ul></li><li><b>하나의 호스트(컴퓨터)에서 여러 클라이언트·서버가 동시에 실행될 수 있다</b><ul><li>예: 내 PC에서 웹 브라우저(클라이언트), 로컬 DB 서버(서버) 둘 다 실행 가능</li></ul></li><li><b>클라이언트와 서버는 같은 컴퓨터에서 돌 수도, 다른 컴퓨터에서 돌 수도 있다</b><ul><li>예: 로컬에서 개발 서버 실행 → 브라우저로 접속</li></ul></li><li><b>어디에 배치되든 클라이언트-서버 모델 자체는 동일</b><ul><li>물리적 위치와 상관없이 “요청-응답” 구조 유지</li></ul></li></ul></div></details>
+<p><ul><br/><li><br/>클라이언트-서버 모델: 한 개의 Server, <b>한 개 이상</b>의 Client 프로세스로 구성<br/></li><br/><li><br/>Server: 일부 리소스를 관리</p>
+<ul><li>ex) 디스크 관리하고 저장을 읽어오는 디스크 파일들 관리</li></ul>
+<p></li><br/><li><br/><i><b>트랜잭션</b></i>:</p>
+<ul><li>클라이언트가 서버에 요청(request)을 보내고 서버가 응답(response)을 반환하는 <b>완결된 상호작용 단위</b></li><li>트랜잭션의 4 단계 구성<ul><li>1단계: 클라이언트 → 서버로 <b>Request</b> 보내는 것으로 트랜잭션 개시</li><li>2단계: 서버는 요청을 받고, 해석하고, <b>리소스</b>를 적절한 방법으로 <b>조작</b></li><li>3단계: 서버 → 클라이언트로 <b>Response </b>그 후 다음 요청 대기</li><li>4단계:  클라이언트는 요청을 받고 이것을 처리</li></ul></li></ul>
+<p></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary><네트워크></summary><div class="toggle-body"><ul><li>호스트에게 네트워크는 단지 <i><b>I/O 디바이스 </b></i>이다.</li></ul>
+<p><ul><br/><li><br/>데이터를위한 소스와 싱크로 서비스하며 I/O 버스의 확장 슬롯에 꽃혀 있는 <i><b>어댑터</b></i>는 <b>네트워크에 물리적인 인터페이스</b>를 제공<br/></li><br/><li><br/>네트워크에서 수신한 데이터: 어댑터 → 메모리  (데이터→ I/O 버스 →메모리 버스)<br/></li><br/><li><br/><b>DMA(Direct Memory Access) 전송</b>로 복사<br/></li><br/></ul></p>
+<ul><li>물리적으로 네트워크는 기하학적 위치로 구성된 <b>계층구조 시스템</b></li></ul>
+<details class="notion-toggle"><summary><i><b><span class="nc-yellow">LAN(Local Area Network) 기술</span></b></i>: 이더넷(Ethernet)</summary><div class="toggle-body"><ul><li>이더넷 세그먼트</li></ul>
+<ul><li>호스트의 어댑터, 또 다른 한쪽은 허브의 포트</li></ul>
+<details class="notion-toggle"><summary>허브</summary><div class="toggle-body"><ul><li>허브는 수동적인 전기 신호 복사 장치, 어떤 포트로 들어온 비트 신호를 그냥 모든 포트로 뿌린다<ul><li>A가 허브에 연결된 B에게 데이터를 보냄</li><li>허브는 “누구한테 보내는지” 판단 X</li><li>들어온 비트 신호를 <b>모든 포트로 그대로 전송</b></li><li>같은 허브에 연결된 모든 호스트가 그 비트를 받음</li><li>각 호스트는 "내 주소가 아니면 무시"하지만, <b>데이터 자체는 다 본다</b></li></ul></li></ul></div></details>
+<ul><li>MAC 주소: OUI(제조사 코드) 24비트 + 장치 고유 번호 24bit<ul><li>이더넷 어댑터(= NIC, Network Interface Card)가 MAC 주소를 가진다</li><li>예시) 00:1A:2B:3C:4D:5E</li></ul></li><li>프레임: 헤더비트 + 데이터 비트</li></ul>
+<details class="notion-toggle"><summary>예시)</summary><div class="toggle-body"><p>┌──────────────────────────────────────────┐<br />│ Dest MAC (6B) │ Src MAC (6B) │ Type (2B) │  ← 헤더<br />├──────────────────────────────────────────┤<br />│            Payload (46 ~ 1500B)           │  ← 데이터<br />├──────────────────────────────────────────┤<br />│ CRC/FCS (4B)                              │  ← 오류검사<br />└──────────────────────────────────────────┘</p>
+<p>Dest MAC:  11:22:33:44:55:66<br />Src MAC:   AA:BB:CC:DD:EE:FF<br />Type:      0x0800   (IPv4)<br />Payload:   IP 패킷(안에 TCP 세그먼트 + 데이터)<br />FCS:       CRC-32 결과</p></div></details>
+<ul><li>프레임의 소스와 목적지, 길이를 식별할 수 있는 고정된 <b>헤더 비트</b>를 가지며 뒤이어 데이터 비트가 이어진다</li><li><i><b>브릿지형 이더넷</b></i><ul><li>이더넷 세그먼트들이 연결된 것</li><li>브릿지 대역폭 > 허브 대역폭 + 분산 알고리즘</li></ul></li></ul>
+<ul><li>라우터(Router)<ul><li>비호환성 LAN들을 연결 가능</li><li>네트워크 간 연결을 구성(상호 연결 네트워크)</li><li>연결되어 있는 네트워크 어댑터(포트)를 가지고 있다.</li><li>고속의 Point-to_point 전화 연결 가능</li><li>WAN(Wide-Area-Network) 네트워크의 사례</li><li>LAN 보다 지리적으로 더 넓은 지역에서 운용되서 ㅋㅋ 이렇게 부름</li><li>3개의 라우터로 연결된 LAN과 WAN의 쌍을 갖는 internet</li></ul></li></ul>
+<ul><li><b><span class="nc-yellow">프로토콜 </span></b>: 비호환적인 LAN, WAN 해결책<ul><li>두가지 기본 기능</li></ul></li></ul>
+<p><ul><br/><li><br/>명명법(Naming Schme):</p>
+<ul><li>각 호스트는 자신을 유일하게 식별하는 internet 주소 최소한 한 개가 할당</li></ul>
+<p></li><br/><li><br/>전달기법(Delivery mechanism):</p>
+<ul><li>패킷: 비연속적인 단위로 묶는 통일된 방법<ul><li>패킷 구성: 헤더(패킷 사이즈, 소스 및 목적지 호스트 주소) + 소스 호스트가 보낸 데이터 비트</li></ul></li></ul>
+<p></li><br/></ul></p>
+<ul><li>호환성 없는 LAN을 통해 데이터 전송하기 위한 프로토콜 사용 예제</li></ul>
+<p><ul><br/><li><br/>캡슐화<br/></li><br/></ul></p></div></details></div></details>
+<details class="notion-toggle"><summary><i><글로벌 IP 인터넷></i></summary><div class="toggle-body"><ul><li>인터넷 : 호스트들이 IP 기반으로 서로 연결된 거대한 네트워크<ul><li>각 호스트는 TCP/IP 스택을 실행한다</li><li>응용 프로그램은 소켓 API(시스템 콜)을 사용해 TCP/IP를 사용</li><li>소켓으로 연결하고(read, write), 커널의 TCP/IP가 전송을 처리</li></ul></li></ul>
+<ul><li>(그림 11.8) 클라이언트-서버 응용의 기본적인 하드웨어 및 소프트웨어 구조</li><li>프로토콜 역할 분담(TCP/IP)</li></ul>
+<p><ul><br/><li><br/>IP:</p>
+<ul><li>기본 명명법, 데이터그램을 <b>패킷</b>한 다른 호스트에게 보낼 수 있는 <b>배달 메커니즘 제공</b><ul><li>IP 메커니즘의 단점 : 데이터 그램을 잃어버리거나 네트워크 내에서 중보되는 경우에 복구하려고 노력 X = 안정적이지 못함</li></ul></li></ul>
+<p></li><br/><li><br/>UDP(Unreliable Datagram Protocol)</p>
+<ul><li>IP 위에서 <b>프로세스 간</b> 데이터그램 전달(포트 번호 개념 추가). 여전히 비신뢰적.</li></ul>
+<p></li><br/><li><br/>TCP</p>
+<ul><li>IP 위에서 <b>신뢰적, 순서 보장, 전이중</b> 연결 제공. 재전송, 흐름/혼잡 제어 포함.<ul><li>책에서는 단순화를 위해 TCP/IP를 하나의 블록처럼 다룬다(내부 동작은 상세히 다루지 않음).</li></ul></li></ul>
+<p></li><br/></ul></p>
+<ul><li>IP주소<ul><li>비부호형 32비트 정수</li><li>패킷 헤더에 포함되는 IP주소 통일 = 빅 엔디안</li><li>소켓 API 역사 때문에 구조체에 넣음</li><li>함수</li><li><code>htonl</code>, <code>htons</code>, <code>ntohl</code>, <code>ntohs</code>로 바이트 순서 변환</li></ul></li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">목적</th><th>32비트</th><th>16비트</th></tr></thead><tbody><tr><td class="col-nowrap">Host → Network</td><td><code>htonl()</code></td><td><code>htons()</code></td></tr><tr><td class="col-nowrap">Network → Host</td><td><code>ntohl()</code></td><td><code>ntohs()</code></td></tr></tbody></table></div>
+<ul><li>h = host<ul><li>n = network</li><li>l = long(32bit)</li><li>s = short(16bit)</li></ul></li></ul>
+<ul><li>사람이 보는 형식 ↔ 내부 저장 형식 변환은 <code>inet_pton</code>, <code>inet_ntop</code><ul><li>p = presentation (문자열 표현)</li><li>n = network (이진 네트워크 형식)</li><li>IPv4 주소 = 부호 없는 32비트 정수 / 프로그램 내부에서 숫자로 저장한다</li></ul></li></ul>
+<p>128.2.194.242 (사람이 보는 형식)<br />0x8002c2f2 (컴퓨터가 저장하는 32비트 값)</p>
+<pre class="code-block"><code class="lang-c">        // 문자열 -&gt; 이진
+        int inet_pton(AF_INET, &quot;128.2.194.242&quot;, &amp;addr);
+        // 이진 -&gt; 문자열
+        inet_ntop(AF_INET, &amp;addr, buf, size);</code></pre>
+<ul><li>인터넷 도메인 이름(Internet Domain Name)<ul><li>IP 주소는 숫자라서 외우기 불편 → 문자열 주소인 도메인 이름 사용</li><li>도메인 이름 구조 = 계층적 트리</li><li>최상위 도메인(TLD)은 <b>ICANN</b>이 관리</li><li>기관이 2단계 도메인 구매 (<code>cmu.edu</code>)</li><li>그 기관이 내부적으로 하위 도메인 생성 (<code>cs.cmu.edu</code>, <code>ece.cmu.edu</code> 등)</li></ul></li></ul>
+<ul><li>DNS(Domain Name System)<ul><li>과거에는 HOSTS.TXT 라는 파일로 직접 매핑</li><li>지금은 세계에 퍼진 분산 DB = <b>DNS</b></li><li>역할:</li></ul></li></ul>
+<p><code>도메인이름 ↔ IP주소</code> 매핑</p>
+<ul><li>모든 컴퓨터는 이름 <code>localhost</code> 가 있고,<ul><li>항상 <code>127.0.0.1</code>로 매핑 (loopback)</li><li>nslookup 명령</li></ul></li></ul>
+<p>nslookup <a href="http://www.twitter.com/" target="_blank" rel="noopener">www.twitter.com</a><br />→ 여러 IP 출력</p>
+<ul><li>인터넷 연결<ul><li>TCP 연결 특징:</li><li><b>Point-to-point</b> (프로세스 ↔ 프로세스)</li><li><b>Full-duplex</b> (양방향 동시에)</li><li><b>Reliable</b> (순서 보장, 손실 없이 최종 도달)</li><li>소켓 = 통신의 끝점</li><li>주소 형식을  IP:Port로 나타낸다</li><li>ex)</li></ul></li></ul>
+<p>128.2.194.242:51213 (클라이언트)<br />208.216.181.15:80   (서버)</p>
+<ul><li>포트(16비트 정수로 이루어진)는 프로그램(프로세스)를 구분하는 번호<ul><li>연결을 유일하게 표현하는 방법</li></ul></li></ul>
+<ul><li>(클라이언트IP:포트 , 서버IP:포트) 4개 값이 같으면 동일한 TCP 연결</li></ul></div></details>
+<details class="notion-toggle"><summary><소켓></summary><div class="toggle-body"><ul><li>소켓 인터페이스 = Unix I/O와 함께 사용되는 <b>함수들의 집합</b></li></ul>
+<ul><li>(그림)클라이언트-서버 트랜잭션에서 소켓 인터페이스의 개요</li></ul>
+<p>소켓 주소 구조체</p>
+<ul><li>다른 관점에서 바라보는 소켓<ul><li>(커널 관점) 소켓 = 통신을 위한 끝점(end point)</li><li>(Unix 프로그램 관점) 소켓 = 해당 식별자를 가지는 열린 파일</li></ul></li></ul>
+<details class="notion-toggle"><summary>열린 파일(open file<b>)</b></summary><div class="toggle-body"><p>운영체제가 해당 파일(또는 소켓)에 대해</p>
+<p><b>I/O를 할 준비를 끝낸 상태의 커널 객체</b></p></div></details>
+<details class="notion-toggle"><summary>Why? 식별자</summary><div class="toggle-body"><p>여러 소켓 중 어떤 소켓으로 I/O 해야 하는지 커널에 알려주기 위해 필요</p>
+<ul><li>하나의 프로세스가 <b>동시에 여러 네트워크 연결</b>을 가질 수 있음</li></ul>
+<p>(예: 서버가 수백 개 클라이언트와 통신)</p>
+<ul><li>각 연결을 구별해야 함<ul><li>그래서 커널이 소켓마다 <b>정수 번호(FD)</b> 부여</li></ul></li></ul>
+<p>→ 프로그램은 이 번호로 read/write/close 호출</p></div></details>
+<ul><li>소켓 주소 구조체 = sockaddr_in 타입의 16바이트 구조체<ul><li>connect, bind, accept → 주소 구조체를 가리키는 <b>포인터 필요 </b>개발 당시C에는 포인터 개념이 없어 sokaddr 구조체로 캐스팅할 필요가 있을 때마다 이 타입을 사용</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">      typedef struct sockaddr SA;
+
+      struct sockaddr {
+      uint16_t sa_family; / Protocol family /
+      char sa_data[14]; / Address data */
+      };</code></pre>
+<pre class="code-block"><code class="lang-c">    /* IP socket address structure */
+    struct sockaddr_in {
+    uint16_t sin_family; / Protocol family (always AF_INET = IPv4주소 체계) /
+    uint16_t sin_port; / Port number in network byte order /
+    struct in_addr sin_addr; / IP address in network byte order /
+    unsigned char sin_zero[8]; / Pad 패딩용 to sizeof(struct sockaddr) /
+    };
+    / Generic socket address structure (for connect, bind, and accept) /</code></pre>
+<details class="notion-toggle"><summary>함수</summary><div class="toggle-body"><ul><li><code>socket</code> 함수<ul><li>클라이언트와 서버는 소켓 식별자를 생성하기 위해 <code>socket</code> 함수 사용</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">    #include &lt;sys/types.h&gt;
+    #include &lt;sys/socket.h&gt;
+
+    //getaddrinfo함수로 매개변수 자동생성 하는것 11.4.7
+    int socket(int domain, int type, int protocol);
+
+    Returns: nonnegative descriptor if OK, −1 on error
+
+    clientfd = Socket(AF_INET, SOCK_STREAM, 0);</code></pre>
+<details class="notion-toggle"><summary>매개변수 내용</summary><div class="toggle-body"><p>//domain (주소 체계 선택)<br />//어떤 네트워크 주소 방식을 쓸지 결정<br />//AF_INET : IPv4<br />//AF_INET6 : IPv6<br />//AF_UNIX : 로컬(UNIX 도메인 소켓) 파일 기반 IPC<br /><br />//type (통신 방식/전송 방식 선택)<br />//데이터 전송 형태<br />//SOCK_STREAM : TCP(연결지향, 스트림)<br />//SOCK_DGRAM : UDP(비연결, 메시지 단위)<br />//SOCK_RAW : Raw 소켓(패킷 직접 처리)<br /><br />//protocol (구체적인 프로토콜 지정)<br />//대부분 0 (타입에 맞는 기본 프로토콜 자동 선택)<br />//IPPROTO_TCP : TCP<br />//IPPROTO_UDP : UDP</p></div></details>
+<details class="notion-toggle"><summary>socket에 의해 리턴된 clientfd 식별자는 부분적으로 열린 것.</summary><div class="toggle-body"><ul><li><code>socket()</code> 호출 직후 상태<ul><li><code>socket()</code>은 소켓 “껍데기”만 만든다</li><li>파일 디스크립터(clientfd)는 생기지만</li></ul></li></ul>
+<p>아직 네트워크 연결이 <b>성립되지 않은 상태</b></p>
+<ul><li>따라서 바로 read/write 불가<ul><li>왜 “부분적으로 열린 것”인가</li><li>소켓 = 네트워크용 파일 디스크립터</li><li>파일은 open 하면 바로 read/write 가능하지만</li><li>소켓은 <b>추가 절차</b>가 필요</li><li>완료 방식이 역할(클라이언트/서버)에 따라 다름</li></ul></li></ul>
+<details class="notion-toggle"><summary>클라이언트:</summary><div class="toggle-body"><pre class="code-block"><code class="lang-txt">    fd = socket(...)
+    connect(fd, server_addr)   ← 여기서 연결 성립
+    read/write 가능</code></pre>
+<ul><li><code>connect()</code> 호출 시 서버에게 SYN 보내고 3-way handshake<ul><li>완료되면 비로소 데이터 송수신</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>서버:</summary><div class="toggle-body"><pre class="code-block"><code class="lang-txt">    listen_fd = socket(...)
+    bind(listen_fd, ...)
+    listen(listen_fd, ...)
+    clientfd = accept(listen_fd) ← 여기서 연결 성립
+    read/write 가능</code></pre>
+<ul><li>서버는 먼저 <b>listen</b> 모드<ul><li>클라이언트가 connect할 때 <b>accept()</b>로 연결 확정</li><li>이때 생성되는 fd가 진짜 clientfd (데이터 송수신용)</li></ul></li></ul></div></details>
+<p>정리</p>
+<ul><li><code>socket()</code>만으로는 네트워크 연결 준비 단계<ul><li>클라이언트는 <code>connect()</code></li><li>서버는 <code>bind() → listen() → accept()</code></li></ul></li></ul>
+<p>가 있어야 “완전히 열린(open)” 상태가 되어 read/write 가능</p></div></details>
+<ul><li>connect 함수<ul><li>클라이언트는 connect함수를 호출해서 서버와의 연결을 수립</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">    #include &lt;sys/socket.h&gt;
+
+    //getaddrinfo함수로 매개변수 자동생성 하는것 11.4.7
+    int connect(int clientfd, const struct sockaddr *addr,
+    socklen_t addrlen);
+    //매개변수: 식별자, 구조체 포인터, 구조체 크기
+    Returns: 0 if OK, −1 on error</code></pre>
+<ul><li>소켓 주소 addr의 서버와 인터넷 연결 시도<ul><li>연결이 성공할 때까지 블록되어 있거나 에러가 발생</li><li>성공시 clientfd 식별자는 일거나 쓸 준비가 된다</li><li>(x:y, addr.sin_addr : addr.sin_port) 소켓 쌍으로 규정</li></ul></li><li>bind 함수<ul><li>서버와 클라이언트와 연결을 수립하기 위해 사용</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">    #include &lt;sys/socket.h&gt;
+
+    int bind(int sockfd, const struct sockaddr *addr,
+    socklen_t addrlen);
+
+    Returns: 0 if OK, −1 on error</code></pre>
+<ul><li>커널에게 addr에 있는 서버의 소켓 주소를 소켓 식별자 sockfd와 연결하라고 물어본다<ul><li>addrlen 인자는 sizof(sokaddr_int)</li></ul></li><li>listen 함수<ul><li>서버(수동적), 클라이언트(능동적)</li></ul></li></ul>
+<ul><li>서버와 클라이언트와 연결을 수립하기 위해 사용</li></ul>
+<pre class="code-block"><code class="lang-c">    #include &lt;sys/socket.h&gt;
+    int listen(int sockfd, int backlog);
+    //backlog 인자 = 큐에 저장해야 하는 연결의 수에대한 정보
+    Returns: 0 if OK, −1 on erro</code></pre>
+<ul><li>sockfd를 능동 소켓  → 듣기 소켓으로 변환<ul><li>듣기 소켓</li><li>위 듣기 식별자에 의해 참조되는 소켓</li><li>상태: “수신 대기(listen) 모드”</li><li>클라이언트 연결을 받아들일 준비만 함</li></ul></li><li>accept 함수<ul><li>서버와 클라이언트와 연결을 수립하기 위해 사용</li><li>서버는 accept 함수를 호출해서 클라이언트로 부터의 연결 요청을 기다린다.</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">    #include &lt;sys/socket.h&gt;
+    int accept(int listenfd, struct sockaddr *addr, int *addrlen);
+    Returns: nonnegative connected descriptor if OK, −1 on error</code></pre>
+<ul><li>클라이언트로부터의 연결 요청이 듣기 식별자 listenfd에 도달하기를 기다림<ul><li>addr 내의 클라이언트의 소켓 주소를 채우고</li><li>Unix I/O 함수들을 사용해서 클라이언트와 통신하기 위해 사용될 수 있는 연결 식별자를 리턴</li></ul></li></ul>
+<ul><li>듣기 식별자(listen file descriptor)<ul><li>서버가 <code>socket() → bind() → listen()</code>까지 실행한 뒤 가진 fd</li><li>역할: <b>연결 요청을 감지</b></li><li>데이터 송수신 불가</li></ul></li><li>듣기 식별자 VS 연결 식별자</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">항목</th><th>듣기 식별자</th><th>연결 식별자</th></tr></thead><tbody><tr><td class="col-nowrap">생성 시점</td><td>listen() 이후</td><td>accept() 이후</td></tr><tr><td class="col-nowrap">용도</td><td>연결 요청 수신</td><td>실제 데이터 송수신</td></tr><tr><td class="col-nowrap">fd 예</td><td>listenfd</td><td>clientfd</td></tr><tr><td class="col-nowrap">통신</td><td>불가</td><td>가능</td></tr><tr><td class="col-nowrap">클라이언트 구분</td><td>불가</td><td>각 클라이언트마다 1개 생성</td></tr></tbody></table></div></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><details class="notion-toggle"><summary>몰랐던 단어</summary><div class="toggle-body"><ul><li>Host = 네트워크에 연결된 컴퓨터/장치</li></ul>
+<ul><li>인터페이스 = 서로 다른 두 대상이 상호작용할 수 있도록 연결해주는 접점 또는 규칙</li></ul>
+<ul><li>DMA: Direct Memory Access : CPU를 거치지 않고, I/O 장치가 메인 메모리(RAM)에 직접 데이터를 읽고 쓰는 방식.</li></ul>
+<ul><li>비호환성 LAN: LAN 기술이 다르면 바로 연결/통신이 안 되는 경우.</li></ul>
+<p><ul><br/><li><br/>패킷 헤더? 프레임 헤더 차이</p>
+<ul><li>주소의 차이<ul><li><b>프레임 주소 = LAN(근거리)에서 어디로 보낼지 (MAC 주소)</b></li><li><b>패킷 주소 = 인터넷 전체에서 어디로 보낼지 (IP 주소)</b></li></ul></li><li>목적지 차이</li></ul>
+<details class="notion-toggle"><summary>MAC , IP 주소 차이</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th>MAC 주소</th><th>IP 주소</th></tr></thead><tbody><tr><td class="col-nowrap">층</td><td>데이터링크 계층</td><td>네트워크 계층</td></tr><tr><td class="col-nowrap">역할</td><td><b>LAN 내부</b> 장치 식별</td><td><b>인터넷 전체</b>에서 위치 식별</td></tr><tr><td class="col-nowrap">성격</td><td>하드웨어 물리 주소</td><td>논리 주소 (변경 가능)</td></tr><tr><td class="col-nowrap">길이</td><td>48bit (6B)</td><td>IPv4: 32bit / IPv6: 128bit</td></tr><tr><td class="col-nowrap">변경 여부</td><td>제조 시 부여, 일반적으론 고정</td><td>네트워크 환경에 따라 바뀔 수 있음</td></tr><tr><td class="col-nowrap">라우팅</td><td>hop-by-hop (스위치에서 사용)</td><td>end-to-end (라우터에서 사용)</td></tr><tr><td class="col-nowrap">주소 예</td><td>AA:BB:CC:DD:EE:FF</td><td>192.168.0.10 / 8.8.8.8</td></tr></tbody></table></div>
+<p>비유</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">개념</th><th class="col-nowrap">비유</th></tr></thead><tbody><tr><td class="col-nowrap">MAC 주소</td><td class="col-nowrap">주민등록번호 / 기기 고유번호</td></tr><tr><td class="col-nowrap">IP 주소</td><td class="col-nowrap">집 주소 / 현재 위치</td></tr></tbody></table></div></div></details>
+<ul><li><b>프레임 헤더의 목적지</b>: 옆집 주소 (LAN 내 전달용, 1-hop)<ul><li><b>패킷 헤더의 목적지</b>: 국가·도시 주소 (end-to-end 목적지)</li></ul></li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">항목</th><th>프레임 헤더(데이터링크)</th><th>패킷 헤더(네트워크)</th></tr></thead><tbody><tr><td class="col-nowrap">주소</td><td>MAC 주소 (48bit)</td><td>IP 주소 (IPv4 32bit / IPv6 128bit)</td></tr><tr><td class="col-nowrap">범위</td><td>같은 네트워크(LAN) 내 전달</td><td>전 세계 네트워크(인터넷) 경로 결정</td></tr><tr><td class="col-nowrap">목적</td><td>다음 장치까지 전달 (hop-by-hop)</td><td>최종 목적지까지 전달 (end-to-end)</td></tr><tr><td class="col-nowrap">누가 만드는가</td><td><b>NIC(네트워크 카드)</b> 또는 스위치가 재작성</td><td><b>운영체제의 IP 스택</b></td></tr><tr><td class="col-nowrap">변경 여부</td><td>라우터를 지나면 <b>MAC 주소가 계속 바뀜</b></td><td><b>IP 주소는 끝까지 동일</b> (TTL만 변경)</td></tr></tbody></table></div>
+<p></li><br/><li><br/><b>IP는 논리 주소, 물리 전송 능력이 없다</b></p>
+<p>IP는 “누구에게 보내야 하는가”만 정의한다.</p>
+<p>하지만 실제 케이블, Wi-Fi, 스위치 위에서 데이터를 보낼 때는</p>
+<p><b>물리 계층 주소 = MAC</b>이 필요하다.</p>
+<p></li><br/><li><br/>소켓이란?</p>
+<ul><li>네트워크 통신용 “가상 파일 핸들”</li><li>프로세스가 네트워크를 통해 데이터를 송수신하기 위해 커널에 요청해서 만드는 소프트웨어 객체</li><li>운영체제가 제공하는 <b>네트워크 통신을 위한 논리적 끝점(인터페이스)</b>.</li></ul>
+<p></li><br/><li><br/>파일 디스크립터(file descriptor): 운영체제가 열린 파일, 소켓, 파이프 등을 식별하기 위해 부여하는 정수 ID<br/></li><br/></ul></p>
+<ul><li>인자 확인</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">함수</th><th class="col-nowrap">인자</th><th class="col-nowrap">의미</th><th class="col-nowrap">예시</th></tr></thead><tbody><tr><td class="col-nowrap"><code>bind()</code></td><td class="col-nowrap"><code>int sockfd</code></td><td class="col-nowrap">소켓 FD</td><td class="col-nowrap"><code>socket()</code>으로 만든 fd</td></tr><tr><td class="col-nowrap"></td><td class="col-nowrap"><code>struct sockaddr *addr</code></td><td class="col-nowrap">바인딩할 주소 구조체(IP, Port)</td><td class="col-nowrap"><code>(struct sockaddr*)&servaddr</code></td></tr><tr><td class="col-nowrap"></td><td class="col-nowrap"><code>socklen_t addrlen</code></td><td class="col-nowrap">주소 구조체 크기</td><td class="col-nowrap"><code>sizeof(servaddr)</code></td></tr><tr><td class="col-nowrap"><code>listen()</code></td><td class="col-nowrap"><code>int sockfd</code></td><td class="col-nowrap">listen 상태로 만들 소켓 FD</td><td class="col-nowrap"><code>listenfd</code></td></tr><tr><td class="col-nowrap"></td><td class="col-nowrap"><code>int backlog</code></td><td class="col-nowrap">연결 요청 대기 큐 크기</td><td class="col-nowrap"><code>10</code></td></tr><tr><td class="col-nowrap"><code>accept()</code></td><td class="col-nowrap"><code>int sockfd</code></td><td class="col-nowrap">대기 중인 연결 수락할 FD</td><td class="col-nowrap"><code>listenfd</code></td></tr><tr><td class="col-nowrap"></td><td class="col-nowrap"><code>struct sockaddr *addr</code></td><td class="col-nowrap">연결한 클라이언트 주소를 저장할 공간</td><td class="col-nowrap"><code>(struct sockaddr*)&cliaddr</code></td></tr><tr><td class="col-nowrap"></td><td class="col-nowrap"><code>socklen_t *addrlen</code></td><td class="col-nowrap">주소 크기 저장, 전달용 포인터</td><td class="col-nowrap"><code>&clilen</code></td></tr><tr><td class="col-nowrap"></td><td class="col-nowrap"><b>반환값</b></td><td class="col-nowrap">새 연결 FD (<code>connfd</code>)</td><td class="col-nowrap">클라이언트와 통신용</td></tr></tbody></table></div></div></details></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>스위치</li><li>Udp  tcp 차이 헤더 길이 , 검증</li></ul></div></details>
+<hr />
+<h1 id="h-44">📅 금 — CSAPP 11.4~11.5 소켓 인터페이스 & Web Server</h1>
+<details class="notion-toggle"><summary>CSAPP 11.4~11.4.7 — 네트워크 프로그래밍</summary><div class="toggle-body"><details class="notion-toggle"><summary>호스트와 서비스 변환</summary><div class="toggle-body"><ul><li><b><span class="nc-yellow">getaddrinfo 함수</span></b>:<ul><li>도메인/포트 → 소켓 주소 후보들 목록</li><li><b>하나의 도메인 이름과 서비스(포트)</b>에 대해 사용 가능한 여러 <b>소켓 주소 후보들을 리스트(연결 리스트) </b>로 만든다</li><li>과거에 있는 getservbyname, gethostbyname을 현대적으로 교체한 것</li><li>호스트 이름, 호스트 주소, 서비스 이름, 포트번호의 스트링 표시를 소켓 주소 <b>구조체로 변환</b></li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">  #include &lt;sys/types.h&gt;
+  #include &lt;sys/socket.h&gt;
+  //#include &lt;netdb.h&gt;
+
+  int getaddrinfo(const char *host, const char *service,
+  const struct addrinfo *hints,
+  struct addrinfo **result);
+  // 연결 리스트를 가리키는 result 리턴 / host 인자는 도메인, dot- demi
+  Returns: 0 if OK, nonzero error code on error
+
+  //메무리 누수 방지 리스트 반환
+  void freeaddrinfo(struct addrinfo *result);
+  Returns: nothing
+  const char *gai_strerror(int errcode);
+  Returns: error message</code></pre>
+<details class="notion-toggle"><summary>매개변수</summary><div class="toggle-body"><p>int getaddrinfo(<br />const char *host,        // 도메인 이름 또는 IP 문자열<br />const char *service,     // 서비스 이름 또는 포트 번호<br />const struct addrinfo *hints,  // 원하는 주소 타입을 지정하는 옵션<br />struct addrinfo **result // 결과로 반환될 addrinfo 연결 리스트의 시작 주소<br />);</p></div></details>
+<ul><li>입력: host(도메인 or IP), service(서비스명 or 포트)<ul><li>출력: <code>addrinfo</code> 구조체들의 <b>연결 리스트</b></li><li>각 노드는 하나의 사용 가능한 소켓 주소 후보</li><li>클라이언트: 이 리스트를 하나씩 시도하며 <code>socket → connect</code></li><li>서버: 이 리스트를 하나씩 시도하며 <code>socket → bind</code></li><li>작업 다 끝나면 반드시 <code>freeaddrinfo()</code> 로 해제</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">  struct addrinfo {
+      int ai_flags;        // 동작 옵션 플래그 (getaddrinfo에 힌트 제공)
+      int ai_family;       // 주소 체계 (예: AF_INET = IPv4, AF_INET6 = IPv6)
+      int ai_socktype;     // 소켓 타입 (예: SOCK_STREAM = TCP, SOCK_DGRAM = UDP)
+      int ai_protocol;     // 프로토콜 (일반적으로 0, 자동 선택 / TCP면 IPPROTO_TCP)
+      char *ai_canonname;  // 정규화된(공식) 도메인 이름 (예: www.example.com)
+      size_t ai_addrlen;   // ai_addr가 가리키는 주소 구조체의 크기
+      struct sockaddr *ai_addr; // 실제 소켓 주소 구조체의 포인터 (IP와 Port 포함)
+      struct addrinfo *ai_next; // 다음 addrinfo 노드(다중 IP가 있을 경우 링크드 리스트)
+  };</code></pre>
+<details class="notion-toggle"><summary>필드 의미</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">필드</th><th class="col-nowrap">의미</th></tr></thead><tbody><tr><td class="col-nowrap"><code>ai_family</code></td><td class="col-nowrap">IPv4/IPv6 결정</td></tr><tr><td class="col-nowrap"><code>ai_socktype</code></td><td class="col-nowrap">TCP/UDP 결정</td></tr><tr><td class="col-nowrap"><code>ai_addr</code></td><td class="col-nowrap">실제 IP + Port 정보 포인터</td></tr><tr><td class="col-nowrap"><code>ai_next</code></td><td class="col-nowrap">여러 후보 주소 중 다음 노드</td></tr></tbody></table></div></div></details>
+<ul><li>hints (옵션 설정)<ul><li>원하는 주소 타입 제한 (IPv4/IPv6)</li><li>TCP/UDP 지정</li><li>서버용 주소 요청(AI_PASSIVE)</li><li>서비스명을 숫자 포트로만 받기(AI_NUMERICSERV) 등</li></ul></li><li><b><span class="nc-yellow">getnameinfo 함수</span></b><ul><li>소켓 주소 → 도메인/포트 문자열</li><li>getaddrinfo 함수와 반대 동작</li><li>소켓 주소 → 문자열(host, service)</li><li>DNS 이름 또는 숫자 IP로 변환 가능 옵션</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">    #include &lt;sys/socket.h&gt;
+    //#include &lt;netdb.h&gt;
+    int getnameinfo(const struct sockaddr *sa, socklen_t salen,
+    char *host, size_t hostlen,
+    char *service, size_t servlen, int flags);
+    Returns: 0 if OK, nonzero error code on error</code></pre>
+<ul><li>그림 11.17</li></ul>
+<pre class="code-block"><code class="lang-c">  #include &quot;csapp.h&quot;
+
+  int main(int argc, char **argv)
+  {
+      struct addrinfo *p, *listp, hints;   // addrinfo: 주소 정보 구조체 (p는 순회용, listp는 리스트 시작)
+      char buf[MAXLINE];                   // IP 문자열 저장 버퍼
+      int rc, flags;
+
+      // 인자 검사: 도메인 이름을 1개 받아야 함 (예: ./hostinfo google.com)
+      if (argc != 2) {
+          fprintf(stderr, &quot;usage: %s &lt;domain name&gt;\n&quot;, argv[0]);
+          exit(0);
+      }
+
+      // --- getaddrinfo 호출 준비 ---
+
+      memset(&amp;hints, 0, sizeof(struct addrinfo)); // hints 구조체 초기화 (모든 필드를 0으로)
+      hints.ai_family = AF_INET;                  // IPv4 주소만 반환
+      hints.ai_socktype = SOCK_STREAM;            // TCP 소켓만 반환 (연결 지향)
+
+      // host = argv[1], service = NULL → 도메인 이름만 IP로 변환
+      // &amp;listp = 반환되는 addrinfo 리스트의 시작 주소
+      rc = getaddrinfo(argv[1], NULL, &amp;hints, &amp;listp);
+      if (rc != 0) {
+          fprintf(stderr, &quot;getaddrinfo error: %s\n&quot;, gai_strerror(rc)); // 에러 메시지 출력
+          exit(1);
+      }
+
+      // --- addrinfo 리스트 순회하며 IP 출력 ---
+      flags = NI_NUMERICHOST; // DNS 이름 대신 숫자 IP 출력 옵션
+
+      // 리스트를 따라가며(p = p-&gt;ai_next) 각 주소를 출력
+      for (p = listp; p; p = p-&gt;ai_next) {
+          // 소켓 주소 → 문자열 형태로 변환 (예: &quot;199.16.156.102&quot;)
+          getnameinfo(p-&gt;ai_addr, p-&gt;ai_addrlen,
+                      buf, MAXLINE,      // host 출력 버퍼
+                      NULL, 0,           // service 문자열은 필요 없음
+                      flags);
+
+          printf(&quot;%s\n&quot;, buf); // IP 주소 출력
+      }
+
+      // --- 메모리 해제 ---
+      freeaddrinfo(listp); // getaddrinfo가 malloc한 메모리 반환
+
+      exit(0);
+  }</code></pre>
+<details class="notion-toggle"><summary>중간 점검</summary><div class="toggle-body"><ul><li>큰 흐름 : 도메인 → IP 주소 → 소켓 만들기 → 서버 연결 → 데이터 주고받기</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">단계</th><th class="col-nowrap">의미</th><th class="col-nowrap">함수</th></tr></thead><tbody><tr><td class="col-nowrap">도메인 → IP</td><td class="col-nowrap">"naver.com"이 뭐냐? 주소 줘</td><td class="col-nowrap">getaddrinfo</td></tr><tr><td class="col-nowrap">IP 구조 → 문자열</td><td class="col-nowrap">(옵션) "223.130.200.236"으로 보여줘</td><td class="col-nowrap">getnameinfo</td></tr><tr><td class="col-nowrap">소켓 만들기</td><td class="col-nowrap">통신 통로 개설</td><td class="col-nowrap">socket</td></tr><tr><td class="col-nowrap">서버 연결 시도</td><td class="col-nowrap">저 IP에 전화 걸기</td><td class="col-nowrap">connect</td></tr><tr><td class="col-nowrap">정리</td><td class="col-nowrap">getaddrinfo가 만든 리스트 해제</td><td class="col-nowrap">freeaddrinfo</td></tr></tbody></table></div>
+<ul><li>구조체 이름 정리</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구조체</th><th class="col-nowrap">의미</th></tr></thead><tbody><tr><td class="col-nowrap">struct addrinfo</td><td class="col-nowrap">IP 주소 후보 리스트 노드</td></tr><tr><td class="col-nowrap">struct sockaddr</td><td class="col-nowrap">실제 IP 주소가 담긴 구조체</td></tr></tbody></table></div></div></details>
+<ul><li><b><span class="nc-yellow">소켓 인터페이스를 위한 도움 함수들</span></b><ul><li>getaddrinfo 함수와 소켓 인터페이스들은 다소 어려워 도움 함수로 감싸 편리하게 사용</li><li>open_clientfd() 함수</li><li>클라이언트가 호출해 서버와 연결을 설정</li></ul></li></ul>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">    int open_clientfd(char *hostname, char *port) {
+        int clientfd, rc;
+        struct addrinfo hints, *listp, *p;
+
+        /* Get a list of potential server addresses */
+        memset(&amp;hints, 0, sizeof(struct addrinfo));
+        hints.ai_socktype = SOCK_STREAM;  /* Open a connection */
+        hints.ai_flags = AI_NUMERICSERV;  /* ... using a numeric port arg. */
+        hints.ai_flags |= AI_ADDRCONFIG;  /* Recommended for connections */
+        if ((rc = getaddrinfo(hostname, port, &amp;hints, &amp;listp)) != 0) {
+            fprintf(stderr, &quot;getaddrinfo failed (%s:%s): %s\n&quot;, hostname, port, gai_strerror(rc));
+            return -2;
+        }
+      
+        /* Walk the list for one that we can successfully connect to */
+        for (p = listp; p; p = p-&gt;ai_next) {
+            /* Create a socket descriptor */
+            if ((clientfd = socket(p-&gt;ai_family, p-&gt;ai_socktype, p-&gt;ai_protocol)) &lt; 0) 
+                continue; /* Socket failed, try the next */
+
+            /* Connect to the server */
+            if (connect(clientfd, p-&gt;ai_addr, p-&gt;ai_addrlen) != -1) 
+                break; /* Success */
+            if (close(clientfd) &lt; 0) { /* Connect failed, try another */  //line:netp:openclientfd:closefd
+                fprintf(stderr, &quot;open_clientfd: close failed: %s\n&quot;, strerror(errno));
+                return -1;
+            } 
+        } 
+
+        /* Clean up */
+        freeaddrinfo(listp);
+        if (!p) /* All connects failed */
+            return -1;
+        else    /* The last connect succeeded */
+            return clientfd;
+    }</code></pre></div></details>
+<ul><li>open_listenfd() 함수 = "연결 가능한 소켓 만들어서 돌려주는 함수”<ul><li>클라이언트가 호출해 서버와 연결을 설정</li></ul></li></ul>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">    int open_listenfd(char *port) 
+    {
+        struct addrinfo hints, *listp, *p;
+        int listenfd, rc, optval=1;
+
+        /* Get a list of potential server addresses */
+        memset(&amp;hints, 0, sizeof(struct addrinfo));
+        hints.ai_socktype = SOCK_STREAM;             /* Accept connections */
+        hints.ai_flags = AI_PASSIVE | AI_ADDRCONFIG; /* ... on any IP address */
+        hints.ai_flags |= AI_NUMERICSERV;            /* ... using port number */
+        if ((rc = getaddrinfo(NULL, port, &amp;hints, &amp;listp)) != 0) {
+            fprintf(stderr, &quot;getaddrinfo failed (port %s): %s\n&quot;, port, gai_strerror(rc));
+            return -2;
+        }
+
+        /* Walk the list for one that we can bind to */
+        for (p = listp; p; p = p-&gt;ai_next) {
+            /* Create a socket descriptor */
+            if ((listenfd = socket(p-&gt;ai_family, p-&gt;ai_socktype, p-&gt;ai_protocol)) &lt; 0) 
+                continue;  /* Socket failed, try the next */
+
+            /* Eliminates &quot;Address already in use&quot; error from bind */
+            setsockopt(listenfd, SOL_SOCKET, SO_REUSEADDR,    //line:netp:csapp:setsockopt
+                       (const void *)&amp;optval , sizeof(int));
+
+            /* Bind the descriptor to the address */
+            if (bind(listenfd, p-&gt;ai_addr, p-&gt;ai_addrlen) == 0)
+                break; /* Success */
+            if (close(listenfd) &lt; 0) { /* Bind failed, try the next */
+                fprintf(stderr, &quot;open_listenfd close failed: %s\n&quot;, strerror(errno));
+                return -1;
+            }
+        }
+
+
+        /* Clean up */
+        freeaddrinfo(listp);
+        if (!p) /* No address worked */
+            return -1;
+
+        /* Make it a listening socket ready to accept connection requests */
+        if (listen(listenfd, LISTENQ) &lt; 0) {
+            close(listenfd);
+    	return -1;
+        }
+        return listenfd;
+    }
+    /* $end open_listenfd */</code></pre></div></details>
+<ul><li>두 함수 비교와 구조 함께 보기<ul><li>비교</li></ul></li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">함수</th><th>반환 값</th><th class="col-nowrap">역할</th></tr></thead><tbody><tr><td class="col-nowrap">open_clientfd</td><td>clientfd</td><td class="col-nowrap">서버에 <b>연결되는 소켓</b> 만들기</td></tr><tr><td class="col-nowrap">open_listenfd</td><td>listenfd</td><td class="col-nowrap"><b>연결 요청을 기다리는 소켓</b> 만들기</td></tr></tbody></table></div>
+<ul><li>전체 구조  같이 보기</li></ul>
+<p>클라이언트 측                                              서버 측</p>
+<hr />
+<p>open_clientfd(host,port)     →       open_listenfd(port)<br />(socket+connect )                            (socket+bind+listen)<br />                  |                                                           |<br />clientfd created                                 listenfd created<br />                  |                                                           |<br />—————————handshake——————————<br />                  |                                                           |<br />통신(read/write)                   ←------ accept() → clientfd</p>
+<ul><li>예제 Echo 클라이언트와 서버</li></ul>
+<details class="notion-toggle"><summary>Client</summary><div class="toggle-body"><details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  #include &quot;csapp.h&quot;
+
+  int main(int argc, char **argv)
+  {
+      int clientfd;
+      char *host, *port, buf[MAXLINE];
+      rio_t rio;
+
+      if(argc != 3) // 인자가 &lt;호스트 주소&gt; , &lt;포트 번호&gt; 를 넘으면 안되기 때문에 예외 처리?
+      {
+          fprintf(stderr, &quot;usage: %s&lt;host&gt; &lt;port&gt;\n&quot;, argv[0]);
+          exit(0);
+      }
+
+      host = argv[1];
+      port = argv[2];
+
+      clientfd = Open_clientfd(host,port);
+      Rio_readinitb(&amp;rio, clientfd);
+
+      while (Fgets(buf, MAXLINE, stdin) != NULL)
+      {
+          Rio_writen(clientfd, buf, strlen(MAXLINE));
+          Rio_readlineb(&amp;rio, buf, MAXLINE);
+          Fputs(buf, stdout);
+      }
+      Close(clientfd);
+      exit(0);
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary>목적</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">항목</th><th class="col-nowrap">내용</th></tr></thead><tbody><tr><td class="col-nowrap">무엇을 구현?</td><td class="col-nowrap">서버에 데이터를 보내고 응답을 받는 프로그램</td></tr><tr><td class="col-nowrap">왜 필요한가?</td><td class="col-nowrap">클라이언트가 서버에 연결하는 절차 이해</td></tr><tr><td class="col-nowrap">핵심 함수</td><td class="col-nowrap"><code>Open_clientfd</code>, <code>connect</code>, <code>rio_readlineb</code>, <code>rio_writen</code></td></tr><tr><td class="col-nowrap">배운 개념</td><td class="col-nowrap">주소 변환(<code>getaddrinfo</code>), TCP 연결, EOF 처리</td></tr><tr><td class="col-nowrap">중요 포인트</td><td class="col-nowrap">서버의 주소/포트를 알고 능동적으로 연결 요청</td></tr><tr><td class="col-nowrap">실제 적용처</td><td class="col-nowrap">브라우저, curl, API 요청, proxy가 서버에 접속할 때 사용</td></tr></tbody></table></div></div></details></div></details>
+<details class="notion-toggle"><summary>Server</summary><div class="toggle-body"><details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  #include &quot;csapp.h&quot;
+
+  void echo(int connfd);
+
+  int main(int argc, char **argv)
+  {
+      int listenfd, confd;
+      socklen_t clientlen;
+      struct sockaddr_storge clientaddr; // 어떤한 주소라도 받을수있는 충분한 공간
+      char client_hostname[MAXLINE], client_port[MAXLINE];
+
+      if(argc != 2)
+      {
+          fprintf(stderr, &quot;usage: %s&lt;port&gt;\n&quot;, argv[0]);
+          exit(0);
+      }
+
+      listenfd = Open_listenfd(argv[1]);
+      while (1)
+      {
+          clientlen = sizeof(struct sockaddr_storage);
+          connfd = Accept(listenfd, (SA *)&amp;clientaddr, &amp;clientlen);
+          Getnameinfo((SA *) &amp;clientaddr, clientlen, client_hostname, MAXLINE, client_port, MAXLINE, 0);
+          printf(&quot;Connected to (%s, %s)\n&quot;, client_hostname, client_port);
+          echo(confd);
+          Close(connfd);
+      }
+      exit(0);
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary>목적</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">항목</th><th class="col-nowrap">내용</th></tr></thead><tbody><tr><td class="col-nowrap">무엇을 구현?</td><td class="col-nowrap">연결 요청을 받아 클라이언트 메시지를 그대로 되돌리는 서버</td></tr><tr><td class="col-nowrap">왜 필요한가?</td><td class="col-nowrap">서버가 클라이언트 연결을 처리하는 절차 이해</td></tr><tr><td class="col-nowrap">핵심 함수</td><td class="col-nowrap"><code>Open_listenfd</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>, <code>rio_*</code></td></tr><tr><td class="col-nowrap">배운 개념</td><td class="col-nowrap">서버 소켓 초기화, listen, accept, 연결 후 통신</td></tr><tr><td class="col-nowrap">중요 포인트</td><td class="col-nowrap">여러 클라이언트 요청을 처리하는 구조의 시작점</td></tr><tr><td class="col-nowrap">실제 적용처</td><td class="col-nowrap">웹 서버, DB 서버, 프록시 서버 등 모든 네트워크 서비스</td></tr></tbody></table></div></div></details></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>CSAPP 11.5 — Web Server</summary><div class="toggle-body"><details class="notion-toggle"><summary>HTTP(HyperText Transfer Protocol)</summary><div class="toggle-body"><ul><li>기능 절차<ul><li>클라이언트와 서버가 TCP를 설정</li><li>클라이언트가 콘텐츠 요청</li><li>서버는 요청된 콘텐츠와 함께 응답</li><li>클라이언트와 서버는 연결을 닫는다</li></ul></li></ul>
+<ul><li>HTML(Hypertext Markup Language) 로 웹 컨텐츠 작성<ul><li>HTML 프로그램(페이지)은 명령(태그)들을 포함하고 있어서 브라우저에게 여러가지 텍스트, 그래픽 객체를 페이지에 어떻게 표시할지 알려준다</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>웹 콘텐츠</summary><div class="toggle-body"><ul><li>콘텐츠 = MIME 타입을 갖는 바이트 배열</li></ul>
+<details class="notion-toggle"><summary>MIME(Multipurpose Internet Mail Extensions)</summary><div class="toggle-body"></div></details>
+<ul><li>콘텐츠 제공 방법 : (웹 서버 → 클라이언트) 2가지 방법<ul><li>Static : 디스크 파일을 가져와서 클라이언트에게 전송</li><li>Dynamic: 실행 파일을 돌리고, 출력을 클라이언트에게 전송</li><li>결론: <b>웹 콘텐츠</b>는 <b>서버에서 관리</b> 하는 파일과 관련 있다</li></ul></li><li>URL(Universal Resource Locator)<ul><li>웹 서버가 리턴하는 모든 파일은 URL 이라는 고유의 이름을 가진다</li><li>URL은 파일 이름 뒤에 프로그램의 인자를 포함할 수 있다.</li><li>ex) “? : 파일과 인자를 구분” , “&: 각 인자를 구분”</li><li>접미사: /index.html</li></ul></li></ul>
+<p><ul><br/><li><br/>콘텐츠 구분:</p>
+<ul><li>정적 콘텐츠 , 동적 콘텐츠를 구분 하는 규정은 없지만 실행파일(동적)은 cgi-bin 디렉토리에 있다.</li></ul>
+<p></li><br/><li><br/>파일 시스템 찾기</p>
+<ul><li>최소 접미사는 “/” 이며 홈 디렉터리를 나타내고</li></ul>
+<p></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>HTTP 트랜잭션</summary><div class="toggle-body"><details class="notion-toggle"><summary>Telnet??</summary><div class="toggle-body"><ul><li>Telnet: TCP 기반 원격 터미널 접속 프로토콜.</li><li>기능: 네트워크 다른 컴퓨터의 터미널(명령줄) 환경에 접속</li><li>기본 포트 23 번</li><li>원리: 클라이언트가 서버의 Telnet 포트로 TCP 연결 → 서버가 쉘 제공→ 문자 기반 명령 송수신.</li></ul></div></details>
+<ul><li>HTTP가 인터넷 연결 위로 전송된 텍스트 라인들에 기초하고 있어 리눅스 Telnet 프로그램을 사용해 인터넷 상의 모든 웹 서버와 트랜젝션을 실행할 수 있다.<ul><li>정적 컨텐츠를 제공하는 HTTP 트랜잭션의 예시</li></ul></li></ul>
+<pre class="code-block"><code class="lang-txt">    linux&gt; telnet www.aol.com 80        //Client: open connection to server
+    Trying 205.188.146.23...            //Telnet prints 3 lines to the terminal
+    Connected to aol.com.
+    Escape character is ’^]’.
+    GET / HTTP/1.1                      //Client: request line
+    Host: www.aol.com                   //Client: required HTTP/1.1 header
+                                        //Client: empty line terminates headers
+    HTTP/1.0 200 OK                     //Server: response line
+    MIME-Version: 1.0                   //Server: followed by five response headers
+    Date: Mon, 8 Jan 2010 4:59:42 GMT
+    Server: Apache-Coyote/1.1
+    Content-Type: text/html             //Server: expect HTML in the response body
+    Content-Length: 42092               //Server: expect 42,092 bytes in the response body
+                                        //Server: empty line terminates response headers
+    &lt;html&gt;                              //Server: first HTML line in response body
+    ...                                 //Server: 766 lines of HTML not shown
+    &lt;/html&gt;                             //Server: last HTML line in response body
+    Connection closed by foreign host.  //Server: closes connection
+    linux&gt;                              //Client: closes connection and terminates</code></pre>
+<ul><li>HTTP 요청</li></ul>
+<pre class="code-block"><code class="lang-txt">  GET / HTTP/1.1                      //Client: request line
+  Host: www.aol.com                   //Client: required HTTP/1.1 header
+                                      //Client: empty line terminates headers</code></pre>
+<details class="notion-toggle"><summary>라인 설명</summary><div class="toggle-body"><ul><li>요청라인 줄<ul><li>여러 개의 요청 헤더 줄</li><li>헤더 리스트들을 종료하는 빈 텍스트 줄</li></ul></li></ul></div></details>
+<ul><li>많은 메서드(method) 중 GET 메소드에 대해 논의할 예정<ul><li>GET 메서드 : 서버에게 URI에 의해 식별되는 내용을 리턴</li></ul></li><li>HTTP 응답</li></ul>
+<pre class="code-block"><code class="lang-txt">  HTTP/1.0 200 OK                     //Server: response line
+  MIME-Version: 1.0                   //Server: followed by five response headers
+  Date: Mon, 8 Jan 2010 4:59:42 GMT
+  Server: Apache-Coyote/1.1
+  Content-Type: text/html             //Server: expect HTML in the response body
+  Content-Length: 42092               //Server: expect 42,092 bytes in the response body
+                                      //Server: empty line terminates response headers</code></pre>
+<details class="notion-toggle"><summary>라인 설명(요청과 비슷)</summary><div class="toggle-body"><ul><li>HTTP 응답라인<ul><li>요청 헤더들 줄</li><li>헤더 종료 빈 줄</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>응답 본체</summary><div class="toggle-body"><pre class="code-block"><code class="lang-txt">  &lt;html&gt;                              //Server: first HTML line in response body
+  ...                                 //Server: 766 lines of HTML not shown
+  &lt;/html&gt;                             //Server: last HTML line in response body
+  Connection closed by foreign host.  //Server: closes connection
+  linux&gt;                              //Client: closes connection and terminates</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>동적 컨텐츠의 처리</summary><div class="toggle-body"><ul><li>CGI(Common Gateway Interface)<ul><li>어떻게 클라이언트 프로그램 인자들을 서버에 전달하는가?</li><li>GET 요청을 위한 인자들은 URI에서 전달</li><li>“%”, “&” 로 파일 이름과 인자를 구분</li><li>인자들 사이에 빈칸 허용 X ⇒ “%20” 스트링으로 표시</li><li>어떻게 서버는 인자들을 자식을 전달하는가?</li><li>GET /cgi-bin/adder?15000&213 HTTP/1.1 (요청 받은 후)</li><li>fork 함수 호출해 자식 프로세스 생성</li><li>execve 함수 호출해  /cgi-bin/adder프로그램을 자의 컨텍스트에서 실행</li><li>adder 같은 프로그램들은 종종 CGI 프로그램이라고 불리는데</li><li>CGI 표준의 규칙을 준수하기 때문</li><li>execve를 호출하기 전에 자식 프로세스는 CGI 환경변수 <i><b><span class="nc-yellow">QUERY_STRING을 “1500&213” 으로 설정</span></b></i>, adder 프로그램은 런 타임에 리눅스 getenv 함수를 사용해 이 값을 참조 가능</li><li>어떻게 서버가 자식에게 다른 정보를 전달하는가?</li><li>CGI는 CGI 프로그램이 실행될 때 설정되어 있어야 하는 다른 환경 변수들의 개수를 정의한다.</li></ul></li></ul>
+<ul><li>자식은 자신의 출력을 어디로 보내는가?</li></ul>
+<p><ul><br/><li><br/>CGI 프로그램은 자신의 동적 컨텐츠를 표준 출력으로 보냄<br/></li><br/><li><br/>자식 프로세스가 CGI 프로그램을 로드하고 실행하기 전에 리눅스 dup2 함수를 사용해서 표준 출력을 클라이언트와 연계된 연결 식별자로 재지정<br/></li><br/><li><br/>CGI 프로그램이 표준 출력으로 쓰는 모든 것은 클라이언트로 직접 가게 된다.<br/></li><br/><li><br/>부모가 자식이 생성한 컨텐츠의 종류와 크기를 알지 못함<br/></li><br/><li><br/>자식은 Content=type, Content-length 응답 헤더와 헤더를 종료하는 빈 줄까지 생성할 책임이 있다.<br/></li><br/></ul></p>
+<details class="notion-toggle"><summary>CGI 프로그램 예시 코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">    #include &quot;csapp.h&quot;
+
+    int main(void) {
+    char *buf, p;
+    char arg1[MAXLINE], arg2[MAXLINE], content[MAXLINE];
+    int n1=0, n2=0;
+
+    / Extract the two arguments */
+    if ((buf = getenv(&quot;QUERY_STRING&quot;)) != NULL) {
+    	p = strchr(buf, ’&amp;’);
+    	p = ’\0’;
+    	strcpy(arg1, buf);
+    	strcpy(arg2, p+1);
+    	n1 = atoi(arg1);
+    	n2 = atoi(arg2);
+    }
+
+    / Make the response body /
+    sprintf(content, &quot;QUERY_STRING=%s&quot;, buf);
+    sprintf(content, &quot;Welcome to add.com: &quot;);
+    sprintf(content, &quot;%sTHE Internet addition portal.\r\n&lt;p&gt;&quot;, content);
+    sprintf(content, &quot;%sThe answer is: %d + %d = %d\r\n&lt;p&gt;&quot;,
+    content, n1, n2, n1 + n2);
+    sprintf(content, &quot;%sThanks for visiting!\r\n&quot;, content);
+
+    / Generate the HTTP response */
+    printf(&quot;Connection: close\r\n&quot;);
+    printf(&quot;Content-length: %d\r\n&quot;, (int)strlen(content));
+    printf(&quot;Content-type: text/html\r\n\r\n&quot;);
+    printf(&quot;%s&quot;, content);
+    fflush(stdout);
+
+    exit(0);
+    }</code></pre></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><ul><li>왜 후보가 여러 개 생기는가?</li></ul>
+<details class="notion-toggle"><summary>Rio 란?: Robust I/O(견고한 입출력) 라이브러리</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">함수</th><th class="col-nowrap">역할</th></tr></thead><tbody><tr><td class="col-nowrap"><code>rio_readn</code></td><td class="col-nowrap">정확히 n바이트 읽기 (끊겨도 재시도)</td></tr><tr><td class="col-nowrap"><code>rio_writen</code></td><td class="col-nowrap">정확히 n바이트 쓰기 (부분쓰기 해결)</td></tr><tr><td class="col-nowrap"><code>rio_readinitb</code></td><td class="col-nowrap">버퍼 초기화</td></tr><tr><td class="col-nowrap"><code>rio_readlineb</code></td><td class="col-nowrap">버퍼 기반 한 줄 읽기 (fgets 비슷)</td></tr><tr><td class="col-nowrap"><code>rio_readnb</code></td><td class="col-nowrap">버퍼 기반 n바이트 읽기</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>argc, argv??</summary><div class="toggle-body"><details class="notion-toggle"><summary>예시</summary><div class="toggle-body"><p>./program <a href="http://google.com/" target="_blank" rel="noopener">google.com</a> 8080</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">요소</th><th class="col-nowrap">값</th></tr></thead><tbody><tr><td class="col-nowrap"><code>argc</code></td><td class="col-nowrap">3</td></tr><tr><td class="col-nowrap"><code>argv[0]</code></td><td class="col-nowrap">"program"</td></tr><tr><td class="col-nowrap"><code>argv[1]</code></td><td class="col-nowrap">"google.com"</td></tr><tr><td class="col-nowrap"><code>argv[2]</code></td><td class="col-nowrap">"8080"</td></tr></tbody></table></div></div></details>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">이름</th><th class="col-nowrap">풀네임</th><th class="col-nowrap">역할</th></tr></thead><tbody><tr><td class="col-nowrap"><code>argc</code></td><td class="col-nowrap"><b>arg</b>ument <b>c</b>ount</td><td class="col-nowrap">프로그램 실행 시 받은 인자의 개수</td></tr><tr><td class="col-nowrap"><code>argv</code></td><td class="col-nowrap"><b>arg</b>ument <b>v</b>ector</td><td class="col-nowrap">프로그램 실행 시 받은 인자들의 <b>문자열 배열</b></td></tr></tbody></table></div></div></details>
+<ul><li>포트(port) = <b>하나의 컴퓨터 안에서 특정 네트워크 서비스(프로그램)를 식별하는 번호</b></li></ul>
+<p><ul><br/><li><br/>EOF 란?<br/></li><br/></ul></p>
+<ul><li>스트림 = 데이터가 끊김 없이 순차적으로 흐르는 방식 (바이트 파이프) ↔ 데이터그램(UDP/IP) : 경계있음, 순서 보장 없음<br /></li><li>소켓 관련</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">이름</th><th class="col-nowrap">역할</th></tr></thead><tbody><tr><td class="col-nowrap"><code>listenfd</code></td><td class="col-nowrap">접속을 기다리는 소켓 (전화기 벨 울림 대기)</td></tr><tr><td class="col-nowrap"><code>connfd</code></td><td class="col-nowrap">연결이 수락된 후 실제 통신에 사용되는 소켓 (통화 중 전화기)</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>Echo client,server<ul><li>Rio</li></ul></li></ul></div></details>
+<hr />
+<h1 id="h-45">📅 토 — CSAPP 11.6 Tiny Web Server 구현</h1>
+<details class="notion-toggle"><summary>CSAPP 11.6 — Tiny Web Server</summary><div class="toggle-body"><details class="notion-toggle"><summary>종합 설계: 소형 웹 서버</summary><div class="toggle-body"><ul><li>Tiny main 루틴<ul><li>반복 실행형 서버</li><li>명령줄에서 넘겨받은 포트로의 연결 요청 듣는다</li><li>open_listenfd 함수를 호출하여 듣기 소켓을 오픈 후 → 무한 서버 루프</li></ul></li><li>doit 함수<ul><li>한 개의 트랜젝션 처리</li><li>GET 메소드 외 다른 요청은 에러 보낸후 → main 루틴</li></ul></li></ul>
+<details class="notion-toggle"><summary>구현 단계</summary><div class="toggle-body"><ul><li><b>요청라인 파싱</b><ul><li>메서드(GET인지 등)</li><li>URI</li><li>HTTP 버전</li><li><b>헤더 파싱</b></li><li>Host 등 필요 최소만</li><li>나머지는 무시해도 안정성 유지</li><li><b>리소스 판단</b></li><li>정적 파일인지</li><li>(단계 확장 시) 동적 프로그램인지</li><li><b>파일 시스템 조회</b></li><li>존재·권한·디렉터리 여부</li><li><b>응답</b></li><li>상태줄</li><li>헤더(Content-Type, Content-Length 등)</li><li>빈 줄</li><li>바디(파일 데이터)</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void doit(int fd) //연결 소켓
+  {
+    int is_static;
+    struct stat sbuf;
+    char buf[MAXLINE], method[MAXLINE], uri[MAXLINE], version[MAXLINE];
+    char filename[MAXLINE], cgiargs[MAXLINE]; //resource 파일 시스템 경로 매핑 문자열 , cgi인자 즉, ? 뒤에 부분 저장 문자열
+    rio_t rio;
+
+    Rio_readinitb(&amp;rio, fd);
+    Rio_readlineb(fd, buf, MAXLINE);
+    printf(&quot;Request headers:\n&quot;);
+    printf(&quot;%s&quot;,buf); // 받은 버퍼확인
+    scanf(buf,&quot;%s %s %s&quot;, method, uri, version); // buf에 있는 것들 각 변수에 담아주고
+
+    if (strcasecmp(method, &quot;GET&quot;)) // 메소드 확인 &quot;GET&quot; 아닐 시 ret;
+    {
+      clienterror(fd, method, &quot;501&quot;, &quot;Not implemented&quot;, &quot;Tiny does not implement this method&quot;);
+      return;
+    }
+    read_requesthdrs(&amp;rio);  // 요청 헤더 라인들을 한 줄씩 읽어 소비
+
+    is_static = parse_uri(uri, filename, cgiargs); // 정적인지 확인
+    if (stat(filename, &amp;sbuf) &lt; 0)//stat: 메타데이터를 커널에서 조회 -&gt; 경로가 존재하는지, 무엇인지를 확정
+    {
+      clienterror(fd, filename, &quot;404&quot;, &quot;Not found&quot;, &quot;Tiny couldn&#x27;t read the file&quot;); // 그런 파일 없다~
+      return;
+    }
+
+    if (is_static) // 정적 콘텐츠
+    {
+      if (!(S_ISREG(sbuf.st_mode)) || !(S_IXUSR &amp; sbuf.st_mode))
+      {
+        clienterror(fd, filename, &quot;403&quot;, &quot;Forbidden&quot;, &quot;Tiny couldn’t read the file&quot;);
+        return;
+      }
+      serve_static(fd,filename, sbuf.st_size);
+    }
+    else { // 동적 콘텐츠
+      if (!(S_ISREG(sbuf.st_mode)) || !(S_IXUSR &amp; sbuf.st_mode)) 
+      {
+        clienterror(fd, filename, &quot;403&quot;, &quot;Forbidden&quot;, &quot;Tiny couldn’t run the CGI program&quot;);
+        return;
+      }
+      serve_dynamic(fd, filename, cgiargs);
+    }
+  }</code></pre></div></details>
+<ul><li>clienterror 함수<ul><li>클라이언트에게 에러 메세지를 보냄</li></ul></li></ul>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void clienterror(int fd, char *cause, char *errnum, char *shortmsg, char *longmsg)
+  {
+    //ex: clienterror(fd, method, &quot;501&quot;, &quot;Not implemented&quot;, &quot;Tiny does not implement this method&quot;);
+    char buf[MAXLINE], body[MAXBUF];
+
+    /* Build the HTTP response body */
+    sprintf(body, &quot;&lt;html&gt;&lt;title&gt;Tiny Error&lt;/title&gt;&quot;); //body라는 버퍼안에 넣기 
+    sprintf(body, &quot;%s&lt;body bgcolor=&quot; &quot;ffffff&quot;&quot;&gt;\r\n&quot;,body);
+    sprintf(body, &quot;%s%s: %s\r\n&quot;, body, errnum, shortmsg);
+    sprintf(body, &quot;%s&lt;p&gt;%s: %s\r\n&quot;, body, longmsg, cause);
+    sprintf(body, &quot;%s&lt;hr&gt;&lt;em&gt;The Tiny Web server&lt;/em&gt;\r\n&quot;, body);
+
+    /* Print the HTTP response */
+    sprintf(buf, &quot;HTTP/1.0 %s %s\r\n&quot;, errnum, shortmsg);
+    Rio_writen(fd, buf, strlen(buf));
+    sprintf(buf, &quot;Content-type: text/html\r\n&quot;);
+    Rio_writen(fd, buf, strlen(buf));
+    sprintf(buf, &quot;Content-length: %d\r\n\r\n&quot;, (int)strlen(body));
+    Rio_writen(fd, buf, strlen(buf));
+    Rio_writen(fd, body, strlen(body));
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary>코드의 변화</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  clienterror(fd, method, &quot;501&quot;, &quot;Not implemented&quot;, &quot;Tiny does not implement this method&quot;);
+  void clienterror(int fd, char *cause, char *errnum, char *shortmsg, char *longmsg)
+  {
+    //ex: clienterror(fd, method, &quot;501&quot;, &quot;Not implemented&quot;, &quot;Tiny does not implement this method&quot;);
+    char buf[MAXLINE], body[MAXBUF];
+
+    /* Build the HTTP response body */
+    sprintf(body, &quot;&lt;html&gt;&lt;title&gt;Tiny Error&lt;/title&gt;&quot;); //body라는 버퍼안에 넣기 
+    //body = &lt;html&gt;&lt;title&gt;Tiny Error&lt;/title&gt;
+    sprintf(body, &quot;%s&lt;body bgcolor=&quot; &quot;ffffff&quot;&quot;&gt;\r\n&quot;,body);
+    //body = &lt;html&gt;&lt;title&gt;Tiny Error&lt;/title&gt;&lt;body bgcolor=&quot; &quot;ffffff&quot;&quot;&gt;\r\n
+    sprintf(body, &quot;%s%s: %s\r\n&quot;, body, errnum, shortmsg);
+    //body = &lt;html&gt;&lt;title&gt;Tiny Error&lt;/title&gt;&lt;body bgcolor=&quot; &quot;ffffff&quot;&quot;&gt;\r\n501: Not implemented\r\n
+    sprintf(body, &quot;%s&lt;p&gt;%s: %s\r\n&quot;, body, longmsg, cause);
+    //body = &lt;html&gt;&lt;title&gt;Tiny Error&lt;/title&gt;&lt;body bgcolor=&quot; &quot;ffffff&quot;&quot;&gt;\r\n501: Not implemented\r\n&lt;p&gt;Tiny does not implement this method: GET\r\n
+    sprintf(body, &quot;%s&lt;hr&gt;&lt;em&gt;The Tiny Web server&lt;/em&gt;\r\n&quot;, body);
+    //body = &lt;html&gt;&lt;title&gt;Tiny Error&lt;/title&gt;&lt;body bgcolor=&quot; &quot;ffffff&quot;&quot;&gt;\r\n501: Not implemented\r\n&lt;p&gt;Tiny does not implement this method: GET\r\n&lt;hr&gt;&lt;em&gt;The Tiny Web server&lt;/em&gt;\r\n</code></pre></div></details>
+<details class="notion-toggle"><summary>왜 여러번 sprintf 하는가?</summary><div class="toggle-body"><ul><li><b>가독성 및 유지보수 (Clarity):</b><ul><li>한 줄의 <code>sprintf</code>에 모든 HTML을 넣으면 코드가 너무 길어지고 파악하기 어렵습니다.</li><li>지금처럼 한 줄씩 <code><body></code> 태그 추가, <code>에러코드</code> 추가, <code>긴 메시지</code> 추가, <code>푸터</code> 추가 등으로 나누면 <b>코드가 훨씬 읽기 쉽고</b> 나중에 수정하기도 편합니다.</li><li><b>변수 삽입 (Formatting):</b></li><li>이 코드의 핵심은 <code>errnum</code>, <code>shortmsg</code>, <code>longmsg</code>, <code>cause</code> 같은 <b>변수(동적 데이터)</b>를 정적인 HTML 템플릿 <b>중간중간에 끼워 넣는</b> 것입니다.</li><li><code>sprintf</code>는 <code>strcat</code> (단순 이어붙이기)과 달리, <code>%s</code> 같은 형식 지정자를 이용해 변수 내용을 원하는 위치에 '포맷팅'하여 삽입할 수 있습니다.</li><li><b>"이어붙이기" 구현 (</b><b><code>%s</code></b><b>의 역할):</b></li><li><code>sprintf(body, "%s...", body);</code> 구문은</li><li>"<b><code>body</code></b><b> 버퍼의 현재 내용</b>을 <code>%s</code> 자리에 먼저 그대로 복사한 뒤, <b>그 뒤에 새로운 문자열을 덧붙여서</b> <code>body</code> 버퍼에 다시 저장해라"</li><li>라는 의미입니다. 즉, <code>body = body + "new string"</code> 과 같은 역할을 합니다.</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>\\r<br/>(옛날 타자기에 비유)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-html">  &lt;html&gt;&lt;title&gt;Tiny Error&lt;/title&gt;&lt;body bgcolor=&quot;ffffff&quot;&gt;
+  501: Not implemented
+  &lt;p&gt;Tiny does not implement this method: GET
+  &lt;hr&gt;&lt;em&gt;The Tiny Web server&lt;/em&gt;</code></pre></div></details>
+<ul><li>read_requesthdrs 함수<ul><li>요청 헤더 라인들을 한 줄씩 읽어 소비</li></ul></li></ul>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void read_requesthdrs(rio_t *rp)
+  {
+    char buf[MAXLINE];
+
+    Rio_readlineb(rp, buf, MAXLINE);
+    printf(&quot;%s&quot;, buf);
+    while (strcmp(buf, &quot;\r\n&quot;))
+    {
+      Rio_readlineb(rp, buf, MAXLINE);
+      printf(&quot;%s&quot;, buf);
+    }
+    return;
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary>코드해석</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void read_requesthdrs(rio_t *rp)
+  {
+  char buf[MAXLINE];
+  // (1) 이 시점 buf:
+  //     [&quot;\0&quot;] (비어있음)
+  Rio_readlineb(rp, buf, MAXLINE);
+  // (2) Rio_readlineb가 물통(rp)에서 첫 번째 \n까지 읽어서 buf에 덮어씁니다.
+  //     이 시점 buf:
+  //     [&quot;GET / HTTP/1.1\r\n\0&quot;]
+  printf(&quot;%s&quot;, buf); // &#x27;printf&#x27;가 buf의 내용물을 화면에 출력합니다.</code></pre>
+<pre class="code-block"><code class="lang-c">  while (strcmp(buf, &quot;\r\n&quot;)) // buf의 내용이 &quot;\r\n&quot;이 아니므로 (true) 반복 시작
+  {
+  /* --- 1번째 반복 --- */
+  Rio_readlineb(rp, buf, MAXLINE);
+  // (3) Rio_readlineb가 물통(rp)에서 그다음 \n까지 읽어서 buf에 덮어씁니다.
+  //     이 시점 buf:
+  //     [&quot;Host: www.example.com\r\n\0&quot;]
+  printf(&quot;%s&quot;, buf); // &#x27;printf&#x27;가 buf의 *새* 내용물을 화면에 출력합니다.
+  // while (strcmp(buf, &quot;\\r\\n&quot;)) -&gt; &quot;\\r\\n&quot;이 아니므로 (true) 반복
+
+  /* --- 2번째 반복 --- */
+  Rio_readlineb(rp, buf, MAXLINE);
+  // (4) Rio_readlineb가 물통(rp)에서 *그다음* \\n까지 읽어서 buf에 덮어씁니다.
+  //     이 시점 buf:
+  //     [&quot;User-Agent: Mozilla/5.0 ... \\r\\n\\0&quot;]
+
+  printf(&quot;%s&quot;, buf);
+  // while (strcmp(buf, &quot;\\r\\n&quot;)) -&gt; &quot;\\r\\n&quot;이 아니므로 (true) 반복
+
+  /* --- 3번째 반복 --- */
+  Rio_readlineb(rp, buf, MAXLINE);
+  // (5) Rio_readlineb가 물통(rp)에서 *그다음* \\n까지 읽어서 buf에 덮어씁니다.
+  //     이 시점 buf:
+  //     [&quot;Connection: keep-alive\\r\\n\\0&quot;]
+
+  printf(&quot;%s&quot;, buf);
+  // while (strcmp(buf, &quot;\\r\\n&quot;)) -&gt; &quot;\\r\\n&quot;이 아니므로 (true) 반복
+
+  /* --- 4번째 반복 --- */
+  Rio_readlineb(rp, buf, MAXLINE);
+  // (6) Rio_readlineb가 물통(rp)에서 *그다음* \\n까지 읽어서 buf에 덮어씁니다.
+  //     (남은 것은 빈 줄 \\r\\n 뿐입니다)
+  //     이 시점 buf:
+  //     [&quot;\\r\\n\\0&quot;]
+
+  printf(&quot;%s&quot;, buf); // &#x27;printf&#x27;가 buf의 *새* 내용물(빈 줄)을 화면에 출력합니다.
+
+  // (7) while (strcmp(buf, &quot;\\r\\n&quot;))
+  //     buf의 내용이 &quot;\\r\\n&quot;과 *같으므로* (false)
+  //     -&gt; 반복문 종료
+  }
+  return;
+  }</code></pre></div></details>
+<ul><li>parse_uri 함수<ul><li>설명</li></ul></li></ul>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  int parse_uri(char *uri, char *filename, char *cgiargs) // 로컬 파일 경로(filename)와 CGI 인자(cgiargs)를 채움, 동적.정적 판단 리턴
+  {
+    char *ptr;
+
+    
+    if (!strstr(uri, &quot;cgi-bin&quot;)) // 정적 콘텐츠 판단: URI에 &quot;cgi-bin&quot;이 없으면 정적으로 간주
+    { 
+      strcpy(cgiargs, &quot;&quot;);       
+      strcpy(filename, &quot;.&quot;);
+      strcat(filename, uri); // filename = &quot;.&quot; + uri  → 예: &quot;./index.html&quot;
+
+      // URI가 &#x27;/&#x27;로 끝나면 디폴트 문서로 보정
+      if (uri[strlen(uri) - 1] == &#x27;/&#x27;)
+        strcat(filename, &quot;home.html&quot;);  // 예: &quot;/&quot;&quot; → &quot;./home.html&quot;
+      return 1;// 1= 정적
+    }
+    else
+    { //cgi-bin 포함
+      
+    
+      ptr = index(uri, &#x27;?&#x27;); // 쿼리 문자열 시작 위치 탐색
+
+      if (ptr)
+      {
+        strcpy(cgiargs, ptr + 1); // &#x27;?&#x27; 다음을 CGI 인자로 복사하고
+        *ptr = &#x27;\0&#x27;;            // uri = &quot;cgi-bin/exec?arg=...&quot; → &quot;cgi-bin/exec&quot;
+      }
+      else
+        strcpy(cgiargs, &quot;&quot;);    // 쿼리 없음
+      strcpy(filename, &quot;.&quot;);
+      strcat(filename, uri);    // filename = &quot;.&quot; + &quot;cgi-bin/exec&quot;
+      return 0;                 // 동적 요청
+    }
+  }// 반환값: 1 = 정적(static), 0 = 동적(dynamic)</code></pre></div></details>
+<details class="notion-toggle"><summary>strstr(): = C 표준 라이브러리의 “부분 문자열 검색” 함수.</summary><div class="toggle-body"><ul><li>동작: <code>haystack</code>(큰 문자열) 안에서 <code>needle</code>(찾을 문자열)이 처음 나타나는 <b>위치의 포인터</b>를 반환.<ul><li>반환값:</li><li>찾음 → <code>haystack</code> 내 일치 <b>시작 위치</b>를 가리키는 포인터</li><li><code>needle</code>이 빈 문자열("") → <code>haystack</code> 자체 포인터</li><li>못 찾음 → <code>NULL</code></li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>strcpy(dst, src), strcat(filename, uri) : concatenate</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">항목</th><th><code>strcpy</code></th><th><code>strcat</code></th></tr></thead><tbody><tr><td class="col-nowrap">헤더</td><td><code><string.h></code></td><td><code><string.h></code></td></tr><tr><td class="col-nowrap">목적</td><td>소스 문자열을 <b>복사</b>해 대상 버퍼에 <b>덮어씀</b></td><td>대상 문자열의 <b>끝에</b> 소스 문자열을 <b>이어 붙임</b></td></tr><tr><td class="col-nowrap">시그니처</td><td><code>char *strcpy(char *dst, const char *src);</code></td><td><code>char *strcat(char *dst, const char *src);</code></td></tr><tr><td class="col-nowrap">입력 전제</td><td><code>dst</code>는 <code>src</code> 전체(널 포함)를 담을 만큼 <b>충분히 큼</b></td><td><code>dst</code>는 <b>현재 내용 + src + 널</b>을 담을 만큼 <b>충분히 큼</b>이며, <code>dst</code>는 <b>널 종료되어 있어야 함</b></td></tr><tr><td class="col-nowrap">동작</td><td><code>src</code>의 문자들과 종단 널(<code>'\0'</code>)까지 <code>dst</code>로 복사. 기존 <code>dst</code> 내용은 사라짐</td><td><code>dst</code>의 종단 널 위치를 찾은 뒤, 그 뒤에 <code>src</code>와 종단 널을 복사</td></tr><tr><td class="col-nowrap">반환값</td><td><code>dst</code> 포인터</td><td><code>dst</code> 포인터</td></tr><tr><td class="col-nowrap">대소문자/로케일</td><td>무관</td><td>무관</td></tr><tr><td class="col-nowrap">중첩 메모리(겹침)</td><td><b>안전하지 않음</b>(UB)</td><td><b>안전하지 않음</b>(UB)</td></tr><tr><td class="col-nowrap">안전 대안</td><td><code>strncpy</code>(주의: 널 보장 X), <code>snprintf</code></td><td><code>strncat</code>(주의: 남은 공간 기준), <code>snprintf</code></td></tr><tr><td class="col-nowrap">대표 사용 예</td><td><code>strcpy(filename, ".");</code></td><td><code>strcat(filename, uri);</code></td></tr><tr><td class="col-nowrap">흔한 실수</td><td><code>dst</code> 크기 부족, 널 미종료 소스</td><td><code>dst</code> 크기 계산 실수, <code>dst</code>가 널 종료가 아님</td></tr></tbody></table></div></div></details>
+<ul><li>serve_static 함수<ul><li>snprintf : 버퍼에 글씨를 쓰는 동시에 총 몇 글자를 썼는지 리턴</li><li>Open()</li><li><b>설명:</b><br />디스크에 있는 파일을 열고, 운영체제로부터 이 파일을 제어할 수 있는 <b>번호표(파일 디스크립터, </b><b><code>fd</code></b><b>)</b>를 발급받습니다.</li><li>Mmap()</li><li><b>설명:</b><code>Open</code>으로 연 파일의 내용물을 물리적 디스크에서 메모리로 "복사"하는 대신, 운영체제에게 "이 파일 내용물을 <b>메모리 주소에 연결(Mapping)시켜 줘</b>"라고 요청합니다. OS는 파일 내용물에 직접 접근할 수 있는 <b>메모리 주소(포인터)</b>를 반환해 줍니다</li><li>Munmap()</li><li><b>설명:</b><code>Mmap</code>으로 만들었던 <b>메모리 연결을 해제</b>합니다. "파일과 메모리의 연결을 끊고 정리해 줘"라고 요청합니다.</li></ul></li></ul>
+<details class="notion-toggle"><summary>flag</summary><div class="toggle-body"><ul><li><code>O_RDONLY</code>: <b>읽기 전용</b>으로 엽니다. ( <code>serve_static</code>의 경우)<ul><li><code>O_WRONLY</code>: 쓰기 전용으로 엽니다.</li><li><code>O_RDWR</code>: 읽기/쓰기 모두 가능하게 엽니다</li></ul></li></ul>
+<hr />
+<ul><li><code>PROT_READ</code>: <b>읽기만</b> 허용합니다. ( <code>serve_static</code>의 경우)<ul><li><code>PROT_WRITE</code>: 쓰기를 허용합니다.</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void serve_static(int fd, char *filename, int filesize)
+  {
+    int srcfd; // 소스 식별자받
+    char *srcp, filetype[MAXLINE]; //소스 포인터, 파일타입 버퍼?
+
+    char buf[MAXBUF];
+    char *p = buf;
+    int n;
+    int remaining = sizeof(buf);
+
+    /* Send response headers to client */
+    get_filetype(filename, filetype); // filetype 버퍼에 타입 저장
+
+    /* Build the HTTP response headers correctly - use separate buffers or append */
+    n = snprintf(p, remaining, &quot;HTTP/1.0 200 OK\r\n&quot;); //p에 글자 삽입 / remaining은 쓸 수 있는 최대 크기
+    p += n;
+    remaining -= n;
+
+    n = snprintf(p, remaining, &quot;Server: Tiny Web Server\r\n&quot;);
+    p += n;
+    remaining -= n;
+
+    n = snprintf(p, remaining, &quot;Connection: close\r\n&quot;);
+    p += n;
+    remaining -= n;
+
+    n = snprintf(p, remaining, &quot;Content-length: %d\r\n&quot;, filesize);
+    p += n;
+    remaining -= n;
+
+    n = snprintf(p, remaining, &quot;Content-type: %s\r\n\r\n&quot;, filetype);
+    p += n;
+    remaining -= n;
+
+    Rio_writen(fd, buf, strlen(buf)); // 버퍼 길이 만큼 연결 소켓에 써주기
+    printf(&quot;Response headers:\n&quot;);
+    printf(&quot;%s&quot;, buf); // 버퍼 내용 출력 해주고
+
+    /* Send response body to client */
+    srcfd = Open(filename, O_RDONLY, 0); // 요청한 파일을 열기 / O_RDONLY 읽기 전용 / srcfd = 소스 파일 디스크립터
+    srcp = Mmap(0, filesize, PROT_READ, MAP_PRIVATE, srcfd, 0); // 메모리 맵: 파일을 read해서 메모리로 복사하는 대신 srcfd의 내용물(filesize) 만큼 프로그램의 메모리 주소에 연결(매핑)
+    Close(srcfd); // 메모리 매핑 했으니 닫기
+    Rio_writen(fd, srcp, filesize); //filesize 만큼 전부 전송
+    Munmap(srcp, filesize); // 전송하고나서 unmap
+  }</code></pre></div></details>
+<ul><li><code>get_filetype</code> 함수<ul><li>filename 안에 형식을 보고 출력</li></ul></li></ul>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void get_filetype(char *filename, char *filetype)
+  {
+    if (strstr(filename, &quot;.html&quot;))
+      strcpy(filetype, &quot;text/html&quot;);
+    else if (strstr(filename, &quot;.gif&quot;))
+      strcpy(filetype, &quot;image/gif&quot;);
+    else if (strstr(filename, &quot;.png&quot;))
+      strcpy(filetype, &quot;image/png&quot;);
+    else if (strstr(filename, &quot;.jpg&quot;))
+      strcpy(filetype, &quot;image/jpeg&quot;);
+    else
+      strcpy(filetype, &quot;text/plain&quot;);
+  }</code></pre></div></details>
+<ul><li><code>serve_dynamic</code> 함수<ul><li>setenv (환경변수이름, 저장할 값, 1: 같은 이름의 변수 있을때 1이면 덮어씀)</li><li><b>설명:</b> 🗒️ <code>setenv</code>는 <b>"환경 변수(Environment Variable)"</b>를 설정합니다. 환경 변수는 프로세스가 실행되는 동안 "전역 변수"처럼 사용할 수 있는 key-value 저장소(메모장)입니다.</li><li>Dup2(복제할 대상(클라이언트 소켓) , 덮어쓸 대상 )</li><li>파일 디스크립터(번호표)를 복제하여 덮어쓴다"는 뜻입니다. 즉, <b>프로세스의 출력 방향을 강제로 바꿔치기</b>합니다.</li><li><code>environ</code>은 C언어에서 <b>"모든 환경 변수 목록"</b>을 가리키는 <b>전역 변수</b></li></ul></li></ul>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void serve_dynamic(int fd, char *filename, char *cgiargs)
+  {
+    char buf[MAXLINE], *emptylist[] = { NULL };
+
+    /* Return first part od HTTP response*/
+    sprinf(buf, &quot;HTTP/1.0 200 OK\r\n&quot;);
+    Rio_writen(fd, buf, strlen(buf));
+    sprintf(buf, &quot;Server: Tiny Web Server\r\n&quot;);
+    Rio_writen(fd, buf, strlen(buf));
+
+    if (Fork() == 0) // 만약 내가 복제본이라면
+    {
+      /* Real server wowuld set all CGI vars here */
+      setenv(&quot;QUERT_STRING&quot;, cgiargs, 1);
+      Dup2(fd, STDOUT_FILENO); // Redirect stdout to client
+      Execve(filename, emptylist, environ);
+    }
+    Wait(NULL); // 부모 프로세스는 if 문 건너뛰고
+  }</code></pre></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><details class="notion-toggle"><summary>fd(file descriptor)</summary><div class="toggle-body"><ul><li><code>fd</code>를 이해하는 가장 좋은 방법은 <b>"식당의 번호표"</b>라고 생각하는 것입니다.</li><li><b>파일 경로 (</b><b><code>"index.html"</code></b><b>)</b>: "불고기버거 세트"라는 <b>메뉴 이름</b>입니다.</li><li><b><code>Open</code></b><b> 함수</b>: 손님(프로그램)이 카운터(OS)에 가서 "불고기버거 세트 주세요"라고 <b>주문</b>하는 행위입니다.</li><li><b><code>fd</code></b><b> (정수, 예: 5)</b>: 주문을 받은 카운터(OS)가 손님(프로그램)에게 "네, <b>5번</b> 번호표 받으세요"라고 <b>주는 번호표</b>입니다.</li></ul>
+<p>이 <code>fd = 5</code>라는 정수는 파일 자체가 아니라, <b>운영체제와 나 사이에 "index.html" 파일을 가리키기로 약속한 ID</b>일 뿐입니다.</p></div></details>
+<details class="notion-toggle"><summary><code>\r</code> 이란? (Carriage Return)</summary><div class="toggle-body"><p><code>\r</code>은 <b>캐리지 리턴(Carriage Return)</b>을 의미하며, ASCII 코드 상의 제어 문자입니다.</p>
+<ul><li><b><code>\r</code></b><b> (CR)</b>: 커서(Cursor)를 <b>현재 줄의 맨 앞으로</b> 이동시킵니다.</li><li><b><code>\n</code></b><b> (LF)</b>: 커서(Cursor)를 <b>다음 줄로</b> 이동시킵니다.</li></ul>
+<p><b>HTTP 프로토콜</b>에서는 <b>줄 바꿈</b>을 나타낼 때, 두 문자를 <b>반드시 함께</b> 사용하도록 약속되어 있습니다.</p>
+<p>> 💡 HTTP 줄 바꿈: \\r<br/> (CRLF, Carriage Return Line Feed)</p>
+<p>이 조합은 윈도우나 유닉스 이전의 시스템에서 쓰이던 줄 바꿈 방식이며, 현재도 <b>네트워크 프로토콜</b>에서는 표준으로 사용됩니다. <code>clienterror</code> 함수에서 각 헤더와 HTML 줄 끝에 <code>\r\n</code>을 붙이는 이유는 <b>HTTP 표준을 지키기 위함</b>입니다. 특히, HTTP 헤더의 끝은 <b>빈 줄</b>인 <code>\r\n\r\n</code>으로 표시됩니다</p></div></details>
+<details class="notion-toggle"><summary>TDD(Test- Driven Development) 란?</summary><div class="toggle-body"><ul><li><b>테스트를 먼저 작성하고, 그 테스트를 통과하는 최소한의 코드를 작성하는 개발 방식</b>.</li><li>절차(3-step loop):</li></ul>
+<ol><li><b>Red</b></li></ol>
+<p>실패하는 테스트 작성</p>
+<ol><li><b>Green</b></li></ol>
+<p>테스트가 통과되도록 최소 기능 구현</p>
+<ol><li><b>Refactor</b></li></ol>
+<p>코드 품질 개선(리팩터링), 테스트 통과 유지</p>
+<ul><li>핵심 원칙:<ul><li>기능 코드보다 <b>테스트가 먼저</b></li><li>테스트가 요구사항 명세 역할</li><li>실패 테스트 → 성공 테스트 → 리팩터링 반복</li></ul></li><li>효과:<ul><li>명확한 요구사항 확보</li><li>회귀(regression) 버그 방지</li><li>안전한 리팩터링 가능</li><li>테스트 커버리지 증가</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>Rio : Robust I/O</summary><div class="toggle-body"><ul><li><b>RIO (Robust I/O)</b>는 "강건한 입출력"이라는 뜻으로, 네트워크 프로그래밍을 할 때 C언어의 기본 <code>read</code>, <code>write</code> 함수가 가진 문제점들을 해결해주는 <b>안전장치(Helper) 함수 패키지</b></li><li>100바이트 중 50바이트만 전송되면, <code>Rio_writen</code>은 끝나지 않고 <b>나머지 50바이트가 모두 전송될 때까지</b> 책임지고 재시도합니다.</li></ul>
+<details class="notion-toggle"><summary>rio_t</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">#define RIO_BUFSIZE 8192
+typedef struct {
+int rio_fd;                /* 이 버퍼와 연결된 파일 디스크립터 (수도꼭지) /
+int rio_cnt;               / 버퍼에 아직 읽지 않은 바이트 수 (물통에 남은 물) */
+char rio_bufptr;          / 버퍼에서 다음에 읽을 바이트의 위치 (물 따르는 꼭지) /
+char rio_buf[RIO_BUFSIZE]; / 내부 버퍼 (물통 본체) */
+} rio_t;</code></pre>
+<details class="notion-toggle"><summary>구조체 설명</summary><div class="toggle-body"><h3 id="h-1">1. <code>int rio_fd</code> (수도꼭지)</h3>
+<ul><li>이 "물통"이 <b>어떤 수도꼭지(소켓)</b>에 연결되어 있는지 저장합니다.</li><li><code>Rio_readinitb(rio, fd)</code>를 호출할 때 <code>fd</code>값이 여기에 저장됩니다.</li><li>물통이 비었을 때(<code>rio_cnt == 0</code>) 이 <code>rio_fd</code>를 사용해 물(데이터)을 다시 채웁니다.</li></ul>
+<h3 id="h-2">2. <code>char rio_buf[RIO_BUFSIZE]</code> (물통 본체)</h3>
+<ul><li>데이터를 실제로 담아두는 <b>8192바이트(8KB) 크기의 거대한 저장 공간(버퍼)</b>입니다.</li><li>네트워크에서 데이터를 읽을 때, <code>read</code> 함수를 여러 번 호출하는 대신, 이 <code>rio_buf</code>에 한 번에 왕창(최대 8KB) 퍼옵니다.</li></ul>
+<h3 id="h-3">3. <code>int rio_cnt</code> (남은 물의 양)</h3>
+<ul><li><code>rio_buf</code> (물통) 안에 <b>아직 읽지 않고 남아있는 데이터가 몇 바이트</b>인지 알려주는 카운터입니다.</li><li>처음 물을 가득 채우면 <code>rio_cnt</code>는 8192가 됩니다.</li><li><code>Rio_readlineb</code>가 100바이트를 읽어가면, <code>rio_cnt</code>는 8092가 됩니다.</li><li>이 값이 <code>0</code>이 되면, "물통이 비었다"는 뜻이므로 <code>rio_fd</code>를 사용해 물을 다시 채웁니다.</li></ul>
+<h3 id="h-4">4. <code>char *rio_bufptr</code> (물 따르는 꼭지)</h3>
+<ul><li><code>rio_buf</code> (물통) 안에서 <b>다음에 읽어야 할 데이터의 정확한 위치</b>를 가리키는 포인터입니다.</li><li><code>Rio_readlineb</code>가 1바이트를 읽을 때마다, 이 포인터는 1칸 뒤로 이동(<code>rio_bufptr++</code>)하고 <code>rio_cnt</code>는 1 감소합니다.</li></ul></div></details></div></details>
+<details class="notion-toggle"><summary>네트워크 프로그래밍 필수 헬퍼 함수</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap"><b>함수</b></td><td><b>비유</b></td><td><b>역할</b></td><td><b>언제 쓰는가?</b></td></tr><tr><td><b><code>Rio_writen</code></b></td><td>등기우편</td><td><b>N바이트</b>를 <b>안전하게</b> 쓴다.</td><td>서버가 클라이언트에게 <b>응답(데이터)</b> 보낼 때</td></tr><tr><td><b><code>Rio_readinitb</code></b></td><td>물통 준비</td><td>버퍼(<code>rio_t</code>)를 소켓(<code>fd</code>)에 연결한다.</td><td>클라이언트 연결을 <b>처음</b> 받을 때 (딱 1번)</td></tr><tr><td><b><code>Rio_readlineb</code></b></td><td>컵(한 줄) 받기</td><td>버퍼에서 <b>한 줄(</b><b><code>\n</code></b><b>)</b>을 읽는다.</td><td>클라이언트의 <b>HTTP 헤더</b> 한 줄씩 읽을 때</td></tr><tr><td><b><code>Rio_readnb</code></b></td><td>물통(N바이트) 받기</td><td>버퍼에서 <b>N바이트</b>를 읽는다.</td><td>클라이언트가 보낸 <b>HTTP Body</b> (파일 등) 읽을 때</td></tr></tbody></table></div></div></details></div></details>
+<details class="notion-toggle"><summary>read_requesthdrs():</summary><div class="toggle-body"><ul><li>반환값: 없음(<code>void</code>).</li><li>내부 효과: <code>rio_readlineb</code>를 반복 호출하면서<ul><li><code>rp->rio_buf</code>에서 소비할 때마다 <code>rp->rio_bufptr</code>가 앞으로 이동, <code>rp->rio_cnt</code>가 줄어듦.</li><li>내부 버퍼가 고갈되면 <code>read()</code>로 <b>connfd → rp->rio_buf</b> 재충전 후 <code>rio_bufptr</code>를 다시 버퍼 시작으로 리셋.</li></ul></li><li>스트림 위치: 루프가 <b>빈 줄(헤더 종료)</b> 을 읽고 끝나므로, 종료 시점에 <code>rp</code>는 <b>요청 바디(있다면) 시작 직전</b>을 가리킴. 바디는 아직 읽지 않음.</li><li>부수효과: 각 헤더 라인을 <code>printf</code>로 <b>서버 표준출력</b>에 찍음(클라이언트로 전송 아님).</li><li>주의: <code>\r\n</code>만 종료 조건으로 쓰면 <code>\n</code> 단독 헤더를 처리 못할 수 있음(트림/이중 체크 권장).<ul><li><code>\r</code> = Carriage Return(캐리지 리턴): <br />커서를 <b>현재 줄의 맨 앞으로</b> 이동<br /></li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>rio 와 buf 의 차이</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th><code>rio</code>(= <code>rio_t</code> 상태 객체)</th><th><code>buf</code>(= 지역 문자 배열)</th></tr></thead><tbody><tr><td class="col-nowrap">정체</td><td>“버퍼드 리더”의 <b>상태</b>(FD, 내부버퍼, 포인터, 남은 바이트 수)</td><td>한 <b>줄/조각</b>을 담는 임시 <b>그릇</b></td></tr><tr><td class="col-nowrap">메모리 위치</td><td>스택(또는 구조체로 스택/힙)</td><td>스택(함수 지역 변수)</td></tr><tr><td class="col-nowrap">수명</td><td>연결 처리 동안 <b>계속 유지</b></td><td>각 호출에서 <b>채웠다 출력/파싱 후 폐기</b></td></tr><tr><td class="col-nowrap">누가 채우나</td><td>내부에서 <code>read()</code>로 <b><code>rio_buf</code></b><b> 재충전</b> → <code>rio_read*</code>가 관리</td><td><code>rio_readlineb</code>/<code>rio_readnb</code>가 <b><code>rio</code></b><b>에서 꺼내 복사</b></td></tr><tr><td class="col-nowrap">담기는 것</td><td>커널에서 받아온 <b>원시 바이트 덩어리</b>(여러 줄이 섞여 있을 수 있음)</td><td>그때그때 꺼낸 <b>완성된 한 줄 문자열</b> 또는 <b>최대 N바이트 조각</b></td></tr><tr><td class="col-nowrap">읽기 단위</td><td>내부 포인터 전진하며 <b>조금씩 소비</b></td><td>호출부가 바로 사용(출력, 토큰화 등)</td></tr><tr><td class="col-nowrap">크기</td><td>고정(예: 8192B)</td><td>호출자가 정한 고정(예: <code>MAXLINE</code>)</td></tr><tr><td class="col-nowrap">리셋 조건</td><td>고갈 시 커널에서 <b>재충전</b>, 포인터 <b>버퍼 시작으로 리셋</b></td><td>다음 <code>rio_readlineb</code> 호출 때 <b>새로 덮어씀</b></td></tr><tr><td class="col-nowrap">목적</td><td>syscalls 감소, short read/EINTR 흡수, 줄 경계 처리</td><td>파싱/로깅 등 <b>즉시 처리</b> 대상</td></tr><tr><td class="col-nowrap">오용 위험</td><td>stdio나 직접 <code>read</code>와 <b>혼용 시 경계 꼬임</b></td><td>길이 초과 시 <b>버퍼 오버런</b></td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>URI란?</summary><div class="toggle-body"><ul><li>URI(Uniform Resource Identifier) = “자원을 식별”하는 표준 형식 전체를 말한다.</li><li>일반형: <code>scheme://authority/path?query#fragment</code></li><li>URL vs URN vs URI<ul><li><b>URL</b>(Locator): “어디에 있는지”를 가리킴. 예) <code>https://example.com/a/b.png</code></li><li><b>URN</b>(Name): “무엇인지(이름)”만 식별. 예) <code>urn:isbn:0451450523</code></li><li><b>URI</b>는 URL과 URN을 <b>포괄</b>하는 상위 개념. 실무에선 URL≈URI로 혼용되는 경우가 많다.</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>MACRO (파일 타입 판별/비트 마스크(참조)/퍼미션 비트/특수비트)</summary><div class="toggle-body"><h3 id="h-5">파일 타입 판별(테스트) 매크로</h3>
+<ul><li><code>S_ISREG(mode)</code> : 정규 파일</li><li><code>S_ISDIR(mode)</code> : 디렉터리</li><li><code>S_ISCHR(mode)</code> : 문자 디바이스</li><li><code>S_ISBLK(mode)</code> : 블록 디바이스</li><li><code>S_ISFIFO(mode)</code> : FIFO(네임드 파이프)</li><li><code>S_ISLNK(mode)</code> : 심볼릭 링크</li><li><code>S_ISSOCK(mode)</code> : 소켓</li></ul>
+<p>사용: <code>if (S_ISREG(st.st_mode)) { ... }</code></p>
+<p>참고: 내부적으로는 <code>mode & S_IFMT</code>를 해당 타입 상수와 비교한다.</p>
+<h3 id="h-6">파일 타입 비트마스크(참조용)</h3>
+<ul><li><code>S_IFMT</code> : 타입 비트 마스크</li><li><code>S_IFREG</code> : 정규 파일</li><li><code>S_IFDIR</code> : 디렉터리</li><li><code>S_IFCHR</code> : 문자 디바이스</li><li><code>S_IFBLK</code> : 블록 디바이스</li><li><code>S_IFIFO</code> : FIFO</li><li><code>S_IFLNK</code> : 심볼릭 링크</li><li><code>S_IFSOCK</code> : 소켓</li></ul>
+<p>보통 직접 비교하지 말고 위의 <code>S_IS*</code> 매크로를 사용.</p>
+<h3 id="h-7">퍼미션 비트(소유자/그룹/기타)</h3>
+<ul><li>사용자(Owner)<ul><li><code>S_IRUSR</code>(0400): 읽기</li><li><code>S_IWUSR</code>(0200): 쓰기</li><li><code>S_IXUSR</code>(0100): 실행</li><li><code>S_IRWXU</code> : 위 세 개 묶음</li></ul></li><li>그룹(Group)<ul><li><code>S_IRGRP</code>(0040): 읽기</li><li><code>S_IWGRP</code>(0020): 쓰기</li><li><code>S_IXGRP</code>(0010): 실행</li><li><code>S_IRWXG</code> : 묶음</li></ul></li><li>기타(Others)<ul><li><code>S_IROTH</code>(0004): 읽기</li><li><code>S_IWOTH</code>(0002): 쓰기</li><li><code>S_IXOTH</code>(0001): 실행</li><li><code>S_IRWXO</code> : 묶음</li></ul></li></ul>
+<h3 id="h-8">특수 비트</h3>
+<ul><li><code>S_ISUID</code>(04000): set-uid</li><li><code>S_ISGID</code>(02000): set-gid</li><li><code>S_ISVTX</code>(01000): sticky bit(디렉터리에서 삭제 제한 등)</li></ul></div></details>
+<details class="notion-toggle"><summary>fprintf?? sprintf??</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">항목</th><th><code>fprintf</code></th><th><code>sprintf</code></th></tr></thead><tbody><tr><td class="col-nowrap">목적지</td><td><b>스트림</b>(<code>FILE*</code>)로 출력</td><td><b>메모리 버퍼</b>(문자 배열)로 출력</td></tr><tr><td class="col-nowrap">대표 대상</td><td><code>stdout</code>(터미널), <code>stderr</code>, 파일(<code>fopen</code>), 파이프</td><td>호출자가 준비한 <code>char buf[N]</code></td></tr><tr><td class="col-nowrap">스트림/버퍼 관점</td><td>스트림에 기록(라이브러리 내부에 <b>stdio 버퍼</b>가 있을 수 있음)</td><td>사용자 제공 <b>버퍼</b>에 직접 포맷된 문자열 기록</td></tr><tr><td class="col-nowrap">플러시(Flush)</td><td>스트림 버퍼는 줄 단위/수동(<code>fflush</code>) 등으로 <b>플러시</b>됨</td><td>버퍼는 메모리이므로 플러시 개념 없음(완성된 문자열을 이후에 사용/전송)</td></tr><tr><td class="col-nowrap">안전성</td><td>대상은 스트림이므로 크기 초과 개념 적음(다만 스트림 상태/에러 확인 필요)</td><td><b>버퍼 크기 검사 없음 → 오버플로우 위험</b>. 실무는 <code>snprintf</code> 권장</td></tr><tr><td class="col-nowrap">반환값</td><td>기록한 문자 수(에러 시 음수)</td><td>기록한 문자 수(널 제외, 에러 시 음수)</td></tr><tr><td class="col-nowrap">Tiny 맥락 예</td><td><code>fprintf(stdout, "req=%s\n", uri);</code> (서버 콘솔 로그)</td><td><code>snprintf(hdr, n, "Content-Length: %zu\r\n", len);</code> (헤더 문자열 조립 후 소켓에 write)</td></tr><tr><td class="col-nowrap">성능/의미</td><td>스트림에 대한 고수준 포맷 출력(내부에서 stdio <b>버퍼링</b>으로 syscall 감소)</td><td>문자열을 <b>버퍼에</b> 만들어두고, 나중에 원하는 스트림/FD로 한번에 전달 가능</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>#include “.h” 와 #include <.h> 의 차이</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th>탐색 순서</th><th>주로 사용</th></tr></thead><tbody><tr><td class="col-nowrap"><code>"header.h"</code></td><td>현재 디렉터리 → 시스템 디렉터리</td><td>사용자 정의 헤더</td></tr><tr><td class="col-nowrap"><code><header.h></code></td><td>시스템 디렉터리만</td><td>표준 라이브러리 헤더</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>변수(Variables) vs. 환경변수(Environment Variables)</summary><div class="toggle-body"><h3 id="h-9">일반 변수 (e.g., <code>int n;</code>, <code>char buf[]</code>)</h3>
+<ul><li><b>정체:</b> 프로그램 코드 <b>안에</b> 선언된 변수입니다.</li><li><b>비유:</b> 셰프(프로세스)의 <b>"주머니 속 개인 메모"</b>입니다.</li><li><b>특징:</b><ul><li><code>serve_dynamic</code> 함수 안의 <code>buf</code>나 <code>pid</code> 변수는 그 함수 안에서만 의미가 있습니다.</li><li><b><code>Execve</code></b><b>를 호출하면:</b> 현재 프로그램(셰프)이 새 프로그램(새 셰프)으로 교체됩니다. 새 셰프는 이전 셰프의 "주머니 속 메모"(<code>pid</code> 변수 등)를 <b>전혀 알 수 없습니다.</b></li></ul></li></ul>
+<h3 id="h-10">2. 환경변수 (e.g., <code>QUERY_STRING</code>)</h3>
+<ul><li><b>정체:</b> 프로그램 <b>밖에</b> 있으며, <b>운영체제(OS)</b>가 관리하는 "Key-Value" 목록입니다.</li><li><b>비유:</b> 주방(<code>environ</code>) 벽에 걸린 <b>"공용 화이트보드"</b>입니다.</li><li><b>특징:</b><ul><li><code>setenv</code>는 이 "공용 화이트보드"에 <code>QUERY_STRING = "10&20"</code>이라고 <b>적는 행위</b>입니다.</li><li><b><code>Execve</code></b><b>를 호출하면:</b> OS는 이 "공용 화이트보드(<code>environ</code>)"를 <b>새 프로그램(새 셰프)에게 그대로 인계합니다.</b></li><li>새 프로그램(<code>adder</code>)은 <code>getenv("QUERY_STRING")</code>을 호출하여 화이트보드를 읽고 "10&20"이라는 값을 알아낼 수 있습니다.</li></ul></li></ul>
+<p>> 결론: serve_dynamic과 adder는 서로 다른 프로그램입니다. 이 둘이 데이터를 주고받는 유일한 방법이 바로 setenv로 "공용 화이트보드"에 정보를 적어두고, Execve로 그 화이트보드를 넘겨주는 것입니다.</p></div></details>
+<details class="notion-toggle"><summary>cgiargs, QUERY_STRING</summary><div class="toggle-body"><ul><li>cgiargs</li></ul>
+<p><ul><br/><li><br/><b>예시 URL:</b> <a href="http://example.com/cgi-bin/adder?10&amp;20" target="_blank" rel="noopener"><code>http://example.com/cgi-bin/adder?10&20</code></a> →</p>
+<ul><li><code>filename</code>: <code>"/cgi-bin/adder"</code><ul><li><code>cgiargs</code>: <code>"10&20"</code></li></ul></li></ul>
+<p></li><br/></ul></p>
+<ul><li><code>QUERY_STRING</code><ul><li>CGI(Common Gateway Interface)는 웹 서버가 외부 프로그램을 실행시킬 때 사용하는 <b>표준 규칙</b></li><li>"웹 서버는 URL의 <code>?</code> 뒤에 오는 모든 문자열(e.g., <code>"10&20"</code>)을 <code>QUERY_STRING</code>이라는 <b>환경 변수 이름</b>으로 저장하여, 실행할 프로그램(e.g., <code>adder</code>)에게 넘겨줘야 한다."</li></ul></li><li>누가 <code>&</code>를 해석하는가?: <code>adder</code> 프로그램 (CGI)<br /><br /><br /><br /><br /></li></ul></div></details>
+<details class="notion-toggle"><summary><code>filename</code> (경로) vs. <code>fd</code> (번호표)</summary><div class="toggle-body"><p><code>Execve</code>가 <code>fd</code>가 아닌 <code>filename</code>을 사용하는 이유는, "데이터를 읽는 것"과 "프로그램을 실행하는 것"이 근본적으로 다르기 때문입니다.</p>
+<h3 id="h-11">1. <code>fd</code> (파일 식별자, 번호표)</h3>
+<ul><li><code>fd</code>는 <b>"데이터 통로(Channel)"</b>입니다.</li><li><code>Open</code> 함수로 파일이나 소켓을 열었을 때 OS가 주는 <b>"번호표"</b>입니다.</li><li>OS에게 <code>fd</code>를 주는 것은 "이 번호표에 연결된 <b>통로</b>로 데이터를 <b>써주세요(Write)</b>" 또는 "데이터를 <b>읽어주세요(Read)</b>"라고 요청하는 것입니다.</li><li><b>비유:</b> <code>Rio_writen(fd, ...)</code>는 "이 <b>전화기(</b><b><code>fd</code></b><b>)</b>로 <b>데이터(</b><b><code>buf</code></b><b>)</b>를 말해줘."라는 뜻입니다.</li></ul>
+<h3 id="h-12">2. <code>filename</code> (파일 경로)</h3>
+<ul><li><code>filename</code>은 디스크에 있는 <b>"파일의 주소(Address)"</b>입니다.</li><li>OS에게 <code>filename</code>을 주는 것은 "이 <b>주소</b>에 있는 <b>파일</b>을 찾아줘."라는 뜻입니다.</li><li><b><code>Execve(filename, ...)</code></b>는 OS에게 "이 <b>주소(</b><b><code>filename</code></b><b>)</b>에 있는 파일을 <b>'실행 가능한 프로그램'으로 해석</b>해서, 지금 나를 <b>그 프로그램으로 교체해 줘!</b>"라고 요청하는 것입니다.</li></ul>
+<p>> 결론: Execve는 데이터를 읽거나 쓰는 함수가 아닙니다. OS에게 <b>새 셰프의 집 주소(filename)</b>를 알려주며 "이 셰프를 데려와서 나랑 교체해 줘"라고 말하는, 완전히 다른 차원의 명령입니다.</p></div></details></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>숙제 11.11 Tiny를 확장해서 HTTP HEAD 메소드를 지원하도록</li></ul></div></details>
+<hr />
+<h1 id="h-46">📅 월 — Tiny Server 완성 & Proxy 시작</h1>
+<details class="notion-toggle"><summary>CSAPP 11.6 — Tiny Server</summary><div class="toggle-body"><ul><li>숙제 문제:</li></ul>
+<details class="notion-toggle"><summary>11.6 : Tiny 수정해서 요청 라인과 요청 헤더를 echo 하게 해라</summary><div class="toggle-body"><ul><li>1.0 VS 1.1</li></ul>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap"><b>특징</b></td><td><b>HTTP/1.0 (구버전)</b></td><td><b>HTTP/1.1 (현대 표준)</b></td></tr><tr><td class="col-nowrap"><b>연결 방식</b></td><td><b><code>Connection: close</code></b><b> (기본)</b></td><td><b><code>Connection: keep-alive</code></b><b> (기본)</b></td></tr><tr><td class="col-nowrap"><b>설명</b></td><td>📞 요청 1개당 1개의 TCP 연결. 응답 후 즉시 <b>연결을 끊음.</b></td><td>📞 <b>지속적 연결</b>. 한 번의 TCP 연결로 <b>여러 요청/응답</b>을 처리.</td></tr><tr><td class="col-nowrap"><b><code>Host</code></b><b> 헤더</b></td><td>선택 (Optional)</td><td><b>필수 (Mandatory)</b></td></tr><tr><td class="col-nowrap"><b>설명</b></td><td>하나의 IP 주소는 하나의 웹사이트만 운영한다고 가정.</td><td>🏠 하나의 IP 주소로 여러 도메인을 운영하는 <b>가상 호스팅(Virtual Hosting)</b> 가능.</td></tr><tr><td class="col-nowrap"><b>성능</b></td><td>느림</td><td>빠름</td></tr><tr><td class="col-nowrap"><b>설명</b></td><td>매번 새 연결을 맺는 비용(3-way handshake)이 큼.</td><td>연결을 재사용하여 지연 시간을 획기적으로 줄임.</td></tr><tr><td class="col-nowrap"><b>파이프라이닝</b></td><td>미지원</td><td><b>지원</b> (이론상)</td></tr><tr><td class="col-nowrap"><b>설명</b></td><td>요청 1개 보내고 -> 응답 1개 받아야 -> 다음 요청 보냄.</td><td>요청 1, 2, 3을 연속으로 보내고 -> 응답 1, 2, 3을 순서대로 받음.</td></tr><tr><td><b>캐싱(Caching)</b></td><td>단순 (e.g., <code>If-Modified-Since</code>)</td><td><b>고급</b> (e.g., <code>ETag</code>, <code>Cache-Control</code>)</td></tr><tr><td class="col-nowrap"><b>설명</b></td><td>캐시 제어가 단순함.</td><td>훨씬 더 정교하고 효율적인 캐시 제어 가능.</td></tr></tbody></table></div>
+<ul><li>Tiny http 버전 변경</li></ul>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">    void doit(int fd) //연결 소켓
+    {
+      int is_static;
+      struct stat sbuf;
+      char buf[MAXLINE], method[MAXLINE], uri[MAXLINE], version[MAXLINE];
+      char filename[MAXLINE], cgiargs[MAXLINE]; //resource 파일 시스템 경로 매핑 문자열 , cgi인자 즉, ? 뒤에 부분 저장 문자열
+      rio_t rio;
+      int n, keep_alive = 1;
+      Rio_readinitb(&amp;rio, fd);
+      while (keep_alive)
+      {
+        if(n = Rio_readlineb(&amp;rio, buf, MAXLINE) == 0){
+          printf(&quot;Client closed connection.\n&quot;);
+          break;
+        }
+        printf(&quot;Request headers:\n&quot;);
+        printf(&quot;%s&quot;,buf); // 받은 버퍼확인
+        sscanf(buf,&quot;%s %s %s&quot;, method, uri, version); // buf에 있는 것들 각 변수에 담아주고
+        if (strcmp(version, &quot;HTTP/1.0&quot;) == 0)
+         keep_alive = 0;
+      }
+      /////////////////////////////////////
+    void read_requesthdrs(rio_t *rp, int *keep_alive) // &#x27;rp&#x27;는 클라이언트와 연결된 RIO 버퍼(물통)입니다.
+    {
+      
+      char buf[MAXLINE]; // HTTP 헤더 한 줄을 임시로 저장할 버퍼
+
+      Rio_readlineb(rp, buf, MAXLINE);  // 요청 라인을 읽어서 buf에 저장
+      // printf(&quot;%s&quot;, buf); // 저장한 요청 라인 출력
+      
+      while (strcmp(buf, &quot;\r\n&quot;))  // 헤더(Header) 읽기 루프 &quot;buf의 내용이 \r\n (빈 줄)이 아닐 동안 계속 반복
+      {    
+        printf(&quot;%s&quot;, buf);     // 방금 읽은 헤더 라인을 서버 콘솔 창에 출력합니다.
+        if(strstr(buf, &quot;Connection: close&quot;)){
+          *keep_alive = 0;
+        }
+        Rio_readlineb(rp, buf, MAXLINE); 
+      }
+      return; 
+    }
+    ////////////////////
+    /*static_server, dynamic_server, client_error 하드 코딩 수정*/</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>11.11 Tiny 확장 HEAD 메서드</summary><div class="toggle-body"><details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">   //Do it
+   if (strcasecmp(method, &quot;GET&quot;) &amp;&amp; strcasecmp(method, &quot;HEAD&quot;) ) // 메소드 확인 &quot;GET&quot; 아닐 시 ret;
+   
+   void serve_static(int fd, char *filename, int filesize, int *keep_alive, char *method);
+   void serve_dynamic(int fd, char *filename, char *cgiargs ,int *keep_alive, char *method);
+   
+   telnet localhost 8000
+   HEAD / HTTP/1.1
+   Host: localhost</code></pre>
+<details class="notion-toggle"><summary>Dynamic</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void serve_dynamic(int fd, char *filename, char *cgiargs, int *keep_alive, char *method)
+  {
+    char buf[MAXLINE], *emptylist[] = { NULL };
+
+    /* Return first part od HTTP response*/
+    if (*keep_alive)
+      {
+        sprintf(buf, &quot;HTTP/1.1 200 OK\r\n&quot;);
+        Rio_writen(fd, buf, strlen(buf));
+        sprintf(buf, &quot;Server: Tiny Web Server\r\n&quot;);
+        Rio_writen(fd, buf, strlen(buf));
+        sprintf(buf, &quot;Connection: keep-alive\r\n&quot;); 
+        Rio_writen(fd, buf, strlen(buf));
+      }else{
+        sprintf(buf, &quot;HTTP/1.0 200 OK\r\n&quot;);
+        Rio_writen(fd, buf, strlen(buf));
+        sprintf(buf, &quot;Server: Tiny Web Server\r\n&quot;);
+        Rio_writen(fd, buf, strlen(buf));
+        sprintf(buf, &quot;Connection: close\r\n&quot;); 
+        Rio_writen(fd, buf, strlen(buf));
+      }
+    if (strcasecmp(method, &quot;GET&quot;) == 0)
+    {    
+      if (Fork() == 0) // 만약 내가 복제본이라면
+        {
+          /* Real server wowuld set all CGI vars here */
+          setenv(&quot;QUERY_STRING&quot;, cgiargs, 1); // setenv로 추가한 &quot;QUERY_STRING=10&amp;20
+          Dup2(fd, STDOUT_FILENO); // Redirect stdout to client 출력을 클라이언트로만 해준뒤
+          Execve(filename, emptylist, environ); // 파일 name을 실행하는데 environ은 뭐지?
+        }
+          Wait(NULL); // 부모 프로세스는 if 문 건너뛰고
+    }
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary>Static</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void serve_static(int fd, char *filename, int filesize, int *keep_alive, char *method)
+  {
+    int srcfd; // 소스 식별자받
+    char *srcp, filetype[MAXLINE]; //소스 포인터, 파일타입 버퍼?
+
+    char buf[MAXBUF];
+    char *p = buf;
+    int n;
+    int remaining = sizeof(buf);
+    // printf(&quot;--- A: serve_static 시작 ---\n&quot;); //
+    /* Send response headers to client */
+    get_filetype(filename, filetype); // filetype 버퍼에 타입 저장
+    // printf(&quot;--- B: get_filetype 완료 ---\n&quot;); 
+    if (*keep_alive) // 1.1 일 때
+    {
+      n = snprintf(p, remaining, &quot;HTTP/1.1 200 OK\r\n&quot;); //p에 글자 삽입 / remaining은 쓸 수 있는 최대 크기
+      p += n;
+      remaining -= n;
+
+      n = snprintf(p, remaining, &quot;Connection: keep-alive\r\n&quot;);
+      p += n;
+      remaining -= n;
+    }else{
+      n = snprintf(p, remaining, &quot;HTTP/1.0 200 OK\r\n&quot;); //p에 글자 삽입 / remaining은 쓸 수 있는 최대 크기
+      p += n;
+      remaining -= n;
+
+      n = snprintf(p, remaining, &quot;Connection: close\r\n&quot;);
+      p += n;
+      remaining -= n;
+    }
+    /* Build the HTTP response headers correctly - use separate buffers or append */
+    n = snprintf(p, remaining, &quot;Server: Tiny Web Server\r\n&quot;);
+    p += n;
+    remaining -= n;
+
+    n = snprintf(p, remaining, &quot;Content-length: %d\r\n&quot;, filesize);
+    p += n;
+    remaining -= n;
+
+    n = snprintf(p, remaining, &quot;Content-type: %s\r\n\r\n&quot;, filetype);
+    p += n;
+    remaining -= n;
+    // printf(&quot;--- C: 헤더 생성 완료, 전송 시작 ---\n&quot;);
+    Rio_writen(fd, buf, strlen(buf)); // 버퍼 길이 만큼 연결 소켓에 써주기
+    // printf(&quot;--- D: 헤더 전송 완료 ---\n&quot;);
+    printf(&quot;Response headers:\n&quot;);
+    printf(&quot;%s&quot;, buf); // 버퍼 내용 출력 해주고
+
+    
+    /* Send response body to client */
+    if (strcasecmp(method, &quot;GET&quot;) == 0)
+    {
+      srcfd = Open(filename, O_RDONLY, 0); // 요청한 파일을 열기 / O_RDONLY 읽기 전용 / srcfd = 소스 파일 디스크립터
+      // srcp = Mmap(0, filesize, PROT_READ, MAP_PRIVATE, srcfd, 0); // 메모리 맵: 파일을 read해서 메모리로 복사하는 대신 srcfd의 내용물(filesize) 만큼 프로그램의 메모리 주소에 연결(매핑)
+      char *alloc = calloc(filesize, 1);
+      Rio_readn(srcfd, alloc, filesize);
+      Close(srcfd); // 메모리 매핑 했으니 닫기
+      Rio_writen(fd, alloc, filesize); //filesize 만큼 전부 전송
+      // Munmap(srcp, filesize); // 전송하고나서 unmap
+      free(alloc);
+    }
+  }</code></pre></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>11.9 Mmap → malloc 사용</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">    /* Send response body to client */
+    if (strcasecmp(method, &quot;GET&quot;) == 0)
+    {
+      srcfd = Open(filename, O_RDONLY, 0); // 요청한 파일을 열기 / O_RDONLY 읽기 전용 / srcfd = 소스 파일 디스크립터
+      // srcp = Mmap(0, filesize, PROT_READ, MAP_PRIVATE, srcfd, 0); // 메모리 맵: 파일을 read해서 메모리로 복사하는 대신 srcfd의 내용물(filesize) 만큼 프로그램의 메모리 주소에 연결(매핑)
+      char *alloc = calloc(filesize, 1);
+      Rio_readn(srcfd, alloc, filesize);
+      Close(srcfd); // 메모리 매핑 했으니 닫기
+      Rio_writen(fd, alloc, filesize); //filesize 만큼 전부 전송
+      // Munmap(srcp, filesize); // 전송하고나서 unmap
+      free(alloc);
+    }</code></pre></div></details>
+<details class="notion-toggle"><summary>11.10 CGI adder함수</summary><div class="toggle-body"><details class="notion-toggle"><summary>html “GET /cgi-bin/adder?n1=10&n2=20 HTTP/1.1”</summary><div class="toggle-body"><pre class="code-block"><code class="lang-html">  &lt;form action=&quot;/cgi-bin/adder&quot; method=&quot;GET&quot;&gt;
+      n1: &lt;input type=&quot;text&quot; name=&quot;n1&quot; value=&quot;10&quot;&gt;&lt;br&gt;
+      n2: &lt;input type=&quot;text&quot; name=&quot;n2&quot; value=&quot;20&quot;&gt;&lt;br&gt;
+      &lt;button type=&quot;submit&quot;&gt;ADD&lt;/button&gt;</code></pre></div></details>
+<details class="notion-toggle"><summary>adder.c</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  /*
+   * adder.c - a minimal CGI program that adds two numbers together
+   */
+  /* $begin adder */
+  #include &quot;csapp.h&quot;
+
+  int main(void)
+  {
+    char *buf, *p;
+    char arg1[MAXLINE], arg2[MAXLINE], content[MAXLINE];
+    int n1 = 0, n2 = 0;
+
+    /* Extract the two arguments */
+    if ((buf = getenv(&quot;QUERY_STRING&quot;)) != NULL)
+    {
+      p = strchr(buf, &#x27;&amp;&#x27;);
+      *p = &#x27;\0&#x27;;
+      strcpy(arg1, buf);
+      strcpy(arg2, p + 1);
+      n1 = atoi(strchr(arg1, &#x27;=&#x27;) + 1);
+      n2 = atoi(strchr(arg2, &#x27;=&#x27;) + 1);
+    }
+
+    /* Make the response body */
+    sprintf(content, &quot;QUERY_STRING=%s\r\n&lt;p&gt;&quot;, buf);
+    sprintf(content + strlen(content), &quot;Welcome to add.com: &quot;);
+    sprintf(content + strlen(content), &quot;THE Internet addition portal.\r\n&lt;p&gt;&quot;);
+    sprintf(content + strlen(content), &quot;The answer is: %d + %d = %d\r\n&lt;p&gt;&quot;, n1, n2, n1 + n2);
+    sprintf(content + strlen(content), &quot;Thanks for visiting!\r\n&quot;);
+
+    /* Generate the HTTP response */
+    printf(&quot;Content-type: text/html\r\n&quot;);
+    printf(&quot;Content-length: %d\r\n&quot;, (int)strlen(content));
+    printf(&quot;\r\n&quot;);
+    printf(&quot;%s&quot;, content);
+    fflush(stdout);
+
+    exit(0);
+  }
+  /* $end adder */</code></pre></div></details>
+<ul><li><code>action</code> 속성: '어디로' 데이터를 보낼 것인가?<ul><li><code>method</code> 속성: '어떻게' 데이터를 보낼 것인가?</li><li><code>button type</code> 속성: '언제' 데이터를 보낼 것인가?</li><li><code><button></code> 태그의 기본 동작</li></ul></li></ul>
+<ol><li><b>HTML 표준 규칙:</b> HTML5 표준에 따르면, <code><form></code> 태그 안에 있는 <code><button></code> 태그는 <b><code>type</code></b><b> 속성이 명시적으로 지정되지 않으면, 브라우저는 자동으로 </b><b><code>type="submit"</code></b><b>으로 간주</b>합니다.</li><li><b>사용자 코드:</b> 사용자님은 <code><button>ADD</button></code>라고만 작성했습니다.</li><li><b>브라우저 해석:</b> 브라우저는 이 코드를 <code><button type="submit">ADD</button></code>와 <b>완전히 똑같이</b> 해석합니다.</li></ol>
+<details class="notion-toggle"><summary>11.11 Tiny확장</summary><div class="toggle-body"><ul><li>본문(Body)은 빼고, 헤더(Header)만 주세요<ul><li>keep_alive 함수 전달할 때 “&” 주의</li></ul></li></ul>
+<details class="notion-toggle"><summary>doit</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">   if (strcasecmp(method, &quot;GET&quot;) &amp;&amp; strcasecmp(method, &quot;HEAD&quot;) ) // 메소드 확인 &quot;GET&quot; 아닐 시 ret;
+    {
+      clienterror(fd, method, &quot;501&quot;, &quot;Not implemented&quot;, &quot;Tiny does not implement this method&quot;, &amp;keep_alive);
+      return;
+    }</code></pre></div></details>
+<details class="notion-toggle"><summary>dynamic</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void serve_dynamic(int fd, char *filename, char *cgiargs, int *keep_alive, char *method)
+  .
+  .
+  .  
+    if (strcasecmp(method, &quot;GET&quot;) == 0)
+    {    
+      if (Fork() == 0) // 만약 내가 복제본이라면
+        {
+          /* Real server wowuld set all CGI vars here */
+          setenv(&quot;QUERY_STRING&quot;, cgiargs, 1); // setenv로 추가한 &quot;QUERY_STRING=10&amp;20
+          Dup2(fd, STDOUT_FILENO); // Redirect stdout to client 출력을 클라이언트로만 해준뒤
+          Execve(filename, emptylist, environ); // 파일 name을 실행하는데 environ은 뭐지?
+        }
+          Wait(NULL); // 부모 프로세스는 if 문 건너뛰고
+    }</code></pre></div></details>
+<details class="notion-toggle"><summary>static</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">    void serve_static(int fd, char *filename, int filesize, int *keep_alive, char *method)
+    .
+    .
+    .
+    if (strcasecmp(method, &quot;GET&quot;) == 0)
+    {
+      srcfd = Open(filename, O_RDONLY, 0); // 요청한 파일을 열기 / O_RDONLY 읽기 전용 / srcfd = 소스 파일 디스크립터
+      srcp = Mmap(0, filesize, PROT_READ, MAP_PRIVATE, srcfd, 0); // 메모리 맵: 파일을 read해서 메모리로 복사하는 대신 srcfd의 내용물(filesize) 만큼 프로그램의 메모리 주소에 연결(매핑)
+      Close(srcfd); // 메모리 매핑 했으니 닫기
+      Rio_writen(fd, srcp, filesize); //filesize 만큼 전부 전송
+      Munmap(srcp, filesize); // 전송하고나서 unmap
+    }</code></pre></div></details></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>Proxy</summary><div class="toggle-body"><ul><li>클라이언트(사용자)가 서버에 직접 접근하는 대신, 프록시 서버를 거쳐서(대신해서) 통신하도록 하는 중계 시스템</li><li>"중개인"을 뜻하는 컴퓨터 네트워크 용어</li><li>프록시 종류</li></ul>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap"><b>종류</b></td><td><b>역할</b></td><td><b>주요 사용 목적</b></td></tr><tr><td><b>포워드 프록시 (Forward Proxy)</b></td><td><b>클라이언트 대신</b> 외부 서버에 요청을 보냅니다.</td><td>보안, 익명성, 방화벽 우회, <b>캐싱(Caching)</b>을 통한 속도 향상.</td></tr><tr><td><b>리버스 프록시 (Reverse Proxy)</b></td><td><b>서버 대신</b> 클라이언트의 요청을 받습니다. (클라이언트는 프록시가 최종 서버라고 생각함.)</td><td>부하 분산(Load Balancing), 보안(외부 노출 방지), SSL 암호화 처리.</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><details class="notion-toggle"><summary>클라이언트 Timeout</summary><div class="toggle-body"><p>대부분의 현대 웹 브라우저(크롬, 파이어폭스 등)는 서버가 아무 응답 없이 너무 오래 침묵하면, 사용자가 느끼는 지연을 줄이기 위해 자체적으로 <b>연결을 끊어버립니다.</b></p>
+<ul><li><b>시간 기준:</b> 보통 60초에서 120초(1~2분) 사이로 설정되어 있습니다.</li><li><b>발생 상황:</b> 요청을 보낸 후 서버가 파일 전송이나 CGI 프로그램 실행에 이 시간 이상 걸리면 브라우저는 "연결 유지해봐야 소용없다"고 판단하고 연결을 끊습니다.</li></ul></div></details>
+<ul><li><a href="http://driver.sh" target="_blank" rel="noopener">driver.sh</a> : 실행 안되기에 dos2unix 설치 (docs환경)</li></ul>
+<ul><li>SA 와 sockaddr_storage 구조체</li></ul>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap"><b>특징</b></td><td><b>SA (struct sockaddr *)</b></td><td><b>struct sockaddr_storage</b></td></tr><tr><td class="col-nowrap"><b>목적</b></td><td><b>소켓 함수의 인자</b>로 사용되는 <b>일반 포인터 타입</b></td><td><b>모든 종류의 소켓 주소</b>를 담기 위한 <b>실제 메모리 공간</b></td></tr><tr><td class="col-nowrap"><b>타입</b></td><td>포인터 (<code>*</code>)</td><td>구조체 (<code>struct</code>)</td></tr><tr><td class="col-nowrap"><b>저장 능력</b></td><td><b>주소 타입만 알려줌.</b> 실제 주소 정보(IP 주소, 포트)는 저장하지 못함.</td><td><b>가장 큰 소켓 주소</b>를 담을 수 있는 충분한 메모리 공간을 제공함.</td></tr><tr><td class="col-nowrap"><b>비유</b></td><td><b>일반 용기 라벨</b> (예: "액체 담는 곳")</td><td><b>가장 큰 용기</b> (예: "가장 큰 주스 통")</td></tr><tr><td class="col-nowrap"><b>주요 사용처</b></td><td><code>accept()</code>, <code>bind()</code>, <code>connect()</code> 같은 <b>소켓 함수 호출 시 형 변환</b> 용도.</td><td>소켓 주소 정보를 <b>저장</b>하거나 <b>전달</b>할 때 메모리 할당 용도.</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>숙제 리뷰 fstat 활용<ul><li><code>fstat</code>은 파일의 메타데이터(속성 정보)를 조회하는 시스템 호출(System Call) 함수입니다. 📄</li><li><b><code>f</code></b>는 <b>File Descriptor (파일 식별자)</b>를 의미합니다.</li><li><b><code>stat</code></b>는 <b>Status (상태 정보)</b>를 의미합니다.</li></ul></li><li>터미널 명령 검색 <code>man</code> (Manual)<br /><br /></li></ul></div></details>
+<hr />
+<h1 id="h-47">📅 화 — Proxy Server 구현 & 디버깅</h1>
+<details class="notion-toggle"><summary>Proxy</summary><div class="toggle-body"><details class="notion-toggle"><summary>구현 절차</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">		&lt;main&gt;
+		// 1. listen-&gt; accept로 client 정보 받기
+		
+		&lt;do it&gt;
+    // 2.URL 파싱 (hostname, port, path 분리)
+    
+    // 3. 원격 서버 접속 (Open_clientfd 호출)
+
+    // 4. 요청 헤더 재구성 및 전달
+
+    // 5. 응답 중계 (Relay)</code></pre></div></details>
+<details class="notion-toggle"><summary>code</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">#include &lt;stdio.h&gt;
+#include &quot;csapp.h&quot;
+/* Recommended max cache and object sizes */
+#define MAX_CACHE_SIZE 1049000
+#define MAX_OBJECT_SIZE 102400
+
+/* You won&#x27;t lose style points for including this long line in your code */
+static const char *user_agent_hdr =
+    &quot;User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:10.0.3) Gecko/20120305 &quot;
+    &quot;Firefox/10.0.3\r\n&quot;;
+
+void clienterror(int fd, char *cause, char *errnum, char *shortmsg, char *longmsg)
+{
+  char buf[MAXLINE], body[MAXBUF];
+
+  /* Build the HTTP response body */
+  sprintf(body, &quot;&lt;html&gt;&lt;title&gt;Tiny Error&lt;/title&gt;&quot;);
+  sprintf(body, &quot;%s&lt;body bgcolor=&quot;
+                &quot;ffffff&quot;
+                &quot;&gt;\r\n&quot;,
+          body);
+  sprintf(body, &quot;%s%s: %s\r\n&quot;, body, errnum, shortmsg);
+  sprintf(body, &quot;%s&lt;p&gt;%s: %s\r\n&quot;, body, longmsg, cause);
+  sprintf(body, &quot;%s&lt;hr&gt;&lt;em&gt;The Tiny Web server&lt;/em&gt;\r\n&quot;, body);
+
+  /* Print the HTTP response */
+  sprintf(buf, &quot;HTTP/1.0 %s %s\r\n&quot;, errnum, shortmsg);
+  Rio_writen(fd, buf, strlen(buf));
+  sprintf(buf, &quot;Content-type: text/html\r\n&quot;);
+  Rio_writen(fd, buf, strlen(buf));
+  sprintf(buf, &quot;Content-length: %d\r\n\r\n&quot;, (int)strlen(body));
+  Rio_writen(fd, buf, strlen(buf));
+  Rio_writen(fd, body, strlen(body));
+}
+
+void doit(int fd){
+  char buf[MAXLINE], method[MAXLINE], uri[MAXLINE], version[MAXLINE];
+  char hostname[MAXLINE], path[MAXLINE], port[MAXLINE];
+  char *hostname_ptr, *colon_ptr, *slash_ptr, *port_ptr;
+  int server_fd;
+  ssize_t n = 0;
+  rio_t rio;
+
+  Rio_readinitb(&amp;rio, fd);
+  if (!Rio_readlineb(&amp;rio, buf, MAXLINE))
+    return;
+  if (!strstr(buf,&quot;http://&quot;))
+  {
+    printf(&quot;Not http://&quot;);
+    return;
+  }
+  sscanf(buf, &quot;%s %s %s&quot;, method, uri, version);
+
+  // 2.URL 파싱 (hostname, port, path 분리)
+  hostname_ptr = uri+7; //http:// 뒤
+  colon_ptr = strchr(hostname_ptr,&#x27;:&#x27;); // 이거 없으면 port 80
+  port_ptr = colon_ptr +1;
+  slash_ptr = strchr(hostname_ptr,&#x27;/&#x27;); // 이거 없으면 route
+  size_t hostlen = colon_ptr - hostname_ptr;
+  size_t portlen = slash_ptr - port_ptr;
+  size_t pathlen = strlen(slash_ptr);
+  memcpy(hostname, hostname_ptr, hostlen);
+  memcpy(port, port_ptr, portlen);
+  memcpy(path, slash_ptr, pathlen);
+  hostname[hostlen]= &#x27;\0&#x27;;
+  port[portlen]= &#x27;\0&#x27;;
+  path[pathlen]= &#x27;\0&#x27;;
+  printf(&quot;host: %s, port: %s, path: %s&quot;, hostname, port, path);
+
+  // 3. 원격 서버 접속 (Open_clientfd 호출)
+  server_fd = open_clientfd(hostname, port);
+
+  // 4. 요청 헤더 재구성 및 전달
+  sprintf(buf, &quot;%s %s HTTP/1.0\r\n&quot;,method, path);
+  Rio_writen(server_fd, buf, strlen(buf));
+  sprintf(buf, &quot;Host: %s:%s\r\n&quot;,hostname, port);
+  Rio_writen(server_fd, buf, strlen(buf));
+  Rio_writen(server_fd, user_agent_hdr, strlen(user_agent_hdr));
+  sprintf(buf, &quot;Connection: close\r\n&quot;);
+  Rio_writen(server_fd, buf, strlen(buf));
+  sprintf(buf, &quot;Proxy-Connection: close\r\n&quot;);
+  Rio_writen(server_fd, buf, strlen(buf));
+  sprintf(buf, &quot;\r\n&quot;);
+  Rio_writen(server_fd, buf, strlen(buf));
+
+  // 5. 응답 중계 (Relay)
+  while ((n=Rio_readn(server_fd, buf, MAXLINE)) &gt; 0)
+  {
+    Rio_writen(fd, buf, n);
+  }
+}
+
+int main(int argc, char **argv)
+{
+  int listen_fd, conn_fd;
+  socklen_t client_len;
+  struct sockaddr_storage clientaddr;
+  char client_host[MAXLINE], client_port[MAXLINE];
+  // char *server_host[MAXLINE], *server_port[MAXLINE], *server_path[MAXLINE], buf[MAXLINE];
+  if (argc != 2) {
+        fprintf(stderr, &quot;usage: %s &lt;port&gt;\n&quot;, argv[0]);
+        exit(0);
+    }
+  // 1. listen-&gt; accept로 client 정보 받기
+  listen_fd = Open_listenfd(argv[1]);
+  while (1)
+  {
+    client_len = sizeof(clientaddr); //client 주소 정보
+    conn_fd = Accept(listen_fd, (SA *)&amp;clientaddr, &amp;client_len); //clientaddr update
+    Getnameinfo((SA *)&amp;clientaddr, client_len, client_host, MAXLINE, client_port, MAXLINE, 0);
+    printf(&quot;Accepted connection from (%s, %s)\n&quot;, client_host, client_port);
+    doit(conn_fd);
+    Close(conn_fd); 
+  }
+  printf(&quot;%s&quot;, user_agent_hdr);
+  return 0;
+}</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><details class="notion-toggle"><summary>경로 케이스</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap"><b>케이스</b></td><td><b>URL 예시 (URI)</b></td><td><b>포트 처리</b></td><td><b>경로 처리</b></td></tr><tr><td class="col-nowrap"><b>완전한 형태</b></td><td><code>http://host:port/path</code></td><td><b>파싱</b>하여 사용</td><td><b>파싱</b>하여 사용</td></tr><tr><td class="col-nowrap"><b>포트 생략</b></td><td><code>http://host/path</code></td><td><b><code>80</code></b>으로 설정 (기본값)</td><td><b>파싱</b>하여 사용</td></tr><tr><td class="col-nowrap"><b>경로 생략</b></td><td><code>http://host:port</code></td><td><b>파싱</b>하여 사용</td><td><b><code>/</code></b>로 설정 (루트 디렉토리)</td></tr><tr><td class="col-nowrap"><b>모두 생략</b></td><td><code>http://host</code></td><td><b><code>80</code></b>으로 설정 (기본값)</td><td><b><code>/</code></b>로 설정 (루트 디렉토리)</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>User-Agent 헤더</summary><div class="toggle-body"><p>클라이언트(사용자의 브라우저 또는 애플리케이션)가 <b>자신이 누구인지</b> (어떤 종류의 소프트웨어인지, 어떤 운영체제를 사용하는지 등)를 웹 서버에게 알려주는 HTTP 헤더<br /></p></div></details></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>Proxy 구현 예제 확인<ul><li>한희는 main에서 주고 받고 함</li></ul></li></ul></div></details>
+<hr />
+<h1 id="h-48">📅 수 — CSAPP 12.1~12.3 동시성 & Concurrent Proxy</h1>
+<details class="notion-toggle"><summary>CSAPP 12.1~12.3 — 동시성 프로그래밍</summary><div class="toggle-body"><details class="notion-toggle"><summary>서론</summary><div class="toggle-body"><ul><li>동시성(Concurrency): 논리적 제어 흐름의 시간적 중첩</li><li>커널뿐 아니라 응용프로그램에서도 중요한 역할을 수행</li></ul></div></details>
+<details class="notion-toggle"><summary><프로세스를 사용한 동시성 프로그래밍 :방법 1></summary><div class="toggle-body"><p><ul><br/><li><br/>동시성 프로그램 만드는 방법 1: 프로세스 사용</p>
+<ul><li>부모: 클라이언트 연결 요청을 수락</li><li>자식: 요청 수락 후 생성되어 각각의 클라이언트를 서비스</li></ul>
+<details class="notion-toggle"><summary>단계</summary><div class="toggle-body"><ol><li>서버가 요청을 받은 후</li></ol>
+<ol><li>자식으로 운영</li></ol>
+<ol><li>또 다른 요청이 들어올 때</li></ol>
+<ol><li>새로운 클라이언트에 맞게 자식 프로세스 운영</li></ol></div></details>
+<ul><li>부모와 자식의 연결 식별자들은 각각 동일한 파일 테이블 엔트리를 가리킴</li></ul>
+<p></li><br/></ul></p>
+<details class="notion-toggle"><summary>프로세스 기반 동시성 서버</summary><div class="toggle-body"><details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">#include &quot;csapp.h&quot;
+void echo(int connfd);
+
+void sigchld_handler(int sig) //좀비 자식 청소
+{
+    while (waitpid(-1, 0, WNOHANG) &gt; 0)
+        ;
+    return;
+}
+
+int main(int argc, char **argv)
+{
+    int listenfd, connfd;
+    socklen_t clientlen;
+    struct sockaddr_storage clientaddr;
+
+    if (argc != 2) {
+        fprintf(stderr, &quot;usage: %s &lt;port&gt;\n&quot;, argv[0]);
+        exit(0);
+    }
+
+    Signal(SIGCHLD, sigchld_handler);
+    listenfd = Open_listenfd(argv[1]);
+    while (1) {
+        clientlen = sizeof(struct sockaddr_storage);
+        connfd = Accept(listenfd, (SA *) &amp;clientaddr, &amp;clientlen);
+        if (Fork() == 0) {// 여기서 부터 아랫줄까지 닫는과정 중요
+            Close(listenfd); /* Child closes its listening socket */
+            echo(connfd); /* Child services client */
+            Close(connfd); /* Child closes connection with client */
+            exit(0); /* Child exits */
+        }
+        Close(connfd); /* Parent closes connected socket (important!) */
+    }
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>절차 설명</summary><div class="toggle-body"><p><ul><br/><li><br/>첫째</p>
+<ul><li>서버들은 장시간 동안 돌아가므로 좀비 자식 청소하는 SIGCHILD 핸들러 포함(line 4~9)</li><li>SIGCHLD 시그널들은 SIGCHLD 도는 동안 블록</li></ul>
+<p></li><br/><li><br/>둘째</p>
+<ul><li>부모와 자식은 자신의 connfd 사본을 닫아야 한다.</li><li>특히, 부모쪽이 중요(메모리 누수 피하기 위해)</li></ul>
+<p></li><br/><li><br/>마지막</p>
+<ul><li>소켓의 파일 테이블 엔트리 내의 참조 횟수 때문에 클라이언트로의 연결은 부모와 자식의 connfd 사본이 모두 닫힐 때 까지 종료되지 않는다.</li></ul>
+<p></li><br/></ul></p></div></details></div></details>
+<details class="notion-toggle"><summary>프로세스 방식의 장단점</summary><div class="toggle-body"><h2 id="h-13">🚀 프로세스 방식의 장점</h2>
+<h3 id="h-14">1. 높은 안정성 (견고함)</h3>
+<p>프로세스는 <b>운영체제에 의해 완벽하게 격리된</b> 자신만의 메모리 주소 공간을 가집니다.</p>
+<ul><li><b>치명적 오류 격리:</b> 하나의 자식 프로세스가 오류(예: 잘못된 포인터 접근, 0으로 나누기 등)로 인해 비정상적으로 종료(crash)되더라도, 다른 자식 프로세스나 부모 프로세스(메인 서버)에 전혀 영향을 주지 않습니다. 서버 전체가 다운되지 않고 해당 클라이언트의 연결만 끊어집니다.</li><li><b>보안:</b> 각 프로세스가 격리되어 있어, 한 프로세스가 해킹되더라도 다른 프로세스의 메모리나 데이터에 직접 접근하기 어렵습니다.</li></ul>
+<h3 id="h-15">2. 구현의 단순성</h3>
+<p>데이터 공유가 기본적으로 일어나지 않기 때문에, 동기화(Synchronization) 문제에서 비교적 자유롭습니다.</p>
+<ul><li><b>동기화 문제 회피:</b> 스레드 방식에서 흔히 발생하는 공유 자원 접근 문제(Race Condition)나 교착 상태(Deadlock)를 크게 걱정하지 않아도 됩니다. 각 프로세스는 자신만의 변수와 데이터를 가지므로, 복잡한 뮤텍스(Mutex)나 세마포(Semaphore) 사용이 줄어듭니다.</li><li><b>직관적인 로직:</b> '연결이 오면, 자식 프로세스를 만들고, 자식은 자기 할 일(요청 처리)만 하고 끝낸다'는 로직이 매우 명확하고 이해하기 쉽습니다.</li></ul>
+<hr />
+<h2 id="h-16">⚠️ 프로세스 방식의 단점</h2>
+<h3 id="h-17">1. 높은 자원 소모 (메모리 및 CPU)</h3>
+<p>가장 큰 단점이며, 현대 고성능 서버에서 프로세스 방식을 잘 사용하지 않는 주된 이유입니다.</p>
+<ul><li><b>프로세스 생성 비용:</b> <code>fork()</code> 시스템 콜을 통해 프로세스를 복제하는 작업은 <b>매우 무겁고(expensive) 느립니다.</b> 운영체제는 새로운 프로세스를 위해 메모리 공간(페이지 테이블 등)을 할당하고, 부모 프로세스의 상태를 복사하는 등 많은 오버헤드를 유발합니다.</li><li><b>메모리 사용량:</b> 각 프로세스는 자신만의 독립적인 메모리 공간을 차지합니다. 클라이언트가 1,000명 접속하면 1,000개의 프로세스가 생성되며, 이는 엄청난 양의 메모리를 소모합니다. (Copy-on-Write 기법으로 일부 완화되긴 하지만, 근본적인 한계는 명확합니다.)</li></ul>
+<h3 id="h-18">2. 느린 컨텍스트 스위칭 (Context Switching)</h3>
+<p>운영체제가 여러 프로세스를 번갈아 가며 실행할 때(컨텍스트 스위칭), 프로세스 간 전환 비용은 스레드 간 전환 비용보다 훨씬 비쌉니다.</p>
+<ul><li><b>성능 저하:</b> 활성화된 프로세스가 너무 많아지면, CPU는 실제 작업을 처리하는 시간보다 프로세스를 교체하는 데 더 많은 시간을 소모하게 되어 서버 전체의 성능이 저하됩니다.</li></ul>
+<p><h3><br/>3\. 복잡한 프로세스 간 통신 (IPC) - 커널을 이용<br/></h3></p>
+<p>장점에서 '데이터 공유가 안 된다'는 것이 단점이 되기도 합니다.</p>
+<ul><li><b>데이터 공유의 어려움:</b> 만약 프로세스 간에 데이터를 공유해야 한다면(예: 전체 접속자 수 관리, 공통 캐시 데이터 접근 등), 격리된 메모리 공간 때문에 매우 복잡한 <b>IPC(Inter-Process Communication)</b> 기법(예: 파이프, 공유 메모리, 메시지 큐 등)을 사용해야 합니다. 이는 구현 난이도를 높입니다.</li></ul></div></details></div></details>
+<details class="notion-toggle"><summary><I/O 다중화를 이용한 동시성 프로그래밍: 방법 2></summary><div class="toggle-body"><ul><li>select 함수의 이용<ul><li>select 함수가 커널에게 이 프로세스를 정지 할 것을 요구</li><li>한 개 이상의 I/O 이벤트가 발생한 후에만 응용에게 제어를 돌려주도록 하는 것</li></ul></li></ul>
+<details class="notion-toggle"><summary>예제</summary><div class="toggle-body"><ul><li>집합 \{0,4\}에서 어떤 식별자라도 읽기 위해 준비가 되면 리턴<ul><li>집합 \{1,2,7\} 에서 어떤 식별자라도 쓰기 위해 준비가 되면 리턴</li><li>만일 152.13초가 I/O 이벤트가 일어나기를 기다리는 동안에 경과하였다면 타임 아웃 된다.</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>select 함수 와 매크로</summary><div class="toggle-body"><ul><li>식별자 집합 =  길이 n을 갖는 비트 벡터<ul><li>select 함수는 식별자 집합(descriptor sets) :fd_set 타입의 집합 을 <b>관리</b></li></ul></li></ul>
+<details class="notion-toggle"><summary>Why?</summary><div class="toggle-body"><h2 id="h-19">🚀 핵심 원리: 1:1 매핑</h2>
+<ul><li><b>식별자 집합 (Set of Identifiers):</b> \{1, 3, 4\} 처럼 중복 없는 숫자(식별자)의 모임입니다.<ul><li><b>길이 n (Length n):</b> 0부터 (n-1)까지의 식별자가 존재할 수 있다는 '전체 범위'를 의미합니다.</li><li><b>비트 벡터 (Bit Vector):</b> 0 또는 1만 저장할 수 있는 n개의 비트 배열입니다.</li></ul></li></ul>
+<p>이때 <b>'식별자 k'를 '비트 벡터의 k번째 위치'</b>에 대응시킵니다.</p>
+<ul><li>식별자 <b>k</b>가 집합에 <b>있으면</b> k번째 비트를 <b>1</b>로 설정합니다.<ul><li>식별자 <b>k</b>가 집합에 <b>없으면</b> k번째 비트를 <b>0</b>으로 설정합니다.</li></ul></li></ul>
+<blockquote class="notion-quote"><p>예시: 0~7까지의 범위(n=8)에서 \{1, 3, 4\}라는 집합이 있다고 가정해 봅시다.</p>
+<ul><li>식별자: 0 1 2 3 4 5 6 7<ul><li>비트 값: 0 <b>1</b> 0 <b>1</b> <b>1</b> 0 0 0</li></ul></li></ul>
+<p>이 <code>01011000</code>이라는 8비트(1바이트)짜리 비트 벡터가 곧 \{1, 3, 4\} 집합을 의미합니다.</p></blockquote>
+<hr />
+<h2 id="h-20">🤔 비트 벡터를 사용하는 이유 (장점)</h2>
+<h3 id="h-21">1. ⚡️ 압도적으로 빠른 조회 (O(1))</h3>
+<p>"식별자 <code>k</code>가 집합에 포함되어 있는가?"라는 질문에 즉시 답할 수 있습니다.</p>
+<ul><li><b>비트 벡터:</b> 그냥 <b>k번째 비트가 1인지 0인지만 확인</b>하면 됩니다. 이는 배열의 특정 인덱스에 접근하는 것과 같아 <b>O(1)</b>(상수 시간)의 속도를 보장합니다.<ul><li><b>비교 (리스트):</b> 만약 집합을 리스트(배열)로 <code>[1, 3, 4]</code>와 같이 저장했다면, <code>k</code>가 있는지 확인하기 위해 리스트를 처음부터 끝까지 탐색(O(n))해야 할 수도 있습니다.</li></ul></li></ul>
+<h3 id="h-22">2. ⚡️ 빠른 추가 / 삭제 (O(1))</h3>
+<p>집합에 원소를 추가하거나 빼는 작업 역시 O(1)입니다.</p>
+<ul><li><b>추가 (Add </b><b><code>k</code></b><b>):</b> k번째 비트를 1로 설정합니다. (<code>vector |= (1 << k)</code>)<ul><li><b>삭제 (Remove </b><b><code>k</code></b><b>):</b> k번째 비트를 0으로 설정합니다. (<code>vector &= ~(1 << k)</code>)</li></ul></li></ul>
+<h3 id="h-23">3. ⚡️ 빠른 집합 연산</h3>
+<p>비트 벡터로 표현된 두 집합 A와 B가 있을 때, 집합 연산을 비트 연산자로 매우 빠르게 처리할 수 있습니다.</p>
+<ul><li><b>합집합 (Union):</b> <code>A | B</code> (Bitwise OR)<ul><li><b>교집합 (Intersection):</b> <code>A & B</code> (Bitwise AND)</li><li><b>차집합 (Difference):</b> <code>A & ~B</code></li></ul></li></ul></div></details>
+<ul><li>식별자 집합으로 할 수 있는 <b>3가지 일</b><ul><li>식별자를 할당</li><li>이 타입의 변수 한개를 다른 변수에 할당</li><li>이들을 FD_ZERO,FD_SET,FDCLR,FD_ISSET 매크로를 사용해 수정 사용</li></ul></li></ul>
+<details class="notion-toggle"><summary>매크로</summary><div class="toggle-body"><h3 id="h-24">1. <code>FD_ZERO(fd_set *set)</code></h3>
+<ul><li><b>역할:</b> <code>fd_set</code> 변수(<code>set</code>)의 모든 비트를 0으로 <b>초기화</b>합니다.<ul><li><b>의미:</b> "감시할 파일 디스크립터 집합을 비운다."</li><li><b>사용 시점:</b> <code>select()</code>를 호출하기 전에 항상 가장 먼저 호출하여 <code>set</code>을 깨끗하게 만듭니다.</li></ul></li></ul>
+<h3 id="h-25">2. <code>FD_SET(int fd, fd_set *set)</code></h3>
+<ul><li><b>역할:</b> <code>set</code>에 <code>fd</code> 번호에 해당하는 비트를 1로 <b>켭니다.</b><ul><li><b>의미:</b> "이 <code>fd</code>를 감시 대상 집합에 <b>추가</b>한다."</li><li><b>사용 시점:</b> <code>select()</code>로 감시할 FD(예: 리스닝 소켓, 클라이언트 소켓)를 등록할 때 사용합니다.</li></ul></li></ul>
+<h3 id="h-26">3. <code>FD_CLR(int fd, fd_set *set)</code></h3>
+<ul><li><b>역할:</b> <code>set</code>에서 <code>fd</code> 번호에 해당하는 비트를 0으로 <b>끕니다.</b><ul><li><b>의미:</b> "이 <code>fd</code>를 감시 대상 집합에서 <b>제외</b>한다."</li><li><b>사용 시점:</b> 더 이상 감시할 필요가 없는 FD(예: 연결이 끊긴 클라이언트)를 제거할 때 사용합니다.</li></ul></li></ul>
+<h3 id="h-27">4. <code>FD_ISSET(int fd, fd_set *set)</code></h3>
+<ul><li><b>역할:</b> <code>set</code>에서 <code>fd</code> 번호의 비트가 1인지 <b>확인</b>합니다.<ul><li><b>의미:</b> "이 <code>fd</code>가 집합에 <b>포함</b>되어 있는가?" (즉, 이벤트가 발생했는가?)</li><li><b>사용 시점:</b> <b><code>select()</code></b><b> 함수가 반환된 직후</b>에 가장 중요하게 사용됩니다. <code>select()</code>는 이벤트가 발생한 FD만 1로 남기고 나머지는 0으로 바꾼 <code>set</code>을 반환하므로, 이 매크로를 통해 어떤 FD에서 실제 이벤트가 발생했는지 확인할 수 있습니다.</li></ul></li></ul></div></details>
+<ul><li>select 함수는 두 개의 입력을 사용<ul><li>read set 이라 불리는 fd_set(식별자 집합)</li><li>read set의 크기</li><li>select 함수는 읽기 집합 내에 최소한 한 개의 식별자가 읽을 준비가 될 때까지는 멈춰있다.</li><li>식별자에서 읽으라는 요청이 멈추지 않는 경우에만 읽을 준비가 된 것.</li><li>ready set</li><li>읽기 집합의 부분 집합(읽을 준비가 된)</li><li>select 호출 될 때 마다 읽기 집합을 갱신</li></ul></li></ul>
+<details class="notion-toggle"><summary>ready set이 우선적으로 선택하는 식별자는?</summary><div class="toggle-body"><p><code>select</code>는 우선순위를 정하거나, 여러 개 중 하나를 '고르는' 함수가 아닙니다.</p>
+<p><code>select</code>는 <b>"감시 대상 목록(\{3, 5, 6\}) 중에서, 실제로 이벤트가 발생한 FD 목록을 알려주는"</b> 함수입니다.</p>
+<hr />
+<h2 id="h-28">🍽️ 레스토랑 비유</h2>
+<ul><li><b>감시 대상 (읽기 집합):</b> \{3번, 5번, 6번\} 테이블 손님<ul><li><b>서버 (프로그램):</b> 3, 5, 6번 테이블을 주시하라고 웨이터(커널)에게 시킴</li><li><b><code>select()</code></b><b> 호출:</b> 웨이터(커널)가 3, 5, 6번 테이블을 <b>동시에</b> 지켜보기 시작 (대기)</li><li><b>이벤트 발생:</b> 5번 테이블 손님만 손을 듬 (데이터 도착)</li><li><b><code>select()</code></b><b> 반환:</b> 웨이터가 서버에게 달려와서 "5번 테이블이 손 들었습니다!"라고 <b>보고함</b> (준비 집합 = \{5\})</li></ul></li></ul>
+<hr />
+<h3 id="h-29">만약 다른 상황이었다면?</h3>
+<ul><li><b>상황 1:</b> 3번, 5번, 6번 손님이 <b>모두 동시에</b> 손을 들었다면?<ul><li>웨이터(커널)는 "3번, 5번, 6번 테이블이 모두 손 들었습니다!"라고 보고합니다.</li><li><code>select()</code>는 <code>read_fds</code>에 \{3, 5, 6\}을 모두 1로 남긴 채 반환합니다.</li><li><b>상황 2:</b> 3번과 6번 손님만 손을 들었다면?</li><li>웨이터(커널)는 "3번, 6번 테이블이 손 들었습니다!"라고 보고합니다.</li><li><code>select()</code>는 <code>read_fds</code>에 \{3, 6\}만 1로 남기고(5번은 0으로 지우고) 반환합니다.</li><li><b>상황 3:</b> 아무도 손을 들지 않았다면?</li><li>웨이터(커널)는 누군가 손을 들 때까지 하염없이 그 자리에서 기다립니다.</li><li><code>select()</code>는 반환하지 않고 계속 대기(block)합니다.</li></ul></li></ul>
+<hr />
+<h2 id="h-30">🚀 결론</h2>
+<p><code>select</code>는 <b>"선택(Choose)"</b>을 하는 것이 아니라, <b>"보고(Report)"</b>를 하는 것입니다.</p>
+<p>제가 든 "5번만 준비되었다"는 예시는, \{3, 5, 6\}을 감시하던 중 <b>"우연히 5번에서만"</b> 이벤트가 발생한 <b>수많은 시나리오 중 하나</b>를 가정한 것뿐입니다.</p>
+<p><code>select</code> 입장에서는 3, 5, 6번 모두 <b>동등한 감시 대상</b>이며, 어떤 우선순위도 없습니다.</p></div></details>
+<details class="notion-toggle"><summary>그리고 읽기 집합을 갱신한다 즉 버퍼를 다시 비우고 쓴다</summary><div class="toggle-body"><h3 id="h-31">1. <code>select()</code> 호출 (커널의 역할)</h3>
+<ul><li><b>입력 (읽기 집합):</b> \{3, 5, 6\}이 1로 설정된 <code>read_fds</code>를 커널에 전달합니다.<ul><li><b>이벤트:</b> 3번과 6번 FD에서 동시에 이벤트(데이터 도착)가 발생합니다.</li><li><b>반환 (준비 집합):</b> <code>select()</code>가 반환됩니다. 이때 <code>read_fds</code> 변수는 <b>\{3, 6\}만 1로 설정된 상태</b>로 덮어쓰여 있습니다. (5번은 0으로 지워집니다.)</li></ul></li></ul>
+<h3 id="h-32">2. <code>select()</code> 반환 후 (프로그램의 역할)</h3>
+<p>이제 프로그램(서버)은 <code>read_fds</code>를 확인해야 합니다. 프로그램은 <b>어떤 FD가 1로 바뀌었는지 모르기 때문에, 자기가 감시를 맡겼던 FD들을 </b><i><b>하나하나</b></i><b> 다 확인</b>해봐야 합니다.</p>
+<p><code>select</code>는 "3번과 6번이 준비됐어"라고 통째로 알려줄 뿐, 프로그램은 그것을 확인하기 위해 보통 루프를 돕니다.</p>
+<p>이게 <code>select</code>의 동작 방식입니다. "심부름 목록" 비유로 설명해 드릴게요.</p>
+<ul><li><code>fd_set read_fds</code>: <b>심부름 목록 종이</b><ul><li><code>FD_SET(3, 5, 6)</code>: "두부, 콩나물, 파 사와!"라고 목록에 적음</li><li><code>select()</code>: 이 목록을 심부름꾼(커널)에게 줌</li><li>심부름꾼(커널)의 행동: 시장에 가서, "콩나물(5)"만 살 수 있었음</li><li><code>select()</code> 반환: 심부름꾼이 돌아와서, <b>내가 줬던 그 종이 위에</b> 덮어씀.</li><li>(두부, 파는 지워버리고) "콩나물(5) 사옴"이라고 <b>새로 적음.</b></li><li>이제 <code>read_fds</code> 종이에는 "콩나물(5)"(<code>...0010000...</code>)만 적혀있습니다.</li><li><code>FD_ISSET(5, ...)</code>: "아, 콩나물(5) 사왔구나" 확인</li><li><code>read(5, ...)</code>: <b>사 온 콩나물(5)로 요리를 함.</b></li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  #include &quot;csapp.h&quot;
+  void echo(int connfd);
+  void command(void);
+
+  int main(int argc, char **argv)
+  {
+      int listenfd, connfd;
+      socklen_t clientlen;
+      struct sockaddr_storage clientaddr;
+      fd_set read_set, ready_set;
+
+      if (argc != 2) {
+          fprintf(stderr, &quot;usage: %s &lt;port&gt;\n&quot;, argv[0]);
+          exit(0);
+      }
+      listenfd = Open_listenfd(argv[1]); // 식별자 OPEN
+
+      FD_ZERO(&amp;read_set); /* Clear read set */
+      FD_SET(STDIN_FILENO, &amp;read_set); /* Add stdin to read set */
+      FD_SET(listenfd, &amp;read_set); /* Add listenfd to read set */
+
+      while (1) {
+          ready_set = read_set;
+          Select(listenfd+1, &amp;ready_set, NULL, NULL, NULL);
+          if (FD_ISSET(STDIN_FILENO, &amp;ready_set))
+              command(); /* Read command line from stdin */
+          if (FD_ISSET(listenfd, &amp;ready_set)) {
+              clientlen = sizeof(struct sockaddr_storage);
+              connfd = Accept(listenfd, (SA *)&amp;clientaddr, &amp;clientlen);
+              echo(connfd); /* Echo client input until EOF */
+              Close(connfd);
+          }
+      }
+  }
+
+  void command(void) 
+  {
+      char buf[MAXLINE];
+      if (!Fgets(buf, MAXLINE, stdin))
+          exit(0); /* EOF */
+          printf(&quot;%s&quot;, buf); /* Process the input command */
+  }</code></pre>
+<details class="notion-toggle"><summary>코드 설명 그림</summary><div class="toggle-body"><ul><li>18번줄 읽기 집합</li></ul>
+<ul><li>19,20번줄 식별자 0(표준입력)과 식별자 3(듣기 식별자)로 구성된 읽기 집합 정의</li></ul>
+<ul><li>24번줄 읽을 준비가 될 때까지 멈춰 있는 <code>select</code> 함수를 호출</li></ul></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>I/O 다중화에 기초한 동시성 이벤트 기반</summary><div class="toggle-body"><ul><li><code>poll</code> 함수는 <code>select</code>의 <b>직계 후속작</b>이자, 몇 가지 치명적인 단점을 개선한 I/O 다중화 기술<ul><li><b><code>FD_SETSIZE</code></b><b> (보통 1024) 제한:</b> 감시할 수 있는 FD 개수에 뚜렷한 한계</li><li><b><code>events</code></b><b> (입력):</b> <code>poll</code> 함수를 호출하기 전에, 우리가 "이 FD에 대해서는 읽기 이벤트(<code>POLLIN</code>)를 감시해주세요"라고 설정하는 필드입니다.</li><li><b><code>revents</code></b><b> (출력):</b> <code>poll</code> 함수가 반환될 때, 커널이 "네, 이 FD에서 읽기 이벤트(<code>POLLIN</code>)가 발생했습니다"라고 <b>따로 적어주는</b> 필드입니다.</li><li>단점: 여전히 O(n) 스캔이 필요하다</li></ul></li></ul>
+<details class="notion-toggle"><summary>예시</summary><div class="toggle-body"><p>프로세스/스레드 방식은 일이 들어오면 "처음부터 끝까지" 쭉 처리하고 퇴장합니다. (예: <code>accept</code> -> <code>read</code> -> <code>write</code> -> <code>exit</code>)</p>
+<p>하지만 I/O 다중화 기반의 <b>이벤트 기반 서버는 딱 한 명의 일꾼(단일 프로세스/스레드)이 모든 손님을 상대</b>해야 합니다.</p>
+<ul><li><b>문제:</b> 이 일꾼이 5번 손님(FD 5)에게 <code>read</code>를 요청하고 <b>데이터가 올 때까지 기다리면(block)</b>, 그동안 3번 손님(리스닝 소켓)이 새로 와도 <b>응대(accept)를 못 합니다.</b><ul><li><b>해결책:</b> 절대 기다리지 않는다. <code>select</code>를 이용해 "지금 당장 처리 가능한 일(이벤트)"만 확인하고, 그것만 처리한 뒤 <b>곧바로</b> 다시 "뭐 할 일 없나?" 하고 <code>select</code>로 돌아옵니다.</li></ul></li></ul>
+<p>이 "곧바로 돌아오는" 구조 때문에, 프로그램의 로직을 <b>"상태(State)"</b>로 쪼개서 관리해야 합니다.</p>
+<hr />
+<h2 id="h-33">☕ 자판기 비유 (가장 완벽한 상태 머신)</h2>
+<p>이 용어들을 이해하는 데는 <b>자판기</b>가 최고입니다. 자판기가 바로 이벤트 기반 프로그램이자 상태 머신입니다.</p>
+<h3 id="h-34">1. 노드(Node) = 상태 (State)</h3>
+<p>자판기가 "지금" 처한 상황입니다.</p>
+<ul><li><b>[상태 A] "대기"</b>: (초기 상태) 아무것도 안 하고 돈 들어오길 기다림.<ul><li><b>[상태 B] "돈 받음"</b>: 500원이 들어왔지만, 아직 버튼 누르길 기다림.</li><li><b>[상태 C] "음료 배출"</b>: 버튼이 눌려 음료를 내보내는 중.</li></ul></li></ul>
+<h3 id="h-35">2. 화살표(Arrow) = 이벤트 (Event) / 방향 (Direction)</h3>
+<p>"상태"를 바꾸는 "사건"입니다.</p>
+<ul><li><b>(이벤트 1) "동전 투입"</b>: <b>[상태 A]</b> -> <b>[상태 B]</b>로 바뀜.<ul><li><b>(이벤트 2) "버튼 누름"</b>: <b>[상태 B]</b> -> <b>[상태 C]</b>로 바뀜.</li><li><b>(이벤트 3) "배출 완료"</b>: <b>[상태 C]</b> -> <b>[상태 A]</b>로 돌아감.</li></ul></li></ul>
+<hr />
+<h2 id="h-36">🖥️ 서버에 적용하기</h2>
+<p>이제 이 자판기 모델을 "I/O 다중화 기반 동시성 서버"에 그대로 적용해 보겠습니다.</p>
+<h3 id="h-37">1. 이벤트 기반 프로그램 (Event-Driven Program)</h3>
+<p>= 자판기 같은 프로그램.</p>
+<h3 id="h-38">2. 상태 머신 (State Machine)</h3>
+<p>= 자판기 로직 그 자체.</p>
+<h3 id="h-39">3. 노드 (Node) = 서버의 상태 (State)</h3>
+<ul><li><b>[상태 A] "감시 중"</b>: <code>select</code> 함수를 호출해 이벤트가 발생하길 기다리는 상태. (자판기의 <b>[대기]</b> 상태)<ul><li><b>[상태 B] "연결 수락 중"</b>: <code>select</code>가 "리스닝 소켓(3번 FD) 준비됨!"이라고 알려줘서 <code>accept()</code>를 실행하는 상태.</li><li><b>[상태 C] "데이터 읽는 중"</b>: <code>select</code>가 "클라이언트 소켓(5번 FD) 준비됨!"이라고 알려줘서 <code>read()</code>를 실행하는 상태.</li></ul></li></ul>
+<h3 id="h-40">4. 화살표 (Arrow) = I/O 이벤트 (Event)</h3>
+<p><code>select</code>가 감지해 낸 "준비된 FD"가 바로 이벤트입니다.</p>
+<ul><li><b>(이벤트 1) "새 연결 요청"</b>: (3번 FD 준비됨)<ul><li><code>select</code>가 반환되며, 프로그램은 <b>[상태 A]</b> -> <b>[상태 B]</b>로 <b>방향</b>을 바꿉니다.</li><li><code>accept()</code> (상태 B)가 끝나면, 다시 <b>[상태 A]</b>로 돌아가 <code>select</code>를 호출합니다.</li><li><b>(이벤트 2) "클라이언트 데이터 도착"</b>: (5번 FD 준비됨)</li><li><code>select</code>가 반환되며, 프로그램은 <b>[상태 A]</b> -> <b>[상태 C]</b>로 <b>방향</b>을 바꿉니다.</li><li><code>read()</code> (상태 C)가 끝나면, 다시 <b>[상태 A]</b>로 돌아가 <code>select</code>를 호출합니다.</li></ul></li></ul>
+<hr />
+<h2 id="h-41">🚀 결론</h2>
+<ul><li><b>방향성 그래프 (Directed Graph):</b><br />이 "상태(노드)"와 "이벤트(화살표)"로 이루어진 <b>흐름도 전체</b>를 학문적으로 부르는 용어입니다.<ul><li><b>이벤트 기반 프로그램 (Event-Driven Program):</b><br />"상태 머신"을 실제로 구현한 프로그램입니다. 핵심은 <code>while(1)</code> 루프 안에서 <code>select</code> 같은 "이벤트 감지기"를 호출하고, 감지된 이벤트에 따라 정해진 함수(핸들러)를 실행하는 구조입니다.</li><li><b>I/O 다중화 (I/O Multiplexing):</b><br />이 모든 것을 가능하게 해주는 <b>핵심 기술</b>입니다. <code>select</code>, <code>poll</code>, <code>epoll</code> 등이 "여러 개의 I/O(FD) 중 어떤 이벤트가 발생했는지"를 동시에 감지해주는 역할을 합니다.</li></ul></li></ul>
+<p><b>요약:</b><br />"I/O 다중화(<code>select</code>)라는 감지기를 사용해서, 상태 머신(자판기 로직)처럼 동작하는 이벤트 기반 프로그램을 만든다."는 뜻입니다.</p></div></details></div></details>
+<details class="notion-toggle"><summary>I/O 다중화의 장단점</summary><div class="toggle-body"><ul><li>장점<ul><li>단일 프로세스 컨텍스트</li><li>전체 주소공간에 접근</li><li>문맥 전환 요구 X</li><li>단점</li><li>코딩 복잡도(인스트럭션 수)</li><li><b>상태 관리:</b> <code>received_so_far</code>처럼 "클라이언트가 지금 어떤 작업을 하던 중간이었는지"를 서버가 <b>직접 추적</b>해야 합니다.</li><li><b>버퍼 관리:</b> "부분 읽기/쓰기"가 발생하므로, 다 보내거나 받지 못한 데이터를 클라이언트별로 <b>임시 저장할 버퍼</b>를 직접 관리해야 합니다.</li><li><b>비선형적 코드:</b> 로직이 <code>A -> B -> C</code>가 아니라, <code>select -> 이벤트 발생 -> (상태 확인) -> A의 일부 실행 -> select -> ... -> (상태 확인) -> A의 나머지 실행</code>처럼 잘게 쪼개집니다.</li></ul></li></ul></div></details></div></details>
+<details class="notion-toggle"><summary><쓰레드를 이용한 동시성 프로그래밍: 방법 3></summary><div class="toggle-body"><details class="notion-toggle"><summary>서론</summary><div class="toggle-body"><ul><li>프로세스, I/O 다중화 방식의 하이브리드 버전</li><li>쓰레드: 프로세스 컨텍스트 내에서 돌아가는 논리 흐름</li><li>쓰레드 컨텍스트(tid, 스택, 스택 포인터 ,pc , 범용 레지스터, 조건 코드)를 가진다 but 모든 쓰레드는 프로세스의 전체 가상주소를 공유</li><li>그래서 전체 가상 주소 공유해서 뭐할끼고? → 코드, 데이터, 힙, 공유 라이브러리, 오픈한 파일이 포함</li></ul></div></details>
+<details class="notion-toggle"><summary>쓰레드 실행 모델</summary><div class="toggle-body"><ul><li>프로세스와 유사 → 각 프로세스는 메인 쓰레드로 시작<ul><li>main 쓰레드가 peer 쓰레드를 생성</li><li>context switch</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>Posix 쓰레드</summary><div class="toggle-body"><ul><li>Pthreads : C에서 쓰레드를 조작하는 표준 인터페이스</li><li>생성, ID 결정</li></ul>
+<pre class="code-block"><code class="lang-c">  #include &lt;pthread.h&gt;
+  typedef void *(func)(void *);
+  int pthread_create(pthread_t *tid, pthread_attr_t *attr,
+  func *f, void *arg);
+  Returns: 0 if OK, nonzero on error
+  ////////////////////////////////////////
+  #include &lt;pthread.h&gt;
+  pthread_t pthread_self(void);
+  Returns: thread ID of caller</code></pre>
+<ul><li>종료</li></ul>
+<pre class="code-block"><code class="lang-c">  #include &lt;pthread.h&gt;
+  void pthread_exit(void *thread_return); //명시적 종료
+  Never returns
+  ///////////////////////////////////////
+  #include &lt;pthread.h&gt;
+  int pthread_cancel(pthread_t tid); //TID 호출 현재 쓰레드 종료
+  Returns: 0 if OK, nonzero on error</code></pre>
+<ul><li>종료한 쓰레드 삭제, 분리</li></ul>
+<details class="notion-toggle"><summary>비교</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap"><b>특징</b></td><td><b>pthread_join (조인)</b></td><td><b>pthread_detach (디태치)</b></td></tr><tr><td class="col-nowrap"><b>주요 행위</b></td><td>기다렸다가 자원 <b>수동 삭제</b> (수거)</td><td>"알아서 삭제해"라고 <b>자동 삭제 예약</b></td></tr><tr><td class="col-nowrap"><b>호출 스레드</b></td><td><b>대기함 (Block)</b></td><td><b>대기 안 함 (Non-block)</b></td></tr><tr><td class="col-nowrap"><b>반환값</b></td><td><b>받을 수 있음</b></td><td><b>받을 수 없음</b> (관계를 끊었으므로)</td></tr><tr><td class="col-nowrap"><b>자원 삭제 주체</b></td><td><code>join</code>을 호출한 스레드</td><td>운영체제(OS)</td></tr><tr><td class="col-nowrap"><b>언제 쓰는가?</b></td><td>자식 스레드의 작업 결과가 필요할 때</td><td>"알아서 일하고 사라져" (Fire-and-forget)</td></tr></tbody></table></div></div></details>
+<ul><li>join: 종료 될 때까지 대기 한 뒤 삭제 (호출자가 삭제)<ul><li>detach : 신경 끄고 OS 알아서 삭제 해줘~</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">  #include &lt;pthread.h&gt;
+  int pthread_join(pthread_t tid, void **thread_return);
+  Returns: 0 if OK, nonzero on error
+  ///////////////////////////////
+  #include &lt;pthread.h&gt;
+  int pthread_detach(pthread_t tid);
+  Returns: 0 if OK, nonzero on error</code></pre>
+<ul><li>초기화</li></ul>
+<pre class="code-block"><code class="lang-c">  #include &lt;pthread.h&gt;
+  pthread_once_t once_control = PTHREAD_ONCE_INIT;
+  int pthread_once(pthread_once_t *once_control,
+  void (*init_routine)(void));
+  Always returns 0</code></pre></div></details>
+<details class="notion-toggle"><summary>쓰레드에 기초한 동시성 서버 코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">1 #include &quot;csapp.h&quot;
+2
+3 void echo(int connfd);
+4 void *thread(void *vargp);
+5
+6 int main(int argc, char **argv)
+7 {
+8 int listenfd, *connfdp;
+9 socklen_t clientlen;
+10 struct sockaddr_storage clientaddr;
+11 pthread_t tid;
+12
+13 if (argc != 2) {
+14 fprintf(stderr, &quot;usage: %s &lt;port&gt;\n&quot;, argv[0]);
+15 exit(0);
+16 }
+17 listenfd = Open_listenfd(argv[1]);
+18
+19 while (1) {
+20 clientlen=sizeof(struct sockaddr_storage);
+21 connfdp = Malloc(sizeof(int));
+22 *connfdp = Accept(listenfd, (SA ) &amp;clientaddr, &amp;clientlen);
+23 Pthread_create(&amp;tid, NULL, thread, connfdp);
+24 }
+25 }
+26
+27 / Thread routine */
+28 void *thread(void *vargp)
+29 {
+30 int connfd = *((int *)vargp);
+31 Pthread_detach(pthread_self());
+32 Free(vargp);
+33 echo(connfd);
+34 Close(connfd);
+35 return NULL;
+36 }</code></pre></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>Part II: Dealing with multiple concurrent requests</summary><div class="toggle-body"><details class="notion-toggle"><summary>역할</summary><div class="toggle-body"><p><code>main</code> 함수의 <code>while</code> 루프가 <code>conn_fd</code> 변수 하나를 공유합니다. <code>malloc</code>을 사용하여 각 스레드에 <code>conn_fd</code>의 <b>복사본</b>을 전달함으로써, <code>main</code> 스레드가 <code>conn_fd</code> 값을 덮어쓰더라도 다른 스레드가 영향을 받지 않도록 했습니다.<br /><br /></p></div></details>
+<details class="notion-toggle"><summary>main 함수 → 스레드 생성</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">int main(int argc, char **argv)
+{
+  int listen_fd, conn_fd;
+  socklen_t client_len;
+  struct sockaddr_storage clientaddr;
+  char client_host[MAXLINE], client_port[MAXLINE];
+  pthread_t tid; //Thread ID
+  // char *server_host[MAXLINE], *server_port[MAXLINE], *server_path[MAXLINE], buf[MAXLINE];
+  if (argc != 2) {
+        fprintf(stderr, &quot;usage: %s &lt;port&gt;\n&quot;, argv[0]);
+        exit(0);
+    }
+  // 1. listen-&gt; accept로 client 정보 받기
+  listen_fd = Open_listenfd(argv[1]);
+  while (1)
+  {
+    client_len = sizeof(clientaddr); //client 주소 정보
+    conn_fd = Accept(listen_fd, (SA *)&amp;clientaddr, &amp;client_len); //clientaddr update
+    Getnameinfo((SA *)&amp;clientaddr, client_len, client_host, MAXLINE, client_port, MAXLINE, 0);
+    printf(&quot;Accepted connection from (%s, %s)\n&quot;, client_host, client_port);
+    // doit(conn_fd);
+    // Close(conn_fd); 
+    int *conn_fd_ptr = malloc(sizeof(int));
+    *conn_fd_ptr = conn_fd;
+    Pthread_create(&amp;tid, NULL, thread, conn_fd_ptr);
+  }
+  printf(&quot;%s&quot;, user_agent_hdr);
+  return 0;
+}</code></pre>
+<details class="notion-toggle"><summary>Pthread_create()</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap"><b>인자</b></td><td><b>이름</b></td><td><b>타입</b></td><td><b>설명</b></td></tr><tr><td class="col-nowrap"><b>1. </b><b><code>&tid</code></b></td><td><code>thread</code></td><td><code>pthread_t *</code></td><td><b>(출력)</b> 함수가 성공적으로 새 스레드를 생성하면, 이 포인터가 가리키는 <code>tid</code> 변수에 <b>새 스레드의 고유 ID</b>를 저장해 줍니다.</td></tr><tr><td class="col-nowrap"><b>2. </b><b><code>NULL</code></b></td><td><code>attr</code></td><td><code>const pthread_attr_t *</code></td><td><b>(입력)</b> 스레드의 속성(예: 스택 크기, 스케줄링 정책)을 지정합니다. <code>NULL</code>을 전달하면 <b>기본 속성</b>을 사용하겠다는 의미입니다. (랩에서는 <code>NULL</code>을 사용합니다.)</td></tr><tr><td><b>3. </b><b><code>thread</code></b></td><td><code>start_routine</code></td><td><code>void *(*)(void *)</code></td><td><b>(입력)</b> 새로 생성된 스레드가 <b>실행할 함수</b>의 포인터입니다. 이 <code>thread</code> 함수는 반드시 <code>void *</code> 인자 하나를 받고 <code>void *</code>를 반환하는 형태여야 합니다.</td></tr><tr><td><b>4. </b><b><code>conn_fd</code></b></td><td><code>arg</code></td><td><code>void *</code></td><td><b>(입력)</b> <code>thread</code> 함수가 실행될 때 전달받을 <b>단 하나의 인자</b>입니다. 이 인자는 반드시 <code>void *</code> (포인터) 타입이어야 합니다.</td></tr></tbody></table></div></div></details></div></details>
+<details class="notion-toggle"><summary>thread :</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">void *thread(void *vargp) // 인자 상자에서 열어서 처리
+{
+  int connfd = *((int*)vargp);
+  Pthread_detach(pthread_self()); // 메인 스레드와 분리하고 자동 회수 -&gt; 메모리 누스 방지
+  Free(vargp); // 메-누
+  doit(connfd); // 중계 렛고
+  Close(connfd); // 작업 후 닫기
+  return NULL;
+}</code></pre>
+<details class="notion-toggle"><summary><code>vargp</code>는 "Void Argument Pointer"의 약자</summary><div class="toggle-body"><ul><li><code>Pthread_create</code> 함수는 새로 만드는 스레드에게 <b>단 하나의 인자</b>만 전달할 수 있도록 설계되었습니다. 하지만 어떤 타입의 인자(정수, 구조체, 문자열 등)가 올지 모르기 때문에, C언어에서 "어떤 타입의 주소든 담을 수 있는" <b><code>void *</code></b><b> (void pointer)</b> 타입을 사용합니다.</li><li><code>vargp</code>는 <code>thread</code> 함수가 이 "만능 상자"를 받는 변수 이름일 뿐입니다. (이름은 <code>arg</code>나 <code>data</code> 등 아무거나 써도 됩니다.)</li></ul></div></details>
+<ul><li>스레드 분리(Detached Mode)</li><li>에러 처리</li></ul></div></details></div></details>
+<details class="notion-toggle"><summary>Part III: Caching web objects(다 못했음)</summary><div class="toggle-body"><details class="notion-toggle"><summary>구현 절차</summary><div class="toggle-body"><details class="notion-toggle"><summary>1단계: 캐시 자료구조 설계</summary><div class="toggle-body"><p>먼저, 웹 오브젝트(Web Object)를 메모리에 저장할 <b>"보관함"</b>을 설계해야 합니다.</p>
+<ol><li><b>캐시 블록(Cache Block) 정의:</b></li></ol>
+<ul><li>캐시할 항목 하나를 저장할 <code>struct</code>를 정의합니다. (예: <code>CacheBlock</code>)<ul><li>이 구조체에는 최소한 다음 정보가 포함되어야 합니다:</li><li><b>데이터:</b> 실제 웹 오브젝트(e.g., <code>home.html</code>의 내용물)를 저장할 포인터 (<code>char *data</code>).</li><li><b>식별자(Key):</b> 이 오브젝트의 URI(e.g., <code>"/home.html"</code>).</li><li><b>메타데이터:</b> 오브젝트의 크기(<code>size_t size</code>), <b>LRU(Least Recently Used)</b>를 위한 정보(e.g., 타임스탬프 또는 순서).</li></ul></li></ul>
+<ol><li><b>캐시 리스트(Cache List) 관리:</b></li></ol>
+<ul><li>이 <code>CacheBlock</code>들을 관리할 <b>전역(Global) 자료구조</b>를 설계합니다. (예: <b>이중 연결 리스트(Doubly Linked List)</b>가 LRU 구현에 가장 편리합니다.)<ul><li>현재 캐시의 총 크기를 저장할 <b>전역 변수</b>(e.g., <code>int total_cache_size</code>)가 필요합니다.</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>2단계: <code>doit</code> 함수 로직 변경 (캐시 확인)</summary><div class="toggle-body"><p><code>doit</code> (또는 <code>thread</code>) 함수가 원격 서버에 접속하기 <b>전에</b> 캐시를 먼저 확인하도록 로직을 수정합니다.</p>
+<ol><li><b>캐시 검색 (Cache Find):</b></li></ol>
+<ul><li>클라이언트의 URI를 파싱한 후, <code>cache_find(uri)</code> 함수를 호출하여 캐시에 해당 URI의 데이터가 있는지 검색합니다.</li></ul>
+<ol><li><b>분기 처리 (Hit or Miss):</b></li></ol>
+<ul><li><b>[Cache Hit] (캐시에 있음):</b><ul><li>원격 서버에 접속하는 로직(3, 4, 5단계)을 <b>모두 건너뜁니다.</b></li><li>캐시에서 찾은 데이터를 <code>Rio_writen(fd, ...)</code>으로 클라이언트에게 <b>즉시 전송</b>합니다.</li><li>LRU 정책을 위해 이 블록을 "가장 최근에 사용됨"으로 갱신합니다.</li><li><b>[Cache Miss] (캐시에 없음):</b></li><li>기존 로직대로 <b>원격 서버에 접속</b>합니다 (3, 4, 5단계 실행).</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>3단계: <code>doit</code> 함수 로직 변경 (캐시 저장)</summary><div class="toggle-body"><ul><li><b>[Cache Miss]</b>가 발생하여 원격 서버로부터 응답을 중계(Relay)할 때, 그 데이터를 <b>동시에 캐시에 저장</b>해야 합니다.</li></ul>
+<ol><li><b>임시 버퍼 생성:</b> <code>doit</code> 함수 내에 응답 전체를 임시로 저장할 버퍼를 <code>malloc</code>으로 할당합니다.</li><li><b>데이터 누적:</b> 응답 중계 루프(<code>while Rio_readn...</code>) 안에서, 데이터를 클라이언트에게 <code>Rio_writen</code>하는 동시에 이 <b>임시 버퍼에도 누적</b>합니다.</li><li><b>크기 검사 (MAX_OBJECT_SIZE):</b></li></ol>
+<ul><li>누적되는 데이터의 크기가 <code>MAX_OBJECT_SIZE</code>를 초과하면, 이 오브젝트는 <b>캐시를 포기</b>하고 <code>free</code>한 뒤, 단순 중계만 계속합니다.</li></ul>
+<ol><li><b>캐시 저장 (Cache Store):</b></li></ol>
+<ul><li>응답 중계가 성공적으로 끝나고 오브젝트 크기가 <code>MAX_OBJECT_SIZE</code> 이하라면, 이 데이터를 <code>cache_store(uri, data, size)</code> 함수를 호출하여 캐시에 저장합니다.</li></ul></div></details>
+<details class="notion-toggle"><summary>4단계: 캐시 저장 및 축출 (Eviction) 로직</summary><div class="toggle-body"><p><code>cache_store</code> 함수는 캐시의 크기 제한(<code>MAX_CACHE_SIZE</code>)을 관리해야 합니다.</p>
+<ol><li><b>크기 확인:</b> 새 데이터를 저장하기 전에, <code>(total_cache_size + new_size) <= MAX_CACHE_SIZE</code>인지 확인합니다.</li><li><b>축출 (Eviction):</b> 공간이 부족하면, <b><code>while</code></b><b> 루프</b>를 돌며 <code>cache_evict()</code> 함수(LRU 정책에 따라 가장 오래된 블록 제거)를 <b>반복 호출</b>하여 공간을 확보합니다.</li><li><b>저장:</b> 공간이 확보되면 새 데이터를 캐시에 추가하고 <code>total_cache_size</code>를 갱신합니다.</li></ol></div></details>
+<details class="notion-toggle"><summary>5단계: 동기화 (Thread Safety) - (가장 중요!)</summary><div class="toggle-body"><p>캐시는 <b>공유 자원</b>이므로, <b>Part II</b>에서 구현한 스레드들이 동시에 접근하면 충돌합니다. <b>Readers-Writers 문제</b>를 해결해야 합니다.</p>
+<ol><li><b>잠금(Lock) 초기화:</b> <code>main</code> 함수에서 캐시를 보호할 <b>동기화 도구</b>를 초기화합니다. (힌트: <code>pthread_rwlock_t</code> (Readers-Writers Lock) 또는 세마포어(Semaphores) 2개)</li><li><b><code>cache_find</code></b><b> (Reader):</b></li></ol>
+<ul><li>함수 시작 시 <b>읽기 잠금(Read Lock)</b>을 겁니다.<ul><li>함수 종료 시 읽기 잠금을 풉니다.</li><li>(주의: LRU 갱신은 "쓰기" 작업이므로, <code>cache_find</code> 내부에서 쓰기 잠금을 다시 걸거나, LRU 정책을 단순화해야 합니다.)</li></ul></li></ul>
+<ol><li><b><code>cache_store</code></b><b> / </b><b><code>cache_evict</code></b><b> (Writer):</b></li></ol>
+<ul><li>함수 시작 시 <b>쓰기 잠금(Write Lock)</b>을 겁니다. (이때 모든 Reader는 대기합니다.)<ul><li>함수 종료 시 쓰기 잠금을 풉니다.</li></ul></li></ul></div></details></div></details>
+<ul><li>캐시(Cache) ="자주 쓰는 물건(파일-웹 오브젝트)을 가까운 서랍에 보관하는 것”</li></ul></div></details>
+<details class="notion-toggle"><summary>발표 준비</summary><div class="toggle-body"><p>주제: http 1.1</p></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><details class="notion-toggle"><summary><a href="http://nop-server.py" target="_blank" rel="noopener">nop-server.py</a> → dos2unix</summary><div class="toggle-body"><pre class="code-block"><code class="lang-bash">sudo dos2unix nop-server.py
+
+sudo chmod +x nop-server.py</code></pre></div></details>
+<details class="notion-toggle"><summary>POSIX 란?</summary><div class="toggle-body"><ul><li>이식 가능한 운영 체제 인터페이스(Portable Operating System Interface)의 약자</li><li>표준 API 정의: <br />POSIX는 C 언어로 프로그램을 작성할 때, 운영체제의 기능을 어떻게 호출할지 <b>함수의 이름과 동작을 표준화</b><ul><li><b>프로세스 관리:</b> <code>fork()</code>, <code>execve()</code>, <code>waitpid()</code></li><li><b>파일 처리:</b> <code>open()</code>, <code>read()</code>, <code>write()</code>, <code>close()</code></li><li><b>시그널 처리:</b> <code>signal()</code>, <code>sigaction()</code></li><li><b>스레드(Threads):</b> 바로 <code>Pthread</code> (POSIX Thread)가 이 표준의 일부입니다.</li></ul></li><li>이식성(Portability) 보장<ul><li>개발자가 POSIX 표준을 지켜서 코드를 작성했다면, 그 코드는 <b>리눅스(Linux)</b>에서 컴파일되든, <b>macOS</b>에서 컴파일되든, <b>BSD</b> 같은 다른 유닉스 시스템에서 컴파일되든 모두 동일하게 작동<br /><br /></li></ul></li></ul></div></details></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>목요일 발표 준비</li></ul></div></details>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="jungle-til.html">← 일지 (Algorithm · 자료구조 · PintOS) 로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

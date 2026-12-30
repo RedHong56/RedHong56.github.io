@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 2 (이분탐색 · 분할정복 · 스택/큐/힙) | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="jungle-til.html">일지 (Algorithm · 자료구조 · PintOS)</a><span class="crumb-sep">/</span>
+        <span class="crumb-cur">Week 2 (이분탐색 · 분할정복 · 스택/큐/힙)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">🐍</span>
+        <h1 class="page-h1">Week 2 (이분탐색 · 분할정복 · 스택/큐/힙)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2025</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout gray_bg"><div class="callout-icon">🐍</div><div class="callout-body"><p><b>Week 2 — 이분 탐색 · 분할 정복 · 스택 · 큐 · 힙 & CS 데이터 표현</b><br /><b>주요 학습</b>: 매개 변수 탐색 · 투 포인터 · 스택/큐/덱/힙 · 해시/연결 리스트 · 2진수/부동소수점 | <b>출처</b>: Tistory WIL/TIL 이관</p></div></div>
+<nav class="notion-toc"><a class="toc-h3" href="#h-1">🧩 알고리즘</a><a class="toc-h3" href="#h-2">💡 기억에 남는 문제</a><a class="toc-h3" href="#h-3">🧩 알고리즘</a><a class="toc-h3" href="#h-4">💻 CS 정리 — 바이너리와 데이터 표현</a><a class="toc-h3" href="#h-5">🧩 알고리즘</a><a class="toc-h3" href="#h-6">🧱 자료구조 개념 정리</a><a class="toc-h3" href="#h-7">🧩 알고리즘</a><a class="toc-h3" href="#h-8">💻 CS 정리</a><a class="toc-h3" href="#h-9">🐍 파이썬 기본기</a><a class="toc-h3" href="#h-10">🧩 알고리즘</a><a class="toc-h3" href="#h-11">🧱 자료구조 개념</a><a class="toc-h3" href="#h-12">🐍 파이썬 기본기</a><a class="toc-h1" href="#h-13">📅 Daily</a></nav>
+<hr />
+<details class="notion-toggle"><summary>📌 핵심 키워드 요약</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">키워드</th><th>핵심 내용</th></tr></thead><tbody><tr><td class="col-nowrap"><b>이분 탐색 & 매개 변수 탐색</b></td><td><code>lower_bound</code>/<code>upper_bound</code> 개념, 조건 충족 여부를 기준으로 해를 좁히는 사고(나무 자르기·공유기 설치)</td></tr><tr><td class="col-nowrap"><b>분할 정복</b></td><td>색종이 만들기(구역 비교·리턴 조건), 큰 수 곱셈(분할 + 나머지 연산 성질 최적화)</td></tr><tr><td class="col-nowrap"><b>투 포인터 (Two Pointers)</b></td><td>정렬 후 양 끝 포인터를 이동하며 <code>O(n)</code>으로 조건 탐색(두 용액 문제 + <code>abs()</code>)</td></tr><tr><td class="col-nowrap"><b>스택 · 큐 · 덱 (Deque)</b></td><td>괄호/후위 표기식·탑(<code>O(n)</code>), 뱀 시뮬레이션(<code>collections.deque</code>의 <code>append</code>/<code>popleft</code>/<code>appendleft</code>)</td></tr><tr><td class="col-nowrap"><b>힙 & 기본 자료구조</b></td><td>힙(최소/최대 힙, 삽입·삭제 <code>O(log n)</code>), 우선순위 큐, 해시 테이블(평균 <code>O(1)</code>), 연결 리스트</td></tr><tr><td class="col-nowrap"><b>CS: 바이너리 & 데이터 표현</b></td><td>2의 보수, 정수 오버플로, 비트 연산자(<code>&</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code><<</code>, <code>>></code>), 엔디안(리틀/빅), IEEE 754 부동소수점</td></tr><tr><td class="col-nowrap"><b>CS: 해시 · 캐시 · 쿠키</b></td><td><code>O(1)</code> 매핑(해시), 고속 임시 저장소(캐시), 브라우저 상태 저장(쿠키) 및 <code>join()</code>/<code>sys.stdout.write()</code></td></tr></tbody></table></div></div></details>
+<hr />
+<h1 id="h-13">📅 Daily</h1>
+<details class="notion-toggle"><summary>📅 금 — 이분 탐색 & 매개 변수 탐색</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/11" target="_blank" rel="noopener">정글(2주차) TIL-금</a></p>
+<h3 id="h-1">🧩 알고리즘</h3>
+<h4 id="h-2">문제 진행</h4>
+<ul><li><b>수 찾기</b><ul><li>정수 배열에서 특정 값 존재 여부를 <b>이진 탐색</b>으로 해결</li><li>정렬 후 <code>mid</code> 값을 기준으로 탐색 범위를 절반씩 줄여 나감</li></ul></li><li><b>나무 자르기</b><ul><li><b><code>upper_bound</code></b><b> / </b><b><code>lower_bound</code></b> 활용</li><li><code>lower_bound</code>: 조건을 처음 만족하는 최소 위치</li><li><code>upper_bound</code>: 조건을 벗어나는 최초 위치</li><li>이진 탐색으로 톱날 높이를 조정하면서 잘린 나무 길이의 총합을 비교</li><li>목표값 이상을 만족하는 최적 높이를 찾는 과정</li></ul></li><li><b>공유기 설치</b><ul><li>집 사이 거리를 기준으로 공유기를 설치할 수 있는지 체크</li><li>이진 탐색으로 "거리 기준"을 조정</li><li>설치 개수 자체보다 <b>조건을 만족하는 최대 거리</b>를 찾는 것이 핵심</li></ul></li></ul>
+<hr />
+<h3 id="h-2">💡 기억에 남는 문제</h3>
+<ul><li><b>공유기 설치</b>: 단순히 설치 가능한 공유기 개수를 세는 것보다, <b>조건(거리 간격 충족)에 맞는지 여부를 검사하는 방식</b>이 더 중요하다는 것을 깨달았다.<br />→ “답 그 자체”를 찾기보다는, 문제의 조건을 기준으로 가능한 해를 좁혀가는 사고가 필요하다.</li></ul></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 토 — 분할 정복 & CS(바이너리 · 데이터 표현)</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/12" target="_blank" rel="noopener">정글(2주차) TIL-토</a></p>
+<h3 id="h-3">🧩 알고리즘</h3>
+<ul><li><b>색종이 만들기</b><ul><li>문제 접근에서 중요한 것은 <b>비교와 리턴 조건</b>.</li><li>해당 구역이 같은 색인지 판별 → 같으면 그대로 반환, 다르면 분할하여 재귀 탐색.</li></ul></li><li><b>곱셈</b><ul><li>큰 수의 곱을 계산할 때, <b>작게 분할하는 과정</b>과 <b>메모리 차이</b>를 이해해야 했다.</li><li>단순 곱셈 대신 나머지 연산의 성질을 활용하여 계산을 최적화하는 것이 핵심.</li></ul></li></ul>
+<hr />
+<h3 id="h-4">💻 CS 정리 — 바이너리와 데이터 표현</h3>
+<h4 id="h-5">What?</h4>
+<ul><li>디지털 컴퓨팅: 모든 정보는 디지털 데이터로 해석된다.</li><li>인류는 석판 → 문자 → 축음기 → 컴퓨터로 이어지는 <b>저장 혁신</b>을 이어왔다.</li></ul>
+<h4 id="h-5">Why?</h4>
+<ul><li>회로 단순화 → <b>바이너리(2진수)</b> 사용</li><li><b><code>1 bit</code></b><b> = </b><b><code>0</code></b><b> or </b><b><code>1</code></b></li><li><b><code>Byte</code></b><b> = </b><b><code>8 bit</code></b>, 컴퓨터는 8비트 단위로 변수 저장</li><li><b><code>Word</code></b>: CPU 설계에 따라 32/64비트를 기본 단위로 사용</li></ul>
+<hr />
+<h4 id="h-5">4.1 숫자의 밑과 부호 없는 정수</h4>
+<ul><li>10진수, 2진수(<code>0b</code>), 16진수(<code>0x</code>) 표기법</li><li>비트 수가 늘어날수록 표현 가능 범위 증가</li><li>저장 공간은 유한하기 때문에 <b>정수 오버플로</b> 발생 가능</li></ul>
+<hr />
+<h4 id="h-5">4.2 진수 변환</h4>
+<ul><li><b>2진수 ↔ 16진수</b>: 2의 제곱수 관계로 쉽게 변환</li><li><b>10진수 ↔ 2진수/16진수</b>: 각 자리 가중치(<code>2ⁿ</code>, <code>16ⁿ</code>)를 활용</li></ul>
+<hr />
+<h4 id="h-5">4.3 부호가 있는 2진수 정수</h4>
+<ul><li><b>Signed Magnitude</b>: <code>MSB</code>(최상위 비트)를 부호 비트로 사용 → <code>0</code>을 2가지로 표현(단점)</li><li><b>2의 보수 (2’s Complement)</b>: 현대 시스템에서 표준<ul><li>음수 = <code>2ⁿ - 값</code>으로 해석</li><li>부정: 모든 비트 반전 후 <code>+1</code></li><li>부호 확장: 작은 비트수를 큰 비트수로 변환할 때 <code>MSB</code>를 복사</li></ul></li></ul>
+<hr />
+<h4 id="h-5">4.4 2진 정수 산술 연산</h4>
+<ul><li>덧셈, 뺄셈, 곱셈, 나눗셈 모두 2진수 규칙에 따름</li><li>해석(부호 유무)에 따라 결과 값이 다르게 보일 수 있으나, 연산 자체는 동일</li></ul>
+<hr />
+<h4 id="h-5">4.5 정수 오버플로</h4>
+<ul><li><b>Unsigned Overflow</b>: 자동차 주행 거리계처럼 wrap-around</li><li><b>Signed Overflow</b>: 2의 보수 체계에서 음수 ↔ 양수 범위가 연결되며 발생</li><li>실제 사례: Therac-25 사고, 팩맨 버그, 유튜브 조회수 폭발(32비트 한계 → 64비트 전환)</li></ul>
+<hr />
+<h4 id="h-5">4.6 비트와이즈 연산자</h4>
+<ul><li><b>AND (</b><b><code>&</code></b><b>), OR (</b><b><code>|</code></b><b>), XOR (</b><b><code>^</code></b><b>), NOT (</b><b><code>~</code></b><b>), 시프트 (</b><b><code><<</code></b><b>, </b><b><code>>></code></b><b>)</b></li><li>하드웨어 게이트 수준의 연산을 직접 표현</li><li><b>주의</b>: 논리 연산자(<code>and</code>, <code>or</code>)와 혼동하지 말 것</li></ul>
+<hr />
+<h4 id="h-5">4.7 정수 바이트 오더 (엔디안)</h4>
+<ul><li><b>리틀 엔디안</b>: 낮은 자리 바이트를 낮은 주소에 저장 (<code>x86</code> CPU)</li><li><b>빅 엔디안</b>: 높은 자리 바이트를 낮은 주소에 저장 (네트워크 표준)</li></ul>
+<hr />
+<h4 id="h-5">4.8 2진수에서의 실수</h4>
+<ul><li><b>고정 소수점</b>: 소수점 위치 고정, 정밀도 제한</li><li><b>부동 소수점 (IEEE 754)</b>:<ul><li>부호 / 지수 / 유효숫자(가수)로 분리</li><li>더 큰 범위 표현 가능, 정밀도 손실 가능</li></ul></li><li>실제 사례: 미사일 요격 실패, 로켓 폭발 등 정밀도 문제</li></ul></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 월 — 스택 · 표기식 & 기본 자료구조</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/13" target="_blank" rel="noopener">정글(2주차) TIL - 월</a></p>
+<h3 id="h-5">🧩 알고리즘</h3>
+<h4 id="h-6">스택 문제</h4>
+<ul><li><b>조건문 처리</b><ul><li>파이썬에서 리스트, 문자열, 딕셔너리, 집합 등은 <b>비어있으면 </b><b><code>False</code></b>, 값이 있으면 <code>True</code>로 취급된다.</li></ul></li></ul>
+<pre class="code-block"><code class="lang-py">if stack:    # 비어있지 않으면 True
+    ...
+else:        # 비어있으면 False
+    ...</code></pre>
+<ul><li>스택을 활용하면 <b>괄호 문제</b>(균형 잡힌 괄호, 후위 표기식 변환 등)를 효율적으로 해결할 수 있다.</li></ul>
+<hr />
+<h4 id="h-6">표기식 정리 (전위 / 중위 / 후위)</h4>
+<ul><li><b>중위 표기식 (Infix)</b><ul><li>우리가 일반적으로 쓰는 방식</li><li>예: <code>A + B</code></li></ul></li><li><b>전위 표기식 (Prefix, 폴란드 표기법)</b><ul><li>연산자가 앞에 위치</li><li>예: <code>+ A B</code></li></ul></li><li><b>후위 표기식 (Postfix, 역폴란드 표기법)</b><ul><li>연산자가 뒤에 위치, 스택으로 쉽게 계산 가능</li><li>예: <code>A B +</code></li></ul></li></ul>
+<p>👉 괄호 문제 해결, 계산기 구현 등에 <b>후위 표기식</b>이 많이 쓰인다.</p>
+<hr />
+<h3 id="h-6">🧱 자료구조 개념 정리</h3>
+<h4 id="h-7">해시 테이블 (Hash Table)</h4>
+<ul><li><b>정의</b>: 해시 함수를 사용해 데이터를 저장/검색하는 자료구조</li><li><b>특징</b>: 평균 <code>O(1)</code>로 검색, 삽입, 삭제 가능</li><li><b>충돌 해결 방식</b><ul><li>체이닝 (<code>Linked List</code>)</li><li>개방 주소법 (<code>Open Addressing</code>)</li></ul></li></ul>
+<hr />
+<h4 id="h-7">우선순위 큐 (Priority Queue)</h4>
+<ul><li><b>정의</b>: 우선순위가 높은 데이터가 먼저 나오는 큐</li><li><b>구현</b>: 보통 힙(<code>Heap</code>)을 사용 → <code>O(log n)</code></li><li><b>활용</b>: 다익스트라 알고리즘, 작업 스케줄링</li></ul>
+<hr />
+<h4 id="h-7">연결 리스트 (Linked List)</h4>
+<ul><li><b>정의</b>: 각 노드가 데이터 + 다음 노드를 가리키는 포인터를 가진 구조</li><li><b>종류</b><ul><li>단일 연결 리스트 (<code>Singly Linked List</code>)</li><li>이중 연결 리스트 (<code>Doubly Linked List</code>)</li><li>원형 연결 리스트 (<code>Circular Linked List</code>)</li></ul></li><li><b>장점</b>: 삽입/삭제가 <code>O(1)</code></li><li><b>단점</b>: 임의 접근 불가 (탐색 <code>O(n)</code>)</li></ul></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 화 — 투 포인터 · 해시/캐시/쿠키 & 파이썬 입출력</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/14" target="_blank" rel="noopener">정글(2주차)TIL-화</a></p>
+<h3 id="h-7">🧩 알고리즘</h3>
+<h4 id="h-8">두 용액 문제</h4>
+<ul><li><b>접근법</b>: 두 수의 합이 0에 가까운 값을 찾는 문제</li><li><b>절댓값 활용</b>: <code>abs(합)</code>을 기준으로 최소값 갱신</li><li><b>투 포인터 (Two Pointers)</b><ul><li>배열을 정렬한 뒤, 양 끝에서 출발하여 합의 크기에 따라 포인터 이동</li><li>시간 복잡도: <code>O(n)</code></li></ul></li><li><b>이진 탐색과의 차이</b><ul><li>투 포인터: <b>연속된 구간</b>에서 합이나 조건을 만족하는 값을 찾을 때 유리</li><li>이진 탐색: <b>정렬된 배열</b>에서 특정 값(또는 조건을 만족하는 값)의 위치를 찾을 때 유리</li></ul></li></ul>
+<hr />
+<h3 id="h-8">💻 CS 정리</h3>
+<h4 id="h-9">해시 (Hash)</h4>
+<ul><li><b>정의</b>: 데이터를 고유한 해시 값으로 매핑 → 검색/삽입/삭제 <code>O(1)</code> 기대</li><li><b>활용</b>: 해시 테이블, 암호학, 데이터 무결성 검사</li></ul>
+<h4 id="h-9">캐시 (Cache)</h4>
+<ul><li><b>정의</b>: 자주 사용하는 데이터를 빠르게 접근할 수 있도록 임시 저장하는 공간</li><li><b>종류</b>: CPU 캐시(<code>L1</code>/<code>L2</code>/<code>L3</code>), 브라우저 캐시</li><li><b>특징</b>: 속도 ↑, 대신 오래된 데이터가 남아 있을 수 있음</li></ul>
+<h4 id="h-9">쿠키 (Cookie)</h4>
+<ul><li><b>정의</b>: 클라이언트(브라우저)에 저장되는 작은 데이터 조각</li><li><b>활용</b>: 로그인 상태 유지, 사용자 맞춤 설정</li><li><b>특징</b>: 서버-클라이언트 간 상태 정보를 유지하기 위해 사용</li></ul>
+<hr />
+<h3 id="h-9">🐍 파이썬 기본기</h3>
+<h4 id="h-10"><code>join()</code></h4>
+<ul><li>리스트의 원소들을 하나의 문자열로 합친다.</li></ul>
+<pre class="code-block"><code class="lang-py">words = [&quot;Hello&quot;, &quot;World&quot;]
+result = &quot; &quot;.join(words)
+print(result)  # &quot;Hello World&quot;</code></pre>
+<h4 id="h-10"><code>sys.stdout.write()</code></h4>
+<ul><li>문자열을 화면에 직접 출력 (자동 줄바꿈 없음, 문자열만 가능)</li></ul>
+<pre class="code-block"><code class="lang-py">import sys
+
+sys.stdout.write(&quot;Hello&quot;)
+sys.stdout.write(&quot;World&quot;)  # HelloWorld</code></pre></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 수 — 스택/큐 심화(탑 · 뱀) & 힙(Heap)</summary><div class="toggle-body"><p>원본 글: <a href="https://sooncode.tistory.com/15" target="_blank" rel="noopener">정글(2주차) TIL-수</a></p>
+<h3 id="h-10">🧩 알고리즘</h3>
+<h4 id="h-11">탑 (백준 2493)</h4>
+<ul><li><b>문제 요약</b>: <code>N</code>개의 탑에서 각 탑이 보낸 신호를 어느 탑이 수신하는지 찾는 문제</li><li><b>접근법</b>:<ul><li>스택을 활용해 <b>자신보다 높은 탑</b>을 만날 때까지 비교</li><li>신호를 수신하는 탑의 인덱스를 기록</li></ul></li><li><b>핵심 아이디어</b>: 이전 탑들의 높이를 저장하면서, 필요 없는 값은 스택에서 제거 → <code>O(n)</code></li></ul>
+<hr />
+<h4 id="h-11">뱀 (백준 3190)</h4>
+<ul><li><b>문제 요약</b>: 보드 위에서 사과를 먹으며 길이가 늘어나는 뱀의 게임 시뮬레이션</li><li><b>접근법</b>:<ul><li><code>deque</code>를 활용해 뱀의 몸통을 큐처럼 관리</li><li>머리 추가(<code>append</code>), 꼬리 제거(<code>popleft</code>)</li><li>방향 전환은 미리 입력받은 시간을 체크하면서 처리</li></ul></li><li><b>핵심 아이디어</b>: 시뮬레이션 문제 → 자료구조(<code>deque</code>) + 구현력</li></ul>
+<hr />
+<h3 id="h-11">🧱 자료구조 개념</h3>
+<h4 id="h-12">힙 (Heap)</h4>
+<ul><li><b>정의</b>: 완전 이진 트리 기반의 우선순위 큐</li><li><b>종류</b><ul><li>최소 힙 (<code>Min Heap</code>): <code>부모 ≤ 자식</code> → 항상 루트가 최소값</li><li>최대 힙 (<code>Max Heap</code>): <code>부모 ≥ 자식</code> → 항상 루트가 최대값</li></ul></li><li><b>시간 복잡도</b><ul><li>삽입, 삭제: <code>O(log n)</code></li><li>최댓값/최솟값 찾기: <code>O(1)</code></li></ul></li><li><b>활용</b>:<ul><li>우선순위 큐 구현</li><li>다익스트라 알고리즘 (최단 경로)</li><li>작업 스케줄링</li></ul></li></ul>
+<hr />
+<h3 id="h-12">🐍 파이썬 기본기</h3>
+<h4 id="h-13"><code>appendleft()</code></h4>
+<ul><li><code>collections.deque</code>에서 제공하는 메서드</li><li>리스트의 <code>insert(0, value)</code>보다 효율적으로, <code>O(1)</code>에 맨 앞에 원소 삽입 가능</li></ul>
+<pre class="code-block"><code class="lang-py">from collections import deque
+
+dq = deque([2, 3, 4])
+dq.appendleft(1)
+print(dq)  # deque([1, 2, 3, 4])</code></pre></div></details>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="jungle-til.html">← 일지 (Algorithm · 자료구조 · PintOS) 로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

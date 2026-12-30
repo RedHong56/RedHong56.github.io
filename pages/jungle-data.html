@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DATA (ETL · ELT · CDC) | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗄️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="jungle-domain.html">나만무 도메인 학습</a><span class="crumb-sep">/</span>
+        <span class="crumb-cur">DATA (ETL · ELT · CDC)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">🗄️</span>
+        <h1 class="page-h1">DATA (ETL · ELT · CDC)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2025</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout gray_bg"><div class="callout-icon">💽</div><div class="callout-body"><p><b>데이터 엔지니어링 도메인 핵심 정리</b></p>
+<p>데이터 파이프라인 아키텍처 패턴(<code>ETL</code>, <code>ELT</code>, <code>CDC</code>) 비교부터 메타데이터 카탈로그(<code>DataHub</code>), 12월 20일 기술 스택 & 팀 역할 분담 메모, 개발 수명 주기(<code>SDLC</code>)까지 핵심 개념을 정리한 문서입니다.</p></div></div>
+<nav class="notion-toc"><a class="toc-h3" href="#h-1">🛠️ 검토 기술 스택</a><a class="toc-h3" href="#h-2">💭 아키텍처 &amp; AWS 인프라 메모</a><a class="toc-h3" href="#h-3">👥 팀원별 역할 분담</a><a class="toc-h2" href="#h-4">📊 ETL vs ELT vs CDC 한눈에 비교</a><a class="toc-h2" href="#h-5">🔄 데이터 통합 패턴 상세</a></nav>
+<hr />
+<h2 id="h-4">📊 ETL vs ELT vs CDC 한눈에 비교</h2>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th>처리 순서 / 방식</th><th>주요 활용 환경</th><th>핵심 장점</th><th>주요 문제점 및 고려사항</th></tr></thead><tbody><tr><td class="col-nowrap"><b>ETL</b></td><td>Extract → Transform → Load<br />(별도 스테이징 변환 후 적재)</td><td>정형 데이터 중심 DW</td><td>정제된 데이터 즉시 활용,<br />데이터 품질·일관성 유지</td><td>대용량 시 변환 병목, 업무 변경 시 유연성 부족, 별도 컴퓨팅 서버 비용 부담</td></tr><tr><td class="col-nowrap"><b>ELT</b></td><td>Extract → Load → Transform<br />(적재 후 목적지 자원으로 변환)</td><td>Data Lake, 클라우드 DW<br />(비정형·대규모 데이터)</td><td>원천 데이터 보존,<br />높은 분석 자유도</td><td>Data Swamp(데이터 늪) 위험, 비효율 쿼리 시 비용 급증, 보안·개인정보 관리 복잡</td></tr><tr><td class="col-nowrap"><b>CDC</b></td><td>DB 트랜잭션 로그 기반 변경분<br />(<code>Insert</code>, <code>Update</code>, <code>Delete</code>) 실시간 감지·전달</td><td>ELT 실시간 동기화 추출 단계</td><td>소스 DB 부하 최소화,<br />네트워크 부하 절감</td><td>DB 엔진/버전 호환성, 스키마 변경 대응 난이도, 실시간 모니터링·장애 복구 복잡</td></tr></tbody></table></div>
+<h2 id="h-5">🔄 데이터 통합 패턴 상세</h2>
+<details class="notion-toggle"><summary>ETL (Extract, Transform, Load)</summary><div class="toggle-body"><ul><li><b>개념 및 특징</b><ul><li>데이터를 소스 시스템에서 추출하여 목적지에 적재하기 전, 별도의 스테이징 영역에서 변환을 거치는 방식</li><li>주로 정형 데이터 중심의 데이터 웨어하우스(<code>DW</code>) 환경에서 사용되며, 데이터의 품질과 일관성을 유지하는 데 유리</li><li>목적지에 데이터가 들어가기 전에 이미 변환이 완료되어 있으므로, 데이터 사용자는 정제된 데이터를 즉시 활용 가능</li></ul></li><li><b>문제점</b><ul><li>데이터 양이 급증할 경우 변환 과정에서 병목 현상이 발생하여 적재 시간이 길어짐</li><li>변환 로직이 비즈니스 요건에 종속적이어서 업무가 변경될 경우 전체 파이프라인을 수정해야 하는 유연성 부족 문제 발생</li><li>추출과 변환을 위한 별도의 컴퓨팅 서버가 필요하며, 확장에 따른 비용 부담이 큼</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>ELT (Extract, Load, Transform)</summary><div class="toggle-body"><ul><li><b>개념 및 특징</b><ul><li>데이터를 먼저 목적지(<code>Data Lake</code> 또는 클라우드 <code>DW</code>)에 적재한 후, 필요할 때 목적지의 컴퓨팅 자원을 사용하여 변환하는 방식</li><li>Hadoop이나 클라우드 스토리지 같은 대용량 저장소의 보급으로 가능해졌으며, 비정형 데이터를 포함한 대규모 데이터를 다루기에 적합</li><li>원천 데이터를 그대로 보관하므로 분석가가 필요한 시점에 원하는 방식으로 데이터를 처리할 수 있는 분석의 자유도가 높음</li></ul></li><li><b>문제점</b><ul><li>가공되지 않은 대량의 데이터가 저장소에 쌓이면서 관리가 되지 않는 데이터 늪(<code>Data Swamp</code>) 현상 발생 가능</li><li>목적지 시스템(데이터 레이크 등)의 컴퓨팅 성능에 변환 속도가 의존하며, 효율적이지 못한 쿼리 사용 시 비용이 급격히 상승</li><li>가공되지 않은 데이터에 직접 접근하므로 보안 및 개인정보 보호 관리가 복잡해질 수 있음</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>CDC (Change Data Capture)</summary><div class="toggle-body"><ul><li><b>개념 및 특징</b><ul><li>데이터베이스 내의 데이터 변경 사항(<code>Insert</code>, <code>Update</code>, <code>Delete</code>)을 실시간으로 감지하여 대상 시스템으로 전달하는 기술</li><li>주로 데이터베이스의 트랜잭션 로그를 읽는 방식을 사용하여 소스 시스템의 성능(CPU, 메모리)에 주는 영향을 최소화</li><li>ELT 환경에서 최신 데이터를 실시간으로 동기화하기 위한 추출 단계의 핵심 기술로 자주 활용</li><li>전체 데이터를 매번 새로 추출하는 대신 변경된 부분만 전송하므로 네트워크 부하 절감</li></ul></li><li><b>문제점</b><ul><li>데이터베이스 로그 구조에 의존하기 때문에 DB 엔진이 변경되거나 버전이 달라질 경우 호환성 문제 발생 가능</li><li><span class="nc-red">소스 시스템의 스키마(구조)</span>가 변경될 경우 이를 감지하고 대상 시스템에 반영하는 운영 난이도가 높음</li><li>작은 단위의 변경 사항을 지속적으로 처리해야 하므로 실시간 모니터링과 장애 복구 체계가 복잡함</li></ul></li></ul></div></details>
+<hr />
+<details class="notion-toggle"><summary>🧭 DataHub (메타데이터 카탈로그)</summary><div class="toggle-body"><a class="subpage-link" href="https://datahub.com/" target="_blank" rel="noopener">🔗 https://datahub.com/ ↗</a></div></details>
+<details class="notion-toggle"><summary>🤝 12월 20일 기술 스택 & 역할 분담 메모</summary><div class="toggle-body"><h3 id="h-1">🛠️ 검토 기술 스택</h3>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">분류</th><th class="col-nowrap">도구명</th><th>기술적 특성</th></tr></thead><tbody><tr><td class="col-nowrap"><b>인프라</b></td><td class="col-nowrap"><code>Kafka</code></td><td>분산 메시지 브로커 (실시간 스트리밍)</td></tr><tr><td class="col-nowrap"><b>수집</b></td><td class="col-nowrap"><code>Debezium</code></td><td>DB 로그 기반 실시간 변경 데이터 추출 (CDC)</td></tr><tr><td class="col-nowrap"><b>연산</b></td><td class="col-nowrap"><code>Spark</code></td><td>분산 클러스터 기반 고속 데이터 처리 엔진</td></tr><tr><td class="col-nowrap"><b>운영</b></td><td class="col-nowrap"><code>Airflow</code></td><td>파이프라인 스케줄링 및 의존성 관리</td></tr><tr><td class="col-nowrap"><b>파일 포맷</b></td><td class="col-nowrap"><code>Parquet</code></td><td>열 단위 저장 방식의 물리적 파일 포맷</td></tr><tr><td class="col-nowrap"><b>테이블 포맷</b></td><td class="col-nowrap"><s><code>Iceberg</code></s><s> (Trino와 연관)</s></td><td>파일 묶음을 테이블로 관리하는 논리적 규격 (데이터의 메타데이터)</td></tr><tr><td class="col-nowrap"><b>조회</b></td><td class="col-nowrap"><s><code>Trino</code></s></td><td>다양한 저장소 통합 고속 SQL 엔진</td></tr><tr><td class="col-nowrap"><b>카탈로그</b></td><td class="col-nowrap"><code>DataHub</code></td><td>전사 데이터 자산 검색 및 메타데이터 관리</td></tr><tr><td class="col-nowrap"><b>계보 관리</b></td><td class="col-nowrap"><code>Marquez</code></td><td>데이터 생성 및 변경 경로 추적 (리니지)</td></tr><tr><td class="col-nowrap"><b>기타 검토</b></td><td class="col-nowrap"><code>MCP</code></td><td>모델 컨텍스트 프로토콜 연동 검토</td></tr><tr><td class="col-nowrap"><b>기타 검토</b></td><td class="col-nowrap"><code>Schema</code></td><td>스키마 수집 · 저장 · 변경 관리</td></tr><tr><td class="col-nowrap"><b>기타 검토</b></td><td class="col-nowrap"><code>Python Consumer</code></td><td>Kafka 메시지 소비 및 후처리 컨슈머</td></tr></tbody></table></div>
+<h3 id="h-2">💭 아키텍처 & AWS 인프라 메모</h3>
+<ul><li><b>AWS 조사 키워드:</b> <code>ALB</code>(Application Load Balancer), <code>Region</code>(리전 개념), <code>CloudFront</code></li><li><b>컨테이너 배포:</b> <code>Docker</code>로 배포 편의성 확보 → <code>AWS Fargate</code>에 배포</li><li><b>파이프라인 & 검색 구조:</b><ul><li><code>Airflow DAG</code>와 데이터 소스 연결</li><li>수정된 스키마/데이터 저장: <code>Amazon OpenSearch</code> 기반 <code>RAG</code> (OpenSearch가 모든 스키마를 보관)</li><li>데이터 파이프라인에서도 <code>Neo4j</code> 업데이트 동기화 필요</li><li>스트리밍 데이터 수집(<code>Streaming Data Ingestion</code>): 실시간으로 유입되는 데이터 지속 확인</li></ul></li><li><b>시각화 / 상태 처리 고민:</b> <code>AWS Lambda</code> → <code>Celery</code> / <code>Airflow</code> 활용 여부, 상태 저장을 위한 <code>DynamoDB</code> 및 실시간 통신(<code>WebSocket</code>) 도입 검토</li></ul>
+<h3 id="h-3">👥 팀원별 역할 분담</h3>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">담당자</th><th>담당 영역</th><th>상세 업무 및 시나리오 메모</th></tr></thead><tbody><tr><td class="col-nowrap"><b>준엽</b></td><td><code>CrewAI</code> / <code>RAG</code></td><td><code>RAG</code>에 스키마가 저장되어 있으므로 검색(<code>Search</code>) 수행 (결과가 잘 안 나오면 유사도 문제 점검)<br />LLM 호출을 통해 스키마를 찾은 뒤 다수의 에이전트(<code>SQL Agent</code>, <code>Tool Agent</code> 등)를 구성해 <code>PostgreSQL</code>, <code>MySQL</code> 등에서 데이터 추출</td></tr><tr><td class="col-nowrap"><b>상천</b></td><td><code>Debezium</code> / Streaming</td><td><code>Airflow</code> 트리거와 연계하여 변경 데이터를 지속적으로 탐지하고 트래킹</td></tr><tr><td class="col-nowrap"><b>순규</b></td><td><code>Neo4j</code> / <code>Airflow</code> UI</td><td>데이터를 바탕으로 <code>Airflow</code>를 띄우고 데이터를 수집한 뒤 프론트엔드와 통신하며 UI 수정 반영 여부 검증<br />  • 스키마가 정상 추출되었다는 가정하에 <code>Airflow DAG</code> 기반으로 <code>Neo4j</code> UI 구성<br />  • <code>Airflow</code>가 변경되는 두 가지 시나리오 대응 (<code>Airflow</code> 자체 변경 / <code>CDC</code> 변경)</td></tr><tr><td class="col-nowrap"><b>민호</b></td><td><code>FastAPI</code> / <code>Ingestion</code></td><td><code>FastAPI</code> → 스키마를 인제스천(<code>Ingestion</code>)하는 <code>Airflow</code> 구성 (다수의 데이터 소스 대응)<br />  • 스키마 DB 저장소로 <code>DynamoDB</code> 활용</td></tr><tr><td class="col-nowrap"><b>경철</b></td><td><code>Spark</code></td><td>대용량 데이터 처리 및 적재</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>🔄 개발 수명 주기 (SDLC)</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">단계</th><th class="col-nowrap">명칭</th><th>핵심 목표</th></tr></thead><tbody><tr><td class="col-nowrap"><b>1단계</b></td><td class="col-nowrap">기획</td><td>요구사항 및 목표 정의</td></tr><tr><td class="col-nowrap"><b>2단계</b></td><td class="col-nowrap">설계</td><td>시스템 아키텍처 및 UI 설계</td></tr><tr><td class="col-nowrap"><b>3단계</b></td><td class="col-nowrap">구현</td><td>실제 코드 작성 및 기능 개발</td></tr><tr><td class="col-nowrap"><b>4단계</b></td><td class="col-nowrap"><b>검증 (Validation)</b></td><td>결함 발견 및 요구사항 충족 확인</td></tr><tr><td class="col-nowrap"><b>5단계</b></td><td class="col-nowrap"><b>MVP 배포</b></td><td>핵심 기능 위주의 빠른 출시 및 피드백 수집</td></tr><tr><td class="col-nowrap"><b>6단계</b></td><td class="col-nowrap"><b>배포 (Deployment)</b></td><td>실제 운영 환경으로의 제품 릴리스</td></tr><tr><td class="col-nowrap"><b>7단계</b></td><td class="col-nowrap">유지보수</td><td>성능 최적화 및 신규 기능 추가 (<code>Iteration</code>)</td></tr></tbody></table></div></div></details>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="jungle-domain.html">← 나만무 도메인 학습 로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

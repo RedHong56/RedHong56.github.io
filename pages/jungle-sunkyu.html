@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>순규 구현 (X-FLOW) | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="jungle-domain.html">나만무 도메인 학습</a><span class="crumb-sep">/</span>
+        <span class="crumb-cur">순규 구현 (X-FLOW)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">💻</span>
+        <h1 class="page-h1">순규 구현 (X-FLOW)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2026</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout gray_bg"><div class="callout-icon">🛠️</div><div class="callout-body"><p><b>Week 16–17: XFlow MVP 구현 및 트러블슈팅 일지</b><br />Docker 기반 Hive Metastore 장애 해결 기록, <b>DataHub</b> 설치·아키텍처·UI 벤치마킹 분석, 그리고 <b>Catalog MVP 기능 범위</b> 및 구현 순서를 정리한 문서입니다.</p></div></div>
+<nav class="notion-toc"><a class="toc-h2" href="#h-1">1. 날짜별 구현 및 트러블슈팅 일지</a><a class="toc-h3" href="#h-2">📅 12월 24일 — Docker Hive Metastore 연동 오류</a><a class="toc-h3" href="#h-3">📅 12월 25일 — DataHub 분석 및 Catalog MVP 기획</a><a class="toc-h2" href="#h-4">2. Catalog MVP 기능 범위 정의</a><a class="toc-h2" href="#h-5">3. MVP 구현 로드맵</a></nav>
+<hr />
+<h2 id="h-1">1. 날짜별 구현 및 트러블슈팅 일지</h2>
+<h3 id="h-2">📅 12월 24일 — Docker Hive Metastore 연동 오류</h3>
+<div class="notion-callout red_bg"><div class="callout-icon">⚠️</div><div class="callout-body"><p><b>문제</b>: Docker 환경에서 Hive Metastore를 기동할 때 PostgreSQL 데이터베이스 연결 실패 오류 발생</p></div></div>
+<div class="notion-callout yellow_bg"><div class="callout-icon">🔍</div><div class="callout-body"><p><b>원인</b>: Hive가 PostgreSQL 데이터베이스에 연결할 때 필요한 <b>JDBC 드라이버와 설정이 누락</b>되어 있었으며, <code>metastore</code> 데이터베이스 자체가 생성되지 않은 상태에서 연결을 시도함</p></div></div>
+<div class="notion-callout green_bg"><div class="callout-icon">✅</div><div class="callout-body"><p><b>해결</b></p>
+<ul><li><b>Postgres JDBC 드라이버 수동 추가</b></li><li><b><code>metastore</code></b><b> 데이터베이스 자동 생성</b> (<code>hive-metastore-db-init</code>)</li><li><b>환경 변수를 통한 직접 설정</b> (<code>SERVICE_OPTS</code>)</li><li><b>MinIO (S3) 연동을 위한 Trino 설정</b> 완료</li></ul></div></div>
+<hr />
+<h3 id="h-3">📅 12월 25일 — DataHub 분석 및 Catalog MVP 기획</h3>
+<h4 id="h-4">TODO: DataHub 기능 분석 → 직접 구현</h4>
+<ul><li><b>전체 흐름</b>: DataHub의 구조와 기능을 먼저 분석한 뒤, 핵심 기능을 XFlow에 맞게 직접 구현</li></ul>
+<ol><li>설치 (<code>Docker</code> + <code>CLI</code>)</li><li>기능 분석 — 검색(<code>OpenSearch</code> / <code>Elasticsearch</code>), 리니지(<code>Neo4j</code> / <code>MongoDB</code>), 데이터 품질(<code>Quality</code>) 등</li><li>경철이형에게 분석 결과 보고</li><li>구현 착수</li></ol>
+<details class="notion-toggle"><summary>1. DataHub 설치 및 실행 (Installation)</summary><div class="toggle-body"><h4 id="h-1">DataHub의 두 가지 구성 파트</h4>
+<ol><li><b>Server (Backend / UI)</b>: Docker Container로 실행 (별도 Python 가상환경 불필요)</li><li><b>CLI (Client Tool)</b>: 메타데이터 수집(Ingestion) 및 관리 도구. <b>Python</b> 기반이므로 로컬 PC에 가상환경(<code>venv</code>)으로 설치 필수</li></ol>
+<pre class="code-block"><code class="lang-bash"># 시스템 Python 충돌 방지를 위해 가상환경 생성 및 활성화
+python -m venv venv
+source venv/bin/activate
+pip install acryl-datahub</code></pre>
+<h4 id="h-1">Step by Step 실행 절차</h4>
+<ol><li><b>포트 정리</b>: 기존 <code>xflow</code> 프로젝트의 Docker 컨테이너 종료</li></ol>
+<ul><li><i>이유</i>: DataHub가 기본으로 사용하는 <code>8080</code>(GMS), <code>9092</code>(Kafka) 포트가 <code>xflow</code>와 충돌</li></ul>
+<ol><li><b>CLI 설치</b>: 가상환경에 <code>acryl-datahub</code> 설치</li><li><b>서버 실행</b>: <code>datahub docker quickstart</code> 명령어로 Docker 컨테이너 일괄 기동</li></ol>
+<details class="notion-toggle"><summary><b>궁금증 정리: CLI vs Server (리모컨 vs TV 비유)</b></summary><div class="toggle-body"><ul><li><b><code>acryl-datahub</code></b><b> (CLI) = 리모컨</b>: 서버에 명령을 내리는 클라이언트 도구일 뿐 서버 본체가 아님. Docker를 종료해도 로컬에 유지됨</li><li><b>DataHub 서버 (Docker) = TV 본체</b>: <code>docker-compose down</code>으로 종료하면 컨테이너 인스턴스는 내려가 있음</li><li><b><code>datahub docker quickstart</code></b><b>의 역할</b>: <b>"TV를 배송받고 전원을 켜는 명령어(이미지 다운로드 + 컨테이너 실행)"</b> — 리모컨(CLI)이 Docker에 DataHub 서버 이미지 실행을 지시함</li></ul></div></details></div></details>
+<details class="notion-toggle"><summary>2. DataHub 아키텍처 및 기능 분석 (Analysis)</summary><div class="toggle-body"><h4 id="h-1">데이터 없이 바로 확인 가능한 UI 기능</h4>
+<ul><li><b>Domains</b>: 소유권과 영역을 구분하는 <b>부서/팀 단위 폴더</b> → 추후 검색 필터링에 활용</li><li><b>Glossary</b>: 비즈니스 용어집 → 테이블 컬럼에 표준 용어를 태그로 부착</li></ul>
+<h4 id="h-1">Architecture Analysis</h4>
+<p>DataHub는 내부적으로 **검색 엔진(ES) + RDBMS(MySQL) + 메시지 큐(Kafka)**를 조합하여 메타데이터를 저장·동기화·검색합니다.</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>컴포넌트</th><th class="col-nowrap">역할</th></tr></thead><tbody><tr><td><b>MySQL</b> (or PostgreSQL)</td><td class="col-nowrap">원본 메타데이터 저장소 (Storage 담당 RDBMS)</td></tr><tr><td><b>Elasticsearch</b></td><td class="col-nowrap">메타데이터 전문 검색 엔진 (Search 기능 담당)</td></tr><tr><td><b>Kafka</b></td><td class="col-nowrap">이벤트 스트리밍 및 메타데이터 변경 로그 스트림 (Ingestion 담당)</td></tr><tr><td><b>datahub-gms</b></td><td class="col-nowrap">메타데이터 핵심 비즈니스 로직 서버 (Generalized Metadata Service)</td></tr><tr><td><b>datahub-frontend-react</b></td><td class="col-nowrap">웹 대시보드 UI 서버</td></tr></tbody></table></div>
+<h4 id="h-1">핵심 분석 목표</h4>
+<ul><li><b>Search Functionality (검색 기능)</b>: DataHub 내부 <code>Elasticsearch</code> 인덱싱 및 검색 구조 파악</li><li><b>Lineage Visualization (리니지)</b>: Backend API의 <code>Graph Logic</code> 구조 파악</li><li><b>Data Quality (데이터 품질)</b>: 품질 검증 기준 및 표시 방식 파악</li></ul>
+<details class="notion-toggle"><summary><b>DataHub UI 구조 정리</b></summary><div class="toggle-body"><ul><li><b>Left Master 패널 (Management Page)</b><ul><li><b>Home</b></li><li><b>Your Assets (내 자산)</b>: 내가 생성한 것이 아니라 <b>내 소유(Owner)로 등록된</b> 자산</li><li><b>Domains (도메인)</b>: 전체 도메인 폴더 리스트 (타 팀 생성분 포함)</li><li><b>Govern 섹션</b></li><li><b>Glossary</b>: 컬럼 비즈니스 정의</li><li><b>Tags</b>: 태그 관리</li><li><b>Domains</b>: 데이터를 팀 단위로 그룹핑</li><li><b>Structured Properties</b>: 구조화된 메타데이터 속성 관리</li><li><b>Admin 섹션</b></li><li><b>Data Sources (Ingestion)</b>: 메타데이터 수집 상태(성공/실패) 모니터링</li><li><b>Analytics</b>: 카탈로그 사용 통계</li></ul></li><li><b>Dataset Detail 페이지</b> (Home에서 테이블 클릭 시 진입)<ul><li><b>Center 패널</b>: <code>Columns</code>, <code>Documentation</code>, <code>Lineage</code>, <code>Properties</code>, <code>Queries</code>, <code>Stats</code>, <code>Quality</code>, <code>Governance</code>, <code>Incidents</code></li><li><b>Right 패널 (사이드 요약)</b>: <code>Summary</code>, <code>Lineage</code>, <code>Columns</code>, <code>Props</code></li></ul></li></ul></div></details></div></details>
+<hr />
+<h2 id="h-4">2. Catalog MVP 기능 범위 정의</h2>
+<div class="notion-callout gray_bg"><div class="callout-icon">🔴</div><div class="callout-body"><p><span class="nc-red">빨간 음영</span>으로 표시된 항목은 <b>XFlow Catalog MVP 우선 구현 대상</b>입니다.</p></div></div>
+<details class="notion-toggle"><summary><span class="nc-red">권한 설정 (Users & Groups)</span></summary><div class="toggle-body"><ul><li>사용자 및 팀(Group) 단위 접근 권한 관리</li></ul></div></details>
+<details class="notion-toggle"><summary><span class="nc-red">DataSet 상세 기능</span></summary><div class="toggle-body"><ul><li><b><span class="nc-red">요약창</span></b><span class="nc-red"> (</span><span class="nc-red"><code>Table Summary</code></span><span class="nc-red">, </span><span class="nc-red"><code>Lineage Up/Down Stream</code></span><span class="nc-red">, </span><span class="nc-red"><code>Columns</code></span><span class="nc-red">, </span><span class="nc-red"><code>Props</code></span><span class="nc-red">)</span></li><li><b><span class="nc-red">스키마 (Columns)</span></b><ul><li><span class="nc-red">테이블 호출</span></li><li><span class="nc-red">테이블 검색</span></li><li><span class="nc-red">정렬 / 필터</span></li><li><b>Change History</b> (스키마 변경 이력)</li></ul></li><li><b>Lineage</b><ul><li><b><span class="nc-red">Explorer 모드</span></b></li><li><span class="nc-red">그래프 메인 창</span></li><li><b>Menu</b></li><li><span class="nc-red">검색</span></li><li>포커스 홈 (그래프 카메라 시점 원위치)</li><li>필터: 노드·엣지가 많을 때 <b>보고 싶은 항목만 남기고 숨기는 기능</b> (단계, 타입, 종류)</li><li>Time Range: 지정한 <b>기간 내에 실제 데이터 이동 기록이 있는 연결선</b>만 표시</li><li>스크린샷</li><li><span class="nc-red">Zoomer</span></li><li><b>Impact Analysis 모드</b></li><li>특정 데이터를 수정·삭제할 때 <b>영향을 받게 될 하위 테이블, 파이프라인, 대시보드 목록</b>을 리니지 그래프로 사전 파악</li></ul></li><li><b><span class="nc-red">Sample Data (미리보기)</span></b>: 실제 데이터 10줄 내외 미리보기</li><li><b><span class="nc-red">Top Queries</span></b>: 해당 데이터를 조회할 때 자주 사용하는 <b>SQL 족보</b></li><li><b><span class="nc-red">Documentation</span></b>: <b>위키(Wiki) 스타일의 README</b></li><li><b>Properties</b>: Spec 파일 경로, 압축 방식, 파티션 키, 생성 시각 등</li><li><b>Quality</b>: 데이터 품질 검증 (팀 내 기준 정의 필요)</li><li><b>Stats</b>: 데이터 내부 값 분포도 및 통계치</li><li><b>Governance</b>: 소유자(<code>Ownership</code>), 태그(<code>Tags</code>), 용어(<code>Glossary Terms</code>), 도메인(<code>Domain</code>) 등</li><li><b>Incidents</b>: 장애 및 이슈 기록</li></ul></div></details>
+<details class="notion-toggle"><summary>Structured Properties (MVP에서는 태그 <code>#</code>로 대체)</summary><div class="toggle-body"><p>기존의 자유 텍스트 <code>Tag</code>나 <code>Documentation</code>은 표기 방식이 제각각이라(예: <code>"보관기간: 1년"</code> vs <code>"Retention: 365일"</code>) 검색 및 자동화가 어렵습니다. <b>Structured Properties</b>는 <b>데이터 타입(숫자, 날짜, 선택 목록 등)이 지정된 입력 필드</b>를 정의해 이 문제를 해결합니다.</p>
+<h4 id="h-1">XFlow 프로젝트 적용 시나리오</h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>시나리오</th><th>속성 이름</th><th>데이터 타입</th><th>설정 / 입력 예시</th><th>활용 목적</th></tr></thead><tbody><tr><td><b>A. 데이터 보관 주기</b> (Data Retention Policy)</td><td><code>retention_days</code></td><td><b>Number</b> (숫자)</td><td>숫자만 입력 허용<br />예: <code>365</code>, <code>180</code></td><td>S3 삭제 정책 관리 및 "보관 기간 365일 이상 데이터" 조건 검색</td></tr><tr><td><b>B. 데이터 등급</b> (SLA Tier)</td><td><code>sla_tier</code></td><td><b>Single Select</b> (단일 선택)</td><td><code>Gold</code> (초중요), <code>Silver</code> (중요), <code>Bronze</code> (일반) 중 드롭다운 선택</td><td>데이터 중요도 및 장애 복구 우선순위 표준화</td></tr><tr><td><b>C. 비용 센터</b> (Cost Center Code)</td><td><code>cost_center_code</code></td><td><b>String</b> 또는 <b>URN</b></td><td>예: <code>MKT-2024-01</code></td><td>특정 부서(<code>MKT</code>) 예산 귀속 테이블의 총 저장 용량 및 비용 집계</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>Business Glossary = 매뉴얼</summary><div class="toggle-body"><ul><li>조직 내 표준 데이터 용어 및 지표 정의를 모아둔 <b>매뉴얼</b> 역할</li></ul></div></details>
+<details class="notion-toggle"><summary>Domains = DataSet 카테고리 (폴더 개념)</summary><div class="toggle-body"><ol><li><b>묶기 (Grouping) — "이건 우리 땅이야"</b></li></ol>
+<ul><li><i>상황</i>: S3에 <code>ad_clicks.csv</code>, <code>user_logs.parquet</code>, <code>campaign_master.db</code>가 흩어져 있음<ul><li><i>작업</i>: DataHub에서 <b>'Marketing(마케팅)'</b> 도메인을 생성하고, 위 3개 데이터셋을 해당 도메인 소속으로 지정</li></ul></li></ul>
+<ol><li><b>주인 설정 (Ownership) — "이 땅 주인은 우리 팀이야"</b></li></ol>
+<ul><li><i>작업</i>: <b>'Marketing Team'</b> 그룹(Group)을 생성하고, 'Marketing' 도메인 및 소속 데이터셋의 **Owner(소유자)**로 등록<ul><li><i>효과</i>: 데이터 장애 발생 시 담당 팀(마케팅 팀)을 즉시 식별 가능</li></ul></li></ul>
+<ol><li><b>권한 제어 (Policy) — "주인만 건드릴 수 있어"</b></li></ol>
+<ul><li><i>설정 (</i><i><code>Settings > Permissions</code></i><i>)</i>:<ul><li><b>정책(Policy)</b>: "마케팅 도메인 관리 정책"</li><li><b>대상(Actor)</b>: <code>'Marketing Team'</code> 그룹</li><li><b>권한(Privilege)</b>: <code>'Marketing'</code> 도메인 소속 모든 데이터셋의 <b>수정(Edit)</b> 권한 부여</li><li><i>결과</i>: 마케팅 팀원은 설명 수정·태그 편집 가능, 타 팀원은 조회(Read)만 가능</li></ul></li></ul></div></details>
+<hr />
+<h2 id="h-5">3. MVP 구현 로드맵</h2>
+<ol><li><b>Docker 설정</b>: <code>Dockerfile</code> 및 컨테이너 실행 환경 구성</li><li><b>네비게이션 설계</b>: 왼쪽 Navigation 사이드바 메뉴 구조 우선 확정</li><li><b>기능 순차 구현</b>: 확정된 사이드바 구조를 기준으로 각 화면·API 기능 확장</li></ol>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="jungle-domain.html">← 나만무 도메인 학습 로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

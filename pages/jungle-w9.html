@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 9 (PintOS Threads) | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐧</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="jungle-til.html">일지 (Algorithm · 자료구조 · PintOS)</a><span class="crumb-sep">/</span>
+        <span class="crumb-cur">Week 9 (PintOS Threads)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">🐧</span>
+        <h1 class="page-h1">Week 9 (PintOS Threads)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2025</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout gray_bg"><div class="callout-icon">🐧</div><div class="callout-body"><p><b>Week 9 — PintOS Project 1: Threads (스레드 스케줄링 & 동기화)</b><br /><b>주요 학습</b>: Alarm Clock · Priority Scheduling · Priority Donation · 동기화(Semaphore/Lock) | <b>참고</b>: KAIST PintOS · OSTEP · CSAPP Ch.3, 12</p></div></div>
+<nav class="notion-toc"><a class="toc-h3" href="#h-1">① 전역 변수 (Global Variables)</a><a class="toc-h3" href="#h-2">② 정적 변수 (Static Variables)</a><a class="toc-h3" href="#h-3">③ 지역 변수 (Local Variables)</a><a class="toc-h3" href="#h-4">④ 동적 할당 변수 (Heap Memory)</a><a class="toc-h2" href="#h-5">while 버전이 통과한 이유 (Match)</a><a class="toc-h3" href="#h-6">🚶‍♂️ 일반적인 조건 변수 (Standard CVs)</a><a class="toc-h3" href="#h-7">2. 🚦 핀토스의 조건 변수 (Pintos CV)</a><a class="toc-h3" href="#h-8">H-M-L 시나리오</a><a class="toc-h3" href="#h-9">기부 시나리오 (H-M-L 해결)</a><a class="toc-h3" href="#h-10">1. 임계 구역 (Critical Section)이란?</a><a class="toc-h3" href="#h-11">2. 왜 타이머 인터럽트가 위험한가?</a><a class="toc-h3" href="#h-12">3. intr_disable()의 역할</a><a class="toc-h3" href="#h-13">🐞 실패 시나리오 (버그가 있는 경우)</a><a class="toc-h3" href="#h-14">💡 해결책: sema_up 수정</a><a class="toc-h3" href="#h-15">1. 매크로 (#define)</a><a class="toc-h3" href="#h-16">2. 함수 (int add(int x, int y) { ... })</a><a class="toc-h3" href="#h-17">📚 쉬운 비유: &quot;도서관 책&quot; vs &quot;책상 위 복사본&quot;</a><a class="toc-h3" href="#h-18">💡 왜 매크로(#define) 대신 inline을 쓸까요?</a><a class="toc-h3" href="#h-19">📌 왜 static inline을 헤더 파일(.h)에 쓸까요?</a><a class="toc-h3" href="#h-20">요약</a><a class="toc-h3" href="#h-21">💡 쉬운 비유: &quot;동영상 인코딩&quot; 팀</a><a class="toc-h3" href="#h-22">❌ 1. 만약 nice 값을 상속받지 않는다면? (기본값 0으로 생성)</a><a class="toc-h3" href="#h-23">✅ 2. nice 값을 상속받을 때 (올바른 방식)</a><a class="toc-h3" href="#h-24">시나리오: 단순 On/Off의 문제점</a><a class="toc-h3" href="#h-25">✅ 해결책: &quot;상태 저장 및 복원&quot; (Level 사용)</a><a class="toc-h3" href="#h-26">2. TIMER_FREQ &gt; 1000 (성능상의 한계)</a></nav>
+<hr />
+<details class="notion-toggle"><summary>🎯 발제</summary><div class="toggle-body"><ul><li><b>핀토스</b>: 교육용 운영체제 (<code>스레드 - 프로그램 = VM - 프로세스?</code>)</li><li>우리가 쓰는 건 KAIST 버전이라 <b>64비트</b>임</li><li><code>git project</code> TODO 관리</li><li>So testcase react 하기</li><li>코어타임에 하나의 소스로 <code>merge</code> 하기</li><li>아침 or 저녁에 오늘 할 일 정하기</li><li><code>merge</code> 후에 다시 testcase 확인해보기 → 논의</li><li>Interview 할 때 자기 스토리</li><li><code>thread</code>, source 코드 잘 보고 많이 읽기</li><li>LLM의 가비지 데이터 주의</li></ul></div></details>
+<details class="notion-toggle"><summary>📋 과제 — 프로젝트 1: Threads</summary><div class="toggle-body"><ul><li><a href="https://casys-kaist.github.io/pintos-kaist/" target="_blank" rel="noopener">KAIST PintOS 공식 문서</a> 참고하여 진행</li><li><b>OSTEP</b></li><li><b>CSAPP</b><ul><li><b>Project 1</b></li><li>Chapter 3. Machine-Level Representation of Programs</li><li>Chapter 12. Concurrent Programming</li><li><b>Project 2</b></li><li>Chapter 8.2 ~ 8.4 Exceptional Control Flow (Process, System Call Error Handling, Process Control)</li><li><b>Project 3</b></li><li>Chapter 9. Virtual Memory</li><li><b>Project 4</b></li><li>Chapter 6.1.2 The Memory Hierarchy (Storage Technologies / Disk Storage)</li><li>Chapter 10. System-Level I/O</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>🧪 테스트 꿀팁</summary><div class="toggle-body"><pre class="code-block"><code class="lang-bash">make build/tests/threads/alarm.result</code></pre></div></details>
+<hr />
+<details class="notion-toggle"><summary>📚 Keyword 정리</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">분류</th><th>핵심 키워드</th></tr></thead><tbody><tr><td class="col-nowrap">실행 단위</td><td><b>Process, Thread</b> · <b>Context Switching</b></td></tr><tr><td class="col-nowrap">스케줄링</td><td><b>CPU Scheduling 알고리즘</b> · <b>Multi-Level Feedback Queue Scheduler (MLFQS)</b></td></tr><tr><td class="col-nowrap">동기화 & 동시성</td><td><b>Semaphore와 Mutex</b> · <b>Race Condition</b> · <b>Deadlock</b></td></tr></tbody></table></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 Daily</summary><div class="toggle-body"><details class="notion-toggle"><summary>📅 목 — Project 1 환경 세팅 · 동기화 기초 · CSAPP 12.4</summary><div class="toggle-body"><details class="notion-toggle"><summary>프로젝트 1: 스레드 Introduce</summary><div class="toggle-body"><details class="notion-toggle"><summary>fork 하여 project 진행</summary><div class="toggle-body"><ul><li><code>git fetch upstream</code></li><li><code>git pull upstream main</code></li><li><code>fork</code> 후 branch 파기</li></ul></div></details>
+<details class="notion-toggle"><summary>Make check</summary><div class="toggle-body"><ul><li><code>RUN echo</code> 경로 변경 후</li><li>rebuild container</li></ul></div></details>
+<details class="notion-toggle"><summary>동기화와 관련 함수들</summary><div class="toggle-body"><ul><li><a href="https://casys-kaist.github.io/pintos-kaist/appendix/synchronization.html" target="_blank" rel="noopener">KAIST PintOS — Synchronization</a></li><li>인터럽트 비활성화<ul><li>커널 스레드는 명시적으로 호출하는 시점에만 선점(<b>Preemption</b>)</li></ul></li><li>세마포어(<code>semaphore</code>)<ul><li>리소스 사용 완료: <code>sema_up</code></li><li>리소스 사용 전: <code>sema_down</code></li></ul></li><li>Locks<ul><li>세마포어와 유사</li><li><code>up</code> = <code>release</code></li><li><code>down</code> = <code>acquire</code></li></ul></li><li>Monitors<ul><li>세마포어나 잠금보다 더 높은 수준의 동기화 방식</li></ul></li><li><b>Optimization Barriers</b> (최적화 장벽)</li></ul></div></details></div></details>
+<details class="notion-toggle"><summary>CSAPP(12.4)</summary><div class="toggle-body"><details class="notion-toggle"><summary>스레드의 메모리 모델</summary><div class="toggle-body"><ul><li><b>공유되는 것 (Shared) 💥:</b><ul><li><b>전역 변수 (Global variables):</b> 코드의 <code>data</code>나 <code>bss</code> 영역에 있는 변수. 모든 스레드가 접근 가능합니다.</li><li><b>정적 변수 (Static variables):</b> 함수 내에 <code>static</code>으로 선언된 변수. 실체는 전역 변수처럼 <code>data</code>/<code>bss</code> 영역에 있어 모든 스레드에 공유됩니다.</li><li><b>힙 메모리 (Heap):</b> <code>malloc</code>으로 동적 할당된 메모리. 여러 스레드가 이 메모리의 주소(포인터)를 가지고 있다면, 그 메모리 블록은 공유 변수처럼 동작합니다.</li></ul></li><li><b>공유되지 않는 것 (Not Shared) ✅:</b><ul><li><b>로컬 변수 (Local variables):</b> 스레드 각자가 자신만의 독립적인 <b>스택(Stack)</b>을 가지기 때문에, 함수 내의 로컬 변수는 절대 공유되지 않습니다.</li><li>(스레드 입장에서) 스레드 A의 스택 포인터(<code>%rsp</code>)와 스레드 B의 스택 포인터는 완전히 다른 메모리 주소를 가리킵니다.</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>변수 매핑과 스레드 참조</summary><div class="toggle-body"><h3 id="h-1">① 전역 변수 (Global Variables)</h3>
+<ul><li><b>매핑 위치:</b> <b>데이터 영역 (</b><b><code>.data</code></b><b> 또는 </b><b><code>.bss</code></b><b>)</b></li><li><b>참조 스레드:</b> <b>모든 스레드 (N개)</b></li><li><b>설명:</b> 프로그램의 어느 함수에서든 접근할 수 있도록 <code>.data</code>(초기값 O)나 <code>.bss</code>(초기값 X)에 저장됩니다. 이는 스레드 모델에서 "공유되는" 영역이므로, 모든 스레드가 이 변수를 읽고 쓸 수 있습니다.</li><li><b>결론:</b> 💥 <b>전형적인 공유 변수입니다.</b> <code>cnt++</code> 예시처럼 동기화(뮤텍스 등)가 필수입니다.</li></ul>
+<h3 id="h-2">② 정적 변수 (Static Variables)</h3>
+<ul><li><b>매핑 위치:</b> <b>데이터 영역 (</b><b><code>.data</code></b><b> 또는 </b><b><code>.bss</code></b><b>)</b></li><li><b>참조 스레드:</b> <b>모든 스레드 (N개)</b></li><li><b>설명:</b> 함수 내에 <code>static</code>으로 선언되어도, 이 변수는 스택에 저장되지 않습니다. 전역 변수와 똑같이 <code>.data</code>나 <code>.bss</code> 영역에 저장되며, 딱 한 번만 생성됩니다.</li><li><b>결론:</b> 💥 <b>공유 변수입니다.</b> 이름만 로컬처럼 보일 뿐, 실제로는 전역 변수와 똑같이 동작하므로 동기화가 필수입니다.</li></ul>
+<h3 id="h-3">③ 지역 변수 (Local Variables)</h3>
+<ul><li><b>매핑 위치:</b> <b>개별 스레드의 스택 (Stack)</b></li><li><b>참조 스레드:</b> <b>오직 1개 (자기 자신)</b></li><li><b>설명:</b> 함수가 호출될 때 해당 함수를 호출한 스레드의 <b>고유한 스택</b>에 생성됩니다. 함수가 반환되면 사라집니다.</li><li><b>결론:</b> ✅ <b>안전합니다.</b> 스레드 A의 로컬 변수 <code>int i</code>와 스레드 B의 로컬 변수 <code>int i</code>는 이름만 같을 뿐, 서로 다른 스택에 존재하는 완전히 별개의 변수입니다.</li></ul>
+<h3 id="h-4">④ 동적 할당 변수 (Heap Memory)</h3>
+<ul><li><b>매핑 위치:</b> <b>힙 영역 (Heap)</b></li><li><b>참조 스레드:</b> <b>포인터를 아는 모든 스레드 (1개 ~ N개)</b></li><li><b>설명:</b> <code>malloc</code>으로 할당된 메모리는 "공유 힙" 영역에 존재합니다. 이 메모리의 <b>주소(포인터)</b>를 누가 아느냐에 따라 참조 범위가 결정됩니다.<ul><li><b>시나리오 1 (비공유):</b> 스레드 A가 <code>malloc</code>을 호출하고 그 주소를 자신의 <b>로컬 변수</b>에만 저장하면, 그 메모리는 스레드 A만 접근할 수 있습니다. (사실상 Private)</li><li><b>시나리오 2 (공유):</b> 스레드 A가 <code>malloc</code>을 호출하고 그 주소를 <b>전역 변수</b>에 저장하면, 이제 모든 스레드가 그 주소를 알게 되어 해당 메모리에 접근할 수 있습니다.</li></ul></li><li><b>결론:</b> 🧠 <b>'잠재적' 공유 변수입니다.</b> 어떻게 사용하느냐에 따라 달라집니다. 여러 스레드가 이 포인터를 공유한다면, 💥 동기화가 필수입니다.</li></ul>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap"><b>변수 유형</b></td><td><b>매핑되는 메모리 영역</b></td><td><b>참조하는 스레드 수 (기본)</b></td></tr><tr><td class="col-nowrap">전역 변수</td><td><code>.data</code> / <code>.bss</code></td><td><b>모든 스레드 (N)</b></td></tr><tr><td><code>static</code> 변수</td><td><code>.data</code> / <code>.bss</code></td><td><b>모든 스레드 (N)</b></td></tr><tr><td class="col-nowrap"><b>지역 변수</b></td><td><b>개별 스레드의 스택</b></td><td><b>1개 (자기 자신)</b></td></tr><tr><td><code>malloc</code> (힙)</td><td><b>공유 힙 (Heap)</b></td><td><b>포인터를 아는 모든 스레드 (1~N)</b></td></tr></tbody></table></div></div></details></div></details>
+<ul><li>특강: 인프랩</li><li>CSAPP (12.1 ~ 12.3 복습)</li></ul>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>CSAPP 12.1 ~ 12.3 복습<ul><li>12.1:</li><li><code>SIGCHLD</code> 핸들러 - BLOCK (그림 11.22 29번 라인)</li><li>콜백 등록 함수</li><li>엔트리 테이블이란?</li><li>12.1의 문제점 (<code>echo</code> 반복하는 동안 입력 안 받음) → 12.2 <b>I/O 다중화 (Multiplexing)</b> 중요!!</li></ul></li></ul></div></details></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 금 — Alarm Clock 구현 (Busy-Waiting → Blocking)</summary><div class="toggle-body"><details class="notion-toggle"><summary>프로젝트 1: 스레드 Alarm</summary><div class="toggle-body"><details class="notion-toggle"><summary>init.c 분석</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">#endif
+
+	/* Initialize interrupt handlers. */
+	intr_init ();
+	timer_init ();
+	kbd_init ();
+	input_init ();</code></pre></div></details>
+<details class="notion-toggle"><summary>타이머 인터럽트 = 스케줄러가 스레드를 교체하는 일반적 계기</summary><div class="toggle-body"><ul><li>인터럽트 비활성화 → 타이머 인터럽트 발생 X<ul><li>결과적으로 스케줄러가 동작할 수 없으므로, 현재 코드는 <b>절대로 중간에 끊기지 않고(선점당하지 않고) 독점적으로 CPU를 사용</b>할 수 있습니다.</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary><code>timer_sleep()</code> 구현</summary><div class="toggle-body"><ul><li>실시간으로 작동하는 스레드에 유용</li><li>ms/ 타이머 tick 으로 표현</li><li><code>TIMER_FREQ</code> 초당 타이머 틱 수</li></ul></div></details>
+<details class="notion-toggle"><summary>구현 절차</summary><div class="toggle-body"><details class="notion-toggle"><summary>1단계: <code>struct thread</code> 수정 (깨어날 시간 기록)</summary><div class="toggle-body"><ul><li><code>int64_t wakeup_tick;	// 깨어나야 할 틱 시간 저장</code></li></ul></div></details>
+<details class="notion-toggle"><summary>2단계: '자고 있는 스레드' 리스트 생성</summary><div class="toggle-body"><ul><li><code>timer.c</code> 파일에서 이 리스트를 선언<ul><li><code>static struct list sleep_list;</code></li></ul></li><li><code>timer_init()</code> 함수 내부에 <code>sleep_list</code>를 초기화하는 코드를 추가<ul><li><code>list_init(&sleep_list);</code>  초기화</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>3단계: <code>timer_sleep()</code> 수정 (스레드 재우기)</summary><div class="toggle-body"><details class="notion-toggle"><summary>수정 전(Busy-Waiting)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">timer_sleep (int64_t ticks) {
+	int64_t start = timer_ticks ();
+
+	ASSERT (intr_get_level () == INTR_ON);
+
+	while (timer_elapsed (start) &lt; ticks){
+	thread_yield ();
+}</code></pre>
+<details class="notion-toggle"><summary>코드 분석</summary><div class="toggle-body"><ul><li><code>timer_elapsed()</code>  :"경과 시간 계산기”</li><li><code>thread_yield()</code>: "자발적 CPU 양보"<ul><li><code>thread_yield()</code>는 "스레드가 CPU를 <b>자발적으로 양보</b>한다"는 뜻입니다. 이 함수가 호출되면, 현재 스레드는 하던 일을 멈추고 <b>즉시 </b><b><code>READY</code></b><b> 리스트 (준비 큐)의 맨 뒤로</b> 갑니다.</li><li><b>[중요]</b> 스레드가 <code>BLOCKED</code> 상태 (완전히 잠든 상태)가 되는 것이 <b>절대 아닙니다.</b></li><li><code>READY</code> 리스트로 갔다가 스케줄러에 의해 자기 차례가 다시 오면, CPU를 받아서 아까 멈췄던 <code>while</code> 문 검사로 돌아옵니다.</li></ul></li></ul></div></details></div></details>
+<details class="notion-toggle"><summary>수정 후(Blocking)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">/* 깨어날 틱 스레드에 저장 */
+cur-&gt;wakeup_tick = start + ticks;
+/* * [1] &quot;지금부터 아무도 방해하지 마!&quot; (임계 구역 시작)
+(timer_interrupt가 끼어들 수 없게 됨)
+
+(원래 인터럽트 상태는 old_level에 저장)
+*/
+old_level = intr_disable();
+
+/* [2] (안전하게) 리스트에 추가 */
+list_push_back(&amp;sleep_list, &amp;cur-&gt;elem);
+
+/* * [3] (안전하게) 잠들기
+(이 함수 안에서 스레드 상태가 BLOCKED가 되고, CPU를 양보함)
+*/
+thread_block();
+
+/* * [4] (나중에 깨어난 후 실행되는 곳)
+&quot;이제 다 깼다! 원래 인터럽트 상태로 복구할게.&quot; (임계 구역 끝)
+*/
+intr_set_level(old_level);</code></pre></div></details>
+<ul><li><code>timer_sleep()</code> 함수 수정: busy-waiting 코드를 지우고, 스레드를 <code>sleep_list</code>에 넣고 <code>BLOCKED</code> 상태로 만들기</li></ul>
+<pre class="code-block"><code class="lang-c">  	struct thread *cur = thread_current(); //현재 스레드 만들기
+  	enum intr_level old_level; // 이전 인터럽트 상태 저장</code></pre>
+<pre class="code-block"><code class="lang-c">  	if(ticks&lt;=0)
+  		return;
+  	cur-&gt; wakeup_tick = start + ticks; // 깨어날 틱 스레드에 저장
+  	old_level = intr_disable(); // 인터럽터 비활성화
+
+  	list_push_back(&amp;sleep_list, &amp;cur-&gt;elem); // sleep_list에 스레드 추가
+  	thread_block(); //스레드 상태 변경
+
+  	intr_set_level(old_level);// 인터럽트 원래 상태 복구
+  	// 기존 코드
+  	// while (timer_elapsed (start) &lt; ticks)
+  	// 	thread_yield ();</code></pre></div></details>
+<details class="notion-toggle"><summary>4단계: <code>timer_interrupt()</code> 수정 (스레드 깨우기)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">	int64_t current_ticks = ticks; // 현재 틱
+	struct list_elem *e; // 리스트 순회 ptr
+	e = list_begin(&amp;sleep_list);
+
+	while (e != list_end(&amp;sleep_list))
+	{
+		struct thread *t = list_entry (e , struct thread, elem); //list_elem에서 부모 쓰레드
+
+		if(t-&gt;wakeup_tick &lt;= current_ticks)
+		{
+			e= list_remove(e);
+			thread_unblock(t);
+		}
+		else
+		{
+			e = list_next(e);
+		}
+	}</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>구현 수정</summary><div class="toggle-body"><details class="notion-toggle"><summary>wakeup_tick 정렬</summary><div class="toggle-body"><p><code>wakeup_tick</code> 순서대로 <b>정렬된 리스트</b>로 만들고(<code>list_insert_ordered</code> 사용), <code>timer_interrupt</code>는 리스트의 맨 앞(<code>list_front</code>)만 검사하는 것이 O(1)로 가장 효율적</p>
+<details class="notion-toggle"><summary>less 함수</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">bool less_tick(const struct list_elem *a, const struct list_elem *b, void *aux)
+{
+	struct thread *thread_a, *thread_b;
+	thread_a = list_entry(a, struct thread, elem);
+	thread_b = list_entry(b, struct thread, elem);
+	bool ans;
+	return ans = thread_a-&gt;wakeup_tick &lt; thread_b-&gt;wakeup_tick?true:false;
+}</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>정렬해서 넣었기에 4단계에서 헤드만 확인하면 됨</summary><div class="toggle-body"><ul><li><code>intr_frame</code>: 인터럽트가 발생한 <b>'그 순간'의 CPU 상태를 통째로 저장하는 구조체</b></li></ul></div></details></div></details>
+<details class="notion-toggle"><summary>priority 구현</summary><div class="toggle-body"></div></details></div></details>
+<details class="notion-toggle"><summary>쓰레드 참고자료</summary><div class="toggle-body"><ul><li><a href="https://www.youtube.com/watch?v=iks_Xb9DtTM" target="_blank" rel="noopener">https://www.youtube.com/watch?v=iks\_Xb9DtTM</a></li><li><a href="https://www.youtube.com/watch?v=ZZK8ETiYrpY" target="_blank" rel="noopener">Functions of an Operating System (What is an operating system?)</a></li><li><a href="https://www.youtube.com/watch?v=lhToWeuWWfw" target="_blank" rel="noopener">https://www.youtube.com/watch?v=lhToWeuWWfw</a></li></ul>
+<details class="notion-toggle"><summary>형준이 형</summary><div class="toggle-body"><details class="notion-toggle"><summary>✅ 전체 목표 요약</summary><div class="toggle-body"><blockquote class="notion-quote"><p><code>timer_sleep()</code>를 올바르게 구현해서,</p>
+<p><b>정확한 시점에 깨어나고</b></p>
+<p><b>깨어날 때는 우선순위가 높은 스레드가 먼저 실행되도록</b></p></blockquote>
+<p>즉, 단순히 잠자기 기능뿐 아니라 <b>깨우기 시점 + 깨어나는 스레드 순서</b> (priority-based wake-up)를 모두 만족해야 합니다.</p>
+<h4 id="h-5">⚙️ 현재 코드의 문제점</h4>
+<p>현재 제공된 <code>timer_sleep()</code>은 아래처럼 단순히 busy waiting을 하고 있습니다.</p>
+<pre class="code-block"><code class="lang-c">void timer_sleep (int64_t ticks) {
+    int64_t start = timer_ticks ();
+    ASSERT (intr_get_level () == INTR_ON);
+    while (timer_elapsed (start) &lt; ticks)
+        thread_yield ();
+}</code></pre>
+<ul><li>→ 즉, <b>계속 CPU를 점유하면서 기다리는 형태</b> (busy waiting)</li><li>→ <b>비효율적</b>이고 <b><code>alarm-priority</code></b><b> 테스트 실패</b> 원인입니다.</li></ul>
+<h4 id="h-5">🧩 우리가 해야 할 구현 개요</h4>
+<p>> “일정 tick 동안 스레드를 block 시키고, 해당 시간이 되면 깨워주는 구조”로 바꿔야 합니다.</p>
+<p>즉, 다음 주요 부분을 수정해야 합니다:</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">단계</th><th class="col-nowrap">파일</th><th>수정 대상</th><th class="col-nowrap">설명</th></tr></thead><tbody><tr><td class="col-nowrap">1️⃣</td><td class="col-nowrap"><code>threads/thread.h</code></td><td><code>struct thread</code></td><td class="col-nowrap">스레드에 wake-up tick 필드 추가</td></tr><tr><td class="col-nowrap">2️⃣</td><td class="col-nowrap"><code>devices/timer.c</code></td><td><code>timer_sleep()</code></td><td class="col-nowrap">현재 스레드를 block 시키고, 리스트에 등록</td></tr><tr><td class="col-nowrap">3️⃣</td><td class="col-nowrap"><code>devices/timer.c</code></td><td><code>timer_interrupt()</code></td><td class="col-nowrap">매 tick마다 깨울 스레드 확인 후 unblock</td></tr><tr><td class="col-nowrap">4️⃣ (보조)</td><td class="col-nowrap"><code>threads/thread.c</code></td><td><code>thread_unblock()</code> / <code>thread_yield()</code></td><td class="col-nowrap">깨울 때 우선순위 고려하도록 조정</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>🧠 단계별 상세 설명</summary><div class="toggle-body"><h4 id="h-5">1️⃣ <code>thread.h</code> — 스레드 구조체 확장</h4>
+<p>스레드가 언제 깨어날지 저장해야 하므로 <code>struct thread</code>에 <code>wake_tick</code> 변수를 추가합니다.</p>
+<pre class="code-block"><code class="lang-c">/* threads/thread.h */
+
+struct thread {
+    ...
+    int64_t wake_tick; /* thread가 깨어나야 하는 tick */
+    ...
+};</code></pre>
+<p>이 필드는 <code>timer_sleep()</code>에서 설정됩니다.</p>
+<h4 id="h-5">2️⃣ <code>timer.c</code> — <code>timer_sleep()</code> 재구현</h4>
+<p>이 함수는 <b>현재 스레드를 재운 후(block), 깨어날 때까지 기다리는 로직</b>으로 수정해야 합니다.</p>
+<p><b>🪄 핵심 아이디어:</b></p>
+<ul><li>현재 tick을 얻고, <code>wake_tick = current_tick + ticks</code></li><li><b>글로벌 sleep 리스트</b>에 스레드를 삽입</li><li><b>스레드를 block 상태로 전환 (</b><b><code>thread_block()</code></b><b>)</b></li></ul>
+<p>구현 개요:</p>
+<pre class="code-block"><code class="lang-c">/* 전역 리스트 선언 */
+static struct list sleep_list; // sleeping threads list
+
+void timer_sleep (int64_t ticks) {
+    if (ticks &lt;= 0)
+        return;
+
+    int64_t wake_time = timer_ticks() + ticks;
+    enum intr_level old_level = intr_disable();  // 인터럽트 비활성화 (동시 접근 방지)
+
+    struct thread *cur = thread_current();
+    cur-&gt;wake_tick = wake_time;
+    list_insert_ordered(&amp;sleep_list, &amp;cur-&gt;elem, wake_tick_less, NULL);
+    thread_block(); // 현재 스레드를 block 상태로 전환
+
+    intr_set_level(old_level);
+}</code></pre>
+<ul><li><code>list_insert_ordered()</code>를 이용해서 <code>wake_tick</code> 순으로 정렬</li><li><code>wake_tick_less()</code> 비교 함수:</li></ul>
+<pre class="code-block"><code class="lang-c">bool wake_tick_less (const struct list_elem *a,
+                     const struct list_elem *b,
+                     void *aux UNUSED) {
+    struct thread *t_a = list_entry(a, struct thread, elem);
+    struct thread *t_b = list_entry(b, struct thread, elem);
+    return t_a-&gt;wake_tick &lt; t_b-&gt;wake_tick;
+}</code></pre>
+<h4 id="h-5">3️⃣ <code>timer.c</code> — <code>timer_interrupt()</code> 수정</h4>
+<p>매 tick마다 호출되는 인터럽트 핸들러에서 <b>깨워야 할 스레드가 있는지 확인하고 unblock</b> 해야 합니다.</p>
+<pre class="code-block"><code class="lang-c">static void timer_interrupt (struct intr_frame *args UNUSED) {
+    ticks++;
+    wakeup_threads();    // 🔥 새로 추가
+    thread_tick ();
+}</code></pre>
+<p><code>wakeup_threads()</code> 구현:</p>
+<pre class="code-block"><code class="lang-c">static void wakeup_threads(void) {
+    enum intr_level old_level = intr_disable();
+    while (!list_empty(&amp;sleep_list)) {
+        struct thread *t = list_entry(list_front(&amp;sleep_list),
+                                      struct thread, elem);
+        if (t-&gt;wake_tick &gt; ticks)
+            break; // 아직 깨어날 시점 아님
+        list_pop_front(&amp;sleep_list);
+        thread_unblock(t);
+    }
+    intr_set_level(old_level);
+}</code></pre>
+<p>→ <b><code>sleep_list</code></b><b>는 </b><b><code>wake_tick</code></b><b> 오름차순 정렬</b>되어 있으므로 앞에서부터 확인하다가 깨어날 시간이 아니면 바로 <code>break</code> 하면 됨.</p>
+<h4 id="h-5">4️⃣ <code>thread.c</code> — <code>thread_unblock()</code> / <code>thread_yield()</code></h4>
+<p><code>alarm-priority</code>는 <b>깨운 후 높은 우선순위 스레드가 먼저 실행되는지</b> 확인하는 테스트입니다. 즉,</p>
+<ul><li>스레드를 unblock한 뒤,</li><li>현재 실행 중인 스레드보다 <b>더 높은 우선순위 스레드가 있으면 즉시 </b><b><code>yield()</code></b></li></ul>
+<p>이 부분은 <code>thread_unblock()</code> 또는 <code>thread_yield()</code> 내부에 이미 존재할 수도 있지만, 없다면 다음 로직을 추가해야 합니다.</p>
+<pre class="code-block"><code class="lang-c">void thread_unblock (struct thread *t) {
+    enum intr_level old_level = intr_disable();
+    ASSERT (is_thread (t));
+    ASSERT (t-&gt;status == THREAD_BLOCKED);
+    list_insert_ordered (&amp;ready_list, &amp;t-&gt;elem, thread_compare_priority, NULL);
+    t-&gt;status = THREAD_READY;
+
+    /* 깨운 스레드의 우선순위가 더 높으면 현재 스레드 양보 */
+    if (thread_current() != idle_thread &amp;&amp;
+        t-&gt;priority &gt; thread_current()-&gt;priority)
+        thread_yield();
+
+    intr_set_level (old_level);
+}</code></pre>
+<p>(<code>thread_compare_priority()</code>는 우선순위 비교 함수로 별도 구현 필요.)</p>
+<h4 id="h-5">🧪 체크리스트 — alarm 관련 테스트 통과 조건</h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">테스트</th><th class="col-nowrap">의미</th><th>필요 조건</th></tr></thead><tbody><tr><td class="col-nowrap"><code>alarm-multiple</code></td><td class="col-nowrap">여러 스레드 다른 시간에 깨어남</td><td><code>wake_tick</code> 정렬, 정확한 unblock</td></tr><tr><td class="col-nowrap"><code>alarm-simultaneous</code></td><td class="col-nowrap">같은 시간에 여러 스레드 깨어남</td><td><code>while</code>문에서 front 반복</td></tr><tr><td class="col-nowrap"><code>alarm-priority</code></td><td class="col-nowrap">우선순위 높은 스레드 먼저 실행</td><td><code>thread_unblock()</code>에서 우선순위 비교 및 yield</td></tr><tr><td class="col-nowrap"><code>alarm-zero</code></td><td class="col-nowrap">0 tick sleep 시 즉시 리턴</td><td><code>if (ticks <= 0) return</code></td></tr><tr><td class="col-nowrap"><code>alarm-negative</code></td><td class="col-nowrap">음수 tick 무시</td><td><code>if (ticks <= 0) return</code></td></tr></tbody></table></div>
+<h4 id="h-5">✅ 구현 순서 요약</h4>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">순서</th><th class="col-nowrap">파일</th><th>구현 내용</th></tr></thead><tbody><tr><td class="col-nowrap">1</td><td class="col-nowrap"><code>threads/thread.h</code></td><td><code>int64_t wake_tick</code> 필드 추가</td></tr><tr><td class="col-nowrap">2</td><td class="col-nowrap"><code>devices/timer.c</code></td><td><code>sleep_list</code> 선언 및 초기화</td></tr><tr><td class="col-nowrap">3</td><td class="col-nowrap"><code>devices/timer.c</code></td><td><code>timer_sleep()</code> 재구현 (block + 리스트 등록)</td></tr><tr><td class="col-nowrap">4</td><td class="col-nowrap"><code>devices/timer.c</code></td><td><code>wakeup_threads()</code> 작성 후 <code>timer_interrupt()</code>에서 호출</td></tr><tr><td class="col-nowrap">5</td><td class="col-nowrap"><code>threads/thread.c</code></td><td><code>thread_unblock()</code> 수정 (priority 고려)</td></tr><tr><td class="col-nowrap">6 (선택)</td><td class="col-nowrap">—</td><td><code>list_insert_ordered()</code>용 비교 함수 2개 작성 (<code>wake_tick_less</code>, <code>thread_compare_priority</code>)</td></tr></tbody></table></div></div></details>
+<hr />
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><details class="notion-toggle"><summary><code>tick</code> = <code>int64_t</code> 인 이유</summary><div class="toggle-body"><ul><li><code>make</code> 대신 <b><code>pintos</code></b>라는 명령어를 직접 사용</li></ul>
+<p><ul><br/><li><br/><code>pintos -- -q run alarm-single</code></p>
+<ul><li><b><code>pintos</code></b>: Pintos 테스트를 실행하고 채점하는 메인 스크립트입니다.<ul><li><b><code>-</code></b>: <code>pintos</code> 스크립트에 주는 옵션과, 시뮬레이터(QEMU)에 주는 옵션을 구분하는 구분자입니다.</li><li><b><code>q</code></b>: "Quiet" 모드. 불필요한 로그를 줄이고 결과만 보여줍니다.</li><li><b><code>run alarm-single</code></b>: QEMU에게 "커널을 부팅한 뒤 <code>alarm-single</code> 테스트를 실행해!"라고 지시하는 부분입니다.</li></ul></li></ul>
+<p></li><br/></ul></p></div></details></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><details class="notion-toggle"><summary>재우는거 thread.c(추상화 방식) VS timer.c??</summary><div class="toggle-body"><div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap"><b>비교 기준</b></td><td><b>📍 현재 Pintos 방식 (timer.c에 구현)</b></td><td><b>📦 "객체지향" 방식 (thread.c에 구현)</b></td></tr><tr><td class="col-nowrap"><b>설계 철학</b></td><td><b>기능 중심 (Procedural)</b></td><td><b>데이터/객체 중심 (Object-Oriented)</b></td></tr><tr><td class="col-nowrap"><b>개요</b></td><td>"시간(Timer) 관련 기능은 모두 <code>timer.c</code>에 모은다."</td><td>"스레드(Thread)의 상태와 데이터를 다루는 코드는 모두 <code>thread.c</code>에 모은다."</td></tr><tr><td><b>"잠자기"의 주체</b></td><td><b><code>timer</code></b><b> 모듈</b>이 스레드를 재워준다. (명령형)</td><td><b><code>thread</code></b><b> 객체</b>가 스스로 잠든다. (능동형)</td></tr><tr><td><b>캡슐화 (Encapsulation)</b></td><td><b>(단점 👎)</b> <code>timer.c</code>가 <code>thread.h</code>를 include하고 <code>struct thread</code>의 내부 멤버(<code>wakeup_tick</code>, <code>elem</code>)와 상태(<code>thread_block</code>)를 <b>직접 수정</b>합니다. 캡슐화가 깨집니다.</td><td><b>(장점 👍)</b> <code>thread.c</code> 외부에서는 <code>thread_sleep()</code> 함수만 호출합니다. 스레드의 내부 멤버나 상태 변경은 <code>thread.c</code> 안에서만 일어나므로 캡슐화가 잘 지켜집니다.</td></tr><tr><td><b>응집도 (Cohesion)</b></td><td><b>(장점 👍)</b> '시간 관련' 기능의 응집도가 높습니다. <code>timer_init</code>, <code>timer_ticks</code>, <code>timer_sleep</code> 등 시간 함수를 찾기 쉽습니다.</td><td><b>(장점 👍)</b> '스레드 상태 관리' 기능의 응집도가 높습니다. <code>thread_create</code>, <code>thread_block</code>, <code>thread_unblock</code>, <code>thread_sleep</code> 등 스레드 생명주기 함수들이 모여있습니다.</td></tr><tr><td><b>결합도 (Coupling)</b></td><td><b>(단점 👎)</b> <code>timer</code> 모듈과 <code>thread</code> 모듈 간의 결합도가 높아집니다. <code>timer</code>가 <code>thread</code>의 내부 구현에 의존하게 됩니다.</td><td><b>(장점 👍)</b> 결합도가 낮아집니다. <code>timer</code> 모듈은 <code>thread</code> 모듈에 대해 알 필요가 없어집니다. (단, <code>timer_interrupt</code>는 <code>thread_unblock</code>을 호출해야 하므로 여전히 의존성이 남긴 합니다.)</td></tr><tr><td class="col-nowrap"><b>유지보수</b></td><td><b>(단점 👎)</b> 나중에 <code>struct thread</code>의 구조가 바뀌면(예: <code>wakeup_tick</code> 이름 변경), <code>thread.c</code>뿐만 아니라 <code>timer.c</code> 코드도 수정해야 합니다.</td><td><b>(장점 👍)</b> <code>struct thread</code> 구조가 바뀌어도 <code>thread.c</code> 내부만 수정하면 되므로 유지보수가 용이합니다.</td></tr></tbody></table></div></div></details></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>sleep 에서 assert == 핸들 온 Why?</li><li>interrupt : 핸들 막기</li><li>elem 은 중간 고리</li><li>wakeup 과 tick 추가의 선후 관계</li></ul></div></details>
+<details class="notion-toggle"><summary>📌 TO DO</summary><div class="toggle-body"><ul><li><b>priority-change</b></li><li><b>priority-fifo</b></li><li><b>priority-preempt</b></li><li><b>priority-sema</b></li><li><b>priority-condvar</b></li></ul></div></details></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 토 — Priority Scheduling & 동기화 (Semaphore · Lock · Condvar)</summary><div class="toggle-body"><details class="notion-toggle"><summary>프로젝트 1: 스레드 (priority)</summary><div class="toggle-body"><details class="notion-toggle"><summary>preempt</summary><div class="toggle-body"><ol><li>숫자가 높을 수록 우선 순위가 높은 것</li></ol>
+<pre class="code-block"><code class="lang-c">t-&gt;priority = priority;</code></pre>
+<details class="notion-toggle"><summary>ready list 관리 (block or yield) 정렬 상태(FIFO 우선순위 ) →</summary><div class="toggle-body"><details class="notion-toggle"><summary>잘못된 생각</summary><div class="toggle-body"><ul><li>unblock → ready에 추가 (create thread, wake up)</li></ul>
+<pre class="code-block"><code class="lang-c">  // thread_wake_up
+  		list_remove(e);
+  		thread_unblock(t);
+  		list_insert_ordered(&amp;ready_list, e, thread_priority_less, NULL);
+  		
+  	// create thread</code></pre></div></details>
+<details class="notion-toggle"><summary>list_back_push → list_insert_ordered</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">thread_unblock (struct thread *t) {
+	enum intr_level old_level;
+
+	ASSERT (is_thread (t));
+
+	old_level = intr_disable ();
+	ASSERT (t-&gt;status == THREAD_BLOCKED);
+	// list_push_back (&amp;ready_list, &amp;t-&gt;elem);
+	list_insert_ordered(&amp;ready_list, &amp;t-&gt;elem, thread_priority_less, NULL); 
+	t-&gt;status = THREAD_READY;
+	intr_set_level (old_level);
+}
+
+thread_yield (void) {
+	struct thread *curr = thread_current ();
+	enum intr_level old_level;
+
+	ASSERT (!intr_context ());
+
+	old_level = intr_disable ();
+	if (curr != idle_thread)
+		// list_push_back (&amp;ready_list, &amp;curr-&gt;elem);
+		list_insert_ordered(&amp;ready_list, &amp;curr-&gt;elem, thread_priority_less, NULL); 
+	do_schedule (THREAD_READY);
+	intr_set_level (old_level);
+}</code></pre>
+<ul><li>priority less</li></ul>
+<pre class="code-block"><code class="lang-c">  int thread_priority_less (const struct list_elem *a,
+                     const struct list_elem *b, void *aux) {
+  	struct thread *t_a = list_entry (a, struct thread, elem);
+  	struct thread *t_b = list_entry (b, struct thread, elem);
+  	return (t_a-&gt;priority &gt; t_b-&gt;priority); 
+  }</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>preemption(선점) 구현 — sleep에서 깨운 스레드 / <code>thread_create</code>로 생성한 스레드의 우선순위가 더 높을 때</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">	// 선점하기(preemption)
+	if (list_entry(list_front(&amp;ready_list),struct thread, elem)-&gt;priority &gt; thread_current()-&gt;priority){
+		if (thread_current() != idle_thread)
+			thread_yield();
+	}
+	intr_set_level (old_level);
+}</code></pre></div></details>
+<ul><li>통과 목록</li></ul>
+<pre class="code-block"><code class="lang-txt">  tests/threads/priority-change.result:FAIL
+  tests/threads/priority-sema.result:FAIL
+  tests/threads/priority-condvar.result:FAIL
+  tests/threads/priority-fifo.result:FAIL
+  tests/threads/priority-preempt.result:PASS
+  tests/threads/priority-sema.result:FAIL</code></pre></div></details>
+<details class="notion-toggle"><summary>change</summary><div class="toggle-body"><ul><li><code>set_priority</code> 이후 preemption<ul><li>따로 분리 해주기</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">  void thread_preemption(void){
+  	if (!list_empty(&amp;ready_list) &amp;&amp; list_entry(list_front(&amp;ready_list),struct thread, elem)-&gt;priority &gt; thread_current()-&gt;priority){
+  		if (thread_current() != idle_thread){
+  			thread_yield();
+  		}
+  	}
+  }
+
+  void
+  thread_set_priority (int new_priority) {
+  	struct thread *cur = thread_current();
+  	enum intr_level old_level;
+  	
+  	ASSERT (is_thread (cur));
+      old_level = intr_disable ();
+  	
+  	// 새로운 우선 순위 부여
+  	thread_current ()-&gt;priority = new_priority;
+  	// preemption
+  	thread_preemption();
+      intr_set_level (old_level);
+  }
+
+  void
+  thread_unblock (struct thread *t) {
+  	enum intr_level old_level;
+
+  	ASSERT (is_thread (t));
+
+  	old_level = intr_disable ();
+  	ASSERT (t-&gt;status == THREAD_BLOCKED);
+  	// list_push_back (&amp;ready_list, &amp;t-&gt;elem);
+  	list_insert_ordered(&amp;ready_list, &amp;t-&gt;elem, thread_priority_less, NULL); 
+  	t-&gt;status = THREAD_READY;
+  	
+  	// 선점하기(preemption)
+  	thread_preemption();
+  	intr_set_level (old_level);
+  }</code></pre>
+<details class="notion-toggle"><summary>결과</summary><div class="toggle-body"><pre class="code-block"><code class="lang-txt">  tests/threads/priority-change.result:PASS
+  tests/threads/priority-condvar.result:FAIL
+  tests/threads/priority-fifo.result:PASS
+  tests/threads/priority-preempt.result:PASS
+  tests/threads/priority-sema.result:FAIL</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>FIFO = 공평한 Round-Robin ??</summary><div class="toggle-body"><details class="notion-toggle"><summary>테스트 동작 방식</summary><div class="toggle-body"><ul><li><b>설정 (The Setup):</b><ul><li>메인 스레드가 자신의 우선순위를 (Default+2)로 <b>높입니다.</b></li><li>16개의 작업 스레드를 <b>모두 동일한 (Default+1)</b> 우선순위로 생성합니다.</li><li>메인 스레드가 자신의 우선순위를 (Default)로 <b>낮춥니다.</b></li></ul></li><li><b>경주 (The Race):</b><ul><li>메인 스레드(Default)가 우선순위를 낮추는 순간, <code>ready_list</code>에 있던 16개의 스레드(Default+1)보다 우선순위가 낮아집니다.</li><li><b>선점(Preemption)</b>이 발생하여, 메인 스레드는 <code>yield</code>하고 <code>ready_list</code>의 1등(작업 스레드 0번)이 실행됩니다.</li><li>이제 메인 스레드는 <i>모든</i> 작업 스레드가 끝날 때까지 실행되지 못합니다.</li></ul></li><li><b>핵심 (The Test Logic):</b><ul><li><code>ready_list</code>에는 <b>우선순위가 똑같은 16개</b>의 스레드가 있습니다.</li><li>작업 스레드 0번이 실행되고, <code>lock</code>을 잡고, 자기 ID(0)를 기록하고, <code>lock</code>을 풀고, <b><code>thread_yield()</code></b>를 호출합니다.</li></ul></li></ul></div></details></div></details>
+<details class="notion-toggle"><summary>sema</summary><div class="toggle-body"><details class="notion-toggle"><summary>기존 테스트</summary><div class="toggle-body"><pre class="code-block"><code class="lang-txt">Acceptable output:
+(priority-sema) begin
+(priority-sema) Thread priority 30 woke up.
+(priority-sema) Back in main thread.
+(priority-sema) Thread priority 29 woke up.
+(priority-sema) Back in main thread.
+(priority-sema) Thread priority 28 woke up.
+(priority-sema) Back in main thread.
+(priority-sema) Thread priority 27 woke up.
+(priority-sema) Back in main thread.
+(priority-sema) Thread priority 26 woke up.
+(priority-sema) Back in main thread.
+(priority-sema) Thread priority 25 woke up.
+(priority-sema) Back in main thread.
+(priority-sema) Thread priority 24 woke up.
+(priority-sema) Back in main thread.
+(priority-sema) Thread priority 23 woke up.
+(priority-sema) Back in main thread.
+(priority-sema) Thread priority 22 woke up.
+(priority-sema) Back in main thread.
+(priority-sema) Thread priority 21 woke up.
+(priority-sema) Back in main thread.
+(priority-sema) end
+Differences in `diff -u&#x27; format:
+ (priority-sema) begin
+-(priority-sema) Thread priority 30 woke up.
+ (priority-sema) Back in main thread.
+-(priority-sema) Thread priority 29 woke up.
+-(priority-sema) Back in main thread.
+-(priority-sema) Thread priority 28 woke up.
+-(priority-sema) Back in main thread.
+-(priority-sema) Thread priority 27 woke up.
+-(priority-sema) Back in main thread.
+ (priority-sema) Thread priority 26 woke up.
+ (priority-sema) Back in main thread.
+ (priority-sema) Thread priority 25 woke up.
+ (priority-sema) Back in main thread.
+ (priority-sema) Thread priority 24 woke up.
+ (priority-sema) Back in main thread.
+ (priority-sema) Thread priority 23 woke up.
+ (priority-sema) Back in main thread.
+ (priority-sema) Thread priority 22 woke up.
+ (priority-sema) Back in main thread.
+ (priority-sema) Thread priority 21 woke up.
++(priority-sema) Back in main thread.
++(priority-sema) Thread priority 30 woke up.
++(priority-sema) Back in main thread.
++(priority-sema) Thread priority 29 woke up.
++(priority-sema) Back in main thread.
++(priority-sema) Thread priority 28 woke up.
+ (priority-sema) Back in main thread.
+ (priority-sema) end</code></pre></div></details>
+<details class="notion-toggle"><summary>수정 코드 <code>sema_down</code></summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">sema_down (struct semaphore *sema) {
+	enum intr_level old_level;
+
+	ASSERT (sema != NULL);
+	ASSERT (!intr_context ());
+
+	old_level = intr_disable ();
+
+	if (sema-&gt;value &gt; 0) {
+        sema-&gt;value--;
+    } else {
+		list_insert_ordered(&amp;sema-&gt;waiters, &amp;thread_current()-&gt;elem, thread_priority_less ,NULL);
+		thread_block ();
+    }
+	intr_set_level (old_level);
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>수정 전 버그는?</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">/* ❌ 버그가 있는 &#x27;while&#x27;문 코드 */
+while (sema-&gt;value == 0) {
+list_insert_ordered(&amp;sema-&gt;waiters, ...); // 1. 줄을 선다
+thread_block ();                         // 2. 잠든다
+}
+sema-&gt;value--;</code></pre>
+<p><ul><br/><li><br/><b>"중복 삽입(Duplicate Insertion)"</b> 버그를 일으켜 리스트를 망가뜨림<br/></li><br/></ul></p>
+<details class="notion-toggle"><summary>버그 시나리오 비교</summary><div class="toggle-body"><pre class="code-block"><code class="lang-txt">/* ---------------------------------------------------- /
+/ SCENARIO 1: BUGGY &#x27;while&#x27; LOOP             /
+/ ---------------------------------------------------- */
+// T1 (Prio 10) 도착, value = 0
+T1: &quot;자리가 없네? (while문 진입)&quot;
+T1: &quot;대기줄(waiters)에 T1 등록!&quot;
+waiters: [ T1(10) ]
+T1: &quot;잠들기 (thread_block)&quot;
+
+// T2 (Prio 20) 도착, value = 0
+T2: &quot;자리가 없네? (while문 진입)&quot;
+T2: &quot;대기줄(waiters)에 T2 등록!&quot; (T1보다 우선순위 높음)
+waiters: [ T2(20) ] -&gt; [ T1(10) ]
+T2: &quot;잠들기 (thread_block)&quot;
+
+// T_A (Prio 30) 나감, sema_up() 호출
+T_A: &quot;나간다! 1등(T2) 깨워!&quot;
+(T2가 리스트에서 pop됨)
+waiters: [ T1(10) ]
+(T2가 READY 상태가 됨)
+
+// T2 (Prio 20) 깨어남 (in while loop)
+T2: &quot;Zzz... (thread_block에서 깨어남)&quot;
+T2: &quot;다시 while문 처음으로 돌아가자.&quot;
+T2: &quot;value가 0인가? (T_A가 value를 1로 안 만들었다고 가정) -&gt; True!&quot;
+
+// [ 💥 붕괴 💥 ]
+T2: &quot;대기줄(waiters)에 T2 등록!&quot; (이미 pop됐는데 또 등록!)
+waiters: [ T2(20) ] -&gt; [ T1(10) ]  &lt;-- BUG!
+T2: &quot;다시 잠들기 (thread_block)&quot;
+
+/* ---------------------------------------------------- */
+/* SCENARIO 2: CORRECT &#x27;if/else&#x27;             */
+/* ---------------------------------------------------- */
+
+// T1 (Prio 10) 도착, value = 0
+T1: &quot;자리가 없네? (if문 False)&quot;
+T1: &quot;&#x27;else&#x27; 블록 진입&quot;
+T1: &quot;대기줄(waiters)에 T1 등록!&quot;
+    waiters: [ T1(10) ]
+T1: &quot;잠들기 (thread_block)&quot;
+T1: &quot;(나중에 깨어나면 여기서부터 시작...)&quot;
+
+// T2 (Prio 20) 도착, value = 0
+T2: &quot;자리가 없네? (if문 False)&quot;
+T2: &quot;&#x27;else&#x27; 블록 진입&quot;
+T2: &quot;대기줄(waiters)에 T2 등록!&quot; (T1보다 우선순위 높음)
+    waiters: [ T2(20) ] -&gt; [ T1(10) ]
+T2: &quot;잠들기 (thread_block)&quot;
+T2: &quot;(나중에 깨어나면 여기서부터 시작...)&quot;
+
+// T_A (Prio 30) 나감, sema_up() 호출
+T_A: &quot;나간다! 1등(T2) 깨워!&quot;
+     (T2가 리스트에서 pop됨)
+     waiters: [ T1(10) ]
+     (T2가 READY 상태가 됨)
+
+// T2 (Prio 20) 깨어남 (in else block)
+T2: &quot;Zzz... (thread_block &#x27;다음&#x27; 줄에서 깨어남)&quot;
+T2: &quot;&#x27;else&#x27; 블록 끝났다!&quot;
+T2: &quot;sema_down 함수 종료!&quot;
+
+// [ ✨ 정상 ✨ ]
+// (T2는 리스트에 중복 등록되지 않고, CPU를 받아 일을 시작함)</code></pre></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>condvar</summary><div class="toggle-body"><details class="notion-toggle"><summary>문제</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">sema_down (struct semaphore *sema) {
+	while (sema-&gt;value == 0) {
+      list_insert_ordered(&amp;sema-&gt;waiters, &amp;thread_current()-&gt;elem, thread_priority_less ,NULL);
+      thread_block ();
+   }</code></pre>
+<p>이걸 아래와 같이 변경할 때:</p>
+<pre class="code-block"><code class="lang-c">if (sema-&gt;value&gt;0){
+	sema-&gt;value--;
+}
+else{
+      list_insert_ordered(&amp;sema-&gt;waiters, &amp;thread_current()-&gt;elem, thread_priority_less ,NULL);
+      thread_block ();
+}</code></pre>
+<details class="notion-toggle"><summary>이유</summary><div class="toggle-body"><h2 id="h-5"><code>while</code> 버전이 통과한 이유 (Match)</h2>
+<p>사용자님이 <code>sema_down</code>을 <code>while</code>문 (비록 <code>list_insert_ordered</code>로 수정했더라도)으로 되돌린 것은, <code>Original sema_up</code>과 <b>"짝이 맞기"</b> 때문입니다.</p>
+<ol><li>(위 9번까지 동일) <code>sema_up</code> (Original)이 H를 깨우고 <code>value</code>를 1로 만듭니다.</li><li>H(Prio 50)가 <code>sema_down</code> (while)의 <code>thread_block</code>에서 깨어납니다.</li><li><code>while (sema->value == 0)</code>을 <b>다시 검사</b>합니다.</li><li><code>value</code>가 1이므로 <code>while</code>문 탈출.</li><li><b><code>sema->value--</code></b>가 실행됨. <code>value</code>가 0으로 복구됩니다.</li><li>H가 락을 획득. <code>lock->semaphore.value</code>는 <b>0</b>. (정상!)</li><li>M(Prio 30)이 <code>lock_acquire</code> 호출. <code>value</code>가 0이므로 <b>정상적으로 잠듭니다.</b></li></ol>
+<p><b>결론:</b> <code>sema_down</code>을 <code>if/else</code>로 바꾸시려면, <code>sema_up</code>도 "대기자가 있으면 <code>value</code>를 증가시키지 않도록" <b>반드시 함께 수정</b>하셔야 합니다.</p></div></details></div></details>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">cond_wait (struct condition *cond, struct lock *lock) 
+{
+    struct semaphore_elem waiter; //알람 벨
+
+    ASSERT (cond != NULL);
+    ASSERT (lock != NULL); 
+    ASSERT (!intr_context ());
+    ASSERT (lock_held_by_current_thread (lock)); // lock 들고있는거 확인했어
+
+    sema_init (&amp;waiter.semaphore, 0);
+    waiter.priority = thread_current ()-&gt;priority; // 티켓에 우선순위 복사
+    list_insert_ordered (&amp;cond-&gt;waiters, &amp;waiter.elem, cond_waiter_less, NULL);
+
+    lock_release (lock); // 락을 푼다 -&gt; sema up
+    sema_down (&amp;waiter.semaphore); // 초인종
+    lock_acquire (lock);
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>일반적인 조건 변수와의 차이</summary><div class="toggle-body"><h3 id="h-6">🚶‍♂️ 일반적인 조건 변수 (Standard CVs)</h3>
+<ul><li><b>저장 방식:</b> <b>FIFO (First-In, First-Out)</b>, 즉 <b>"선입선출"</b> 큐를 사용합니다.</li><li><b>비유:</b> "식당 대기실"에 온 순서대로 줄을 서는 것과 같습니다.</li><li><b><code>cond_wait</code></b><b>:</b> <code>waiters</code> 리스트의 <b>맨 뒤(Back)</b>에 가서 줄을 섭니다.</li><li><b><code>cond_signal</code></b><b>:</b> <code>waiters</code> 리스트의 <b>맨 앞(Front)</b> (즉, 가장 오래 기다린 스레드) 1명을 깨웁니다.</li><li><b>목적:</b> "공정성(Fairness)"을 보장합니다. (오래 기다린 놈을 먼저 처리)</li><li><b>사용처:</b> Linux, Windows, macOS 등 대부분의 범용 운영체제(OS)가 이 방식을 따릅니다.</li></ul>
+<hr />
+<h3 id="h-7">2. 🚦 핀토스의 조건 변수 (Pintos CV)</h3>
+<ul><li><b>저장 방식:</b> <b>Priority Queue</b>, 즉 <b>"우선순위 정렬"</b> 큐를 사용해야 합니다.</li><li><b>비유:</b> "식당 대기실"에 <b>VIP(높은 우선순위)</b>가 오면 <b>줄 맨 앞으로 새치기</b>하는 것과 같습니다.</li><li><b><code>cond_wait</code></b><b>:</b> <code>list_insert_ordered</code>를 사용해 <code>waiters</code> 리스트의 <b>우선순위 순서에 맞는 위치</b>에 줄을 섭니다.</li><li><b><code>cond_signal</code></b><b>:</b> <code>list_pop_front</code>를 사용해 <code>waiters</code> 리스트의 <b>맨 앞 (즉, 우선순위가 가장 높은 놈)</b> 1명을 깨웁니다.</li><li><b>목적:</b> "응답성(Responsiveness)"을 보장합니다.</li><li><b>이유:</b> 핀토스 프로젝트 1의 스케줄러는 "항상 시스템에서 가장 높은 우선순위의 스레드가 실행되어야 한다"는 대원칙을 따릅니다. <code>cond_signal</code>이 우선순위가 낮은 L을 깨우고 H가 계속 잠들어 있다면, 이 원칙이 깨지기 때문입니다.</li></ul>
+<p><b>결론:</b> <code>cond->waiters</code>를 우선순위로 정렬하는 것은 <b>핀토스 프로젝트 1의 특별한 요구사항</b>이며, 일반적인 OS의 동작 방식은 아닙니다.</p></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>동기화 방식</summary><div class="toggle-body"><details class="notion-toggle"><summary>Semaphore(세마포어)란? = “주차장 차단기(N대)”</summary><div class="toggle-body"><ul><li><b>'공유 자원'에 '제한된 수'의 스레드만 접근할 수 있도록</b> 제어하는 '신호등' 또는 '번호표 시스템'<ul><li><b>자원:</b> 전역 변수, 공유 버퍼, 리스트 등 <b>여러 스레드가 함께 읽고 쓰는 메모리</b></li></ul></li><li>'신호(Sema)'를 '전달(Phore)'해서, 스레드들에게 "지나가도 돼!" 또는 "기다려!"라고 알려주는 역할</li><li><code>Counter</code>라는 정수 값으로 “현재 사용 가능한 자원의 수”를 의미</li><li>카운터 조작하는 <i><b>두 가지 연산</b></i>: <code>P</code>, <code>V</code><ul><li><b>P 연산</b> (<code>Wait</code> / Proberen(시도하다)의 앞글자 / 기다리기)</li><li>스레드가 자원을 사용하겠다고 요청하는 연산</li><li>행동: 세마포어의 카운터 확인</li><li><code>Counter > 0</code>: 자원 있음 → counter 1 감소 후 다음 코드 진행</li><li><code>Counter <= 0</code>: 자원 없음 → block 대기 상태가 되며 → V 신호가 올 때까지 잠듦</li><li><b>V 연산</b> (<code>Signal</code> / Verhogen(증가시키다), 알리기)</li><li>스레드가 자원 사용을 마쳤다고 반납하는 연산</li><li>행동: 자원 하나 반납 → 카운터를 1 증가시킴</li><li>P 연산을 하다가 잠들어 있는 스레드가 있다면, 그중 하나를 깨운다(<code>unblock</code>) → 멈췄던 P 연산 실행</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>락(Lock / Mutex)이란? = “1인용 화장실 열쇠”</summary><div class="toggle-body"><ul><li>공유 자원(임계 구역)에 “오직 하나의” 스레드만 접근할 수 있도록 강제하는 “상호 배제(Mutual Exclusion)” 장치</li><li>세마포어와의 큰 차이점: <i><b>“소유권(Ownership)”</b></i> → 누가 자신을 잠갔는지 <code>holder</code> 명확</li><li>구성<ul><li><code>holder</code> (소유자): 현재 락을 획득한 스레드 포인터</li><li><code>semaphore</code> (대기열): 열쇠 기다리는 스레드의 줄</li></ul></li><li>카운터 조작 연산: <code>lock_acquire</code>, <code>lock_release</code><ul><li><code>lock_acquire</code>: 열쇠 획득 요청</li><li><code>holder = thread_current()</code></li><li><code>value = 0</code></li><li><code>lock_release</code>: 열쇠 반납</li><li><code>holder</code>만이 호출 가능</li><li><code>holder = NULL;</code></li><li>대기열 깨우기</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>조건 변수(Condition Variable) = “식당 대기 벨”</summary><div class="toggle-body"><ul><li><i><b>LOCK과 항상 함께 사용</b></i> — 특정 “조건”이 충족될 때까지 스레드를 효율적으로 대기시킬 때 사용하는 “신호” 장치</li><li>락만 사용하면 주문서가 0개일 때 요리사가 주방 문을 잠그고 1초마다 주문서를 확인하는 busy-waiting 비효율 발생</li><li>구성<ul><li><code>waiters</code> (대기실): “벨”이 울리기를 기다리며 잠들어 있는 스레드들의 리스트</li><li>연산: <code>cond_wait</code>, <code>cond_signal</code>, <code>cond_broadcast</code></li><li><code>cond_wait(CV, Lock)</code>: 대기실에서 잠들기</li><li>조건이 충족되지 않았음을 확인하지 않는다 → 조건이 아닐 때 잠드는 것</li><li><code>while</code> 루프로 감싸서 호출 → “Mesa 스타일”</li><li>동작</li><li>락 임시 반납: 잠들기 위해 문을 열어두기</li><li>잠들기: 요리사가 <code>cond->waiters</code> 명단에 우선순위로 넣고 잠듦(Blocked)</li><li>락 다시 획득: signal을 받고 깨어남, lock을 획득해야 주문서 확인 가능</li><li><code>cond_signal(CV)</code>: 벨 1번 울리기</li><li><code>cond->waiters</code> (대기실) 리스트를 확인 후 비어있지 않으면</li><li>리스트 앞에 있는 요리사 깨우기</li><li>Mesa 스타일 → 락을 계속 쥔 채로 자기 일 함</li><li><code>cond_broadcast</code>: 전체 벨 울리기</li></ul></li></ul></div></details></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><ul><li>preemption 임계 구역 오류 (Race Condition)<ul><li><code>intr_set_level = on</code> 이후 <code>list_front</code> 호출 시 <code>timer_interrupt</code> 발생 가능</li><li>인터럽트 핸들러가 리스트를 조작할 때 인터럽트가 <code>OFF</code>여야 하는 이유는 <b>"원자성(Atomicity)"</b>을 보장</li><li>설계 도중 <code>set_priority</code>에서도 preemption을 사용해야 해 하나의 함수로 관리하려 하는 도중 preemption이 인터럽트를 맡으면 안 되는 이유 → 원자성</li><li>'원자성(Atomicity)'은 <b>"전부 실행되거나, 아니면 아예 실행되지 않거나" (All-or-Nothing)</b>를 보장하는 성질</li></ul></li></ul>
+<details class="notion-toggle"><summary>세마포어 동시성 가능한가?</summary><div class="toggle-body"><p>말씀하신대로 세마포어는 최대 N개의 쓰레드가 공유 자원에 동시에 접근할 수 있도록 제한할 수 있을 뿐 N개의 쓰레드가 동시에 접근함으로써 발생하는 동시성 문제는 해결하지 못합니다. 이걸 해결하려면 결국 뮤텍스를 쓴다던가 하는 방식으로 N개의 쓰레드 사이에서의 안전성을 보장해 줘야 합니다. 대신 세마포어와 뮤텍스는 서로 지향하는 바에 차이점이 약간 존재하여 실제로는 둘이 동시에 사용되곤 합니다. 아래의 예시로 설명하겠습니다.</p>
+<ul><li>상황: 온라인 문서 편집기(공유자원)에 동시에 최대 10명이서만 작업할 수 있는 서비스 개발</li><li>구현 방식: N=10인 세마포어로 최대 10명의 유저만 접속할 수 있다는 policy를 구현하고, 최대 10명의 유저 사이에 같은 부분을 편집함으로써 발생하는 동시성 문제는 내부에 뮤텍스로 조절한다</li></ul>
+<p>물론 이 전체를 뮤텍스만으로도 현재 접속 중인 유저의 숫자를 전역변수로 두어 늘 확인하는 방식으로 구현할 수 있지만 세마포어로 구현하면 효율적이고 깔끔한 구현이 나와서 종종 쓰입니다</p></div></details></div></details></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 월 — Priority Donation 설계 및 구현</summary><div class="toggle-body"><details class="notion-toggle"><summary>priority-donate</summary><div class="toggle-body"><details class="notion-toggle"><summary>코드 수정 전 : <code>get the lock</code>이 안 되는 상황</summary><div class="toggle-body"><pre class="code-block"><code class="lang-txt">Acceptable output:
+(priority-donate-one) begin
+(priority-donate-one) This thread should have priority 32.  Actual priority: 32.
+(priority-donate-one) This thread should have priority 33.  Actual priority: 33.
+(priority-donate-one) acquire2: got the lock
+(priority-donate-one) acquire2: done
+(priority-donate-one) acquire1: got the lock
+(priority-donate-one) acquire1: done
+(priority-donate-one) acquire2, acquire1 must already have finished, in that order.
+(priority-donate-one) This should be the last line before finishing this test.
+(priority-donate-one) end
+Differences in `diff -u&#x27; format:
+ (priority-donate-one) begin
+-(priority-donate-one) This thread should have priority 32. Actual priority: 32.
+-(priority-donate-one) This thread should have priority 33. Actual priority: 33.
++(priority-donate-one) This thread should have priority 32. Actual priority: 31.
++(priority-donate-one) This thread should have priority 33. Actual priority: 31.
+ (priority-donate-one) acquire2: got the lock
+ (priority-donate-one) acquire2: done
+ (priority-donate-one) acquire1: got the lock
+ (priority-donate-one) acquire1: done
+ (priority-donate-one) acquire2, acquire1 must already have finished, in that order.
+ (priority-donate-one) This should be the last line before finishing this test.
+ (priority-donate-one) end</code></pre></div></details>
+<details class="notion-toggle"><summary>pseudo code 짜보기</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">void
+lock_acquire (struct lock *lock) {
+	ASSERT (lock != NULL);
+	ASSERT (!intr_context ());
+	ASSERT (!lock_held_by_current_thread (lock));
+	////////////////////PSEUDO CODE/////////////////////////////
+	if (holder){
+		thread_current = block; // 현재 쓰레드 블럭 처리하고
+		if(holder.priority &lt; thread_current.priority){
+			여기에 이제 donate 코드
+		}
+		list_in_ordered(&amp;lock.sema , thread_current , priority_less, NULL)
+	}
+	else{
+   sema_down (&amp;lock-&gt;semaphore);
+   ////////////////////PSEUDO CODE/////////////////////////////
+   lock-&gt;holder = thread_current ();   
+	}
+
+}
+
+void
+lock_release (struct lock *lock) {
+	ASSERT (lock != NULL);
+	ASSERT (lock_held_by_current_thread (lock));
+	////////////////////PSEUDO CODE/////////////////////////////
+	if(donated){ // 도네이트한건지 확인하고
+		도네이트 받기전의 값을 저장해둔걸 돌려받고
+	}
+	////////////////////PSEUDO CODE/////////////////////////////
+	lock-&gt;holder = NULL;
+	sema_up (&amp;lock-&gt;semaphore);
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>1 트  code와 문제점</summary><div class="toggle-body"><details class="notion-toggle"><summary>code</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">struct lock {
+	struct thread *holder;      /* Thread holding lock (for debugging). */
+	unsigned donation; // 도네 받기전 우선순위임
+	struct semaphore semaphore; /* Binary semaphore controlling access. */
+};
+
+//////////////////////////////////////////////////////////
+void
+lock_acquire (struct lock *lock) {
+	ASSERT (lock != NULL);
+	ASSERT (!intr_context ());
+	ASSERT (!lock_held_by_current_thread (lock));
+   struct threads *cur = thread_current();
+   if (lock-&gt;holder){
+      if(lock-&gt;holder-&gt;priority &lt; thread_current()-&gt;priority){
+         lock-&gt;donation = lock-&gt;holder-&gt;priority;
+      }
+		list_insert_ordered(&amp;lock-&gt;semaphore.waiters , cur , thread_priority_less, NULL);
+	}
+	else{
+      sema_down (&amp;lock-&gt;semaphore);
+      lock-&gt;holder = thread_current ();
+      ///////////////////////////////////////////////////////////
+      void
+lock_release (struct lock *lock) {
+	ASSERT (lock != NULL);
+	ASSERT (lock_held_by_current_thread (lock));
+	if(lock-&gt;donation){
+		lock-&gt;holder-&gt;priority = lock-&gt;donation;
+	}
+	lock-&gt;holder = NULL;
+   lock-&gt;donation = NULL;
+	sema_up (&amp;lock-&gt;semaphore);
+}
+
+   }
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>문제점</summary><div class="toggle-body"><ul><li>donation은 lock이 아닌 thread에 있어야함 왜?</li></ul>
+<details class="notion-toggle"><summary>붕괴 시나리오</summary><div class="toggle-body"><p><b>붕괴 시나리오 1 (Nested Donation):</b><br />1. L(Prio 10)이 <code>Lock A</code>를 획득합니다.<br />2. H1(Prio 50)이 <code>Lock A</code>를 기다리며, <code>lock_A->donation = 10</code>으로 설정합니다. (L은 50이 됨)<br />3. L(Prio 50)이 <b><code>Lock B</code></b>를 획득합니다.<br />4. H2(Prio 60)가 <code>Lock B</code>를 기다리며, <code>lock_B->donation = 50</code>으로 설정합니다. (L은 60이 됨)<br />5. L이 <code>Lock B</code>를 반납합니다. → <code>lock_B->donation</code> (50)을 L에게 복구합니다. L은 50이 됩니다. (정상)<br />6. L이 <code>Lock A</code>를 반납합니다. → <code>lock_A->donation</code> (10)을 L에게 복구합니다. L은 10이 됩니다. (정상)</p>
+<p><b>붕괴 시나리오 2 (Multiple Donors):</b><br />1. L(Prio 10)이 <code>Lock A</code>를 획득합니다.<br />2. H1(Prio 50)이 <code>Lock A</code>를 기다리며, <code>lock_A->donation = 10</code>으로 설정합니다. (L은 50이 됨)<br />3. <b>H2(Prio 60)</b>가 <code>Lock A</code>를 <b>또</b> 기다립니다.<br />4. <code>lock_A->donation = 50</code>으로 <b>덮어씁니다.</b> (L은 60이 됨)<br />5. <b>[ 💥 망함 💥 ]</b> L이 <code>Lock A</code>를 반납합니다. → <code>lock_A->donation</code> (50)을 L에게 복구합니다. L의 "진짜" 우선순위(10)가 <b>영원히 사라졌습니다.</b></p>
+<p><b>해결책:</b> 기부 정보는 <code>lock</code>이 아니라 <b><code>struct thread</code></b>가 관리해야 합니다. 스레드는 자신의 <b><code>base_priority</code></b><b> (진짜 우선순위)</b>와 자신에게 기부한 <b><code>donations</code></b><b> (기부자 명단 리스트)</b>를 알아야 합니다.</p></div></details>
+<ul><li><code>lock_acquire</code> 로직 붕괴 → wait / block 누락</li><li>기부가 실제로 발생하지 않음 (<code>priority</code> 미변경)</li><li><code>release</code>의 복구 로직이 잘못됨</li></ul></div></details></div></details>
+<ul><li>구현 절차</li></ul>
+<details class="notion-toggle"><summary><code>struct thread</code> 구조체 변경</summary><div class="toggle-body"><ul><li>기부한 스레드 리스트<ul><li>기부 받기 전의 값</li><li>기부한 스레드</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">  struct thread {
+  	/* Owned by thread.c. */
+  	tid_t tid;                          /* Thread identifier. */
+  	enum thread_status status;          /* Thread state. */
+  	char name[16];                      /* Name (for debugging purposes). */
+  	int priority;                       /* Priority. */
+
+  	/* Shared between thread.c and synch.c. */
+  	struct list_elem elem;              /* List element. */
+
+  	// timer 기능
+  	int64_t awake_tick;
+  	// donate 기능
+  	int base_priority;
+  	struct list donations;
+  	struct list_elem donation_elem;
+  	struct lock *waiting_on; // 이 스레드가 락 반납하길 기다리는 스레드</code></pre></div></details>
+<details class="notion-toggle"><summary>thread_init, thread_create →  init_thread 초기화</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  static void
+  init_thread (struct thread *t, const char *name, int priority) {
+  	ASSERT (t != NULL);
+  	ASSERT (PRI_MIN &lt;= priority &amp;&amp; priority &lt;= PRI_MAX);
+  	ASSERT (name != NULL);
+
+  	memset (t, 0, sizeof *t);
+  	t-&gt;status = THREAD_BLOCKED;
+  	strlcpy (t-&gt;name, name, sizeof t-&gt;name);
+  	t-&gt;tf.rsp = (uint64_t) t + PGSIZE - sizeof (void *);
+  	t-&gt;priority = priority;
+  	t-&gt;base_priority = priority;
+  	t-&gt;waiting_on = NULL;
+  	list_init(&amp;t-&gt;donations);
+  	t-&gt;magic = THREAD_MAGIC;
+  	t-&gt;awake_tick = 0;
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary>lock_acquire : holder 의 유/무 분기</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void
+  lock_acquire (struct lock *lock) {
+  	ASSERT (lock != NULL);
+  	ASSERT (!intr_context ());
+  	ASSERT (!lock_held_by_current_thread (lock));
+  	enum intr_level old_level = intr_disable ();
+     
+     if (lock-&gt;holder != NULL) 
+     {
+        thread_current()-&gt;waiting_on = lock; // 어떤 락을 기다리는지
+        list_insert_ordered(&amp;lock-&gt;holder-&gt;donations, &amp;thread_current()-&gt;donation_elem, donate_priority_less, NULL); //holder 쓰레드의 대기열에 추가
+        // update_holder_priority(lock-&gt;holder); // holder의 우선 순위를 재계산 (기부)
+        struct thread *holder = lock-&gt;holder;
+        while (holder)
+        {
+           update_holder_priority(holder);더 // 홀의 우선순위 계산
+           if (holder-&gt;waiting_on)
+              holder = holder-&gt;waiting_on-&gt;holder;
+           else
+              break; // 기다리는 락 없으면 전파 중지
+        }
+     }
+     sema_down(&amp;lock-&gt;semaphore); // 대기 P 연산(While) 여기서는 sema-&gt;waiter에 대기열로 추가 elem으로
+     
+     // 획득 후
+     lock-&gt;holder = thread_current ();
+     thread_current()-&gt;waiting_on = NULL;
+
+     intr_set_level(old_level); // 임계 구역 종료
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary>donate_less : priority 비교</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  bool donate_priority_less (const struct list_elem *a,
+                     const struct list_elem *b, void *aux) {
+  	struct thread *t_a = list_entry (a, struct thread, donation_elem);
+  	struct thread *t_b = list_entry (b, struct thread, donation_elem);
+  	return (t_a-&gt;priority &gt; t_b-&gt;priority); 
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary><code>update_holder_priority(holder)</code>: holder의 max 기부자 or base 값</summary><div class="toggle-body"><ul><li>holder의 <code>priority</code>가 현재 상황에서 가질 수 있는 가장 높은 값으로 갱신</li></ul>
+<pre class="code-block"><code class="lang-c">  void update_holder_priority(struct thread *holder){
+     int max_priority = holder-&gt;base_priority;
+     if (!list_empty(&amp;holder-&gt;donations))
+     {
+        struct list_elem *front_elem = list_front(&amp;holder-&gt;donations);
+        struct thread *highest_donor =  list_entry(front_elem, struct thread, donations_elem);
+
+        if (highest_donor-&gt;priority &gt; max_priority){ //기증자중 가장 큰놈과 비교
+           max_priority = highest_donor-&gt;priority;
+        }
+     }
+     holder-&gt;priority = max_priority;
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary><code>remove_my_donation(lock)</code>: lock A로 기부한 사람들 싹 제거</summary><div class="toggle-body"><ul><li>기부 관계 제거</li></ul>
+<pre class="code-block"><code class="lang-c">  void remove_my_donation(struct lock *lock){
+     struct thread *holder = thread_current();
+     struct list *donations_list = &amp;holder-&gt;donations;
+     struct list_elem *e=list_begin(donations_list); //순회 하기 위한 임시 포인터
+     while (e != list_end(donations_list))
+     {
+        struct thread *donor = list_entry(e, struct thread, donations_elem); // 그 순회하고 있는 이름표의 쓰레드
+        if (donor-&gt;waiting_on == lock)
+           e = list_remove(e);
+        else
+           e = list_next(e); // 다음 탐색
+     }
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary>lock_release</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void
+  lock_release (struct lock *lock) {
+  	ASSERT (lock != NULL);
+  	ASSERT (lock_held_by_current_thread (lock));
+
+     enum intr_level old_level = intr_disable();
+     
+     remove_my_donation(lock); // 기부자 정리
+     update_holder_priority(lock-&gt;holder); // 우선순위 계산
+     
+  	lock-&gt;holder = NULL; // 소유권 포기
+  	sema_up (&amp;lock-&gt;semaphore); // 다음 놈 깨우기
+     intr_set_level (old_level);
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary>thread_set_priority</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void
+  thread_set_priority (int new_priority) {
+  	struct thread *cur = thread_current();
+  	enum intr_level old_level;
+  	
+  	ASSERT (is_thread (cur));
+      old_level = intr_disable ();
+  	
+  	cur-&gt;base_priority = new_priority;
+  	update_holder_priority(cur);
+  	// thread_current ()-&gt;priority = new_priority;	// 새로운 우선 순위 부여
+  	thread_preemption();// preemption
+      intr_set_level (old_level);
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary>sema_up (이게 내 생각에 제일 중요함)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void
+  sema_up (struct semaphore *sema) {
+  	enum intr_level old_level;
+
+  	ASSERT (sema != NULL);
+     
+  	old_level = intr_disable ();
+     sema-&gt;value++; // 임계 구역 안으로
+
+     if (!list_empty (&amp;sema-&gt;waiters))
+     {
+        // 1. 첫 번째 녀석을 &#x27;최대&#x27;라고 가정 (리스트에 1개만 있어도 OK)
+        struct list_elem *max_elem = list_begin(&amp;sema-&gt;waiters);
+        struct thread *max_thread = list_entry(max_elem, struct thread, elem);
+
+        // 2. (항목이 2개 이상이면) 두 번째부터 루프를 돈다
+        struct list_elem *e;
+        for (e = list_next(max_elem); e != list_end(&amp;sema-&gt;waiters); e = list_next(e))
+        {
+           struct thread *t = list_entry(e, struct thread, elem);
+           if (t-&gt;priority &gt; max_thread-&gt;priority) {
+                 max_thread = t;
+                 max_elem = e;
+           }
+        }
+        
+        // 3. (리스트에 1개만 있었다면 for문은 건너뛰고) 
+        //    &#x27;최대&#x27; 항목 (즉, 그 1개)을 제거하고 깨움
+        list_remove(max_elem);
+        thread_unblock(max_thread);
+     }
+     thread_preemption();
+
+  	intr_set_level (old_level);
+  }</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>Donate??</summary><div class="toggle-body"><p><ul><br/><li><br/>목적: <br />'Donate'의 목적은 H(높음)가 L(낮음)을 기다릴 때, <b>상관없는 M(중간) 때문에 H가 멈추는 불합리한 상황을 막는 것</b>입니다.<br/></li><br/><li><br/>역사 : <br />1997년 화성 탐사선 <b>'패스파인더(Mars Pathfinder)'</b> 호가 화성에서 알 수 없는 이유로 계속 시스템이 재부팅되던 실제 장애 사례에서 비롯<br/></li><br/><li><br/>문제점:</p>
+<p>가장 중요한 스레드가 중요도의 스레드 때문에 영원히 멈추는 최악의 상황을 말한다</p>
+<ul><li>"우선순위 스케줄링"과 "락(Lock)"이 만났을 때 이 문제가 발생</li></ul>
+<p></li><br/></ul></p>
+<details class="notion-toggle"><summary>문제 시나리오: 우선순위 역전(Priority Inversion)</summary><div class="toggle-body"><h3 id="h-8">H-M-L 시나리오</h3>
+<ul><li><b>H (High):</b> 우선순위 <b>높음</b> (예: Prio 50 - "우주선 착륙 제어")</li><li><b>M (Medium):</b> 우선순위 <b>중간</b> (예: Prio 30 - "기상 데이터 전송")</li><li><b>L (Low):</b> 우선순위 <b>낮음</b> (예: Prio 10 - "시스템 로그 기록")</li><li><b>🔒 (락):</b> 하나의 공유 데이터(예: 통신 버스)를 보호하는 락</li></ul>
+<ol><li><b>L (Prio 10)</b>이 락(🔒)을 획득하고 데이터를 기록합니다. (CPU 점유)</li><li>(인터럽트 발생) <b>H (Prio 50)</b>가 깨어나 L을 선점(Preempt)합니다. (CPU 점유)</li><li><b>H</b>가 통신 버스를 사용하기 위해 락(🔒)을 요청(<code>lock_acquire</code>)합니다.</li><li>하지만 락은 <b>L</b>이 쥐고 있습니다. H는 L이 락을 풀 때까지 <b>잠듭니다(Blocked).</b></li><li><b>[ 💥 우선순위 역전 발생 💥 ]</b></li></ol>
+<ul><li>스케줄러가 <code>ready_list</code>에서 다음 스레드를 찾습니다.<ul><li>H(50)는 L을 기다리며 자고 있습니다.</li><li><code>ready_list</code>에는 <b>L(10)</b>과 <b>M(30)</b>이 있습니다.</li><li>M(30)이 L(10)보다 우선순위가 높으므로, <b>M이 CPU를 차지합니다.</b></li></ul></li></ul>
+<ol><li><b>결과:</b></li></ol>
+<ul><li><b>H (가장 중요)</b>는 L이 락을 풀기를 기다립니다.<ul><li><b>L (가장 안 중요)</b>은 M 때문에 CPU를 받지 못해 락을 풀 수 없습니다.</li><li>H는 <b>전혀 상관없는 M의 작업이 끝날 때까지</b> 무한정 멈추게 됩니다.</li></ul></li></ul>
+<p>화성 패스파인더 호는 이 "역전" 때문에 가장 중요한 메인 태스크(H)가 굶어 죽어(Starvation), 시스템 전체를 재부팅(Reset)했던 것</p></div></details>
+<details class="notion-toggle"><summary>해결 시나리오 : 우선순위 기부(Priority Donation)</summary><div class="toggle-body"><p>"기부"는 H가 L을 기다리게 되는 <b>바로 그 순간(4번)</b>, H가 L에게 자신의 높은 우선순위를 <b>"빌려주는(기부하는)"</b> 기술입니다.</p>
+<h3 id="h-9">기부 시나리오 (H-M-L 해결)</h3>
+<ol><li>L(10)이 락(🔒)을 획득합니다. (<code>holder = L</code>)</li><li>H(50)가 락(🔒)을 기다리며 잠들기 <b>직전에</b>, <code>lock_acquire</code> 함수는 락의 <code>holder</code>가 L인 것을 확인합니다.</li><li><b>[ 🎁 기부 발생 ]</b> H(50)는 L(10)에게 "너 때문에 내가 자니까, 내 우선순위(50)를 너에게 <b>'기부'</b>할게!"라고 말합니다.</li><li>L의 <b>"유효 우선순위"</b>가 일시적으로 <b>50</b>으로 상승합니다.</li><li><b>[ ✨ 문제 해결 ]</b></li></ol>
+<ul><li>스케줄러가 <code>ready_list</code>를 봅니다.<ul><li>L의 우선순위가 M(30)보다 높아졌으므로 (50 > 30), <b>L이 M 대신 CPU를 차지</b>합니다.</li><li>L(50)은 임계 구역을 빨리 끝내고 락(🔒)을 반납(<code>lock_release</code>)합니다.</li></ul></li></ul>
+<ol><li><b>[ 🎁 기부 회수 ]</b></li></ol>
+<ul><li>L이 락을 반납하는 순간, 기부받았던 우선순위(50)를 <b>회수</b>당하고 원래 우선순위(10)로 돌아갑니다.</li></ul>
+<ol><li>H가 락을 획득하고 정상적으로 실행됩니다.</li></ol>
+<p><b>요약:</b><br />"기부"는 락의 소유자(L)가 다른 스레드(M)에게 밀려나지 않도록, 자신을 기다리는 가장 높은 스레드(H)의 우선순위를 일시적으로 "상속"받는 메커니즘</p></div></details></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><details class="notion-toggle"><summary>sema up, sema down (while 짝, if-else 짝)</summary><div class="toggle-body"><details class="notion-toggle"><summary>if - else 짝</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">sema_down (struct semaphore *sema) {
+	enum intr_level old_level;
+
+	ASSERT (sema != NULL);
+	ASSERT (!intr_context ());
+
+	old_level = intr_disable ();
+
+   if (sema-&gt;value&gt;0)
+      sema-&gt;value--;
+   else
+   {
+         list_insert_ordered(&amp;sema-&gt; waiters, &amp;thread_current()-&gt;elem, thread_priority_less ,NULL);
+         thread_block ();
+   }
+	intr_set_level (old_level);
+}
+///////////////////////////////////////////////////////////////////
+void
+sema_up (struct semaphore *sema) 
+{
+    enum intr_level old_level;
+
+    ASSERT (sema != NULL);
+
+    old_level = intr_disable (); // 1. 임계 구역 시작
+
+    if (list_empty (&amp;sema-&gt;waiters)) {/* 2. (아무도 안 기다릴 때)*/
+        sema-&gt;value++;
+    } else {/* 3. (기다리는 사람이 있을 때)*/
+        struct thread *t = list_entry (list_pop_front (&amp;sema-&gt;waiters),
+                                     struct thread, elem);
+        thread_unblock (t);
+    }
+    
+    intr_set_level (old_level); // 4. 임계 구역 끝
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>While 짝</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">sema_down (struct semaphore *sema) {
+	enum intr_level old_level;
+
+	ASSERT (sema != NULL);
+	ASSERT (!intr_context ());
+
+	old_level = intr_disable ();
+
+
+	while (sema-&gt;value == 0) {
+      list_insert_ordered(&amp;sema-&gt;waiters, &amp;thread_current()-&gt;elem, thread_priority_less ,NULL);
+      thread_block ();
+   }
+   sema-&gt;value--;
+	intr_set_level (old_level);
+}
+///////////////////////////////////////////////////////////////////
+void
+sema_up (struct semaphore *sema) {
+	enum intr_level old_level;
+
+	ASSERT (sema != NULL);
+   sema-&gt;value++;
+
+	old_level = intr_disable ();
+	if (!list_empty (&amp;sema-&gt;waiters))
+		thread_unblock (list_entry (list_pop_front (&amp;sema-&gt;waiters),struct thread, elem));
+	intr_set_level (old_level);
+}</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>donate_elem 을 만드는 이유?</summary><div class="toggle-body"><p>하나의 쓰레드가 키 두 개 가지고 있으면 어떤 리스트에 접근해서 어떤 이름표를 가져올 것인지 생각하면 쉽다.</p>
+<details class="notion-toggle"><summary>질문:  삭제하려는 스레드의elem은 락 a와 락 b에서 동일한 elem을 가지는데 어떻게 구분?</summary><div class="toggle-body"><ul><li>도네이션의 가장 복잡한 "중첩(Nested)" 문제를 정확히 짚음</li><li><b><code>waiting_on</code></b><b> 포인터</b>가 해결</li><li>"이름표(<code>elem</code>)"는 스레드가 <b>"리스트에 줄을 설 때"</b>만 사용</li><li>아프리카 vs 유튜브 인방 동시 송출<ul><li>채팅방 보면서 구분 해내는것보다</li><li>유튜브 접속자들만 보는것 → lock.sema.waitor</li></ul></li></ul></div></details></div></details>
+<details class="notion-toggle"><summary>리스트의 <code>begin</code>과 <code>end</code></summary><div class="toggle-body"><pre class="code-block"><code class="lang-txt">[ list ]
++----------+----------+
+|  head 哨 |  tail 哨 |  &lt;-- struct list (컨테이너)
++----------+----------+
+|           ^
+|           |
+(prev)     (next)
+|           |
++----A----B-+
+
++----------+     (next)     +----------+     (next)     +----------+     (next)     +----------+
+|          |---------------&gt;|          |---------------&gt;|          |---------------&gt;|          |
+|  head 哨 |                |  Node A  |                |  Node B  |                |  tail 哨 |
+| (가짜 머리) |&lt;---------------| (첫 요소)  |&lt;---------------| (마지막 요소)|&lt;---------------| (가짜 꼬리) |
+|          |     (prev)     |          |     (prev)     |          |     (prev)     |          |
++----------+                +----------+                +----------+                +----------+
+    ^                         ^                         ^                         ^
+    |                         |                         |                         |
+    |                         |                         |                         |
+    +-- (list-&gt;head)          |                         |                         +-- list_end()
+                              |                         |
+                              +-- list_begin()          +-- list_back()
+                              +-- list_front()</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>donate 이전 priority 과제 수행</li></ul>
+<details class="notion-toggle"><summary>thread_sleep에서 thread_idle 확인 절차 추가</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">void thread_sleep(int64_t awake_tick) {
+
+	struct thread *cur = thread_current();
+	// 인터럽트 끄기
+	enum intr_level old_level = intr_disable();
+	ASSERT(cur != idle_thread);</code></pre></div></details>
+<details class="notion-toggle"><summary>yield 함수에 do_schedule 위치</summary><div class="toggle-body"><p>if 문 안 or 밖</p></div></details></div></details></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 화 — Priority Donation 케이스 분석 & MLFQS 개념</summary><div class="toggle-body"><details class="notion-toggle"><summary>Donate Case 이해</summary><div class="toggle-body"><details class="notion-toggle"><summary>donate-one</summary><div class="toggle-body"><ul><li><b>테스트 목적:</b> 1:1 기본 기부</li><li><b>시나리오:</b></li></ul>
+<ol><li><b>L</b> (낮은 우선순위) 스레드가 락을 획득합니다.</li><li><b>H</b> (높은 우선순위) 스레드가 L이 가진 락을 획득하려고 대기합니다.</li></ol>
+<ul><li><b>요구되는 동작:</b><ul><li>H는 L에게 우선순위를 <b>기부</b>해야 합니다.</li><li>L의 <b><code>priority</code></b> (유효 우선순위)가 <b>H의 우선순위</b>로 높아져야 합니다.</li></ul></li><li><b>이걸 통과하려면:</b> <code>lock_acquire</code> 시, 락 홀더(L)가 있으면 홀더의 <code>donations</code> 리스트에 자신(H)을 추가하고, <code>update_holder_priority(L)</code>을 호출해 L의 우선순위를 갱신해야 합니다.</li></ul></div></details>
+<details class="notion-toggle"><summary>donate-lower</summary><div class="toggle-body"><ul><li><b>테스트 목적:</b> 우선순위 복원</li><li><b>시나리오:</b></li></ul>
+<ol><li><code>donate-one</code> 상황 발생 (L의 <code>priority</code>가 H가 됨).</li><li><b>L</b>이 락을 <b><code>lock_release</code></b> 합니다.</li></ol>
+<ul><li><b>요구되는 동작:</b><ul><li>L이 락을 해제하면, H로부터 받은 기부가 사라져야 합니다.</li><li>L의 <b><code>priority</code></b>가 원래 자신의 <b><code>base_priority</code></b>로 <b>복원</b>되어야 합니다.</li></ul></li><li><b>이걸 통과하려면:</b> <code>lock_release</code> 시, <code>remove_my_donation(lock)</code> 함수를 호출해 락 홀더(L)의 <code>donations</code> 리스트에서 해당 락을 기다리던 기부자(H)를 제거해야 합니다. 그리고 <code>update_holder_priority(L)</code>을 다시 호출해 우선순위를 재계산(복원)해야 합니다.</li></ul></div></details>
+<details class="notion-toggle"><summary>donate-multiple</summary><div class="toggle-body"><ul><li><b>테스트 목적:</b> 단일 락에 대한 다중 기부자 처리</li><li><b>시나리오:</b></li></ul>
+<ol><li>L이 락(L1)을 획득합니다.</li><li><b>M</b> (중간 우선순위) 스레드가 L1을 대기하며 기부합니다. (L의 <code>priority</code> = M)</li><li><b>H</b> (높은 우선순위) 스레드가 L1을 <i>또</i> 대기하며 기부합니다.</li></ol>
+<ul><li><b>요구되는 동작:</b><ul><li>L의 <code>donations</code> 리스트는 <b>우선순위 순으로 정렬</b>되어야 합니다 (H가 M보다 앞에).</li><li>H가 기부한 시점에 L의 <code>priority</code>는 <b>H의 우선순위</b>가 되어야 합니다.</li><li>L이 락을 해제하면, <code>sema_up</code>은 대기 중인 M과 H 중 <b>H를 깨워야</b> 합니다.</li></ul></li><li><b>이걸 통과하려면:</b> <code>donations</code> 리스트와 <code>sema->waiters</code> 리스트 모두 <code>list_insert_ordered</code>를 사용해 우선순위 순으로 정렬되어야 합니다.</li></ul></div></details>
+<details class="notion-toggle"><summary>donate-multiple2</summary><div class="toggle-body"><ul><li><b>테스트 목적:</b> 다중 락에 대한 다중 기부자 처리 (복잡한 복원)</li><li><b>시나리오:</b></li></ul>
+<ol><li>L이 락 <b>L1</b>과 락 <b>L2</b>를 <i>모두</i> 획득합니다.</li><li><b>M</b>이 L1을 대기하며 기부합니다. (L의 <code>priority</code> = M)</li><li><b>H</b>가 L2를 대기하며 기부합니다. (L의 <code>priority</code> = H)</li><li>이때 L이 락 <b>L1</b>만 <code>release</code> 합니다.</li></ol>
+<ul><li><b>요구되는 동작:</b><ul><li>L1이 해제될 때, <code>remove_my_donation(L1)</code>은 기부자 M만 제거해야 합니다.</li><li>L은 L2를 통해 <i>여전히</i> H로부터 기부받고 있습니다.</li><li>따라서 L의 <code>priority</code>는 <b>H의 우선순위</b>로 <i>유지</i>되어야 합니다. (M이 빠졌다고 L의 <code>base_priority</code>로 복원되면 <code>FAIL</code>)</li></ul></li><li><b>이걸 통과하려면:</b> <code>remove_my_donation</code> 함수가 <b>정확히 해당 락(</b><b><code>lock</code></b><b>)을 기다리던</b> 기부자만 <code>donations</code> 리스트에서 제거해야 합니다.</li></ul></div></details>
+<details class="notion-toggle"><summary>donate-nest</summary><div class="toggle-body"><ul><li><b>테스트 목적:</b> 2단계 연쇄 기부 (Nested Donation)</li><li><b>시나리오:</b></li></ul>
+<ol><li><b>L</b>이 락 L1을 획득합니다.</li><li><b>M</b>이 락 L2를 획득합니다.</li><li><b>M</b>이 L1을 대기합니다. (M이 L에게 기부 -> L의 <code>priority</code> = M)</li><li><b>H</b>가 L2를 대기합니다. (H가 M에게 기부 -> M의 <code>priority</code> = H)</li></ol>
+<ul><li><b>요구되는 동작:</b><ul><li>H가 M에게 기부하여 M의 <code>priority</code>가 H로 갱신되는 순간, M은 L1을 기다리고 있습니다.</li><li>따라서 M의 우선순위 변경이 M이 기다리는 <b>L에게도 연쇄적으로 전파</b>되어야 합니다.</li><li>결과적으로 <b>L의 </b><b><code>priority</code></b><b>도 H가 되어야</b> 합니다.</li></ul></li><li><b>이걸 통과하려면:</b> <code>lock_acquire</code> 시, <code>update_holder_priority</code>를 <b><code>while</code></b><b> 루프</b>를 돌면서 <code>holder = holder->waiting_on->holder</code>처럼 연쇄적으로 갱신해야 합니다.</li></ul></div></details>
+<details class="notion-toggle"><summary>donate-chain</summary><div class="toggle-body"><ul><li><b>테스트 목적:</b> 8단계 이상의 깊은 연쇄 기부</li><li><b>시나리오:</b></li></ul>
+<ol><li><code>donate-nest</code>를 8개 이상의 스레드로 길게 늘어놓은 것입니다.</li><li>T1이 L1 보유, T2가 L2 보유/L1 대기, T3가 L3 보유/L2 대기 ... T8이 L8 보유/L7 대기.</li><li><b>H</b>가 L8을 대기합니다 (T8에 기부).</li></ol>
+<ul><li><b>요구되는 동작:</b><ul><li>H의 우선순위가 T8 -> T7 -> ... -> T1까지 <b>모두 연쇄적으로 전파</b>되어야 합니다.</li></ul></li><li><b>이걸 통과하려면:</b> <code>priority-donate-nest</code>를 통과한 <b>연쇄 갱신 </b><b><code>while</code></b><b> 루프</b>가 재귀적이거나 깊은 단계에서도 올바르게 동작해야 합니다.</li></ul></div></details>
+<details class="notion-toggle"><summary>donate-sema</summary><div class="toggle-body"><ul><li><b>테스트 목적:</b> 세마포어 대기열에서의 우선순위 변경 처리 🤯</li><li><b>시나리오:</b> (가장 교묘한 테스트 중 하나)</li></ul>
+<ol><li>L이 락(L1)을 획득합니다.</li><li>L이 <code>sema_down</code>으로 잠듭니다. (<code>sema->waiters</code> = <code>[ L(prio 32) ]</code>)</li><li>M이 <code>sema_down</code>으로 잠듭니다. (<code>sema->waiters</code> = <code>[ M(prio 34), L(prio 32) ]</code> (정렬됨))</li><li><b>H</b>가 락(L1)을 대기합니다. (L이 락 홀더)</li><li>H가 <b>잠들어 있는 L에게 기부</b>합니다.</li><li>L의 <code>priority</code>가 36으로 갱신됩니다.</li></ol>
+<ul><li><b>문제 상황:</b> <code>sema->waiters</code> 리스트는 이제 <code>[ M(prio 34), L(prio 36) ]</code> 상태가 되어 <b>정렬이 깨집니다.</b></li><li><b>요구되는 동작:</b></li></ul>
+<ol><li>이후 <code>sema_up</code>이 호출되면, <code>list_pop_front</code> (M)를 뽑으면 안 됩니다.</li><li><code>sema_up</code>은 <code>waiters</code> 리스트를 <b>전체 스캔</b> (<code>O(n)</code> 순회 또는 <code>list_max</code>) 하거나 <b>재정렬</b> (<code>list_sort</code>) 해서, <i>현재 시점</i>에 가장 우선순위가 높은 <b>L(36)을 찾아 깨워야</b> 합니다.</li></ol>
+<ul><li><b>이걸 통과하려면:</b> <code>sema_up</code>이 <code>list_pop_front</code> 대신 <code>O(n)</code> 스캔 또는 <code>list_sort</code>를 사용해야 합니다.</li></ul></div></details></div></details>
+<details class="notion-toggle"><summary>MLFQS</summary><div class="toggle-body"><p>참고 영상: <a href="https://www.youtube.com/watch?v=1KLuC0knvs8" target="_blank" rel="noopener">https://www.youtube.com/watch?v=1KLuC0knvs8</a></p>
+<ul><li>MLFQS는 라운드 로빈의 발전된 형태</li><li><b>"Multi-Level Feedback Queue Scheduler"</b> (다단계 피드백 큐 스케줄러)<ul><li>여러 개(Multi-Level)의 우선순위 큐</li><li>'관찰'(Feedback)해서 스레드가 속한 큐(즉, 우선순위)를 동적으로 계속 변경</li></ul></li><li>Why? 왜 씀?<ul><li>기존의 <b>“고정 우선순위”</b> 스케줄러의 <b>한계</b></li><li>예시)</li><li>CPU-bound 스레드(예: 복잡한 연산을 10초 동안 수행)</li><li>I/O bound 스레드(예: 0.1초마다 키보드 입력을 확인)</li><li>두 스레드가 있을 때, I/O-bound 스레드는 응답성이 매우 중요합니다. 하지만 CPU-bound 스레드가 높은 우선순위를 계속 차지하고 있으면, 사용자가 키를 눌러도 한참 뒤에 반응하는 '시스템이 멈춘' 듯한 현상이 발생합니다 (Starvation, 기아 현상).</li><li>How? 그래서 MLFQS의 해결책 : 피드백</li><li><b>CPU를 오래 쓰는 스레드 (CPU-bound)</b>는 "너는 급한 일이 없구나"라고 판단하여 <b>우선순위를 동적으로 낮춥니다.</b> (낮은 레벨의 큐로 보냄)</li><li><b>I/O 작업 등으로 자주 잠드는 스레드 (I/O-bound)</b>는 "너는 응답성이 중요하구나"라고 판단하여 <b>우선순위를 높게 유지하거나 높여줍니다.</b> (높은 레벨의 큐에 둠)</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>Pintos의 MLFQS : 4.4BSD 스케줄러 모델</summary><div class="toggle-body"><ul><li>스레드의 우선순위를 <i>주기적으로</i> (Pintos에서는 매 4클럭 틱마다) 특정 <b>공식</b>에 따라 다시 계산하는 방식</li><li>핵심 변수 3가지를 이해<ul><li><b><code>nice</code></b><b> (친절도)</b></li><li>스레드가 다른 스레드에게 얼마나 CPU를 "양보"할 것인지를 나타내는 정수 값입니다. (<code>-20</code> ~ <code>+20</code>)</li><li><code>nice</code> 값이 높으면 (착하면) 우선순위가 <b>낮아집니다.</b></li><li><code>nice</code> 값이 낮으면 (이기적이면) 우선순위가 <b>높아집니다.</b></li><li><b><code>recent_cpu</code></b><b> (최근 CPU 사용량)</b></li><li>스레드가 "최근에" CPU를 얼마나 많이 사용했는지를 나타내는 값입니다.</li><li>CPU를 많이 사용하면 이 값이 높아지고, 잠들어 있으면 서서히 줄어듭니다.</li><li>이 값이 높을수록 우선순위는 <b>낮아집니다.</b></li><li><b><code>load_avg</code></b><b> (시스템 평균 부하)</b></li><li>시스템 전체에 현재 실행 대기 중인 스레드가 몇 개나 있는지를 나타내는 "평균" 값입니다.</li><li>이 값이 높으면 <code>recent_cpu</code> 값이 천천히 줄어들게 만들어, 바쁜 시스템에서는 우선순위가 더 공평하게 분배되도록 돕습니다. (<b><code>recent_cpu</code></b><b>가 얼마나 빨리 회복(감소)될지</b>를 결정하는 "조절기(control knob)" 역할을 합니다.)</li></ul></li><li><code>17.14</code> 형식의 <b>고정소수점(fixed-point) 연산</b>을 정수(int)만으로 구현해야 합니다. (예: <code>int_to_fp()</code>, <code>fp_add_fp()</code>, <code>fp_mul_int()</code>, <code>fp_div_fp()</code> 등)</li></ul></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><details class="notion-toggle"><summary>임계 구역이란?</summary><div class="toggle-body"><h3 id="h-10">1. 임계 구역 (Critical Section)이란?</h3>
+<p>우선 <b>임계 구역</b>은 "공유 자원(예: 전역 변수, 리스트)을 조작하는 코드 조각"을 말합니다. 이 코드 조각은 <b>'원자적(atomic)'으로 실행</b>되어야 합니다. 즉, 한 스레드가 이 코드를 실행하는 <i>도중에</i> 다른 스레드가 끼어들면 안 됩니다.</p>
+<h3 id="h-11">2. 왜 타이머 인터럽트가 위험한가?</h3>
+<p>Pintos 같은 단일 코어 시스템에서, 한 스레드가 다른 스레드로 <b>강제 교체(선점, Preemption)</b>되는 유일한 방법은 <b>'타이머 인터럽트'</b>입니다.</p>
+<p><b>위험한 시나리오 (레이스 컨디션):</b></p>
+<ol><li><b>스레드 A</b>가 <code>list_push_back</code> 함수(임계 구역)에 진입합니다.</li><li>리스트의 <code>tail</code> 포인터를 막 수정하려는 <i>찰나</i>...</li><li><b>"째깍!" ⏰</b> 타이머 인터럽트가 발생합니다!</li><li>CPU는 하던 일을 멈추고 <b>스케줄러</b>를 실행합니다.</li><li>스케줄러가 "어, 스레드 A 시간 다 썼네. 이제 <b>스레드 B</b> 차례!"라며 강제로 B로 교체합니다.</li><li><b>스레드 B</b>가 (공교롭게도) 똑같은 리스트의 <code>list_pop_front</code> 함수(다른 임계 구역)를 실행합니다.</li><li><b>데이터가 깨집니다 (Crash 💥):</b> 스레드 B는 스레드 A가 <i>작업하다 만</i> (즉, <code>tail</code> 포인터가 엉망인) 리스트를 보게 되고, 시스템은 엉뚱한 메모리를 참조하다가 멈춥니다.</li></ol>
+<h3 id="h-12">3. <code>intr_disable()</code>의 역할</h3>
+<p><code>intr_disable()</code>은 이 <b>'타이머 인터럽트'</b>를 <b>일시적으로 무시</b>하라고 CPU에 지시하는 것입니다.</p>
+<ul><li><code>intr_disable()</code>을 호출하면, 타이머가 "째깍!" 하고 신호를 보내도 CPU가 스케줄러를 부르지 않습니다.</li><li>즉, 스레드 A는 <code>list_push_back</code> 작업을 마칠 때까지 <b>강제로 쫓겨날(선점될) 걱정 없이</b> 안전하게 코드를 실행할 수 있습니다.</li><li><code>intr_set_level(old_level)</code>을 호출하여 다시 인터럽트를 켜기 전까지, 현재 스레드는 '무적' 상태가 됩니다.</li></ul>
+<p>이 '무적 상태'로 보호받는 코드 영역(<code>intr_disable()</code>부터 <code>intr_set_level()</code>까지)을 <b>임계 구역(Critical Section)</b>이라고 부르는 것입니다.</p></div></details>
+<details class="notion-toggle"><summary>지금 현재 스레드 양보하는것의 타임슬라이스가 일어나면 어차피 반복 아닌가?</summary><div class="toggle-body"><p><b>타임 슬라이스 (Round-Robin):</b></p>
+<ul><li><b>목표:</b> 공평함 (Fairness).</li><li><b>철학:</b> "모든 스레드에게 공평하게 CPU 시간을 나눠주자. 아무도 굶지 않게(starvation) 하자."</li><li><b>동작:</b> 스레드의 중요도와 상관없이, 정해진 시간(4 ticks)이 끝나면 무조건 <code>ready_list</code>의 다음 스레드로 교체합니다.</li></ul>
+<p><b>우선순위 선점 (Priority Preemption):</b></p>
+<ul><li><b>목표:</b> 효율성 (Efficiency) 및 긴급성 처리.</li><li><b>철학:</b> <b>"CPU는 </b><i><b>항상</b></i><b> 실행 가능한 가장 높은 우선순위의 스레드가 점유해야 한다."</b></li><li><b>동작:</b> 이 규칙을 어기는 상황이 발생하면, 타임 슬라이스가 남아있든 말든 <i>즉시</i> CPU를 빼앗아(preempt) 최고 우선순위 스레드에게 넘겨줍니다.</li></ul></div></details>
+<details class="notion-toggle"><summary><code>sema_up</code>에서 max??</summary><div class="toggle-body"><h3 id="h-13">🐞 실패 시나리오 (버그가 있는 경우)</h3>
+<p>다음은 이 테스트 코드가 사용자님의 코드를 어떻게 '저격'하는지 보여주는 단계별 분석입니다.</p>
+<ul><li><b>가정:</b> <code>sema_up</code> 함수가 <code>list_pop_front(&sema->waiters)</code>를 사용한다고 가정합니다. (즉, 리스트의 맨 앞만 확인)</li><li><b>우선순위:</b> H(36) > M(34) > L(32) > Main(31)</li></ul>
+<ol><li><b>L(32) 실행:</b> <code>lock_acquire</code> (성공) -> <code>sema_down(0)</code> (대기).</li></ol>
+<ul><li><code>sema->waiters</code> 리스트: <code>[ L(32) ]</code></li></ul>
+<ol><li><b>M(34) 실행:</b> <code>sema_down(0)</code> (대기). <code>list_insert_ordered</code>가 M을 L(32)보다 앞에 삽입합니다.</li></ol>
+<ul><li><code>sema->waiters</code> 리스트: <code>[ M(34), L(32) ]</code></li></ul>
+<ol><li><b>H(36) 실행:</b> <code>lock_acquire</code> 시도. 락은 L이 보유 중.</li></ol>
+<ul><li>H(36)가 L(32)에게 <b>우선순위를 기부</b>합니다.<ul><li><code>update_holder_priority(L)</code>이 호출됩니다.</li><li><b>L의 우선순위가 32에서 36으로 갱신됩니다.</b></li></ul></li></ul>
+<ol><li><b>🚨 바로 여기가 문제입니다.</b></li></ol>
+<ul><li>L의 <code>priority</code> 필드 값은 36이 되었지만, L은 여전히 <code>sema->waiters</code> 리스트의 <b>두 번째 위치</b>에 있습니다.<ul><li><code>sema->waiters</code> 리스트는 이제 <code>[ M(prio 34), L(prio 36) ]</code> 상태입니다.</li><li><b>리스트의 정렬 순서가 깨졌습니다!</b> (L(36)이 M(34)보다 뒤에 있음)</li></ul></li></ul>
+<ol><li><b>Main(31) 실행:</b> <code>sema_up(&ls->sema)</code> 호출.</li><li><b><code>sema_up</code></b><b> (버그 동작):</b></li></ol>
+<ul><li><code>list_empty</code>가 아니므로 <code>list_pop_front(&sema->waiters)</code>를 호출합니다.<ul><li>리스트의 맨 앞은 <b>M(34)</b>입니다.</li><li><b>M(34)을 깨웁니다.</b></li></ul></li></ul>
+<ol><li><b>테스트 실패:</b></li></ol>
+<ul><li>테스트의 의도는 우선순위가 가장 높은 L(36)을 깨우는 것입니다.<ul><li>하지만 M(34)이 깨어나고, L(36)과 H(36)는 영원히 잠들거나(deadlock) 순서가 꼬여 <code>FAIL</code>이 발생합니다.</li></ul></li></ul>
+<hr />
+<h3 id="h-14">💡 해결책: <code>sema_up</code> 수정</h3>
+<p>이 문제를 해결하려면 <code>sema_up</code>이 더 이상 <code>list_pop_front</code>에 의존하면 안 됩니다.</p>
+<p><code>sema_up</code>은 <b>대기열(</b><b><code>waiters</code></b><b>)에 있는 스레드 중 </b><i><b>현재 시점</b></i><b>에서 우선순위가 가장 높은 스레드를 </b><i><b>직접 찾아서</b></i><b> 깨워야 합니다.</b></p>
+<p><code>list_pop_front</code>를 사용하는 대신, <code>list_max</code> 함수를 사용하거나 <code>while</code> 루프로 리스트를 순회하여 가장 높은 <code>priority</code> 값을 가진 <code>list_elem</code>을 찾아야 합니다.</p></div></details></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>비교할 때 while이 아닌 재귀??</li><li>내 코드 중 preempt</li></ul></div></details></div></details>
+<hr />
+<details class="notion-toggle"><summary>📅 수 — MLFQS (4.4BSD Scheduler) 구현 및 테스트</summary><div class="toggle-body"><details class="notion-toggle"><summary>MLFQS 구현</summary><div class="toggle-body"><details class="notion-toggle"><summary><b>[1단계] 고정소수점 연산 함수 구현 (가장 먼저!)</b></summary><div class="toggle-body"><details class="notion-toggle"><summary><code>threads/fixed-point.h</code> 파일을 새로 만드세요.</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">#include &lt;stdint.h&gt;
+
+#define F (1&lt;&lt;14)
+static inline int int_to_fp(int i);
+static inline int fp_to_round(int i);
+
+static inline int fp_add_fp(int fp1, int fp2);
+static inline int fp_sub_fp(int fp1, int fp2);
+static inline int fp_mul_fp(int fp1, int fp2);
+static inline int fp_div_fp(int fp1, int fp2);
+
+static inline int fp_add_int(int fp, int i);
+static inline int fp_sub_int(int fp, int i);
+static inline int fp_mul_int(int fp, int i);
+static inline int fp_div_int(int fp, int i);
+/////////////////////////////////////////////////
+static inline int int_to_fp(int i){
+    return i*F;
+}
+static inline int fp_to_round(int i){
+    return (i&gt;=0)?(i+F/2)/F:(i-F/2)/F;
+}
+//////////////////FP, FP 연산 ////////////////////////////
+static inline int fp_add_fp(int fp1, int fp2){
+    return fp1+fp2;
+}
+static inline int fp_sub_fp(int fp1, int fp2){
+    return fp1-fp2;
+}
+static inline int fp_mul_fp(int fp1, int fp2){
+    return ((int64_t)fp1) * fp2 / F;
+}
+static inline int fp_div_fp(int fp1, int fp2){
+    return ((int64_t)fp1) * F / fp2;
+}
+/////////////////////FP, INT 계산////////////////////////////
+static inline int fp_add_int(int fp, int i){
+    return fp + (i * F);
+}
+static inline int fp_sub_int(int fp, int i){
+    return fp - (i * F);
+}
+static inline int fp_mul_int(int fp, int i){
+    return fp*i;
+}
+static inline int fp_div_int(int fp, int i){
+    return fp/i;
+}</code></pre></div></details>
+<ul><li>여기에 <code>static inline</code>을 사용하여 고정소수점(17.14 포맷 기준) 연산에 필요한 모든 함수를 정의합니다.</li><li><code>#define F (1<<14)</code> 활용</li></ul>
+<details class="notion-toggle"><summary>정수 ↔ 고정소수점 변환 (<code>int_to_fp</code>, <code>fp_to_int</code>, <code>fp_to_int_round</code>)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static inline int int_to_fp(int i){
+    return i*F;
+}
+static inline int fp_to_int(int i){
+    return i/F;
+}
+static inline int fp_to_int_round(int i){
+    return (i&gt;=0)?(i+F/2)/F:(i-F/2)/F;
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>고정소수점 ↔ 고정소수점 연산 (<code>fp_add_fp</code>, <code>fp_sub_fp</code>, <code>fp_mul_fp</code>, <code>fp_div_fp</code>)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static inline int fp_add_fp(int i1, int i2){
+    return i1+i2;
+}
+static inline int fp_sub_fp(int i1, int i2){
+    return i1-i2;
+}
+// multiply, divide 는 int64_t사용으로 오버 플로우 에방
+static inline int fp_mul_fp(int i1, int i2){
+    return ((int64_t)i1) * i2 / F;
+}
+static inline int fp_div_fp(int i1, int i2){
+    return ((int64_t)i1) * F / i2;
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>고정소수점 ↔ 정수 연산 (<code>fp_add_int</code>, <code>fp_sub_int</code>, <code>fp_mul_int</code>, <code>fp_div_int</code>)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static inline int fp_add_int(int fp, int i){
+    return fp + (i * F);
+}
+static inline int fp_sub_int(int fp, int i){
+    return fp - (i * F);
+}
+static inline int fp_mul_int(int fp, int i){
+    return fp*i;
+}
+static inline int fp_div_int(int fp, int i){
+    return fp/i;
+}</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary><b>[2단계] 필요 변수 선언</b></summary><div class="toggle-body"><details class="notion-toggle"><summary><b>전역 변수 (System-wide):</b> <code>load_avg</code>를 저장할 변수를 <code>thread.c</code> 상단에 선언합니다. (<code>static int load_avg;</code> 형태, 0으로 초기화)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">bool thread_mlfqs;
+
+static int load_avg=0;
+
+static void kernel_thread(thread_func *, void *aux);</code></pre></div></details>
+<details class="notion-toggle"><summary><b>스레드별 변수 (Per-thread):</b> <code>struct thread</code> (<code>thread.h</code>) 안에 <code>nice</code>와 <code>recent_cpu</code>를 저장할 변수(int)를 추가합니다.</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">	//다른 스레드에게 얼마나 CPU를 &quot;양보&quot;할 것인지
+	int nice; 
+
+	//최근 CPU 사용량
+	int recent_cpu;</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary><b>[3단계] 변수 초기화 로직 추가</b></summary><div class="toggle-body"><details class="notion-toggle"><summary><code>init_thread</code> (<code>thread.c</code>): 최초의 스레드(main)의 <code>nice</code>와 <code>recent_cpu</code>를 0으로 초기화합니다.</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">	t-&gt;nice = thread_current()-&gt;nice;
+	t-&gt;recent_cpu =0;</code></pre></div></details>
+<details class="notion-toggle"><summary><code>thread_create</code> (<code>thread.c</code>): 새로 <i><b>생성되는 스레드는 부모 스레드의 </b></i><i><b><code>nice</code></b></i><i><b> </b></i><i><b><u>값을 상속</u></b></i><i><b>받아야 합니다</b></i>. <code>recent_cpu</code>는 0으로 초기화합니다.</summary><div class="toggle-body"><p><code>t->nice = thread_current()->nice;</code></p></div></details></div></details>
+<details class="notion-toggle"><summary><b>[4단계] 시간 기반 계산 로직 구현 (가장 핵심!)</b></summary><div class="toggle-body"><details class="notion-toggle"><summary>모든 시간 기반 로직은 <code>timer_interrupt</code> (<code>timer.c</code>)에서 <code>timer_ticks()</code> 값을 기준으로 분기하여 처리하는 것이 좋습니다.</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static void timer_interrupt (struct intr_frame *args UNUSED) { //1초에 100번(매 틱) 호출
+	
+	ticks++;
+	thread_wake_up(ticks); 
+	thread_tick (); // recent++
+	if (ticks % 4 == 0)
+	{
+		mlfqs_update_all_priority();
+	}
+	
+	if (ticks % TIMER_FREQ == 0)
+	{
+		mlfqs_update_load_avg();
+		mlfqs_update_all_recent_cpu();
+	}
+}</code></pre></div></details>
+<details class="notion-toggle"><summary><b>매 1틱마다 (Every tick): </b><code>RUNNING</code> 상태인 스레드 <code>recent_cpu</code> 값을 1 증가</summary><div class="toggle-body"><ul><li><code>RUNNING</code> 상태인 스레드(단, idle 스레드 제외)의 <code>recent_cpu</code> 값을 1 증가시킵니다. (<code>fp_add_int(recent_cpu, 1)</code>)</li></ul>
+<pre class="code-block"><code class="lang-c">void thread_tick(void) // thread.c
+{
+	thread_current()-&gt;recent_cpu = fp_add_int(thread_current()-&gt;recent_cpu, 1);</code></pre></div></details>
+<details class="notion-toggle"><summary><b>매 1초마다 (Every </b><b><code>TIMER_FREQ</code></b><b> ticks): </b><b><code>#define TIMER_FREQ 100</code></b></summary><div class="toggle-body"><details class="notion-toggle"><summary><b> </b><b><code>load_avg</code></b><b> 계산:</b> <code>load_avg</code> 계산 공식을 구현하여 전역 변수 <code>load_avg</code>를 업데이트합니다.</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">void mlfqs_update_load_avg(void){ 
+	int t_num = int_to_fp(list_size(&amp;ready_list) + (thread_current() == idle_thread ? 0 : 1) );
+	load_avg = fp_add_fp(fp_mul_int(fp_div_int(load_avg,60), 59) , fp_div_int(t_num, 60));
+}</code></pre>
+<ul><li><code>ready_threads</code>는 <code>READY</code> 상태 스레드 수 + <code>RUNNING</code> 상태 스레드 수(idle 제외)</li></ul></div></details>
+<details class="notion-toggle"><summary><b> </b><b><code>recent_cpu</code></b><b> 계산:</b> <b>모든 스레드</b>(<code>RUNNING</code>, <code>READY</code>, <code>BLOCKED</code> 전부)의 <code>recent_cpu</code>를 재계산하는 공식을 구현하여 업데이트합니다.</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">void thread_tick(void)
+{
+	struct thread *t = thread_current();
+	// CPU recent ++
+	if (t != idle_thread)
+		t-&gt;recent_cpu = fp_add_int(thread_current()-&gt;recent_cpu, 1);
+
+	/* Enforce preemption. */
+	if (++thread_ticks &gt;= TIME_SLICE)
+		intr_yield_on_return();</code></pre>
+<pre class="code-block"><code class="lang-c">void mlfqs_update_all_recent_cpu(void){
+	int decay = fp_div_fp(fp_mul_int(load_avg, 2), fp_add_int(fp_mul_int(load_avg,2), 1)); //(2*load_avg)/(2*load_avg+1)
+
+	// all list를 돌며 thread.recent_cpu= (decay*recent_cpu) + nice
+	for (struct list_elem *e = list_begin(&amp;all_list); e != list_end(&amp;all_list); e = e-&gt;next)
+	{
+		struct thread *t = list_entry(e, struct thread, all_elem);
+		t-&gt;recent_cpu = fp_add_int(fp_mul_fp(decay, t-&gt;recent_cpu),t-&gt;nice);
+	}
+}</code></pre></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>[sub mission] all_list 만들기 all_elem 쓰레드에 삽입하기</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">void thread_exit(void)
+{
+	ASSERT(!intr_context());
+	
+	#ifdef USERPROG
+	list_remove(&amp;thread_current()-&gt;all_elem);
+	process_exit();
+#endif
+
+	/* Just set our status to dying and schedule another process.
+	   We will be destroyed during the call to schedule_tail(). */
+	intr_disable();
+	do_schedule(THREAD_DYING);
+	NOT_REACHED();
+}</code></pre>
+<pre class="code-block"><code class="lang-c">static void
+init_thread(struct thread *t, const char *name, int priority)
+{
+	ASSERT(t != NULL);
+	ASSERT(PRI_MIN &lt;= priority &amp;&amp; priority &lt;= PRI_MAX);
+	ASSERT(name != NULL);
+
+	memset(t, 0, sizeof *t);
+	t-&gt;status = THREAD_BLOCKED;
+	strlcpy(t-&gt;name, name, sizeof t-&gt;name);
+	t-&gt;tf.rsp = (uint64_t)t + PGSIZE - sizeof(void *);
+	t-&gt;priority = priority;
+	t-&gt;magic = THREAD_MAGIC;
+	t-&gt;awake_tick = 0;
+	t-&gt;original_priority = priority;
+	list_init(&amp;t-&gt;donations);
+
+	t-&gt;waiting_on = NULL;     
+	t-&gt;nice = thread_current()-&gt;nice;
+	t-&gt;recent_cpu =0;
+
+	// all list 추가
+	list_insert(&amp;all_list, &amp;t-&gt;all_elem);</code></pre></div></details>
+<details class="notion-toggle"><summary><b>[5단계] </b><b><code>priority</code></b><b> 계산 로직 구현</b></summary><div class="toggle-body"><ul><li><b>매 4틱마다 (Every 4th tick):</b><ul><li><b>모든 스레드</b>의 <code>priority</code>를 재계산하는 공식을 구현하여 업데이트합니다.</li><li>(힌트: 계산 결과 <code>priority</code> 값은 <code>PRI_MIN</code> (0) 과 <code>PRI_MAX</code> (63) 범위 안에 있도록 처리해야 합니다.)</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">  void mlfqs_update_all_priority (void){
+  	//all list 순회 thread.priority= PRI_MAX - (recent_cpu/4) - (nice *2)
+  		for (struct list_elem *e = list_begin(&amp;all_list); e != list_end(&amp;all_list); e = e-&gt;next)
+  	{
+  		struct thread *t = list_entry(e, struct thread, all_elem);
+  		t-&gt;priority = PRI_MAX - fp_to_int(fp_div_int(t-&gt;recent_cpu, 4)) - t-&gt;nice*2;
+  	}
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary><b>[6단계] 스케줄러 로직 수정</b></summary><div class="toggle-body"><details class="notion-toggle"><summary><code>priority</code>가 <b>매 4틱마다</b> 갱신되므로, 갱신 직후에 현재 스레드보다 더 높은 우선순위의 스레드가 있는지 검사하고, 만약 있다면 즉시 <code>thread_yield()</code>를 호출해야 합니다.</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary><code>thread_set_priority</code> 함수는 MLFQS 모드(<code>thread_mlfqs == true</code>)에서는 아무 동작도 하지 않도록 수정해야 합니다. (우선순위는 스케줄러가 정하므로)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">void thread_set_priority(int new_priority)
+{
+	if (thread_mlfqs) {
+		return;
+	}</code></pre></div></details>
+<details class="notion-toggle"><summary><code>next_thread_to_run</code> 함수가 <code>ready_list</code>에서 <b>가장 </b><b><code>priority</code></b><b>가 높은</b> 스레드를 선택하도록 보장해야 합니다. (이 부분은 priority-donate 프로젝트에서 이미 구현되었을 수 있습니다.)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static struct thread *
+next_thread_to_run(void)
+{
+	if (list_empty(&amp;ready_list))
+		return idle_thread;
+	
+	struct list_elem *e= list_begin(&amp;ready_list);
+	struct thread *max_t = list_entry(list_begin(&amp;ready_list), struct thread, elem);
+
+	for (; e != list_end(&amp;ready_list); e = e-&gt;next)
+	{
+		struct thread *temp_t = list_entry(e, struct thread, elem);
+		if (max_t-&gt;priority&lt; temp_t-&gt;priority)
+			max_t = temp_t;
+	}
+	return max_t;
+		
+}</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary><b>[7단계] </b><b><code>nice</code></b><b> 및 테스트용 함수 구현</b></summary><div class="toggle-body"><details class="notion-toggle"><summary>nice 상수 매크로</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">/* Thread nice values. in .h 파일*/
+#define NICE_MAX 20       /* MAX 20 (가장 &#x27;친절함&#x27;/낮은 우선순위) */
+#define NICE_DEFAULT 0    /* DEFAULT 0 (기본값) */
+#define NICE_MIN -20      /* MIN -20 (가장 &#x27;이기적&#x27;/높은 우선순위) */</code></pre></div></details>
+<ul><li><code>thread_set_nice</code>: <code>nice</code> 값을 변경하고, <b>즉시</b> 해당 스레드의 <code>priority</code>를 재계산한 뒤, 필요하면 <code>yield</code>를 호출해야 합니다.</li><li><code>thread_get_nice</code>: <code>nice</code> 값을 반환합니다.</li><li><code>thread_get_recent_cpu</code>, <code>thread_get_load_avg</code>: 테스트를 위해 필요한 함수들입니다. (힌트: 이 함수들은 고정소수점 값을 그대로 반환하는 것이 아니라, 스펙에 따라 <b>100을 곱하고 반올림하여 정수로</b> 반환해야 합니다.)</li></ul></div></details></div></details>
+<details class="notion-toggle"><summary>TC: MLFQS</summary><div class="toggle-body"><details class="notion-toggle"><summary>Test</summary><div class="toggle-body"><pre class="code-block"><code class="lang-bash">cd pintos/threads &amp;&amp; make clean
+
+make build/tests/threads/mlfqs/mlfqs-load-1.result &amp;&amp;
+make build/tests/threads/mlfqs/mlfqs-load-60.result &amp;&amp;
+make build/tests/threads/mlfqs/mlfqs-load-avg.result &amp;&amp;
+make build/tests/threads/mlfqs/mlfqs-recent-1.result &amp;&amp;
+make build/tests/threads/mlfqs/mlfqs-fair-2.result &amp;&amp;
+make build/tests/threads/mlfqs/mlfqs-fair-20.result &amp;&amp;
+make build/tests/threads/mlfqs/mlfqs-nice-2.result &amp;&amp;
+make build/tests/threads/mlfqs/mlfqs-nice-10.result
+
+cd build &amp;&amp; grep &quot;PASS\|FAIL&quot; tests/threads/mlfqs/mlfqs-*.result</code></pre></div></details>
+<ul><li>Event Tick</li></ul>
+<details class="notion-toggle"><summary>mlfqs-load-1</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>mlfqs-load-60</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>mlfqs-load-avg</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>mlfqs-recent-1</summary><div class="toggle-body"></div></details>
+<ul><li>priority 계산 nice 값 적용</li></ul>
+<details class="notion-toggle"><summary>mlfqs-nice-2</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>mlfqs-nice-10</summary><div class="toggle-body"></div></details>
+<ul><li>종합 동작 및 특수 상황</li></ul>
+<details class="notion-toggle"><summary>mlfqs-fair-2</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>mlfqs-fair-60</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>mlfqs-block</summary><div class="toggle-body"></div></details></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><details class="notion-toggle"><summary>‘매크로’ vs ‘함수’ — C언어에서 "성능이냐, 안전성이냐"의 고전적인 딜레마</summary><div class="toggle-body"><h3 id="h-15">1. 매크로 (<code>#define</code>)</h3>
+<p>매크로는 컴파일 전에 코드를 '복사-붙여넣기' 하는 방식입니다.</p>
+<ul><li><b>장점:</b> 함수를 호출하는 오버헤드(비용)가 없어서 (과거에는) 속도가 빨랐습니다.</li><li><b>치명적인 단점:</b></li></ul>
+<ol><li><b>디버깅이 불가능합니다:</b> <code>GDB</code> 같은 디버거로 코드를 한 줄씩 실행할 때, 매크로 안으로 들어갈 수 없습니다.</li><li><b>안전하지 않습니다:</b></li></ol>
+<ul><li><code>#define FPMult(x, y) (x * y)</code><ul><li>만약 <code>FPMult(a + b, c + d)</code> 라고 쓰면 <code>(a + b * c + d)</code> 가 되어 괄호가 없어서 <b>계산이 틀립니다.</b> (물론 <code>((x) * (y))</code>로 감싸야 하지만 실수하기 쉽습니다.)</li><li><code>FPMult(i++, j++)</code> 같은 코드를 넣으면 <code>i</code>와 <code>j</code>가 두 번씩 증가하는 등 <b>심각한 버그</b>가 생깁니다.</li></ul></li></ul>
+<ol><li><b>컴파일 에러 메시지가 불친절합니다:</b> 에러가 나면 매크로를 <i>사용한</i> 곳을 가리키지, 매크로를 <i>정의한</i> 곳을 알려주지 않습니다.</li></ol>
+<h3 id="h-16">2. 함수 (<code>int add(int x, int y) { ... }</code>)</h3>
+<p>함수는 우리가 아는 일반적인 코드 블록입니다.</p>
+<ul><li><b>장점:</b></li></ul>
+<ol><li><b>안전합니다:</b> 타입을 체크해주고, 인자가 의도한 대로 한 번만 사용됩니다.</li><li><b>디버깅이 쉽습니다:</b> 디버거로 함수 내부로 들어가서 변수 값을 확인할 수 있습니다.</li></ol>
+<ul><li><b>단점:</b> 함수를 호출하고 돌아오는 과정에서 약간의 오버헤드(성능 저하)가 발생합니다.</li></ul></div></details>
+<details class="notion-toggle"><summary><code>inline</code> 함수란 무엇</summary><div class="toggle-body"><ul><li><code>inline</code> 함수는 C언어 컴파일러에게 주는 <b>"힌트(Hint)" 또는 "요청"</b>입니다.</li></ul>
+<p>"이 함수는 아주 작고 간단하니까, 굳이 함수를 정식으로 호출(call)하지 말고, <b>이 함수의 코드를 함수가 호출된 자리에 그대로 '복사-붙여넣기' 해주는 게 어때?</b>" 라고 요청하는 것입니다.</p>
+<h3 id="h-17">📚 쉬운 비유: "도서관 책" vs "책상 위 복사본"</h3>
+<ol><li><b>일반 함수 (도서관 책):</b></li></ol>
+<ul><li>여러분이 공부(코드 실행)를 하다가 참고할 책(함수)이 필요합니다.<ul><li>공부를 멈추고(실행 중단), 자리에서 일어나 도서관(다른 메모리 주소)으로 걸어가서(함수 점프), 책을 찾아 읽고(함수 실행), 다시 자리로 돌아옵니다(복귀).</li><li>이 '오고 가는 시간'과 '책 찾는 수고'를 <b>"함수 호출 오버헤드(Overhead)"</b>라고 부릅니다.</li></ul></li></ul>
+<ol><li><b><code>inline</code></b><b> 함수 (책상 위 복사본):</b></li></ol>
+<ul><li>여러분은 컴파일러에게 "저 책은 딱 한 페이지만 보면 되니까, 그냥 그 페이지를 <i>미리 복사해서</i> 내 책상(코드 실행 위치)에 붙여줘"라고 요청합니다.<ul><li>공부(코드 실행)를 하다가, 멈출 필요 없이 그냥 책상 위에 복사된 내용(인라인된 코드)을 바로 읽고 계속 공부를 이어갑니다.</li><li>'오고 가는 시간'(오버헤드)이 <b>0</b>이 됩니다.</li></ul></li></ul>
+<h3 id="h-18">💡 왜 매크로(<code>#define</code>) 대신 <code>inline</code>을 쓸까요?</h3>
+<p>이전에 매크로를 언급하셨죠. 매크로도 '복사-붙여넣기'라는 점은 같습니다. 하지만 결정적인 차이가 있습니다.</p>
+<ul><li><b>매크로 (</b><b><code>#define</code></b><b>):</b> "묻지도 따지지도 않는" 무식한 복사-붙여넣기입니다.<ul><li>컴파일러가 코드를 이해하기 <i>전에</i> (전처리 단계에서) 단순 텍스트로 붙여넣습니다.</li><li><b>단점:</b> 자료형(type)을 검사하지 않고, <code>(i++)</code> 같은 인자를 넣으면 두 번 증가하는 등 심각한 버그를 만듭니다. (위험함)</li></ul></li><li><b><code>inline</code></b><b> 함수:</b> "똑똑한" 복사-붙여넣기입니다.<ul><li>컴파일러가 코드를 <i>이해하면서</i> (컴파일 단계에서) 붙여넣습니다.</li><li><b>장점:</b> 엄연히 '함수'이므로, 인자의 자료형을 꼼꼼히 검사하고(안전함), 디버깅도 가능합니다.</li></ul></li></ul>
+<h3 id="h-19">📌 왜 <code>static inline</code>을 헤더 파일(.h)에 쓸까요?</h3>
+<p>이게 Pintos에서 고정소수점 연산 함수를 만들 때 쓰는 핵심 기술입니다.</p>
+<ul><li><b><code>inline</code></b><b> (힌트):</b> "컴파일러야, 이 코드를 여기에 붙여넣어 줘 (성능 향상)."</li><li><b><code>static</code></b><b> (명령):</b> "만약 네가 이 함수를 붙여넣기(인라인화)하지 않기로 결정했더라도, 이 함수를 여러 파일에서 볼 수 있는 '전역(global) 함수'로 만들지 마. 그냥 이 파일을 위한 '개인용(private) 함수'로 만들어."</li></ul>
+<p><b>이유:</b> 만약 <code>static</code>이 없으면, <code>threads/thread.c</code>와 <code>threads/synch.c</code>가 모두 <code>fixed-point.h</code>를 포함할 때, "똑같은 이름의 함수(<code>int_to_fp</code>)가 여기저기 중복으로 정의됐다!"라는 <b>링크(Link) 에러</b>가 발생합니다. <code>static</code>은 이 에러를 막아주는 안전장치입니다.</p>
+<h3 id="h-20">요약</h3>
+<p><code>inline</code> 함수를 사용하면...</p>
+<ol><li><b>성능:</b> 매크로처럼 함수 호출 오버헤드가 사라져 <b>빨라집니다.</b></li><li><b>안전성:</b> 일반 함수처럼 타입 검사, 디버깅 등이 가능해 <b>안전합니다.</b></li></ol></div></details>
+<details class="notion-toggle"><summary>정수를 <b>17.14 고정소수점 포맷으로 표현된 </b><b><code>int</code></b><b> 값으로</b> 바꾸는 것</summary><div class="toggle-body"><ul><li><code>(1 << 14)</code> (즉, 2\^14 를 <b>곱해줌)</b></li></ul></div></details>
+<details class="notion-toggle"><summary>꼭  +,- 연산 함수 만들어야 하나?</summary><div class="toggle-body"><ul><li>실질적인 세 가지 이유<ul><li>추상화 및 코드 가독성(Abstraction)</li><li>"x와 y가 정수(int)인가? 아니면 고정소수점(fp)인가?" 헷갈리게 됨</li><li>연산의 일관성(Consistency)</li><li>곱셈과 나눗셈은 덧셈 뺄셈 처럼 간단하지 않기 때문</li><li>유지보수성(Maintainability)</li><li>오버플로우가 나는지 체크하는 로직을 추가한다고 예를 들면 모든 + 연산자를 찾아 수정해줘야함</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>Why? 왜 부모 스레드의 nice 값을 상속 받아야 하나?</summary><div class="toggle-body"><ul><li>이것은 기술적인 "필수"라기보다는, 운영체제가 사용자의 의도를 더 잘 파악하고 "합리적으로" 작동하기 위한 <b>설계 철학(Design Philosophy)</b>의 문제입니다.</li><li><code>nice</code> 값을 상속받는 이유는, <b>"하나의 작업(Task)에 속한 모든 스레드(팀원)들은 그 작업의 우선순위 정책을 일관되게 따라야 한다"</b>는 원칙 때문입니다.</li><li><code>nice</code> 값은 개별 스레드가 아닌, <b>"하나의 작업 팀 전체의 중요도"</b>라고 생각하면 이해하기 쉽습니다.</li></ul>
+<details class="notion-toggle"><summary>시나리오</summary><div class="toggle-body"><h3 id="h-21">💡 쉬운 비유: "동영상 인코딩" 팀</h3>
+<p>사용자가 컴퓨터로 두 가지 작업을 한다고 상상해 봅시다.</p>
+<ol><li><b>A작업:</b> 웹 서핑 (매우 중요함, <code>nice = 0</code>)</li><li><b>B작업:</b> 4K 동영상 인코딩 (중요하지 않음, <code>nice = +20</code> (최하순위)로 설정)</li></ol>
+<p>"동영상 인코딩"이라는 <b>B작업</b>은 사실 하나의 스레드가 아니라, <b>"작업 관리자" 스레드(부모)</b> 1개와 <b>"실제 일꾼" 스레드(자식)</b> 10개로 이루어진 "팀"입니다.</p>
+<h3 id="h-22">❌ 1. 만약 <code>nice</code> 값을 상속받지 않는다면? (기본값 0으로 생성)</h3>
+<ol><li>사용자가 <b>B작업(인코딩)</b>을 시작하며, "이건 안 중요하니까 <code>nice = +20</code> (최하순위)으로 해!"라고 명령합니다.</li><li><b>"작업 관리자" (부모)</b> 스레드는 <code>nice = +20</code>을 받습니다. (좋습니다)</li><li><b>"작업 관리자"</b>가 <code>thread_create</code>를 10번 호출하여 <b>"실제 일꾼" (자식)</b> 10명을 생성합니다.</li><li><b>자식들:</b> <code>nice</code>를 상속받지 못해서, 기본값인 <b><code>nice = 0</code></b>을 받습니다.</li><li><b>치명적인 문제 발생:</b></li></ol>
+<ul><li>"안 중요해야 할" <b>일꾼 10명 (</b><b><code>nice = 0</code></b><b>)</b>이<ul><li>"매우 중요한" <b>웹 서핑 (</b><b><code>nice = 0</code></b><b>)</b>과</li><li><b>동일한 우선순위로 CPU를 두고 미친 듯이 싸웁니다.</b></li></ul></li></ul>
+<p><b>결과:</b> 사용자는 "인코딩은 천천히 하라"고 명령했지만, 정작 일꾼들(<code>nice = 0</code>)이 사용자의 웹 브라우저(<code>nice = 0</code>)를 방해하여 시스템 전체가 랙(lag)에 걸립니다. <b>사용자의 의도가 완전히 무시되었습니다.</b></p>
+<h3 id="h-23">✅ 2. <code>nice</code> 값을 상속받을 때 (올바른 방식)</h3>
+<ol><li>사용자가 <b>B작업(인코딩)</b>을 <b><code>nice = +20</code></b> (최하순위)으로 실행합니다.</li><li><b>"작업 관리자" (부모)</b> 스레드는 <code>nice = +20</code>을 받습니다.</li><li><b>"작업 관리자"</b>가 10명의 <b>"실제 일꾼" (자식)</b>을 생성합니다.</li><li><b>자식들:</b> 부모의 <code>nice = +20</code>을 <b>그대로 상속받습니다.</b></li><li><b>올바른 결과:</b></li></ol>
+<ul><li>"매우 중요한" <b>웹 서핑 (</b><b><code>nice = 0</code></b><b>)</b>이 CPU를 우선적으로 사용합니다.<ul><li>"안 중요한" <b>인코딩 팀 (관리자 1명 + 일꾼 10명, 전부 </b><b><code>nice = +20</code></b><b>)</b>은 시스템에 여유가 있을 때만 CPU를 사용합니다.</li></ul></li></ul>
+<p><b>결과:</b> 시스템은 쾌적하게 유지되며, 사용자의 의도("인코딩은 천천히")가 "팀" 전체에 일관되게 적용되었습니다.</p></div></details></div></details>
+<details class="notion-toggle"><summary>Why? 왜 핸들러를 스위치가 아닌 level로 부르는건가</summary><div class="toggle-body"><ul><li><b>"중첩(Nested) 호출 문제"</b>와 <b>"하드웨어 아키텍처"</b> 때문</li></ul>
+<h3 id="h-24">시나리오: 단순 On/Off의 문제점</h3>
+<p>Pintos에 <code>intr_on()</code>과 <code>intr_off()</code>만 있다고 가정해 봅시다.</p>
+<pre class="code-block"><code class="lang-c">void function_A() {
+    intr_off(); // 1. 인터럽트를 끈다
+    // ... 중요한 작업 1 ...
+    function_B(); // 3. B를 호출
+    // ... 중요한 작업 3 ...
+    intr_on(); // 5. 인터럽트를 켠다 (B가 켰는데 또 켠다)
+}
+
+void function_B() {
+    intr_off(); // 2. (이미 꺼져있지만) 또 끈다
+    // ... 중요한 작업 2 ...
+    intr_on(); // 4. B의 일이 끝났다고 인터럽트를 켠다
+}</code></pre>
+<p><b>문제 발생:</b> <code>function_A</code>는 "중요한 작업 1, 2, 3"을 모두 방해받지 않고 끝내고 싶었습니다. 하지만 <code>function_B</code>가 자기 일이 끝났다고 <code>intr_on()</code>을 호출하는 바람에, "중요한 작업 3"을 하는 도중에 <code>timer_interrupt</code>가 발생해서 시스템이 깨질 수 있습니다!</p>
+<h3 id="h-25">✅ 해결책: "상태 저장 및 복원" (Level 사용)</h3>
+<p><code>intr_disable()</code>과 <code>intr_set_level()</code>은 이 문제를 해결합니다.</p>
+<ul><li><b><code>intr_disable()</code></b><b>:</b> 인터럽트를 끄고, 끄기 직전의 <b>'이전 상태(Level)'</b> (켜져 있었는지, 꺼져 있었는지)를 반환합니다.</li><li><b><code>intr_set_level(old_level)</code></b><b>:</b> 인터럽트 상태를 '무조건 켜기'가 아니라, 아까 저장해 둔 <b>'이전 상태(Level)'로 복원</b>합니다.</li></ul>
+<pre class="code-block"><code class="lang-c">void function_A() {
+    // 1. 이전 상태(ON)를 old_level_A에 저장하고, 인터럽트를 끈다.
+    enum intr_level old_level_A = intr_disable();
+
+    // ... 중요한 작업 1 ...
+    function_B(); // B를 호출
+    // ... 중요한 작업 3 ...
+
+    // 4. A의 일이 끝났으니, &quot;원래 상태&quot;(ON)로 복원한다.
+    intr_set_level(old_level_A);
+}
+
+void function_B() {
+    // 2. 이전 상태(OFF)를 old_level_B에 저장하고, 인터럽트를 끈다. (이미 OFF)
+    enum intr_level old_level_B = intr_disable();
+
+    // ... 중요한 작업 2 ...
+
+    // 3. B의 일이 끝났으니, &quot;원래 상태&quot;(OFF)로 복원한다.
+    intr_set_level(old_level_B);
+}</code></pre>
+<p>이 방식을 쓰면, <code>function_B</code>가 끝나도 인터럽트 상태는 여전히 <code>OFF</code>로 유지됩니다. <code>function_A</code>의 <code>intr_set_level</code>이 호출될 때 비로소 <code>ON</code> 상태로 "복원"됩니다.</p>
+<p><b>"왜 'Level'인가?"</b></p>
+<ul><li>Pintos에서는 이 "상태"가 <code>INTR_ON</code>과 <code>INTR_OFF</code> 두 가지 뿐이라 <code>bool</code>(On/Off)과 다를 바 없어 보입니다.</li><li>하지만 실제 x86 같은 하드웨어 아키텍처는 "인터럽트 우선순위 <b>레벨</b>(0~15)"을 가집니다. (예: "키보드(레벨 1)는 막아도, 전원(레벨 15)은 막지 마!")</li><li>Pintos가 <code>INTR_ON</code>/<code>INTR_OFF</code>라는 <code>enum intr_level</code> 타입을 쓰는 것은, 이러한 하드웨어의 "레벨" 개념을 반영하고, 위에서 설명한 <b>"상태 복원"</b> 메커니즘을 지원하기 위한 표준적인 OS 설계 용어입니다.</li></ul></div></details>
+<details class="notion-toggle"><summary><code>TIMER_FREQ < 19</code> (하드웨어의 물리적 한계)</summary><div class="toggle-body"><ul><li><b><code>#error 8254 timer requires TIMER_FREQ >= 19</code></b></li><li><b>의미:</b> <code>TIMER_FREQ</code>를 19 미만(예: 10)으로 설정하면 컴파일을 <b>강제로 중단</b>시킵니다.</li><li><b>이유:</b> Pintos가 사용하는 (가상) 하드웨어인 <b>Intel 8254 칩</b>은 물리적으로 1초에 약 <b>18.2번 (18.2 Hz)</b> 보다 <i>느리게</i> 틱을 발생시킬 수 <b>없습니다.</b> 이것이 이 칩이 낼 수 있는 가장 느린 "똑딱" 소리입니다.</li><li><code>TIMER_FREQ</code>를 10 (1초에 10번)으로 설정하는 것은 하드웨어가 불가능한 것을 요구하는 것이므로, 아예 컴파일을 막아버리는 것입니다. (18.2보다 약간 높은 19를 안전한 경계로 잡은 것입니다.)</li></ul>
+<hr />
+<h3 id="h-26">2. <code>TIMER_FREQ > 1000</code> (성능상의 한계)</h3>
+<ul><li><b><code>#error TIMER_FREQ <= 1000 recommended</code></b></li><li><b>의미:</b> <code>TIMER_FREQ</code>를 1000 초과(예: 2000)로 설정하면, "권장하지 않는다"며 컴파일을 <b>강제로 중단</b>시킵니다.</li><li><b>이유:</b> <code>TIMER_FREQ = 1000</code>은 1초에 1000번, 즉 <b>1밀리초(ms)마다 1번씩</b> <code>timer_interrupt</code> 함수가 호출된다는 뜻입니다.</li><li><code>timer_interrupt</code> 함수를 호출하고, MLFQS 계산(priority, recent_cpu 등)을 수행하는 것 자체도 CPU 시간을 소모하는 <b>"비용(Cost)"</b>입니다.</li><li>만약 <code>TIMER_FREQ</code>를 2000 (0.5ms마다 1번)이나 10000 (0.1ms마다 1번)으로 설정하면, CPU가 <b>실제 스레드(워드프로세서, 게임 등)를 실행하는 시간</b>보다 <b>인터럽트를 처리(MLFQS 계산)하느라 쓰는 시간</b>이 더 많아지는 <b>"배보다 배꼽이 더 커지는"</b> 상황이 발생합니다.</li><li><code>1000 Hz</code> (1ms)는 "이 이상으로 인터럽트를 자주 발생시키면 너무 비효율적이니, 이 안에서 써라"라는 Pintos 설계자의 합리적인 <b>권장 상한선</b>입니다.</li></ul></div></details>
+<details class="notion-toggle"><summary>Tail Call Optimization(TCO)??</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>커널 환경이란?</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>느슨한 결합(Loose Coupling)</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>MLFQS에서 helper 함수 공식이 어디서 비롯된것인가?</summary><div class="toggle-body"></div></details></div></details></div></details></div></details>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="jungle-til.html">← 일지 (Algorithm · 자료구조 · PintOS) 로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

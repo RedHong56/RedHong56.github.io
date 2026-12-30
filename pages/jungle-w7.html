@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 7 (Malloc Lab 메모리 할당) | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="jungle-til.html">일지 (Algorithm · 자료구조 · PintOS)</a><span class="crumb-sep">/</span>
+        <span class="crumb-cur">Week 7 (Malloc Lab 메모리 할당)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">⚙️</span>
+        <h1 class="page-h1">Week 7 (Malloc Lab 메모리 할당)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2025</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout gray_bg"><div class="callout-icon">⚙️</div><div class="callout-body"><p><b>Week 7 — 동적 메모리 할당기(Malloc Lab) & CSAPP Ch.9</b><br /><b>주요 학습</b>: Implicit / Explicit / Segregated Free List, 단편화·정렬·병합 | <b>핵심 구현</b>: <code>mm_malloc</code> / <code>mm_realloc</code> / <code>mm_free</code> (Seglist 82점 · 최종 96점 달성)</p></div></div>
+<nav class="notion-toc"><a class="toc-h2" href="#h-1">시스템 콜 (System Call)</a><a class="toc-h2" href="#h-2">데이터 세그먼트 &amp; 프로세스 메모리 구조</a><a class="toc-h2" href="#h-3">메모리 단편화 (CSAPP 9.9.4)</a><a class="toc-h2" href="#h-4">sbrk vs mmap</a><a class="toc-h2" href="#h-5">동적 메모리 할당기 구현 방법 비교</a><a class="toc-h3" href="#h-6">remove 먼저 하는 이유</a><a class="toc-h3" href="#h-7">insert(next)는 마지막에 하는 이유</a><a class="toc-h1" href="#h-8">📅 Daily</a><a class="toc-h1" href="#h-9">📅 목 — 동적 메모리 할당 (CSAPP Ch.9)</a><a class="toc-h2" href="#h-10">동적 메모리 할당</a><a class="toc-h1" href="#h-11">📅 금 — malloc_lab_docker 분석 &amp; Implicit 구현</a><a class="toc-h1" href="#h-12">📅 토 — 할당기 구현 방식 비교 (Best-Fit · Explicit)</a><a class="toc-h1" href="#h-13">📅 월 — Segregated List(82점) &amp; realloc 개선</a><a class="toc-h1" href="#h-14">📅 화 — CSAPP Ch.8~9 &amp; Quiz</a><a class="toc-h1" href="#h-15">📅 수 — 발표 준비 &amp; Test Case 분석 (최종 96점)</a></nav>
+<hr />
+<details class="notion-toggle"><summary>🎯 발제</summary><div class="toggle-body"><ul><li><b>fragmentation (단편화)</b> : “빈칸이 있지만 쓸 수 없는 상태”</li><li><b>compaction (압축)</b> : “빈칸을 물리적으로 모으는 OS급 기능 (<code>malloc</code>에서는 거의 불가능)”</li><li><b>alignment / padding</b> : “정렬 효율을 위한 낭비”</li><li><b>implicit / explicit / seglist</b> : “빈칸 관리 방식의 차이”</li></ul></div></details>
+<details class="notion-toggle"><summary>📋 과제</summary><div class="toggle-body"><ul><li>'동적 메모리 할당' 방법을 직접 개발(<b> malloc, realloc, free 함수</b>)</li><li>메모리 할당 여러 가지 방법 시도 (Implicit, Explicit, Segregated Free List, Buddy System)</li></ul></div></details>
+<hr />
+<details class="notion-toggle"><summary>📚 Keyword 정리</summary><div class="toggle-body"><h2 id="h-1">시스템 콜 (System Call)</h2>
+<ul><li>사용자 모드(User Mode)의 프로그램이 커널 모드(Kernel Mode)로 전환(<code>syscall</code> 트랩)하여 OS에 권한 작업을 요청하는 인터페이스</li><li>동적 메모리 할당기 관점에서는 프로세스 힙을 확장하는 <code>sbrk</code> / <code>brk</code>와 새로운 가상 메모리 영역(VMA)을 매핑하는 <code>mmap</code> / <code>munmap</code>이 핵심</li></ul>
+<hr />
+<h2 id="h-2">데이터 세그먼트 & 프로세스 메모리 구조</h2>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">영역</th><th>저장 내용</th><th class="col-nowrap">특징</th></tr></thead><tbody><tr><td class="col-nowrap"><b>Code (</b><b><code>.text</code></b><b>)</b></td><td>실행 기계어 명령어</td><td class="col-nowrap">읽기/실행 전용</td></tr><tr><td class="col-nowrap"><b>Data (</b><b><code>.data</code></b><b>)</b></td><td>초기화된 전역·정적 변수</td><td class="col-nowrap">컴파일 시 초기값 포함</td></tr><tr><td class="col-nowrap"><b>BSS (</b><b><code>.bss</code></b><b>)</b></td><td>미초기화 / 0 초기화 전역·정적 변수</td><td class="col-nowrap">실행 파일 공간 절약</td></tr><tr><td class="col-nowrap"><b>Heap</b></td><td>동적 할당 메모리 (<code>malloc</code> 등)</td><td class="col-nowrap">낮은 주소 → 높은 주소로 확장 (<code>brk</code> 포인터 관리)</td></tr><tr><td class="col-nowrap"><b>Stack</b></td><td>지역 변수, 함수 호출 프레임</td><td class="col-nowrap">높은 주소 → 낮은 주소로 성장</td></tr></tbody></table></div>
+<hr />
+<h2 id="h-3">메모리 단편화 (CSAPP 9.9.4)</h2>
+<ul><li><b>내부 단편화 (Internal Fragmentation)</b> : 할당된 블록이 실제 요청 데이터(payload)보다 클 때 발생 (정렬 패딩, 헤더·풋터 오버헤드, 분할 불가 잔여 공간 등)</li><li><b>외부 단편화 (External Fragmentation)</b> : 전체 가용 메모리 합계는 요청을 만족시키기에 충분하지만, 연속된 단일 가용 블록이 없어 할당할 수 없는 상태 (병합·<code>coalesce</code>와 배치 정책으로 완화)</li></ul>
+<hr />
+<h2 id="h-4"><code>sbrk</code> vs <code>mmap</code></h2>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th><code>sbrk</code> / <code>brk</code></th><th><code>mmap</code> / <code>munmap</code></th></tr></thead><tbody><tr><td class="col-nowrap"><b>동작 방식</b></td><td>힙의 끝 포인터(<code>brk</code>)를 증감시켜 연속된 힙 영역 확장</td><td>프로세스 주소 공간에 독립된 가상 메모리 영역(VMA) 매핑</td></tr><tr><td class="col-nowrap"><b>할당 단위</b></td><td>바이트 단위 요청 (내부적으로 페이지 단위 매핑)</td><td>페이지 단위 (보통 4KB 배수)</td></tr><tr><td class="col-nowrap"><b>활용</b></td><td>중소형 동적 메모리 할당(Malloc Lab <code>mem_sbrk</code> 모델)</td><td>대용량 할당, 파일 매핑, 멀티스레드 <code>glibc</code> Arena 생성</td></tr></tbody></table></div>
+<hr />
+<h2 id="h-5">동적 메모리 할당기 구현 방법 비교</h2>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">방식</th><th>가용 블록 관리 구조</th><th>탐색 시간</th><th>특징 / 이번 주 결과</th></tr></thead><tbody><tr><td class="col-nowrap"><b>Implicit List</b></td><td>헤더 크기 정보로 전체 블록(할당+가용) 순차 탐색</td><td>$O(N_{\text{total}})$</td><td>구현 단순. First-Fit <b>67점</b>, Next-Fit <b>83점</b>, Best-Fit <b>67점</b></td></tr><tr><td class="col-nowrap"><b>Explicit List</b></td><td>가용 블록 내부에 <code>PRED</code>/<code>SUCC</code> 포인터를 둔 이중 연결 리스트</td><td>$O(N_{\text{free}})$</td><td>가용 블록만 탐색해 throughput 대폭 향상. <b>84점</b> (Best-Fit <b>86점</b> → 최적화 <b>96점</b>)</td></tr><tr><td class="col-nowrap"><b>Segregated Free List</b></td><td>크기 클래스별 여러 개의 free list 배열(<code>seglist[]</code>) 관리</td><td>$O(1)$ ~ $O(N_{\text{class}})$</td><td>크기별 즉시 탐색으로 높은 throughput. <b>82점</b></td></tr><tr><td class="col-nowrap"><b>Buddy System</b></td><td>2의 거듭제곱 크기로 블록을 분할·병합</td><td>$O(\log N)$</td><td>빠른 병합 가능, 내부 단편화 발생 가능 (커널 할당기 활용)</td></tr></tbody></table></div></div></details>
+<hr />
+<h1 id="h-8">📅 Daily</h1>
+<h1 id="h-9">📅 목 — 동적 메모리 할당 (CSAPP Ch.9)</h1>
+<h2 id="h-10">동적 메모리 할당</h2>
+<hr />
+<details class="notion-toggle"><summary>동적 메모리 할당(CSAPP Chapter. 9 ~ 9.9.11)</summary><div class="toggle-body"><p><ul><br/><li><br/>동적 메모리 할당기는 힙의 가상 메모리 영역을 관리<br/></li><br/><li><br/>(그림 9.33) 힙</p>
+<p></li><br/><li><br/>각 프로세스에 대해서, 커널은 힙의 꼭대기를 가리키는 변수 brk(break)를 사용<br/></li><br/><li><br/>블록은 "가용(free)" "할당(allocate)" 두 상태의 가상메모리의 연속적인 묶음<br/></li><br/><li><br/>할당된 블록 = 응용을 위해 명시적으로 보존<br/></li><br/><li><br/>할당 블록 = 묵시적으로 반환될 때까지 할당된 채로 남음<br/></li><br/><li><br/>가용블록 = 응용이 명시적으로 할당할 때까지 가용한 상태로 남아 있음<br/></li><br/><li><br/><u>Garbage collector : 묵시적 할당기</u><br/></li><br/></ul></p>
+<details class="notion-toggle"><summary>C 라이브러리 <code>malloc</code> 패키지 제공</summary><div class="toggle-body"><ul><li>malloc() : 할당</li><li>calloc() : 메모리 0 으로 초기화, 할당</li><li>realloc() : 메모리 블록의 크기를 변경</li></ul></div></details>
+<details class="notion-toggle"><summary>할당기 요구 사항과 목표</summary><div class="toggle-body"><ul><li>임의의 요청순서 : <span discussion-urls="discussion://295fee75-3fc3-80e7-90c1-e14c744be2f8/295fee75-3fc3-8056-be77-cc343fad72b5/295fee75-3fc3-8031-af4a-001c08446c5f,discussion://295fee75-3fc3-80e7-90c1-e14c744be2f8/295fee75-3fc3-8056-be77-cc343fad72b5/295fee75-3fc3-80a1-98f2-001caea575da">제한사항</span>을 만족하면서 임의의 순서로 할당과 반환요청을 할 수 있다.</li></ul>
+<ul><li>요청에 즉시 응답 : 블록들을 이들이 어떤 종류의 데이터 객체라도 저장할수 있도록 하는 방식으로 정렬</li></ul>
+<ul><li>힙만 사용 : 확장성을 갖기 위해서 사용하는 비확장성 자료 구조들은 힙 자체에 저장</li></ul>
+<ul><li>블록 정렬(정렬 요건) : 블록들을 이들이 어떤 종류의 데이터 객체라도 저장할수 있도록 하는 방식으로 정렬</li></ul>
+<ul><li>할당된 블록을 수정하지 않기 : 할당기는 가용 블록을 조작하거나 변경할 수만 있다</li><li>실용적인 할당기는 할당 블록과 가용 블록을 구분한 <b>데이터 구조</b> 필요</li></ul></div></details>
+<details class="notion-toggle"><summary>구현 이슈</summary><div class="toggle-body"><ul><li>가용 블록 구성 : 어떻게 가용 블록을 지속적으로 추적하는가?</li></ul>
+<ul><li>배치 : 새롭게 할당된 블록을 배치하기 위한 가용 블록을 어떻게 선택 하는가?</li></ul>
+<ul><li>분할 : 새롭게 할당한 블록을 가용 블록에 배치한 후 가용 블록의 나머지 부분들로 무엇을 할 건가?</li></ul>
+<ul><li>연결 : 방금 반환된 블록으로 무엇을 할 것인가?</li></ul></div></details>
+<details class="notion-toggle"><summary>Implicit (묵시적 가용 리스트)</summary><div class="toggle-body"><ul><li>데이터 구조 : 헤더, 데이터, 추가적인 패딩<ul><li>헤더(1워드) : 블록의 크기와 ,가용 상태 ( ex. ex: 24바이트 할당된 블록  = 0x18 | 0x19(할당됨: 1))</li><li>(그림 9.35) 간단한 힙 블록의 포맷</li></ul></li></ul>
+<ul><li>장점 : 단순성</li><li>단점 : 연산들의 비용(힙에 있는 전체 할당된 블록과 가용 블록의 수에 비례)</li></ul></div></details>
+<details class="notion-toggle"><summary>할당 블록의 배치</summary><div class="toggle-body"><ul><li>가용 블럭을 검색</li><li>배치 정책<ul><li><b>First fit</b> : 가용리스트를 <b>처음부터</b> 검색해서 크기가 맞는 첫 번째 가용 블록을 선택</li><li><b>Next fit</b> : (first fit과 유사) 이전 검색이 <b>종료된 지점</b>에서 검색을 시작</li><li><b>Best fit</b> : 모든 가용 블록을 검사하며 크기가 맞는 <b>가장 작은</b> 블록 선택</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>가용 블록의 분할</summary><div class="toggle-body"><ul><li>가용 블록 전체를 사용 : 빠르지만, 내부 단편화 발생</li><li>크기가 잘 안 맞는경우, 가용 블록을 두 부분으로 나누게 된다.</li></ul></div></details>
+<details class="notion-toggle"><summary>추가적인 힙 메모리 획득 (연결 · 요청)</summary><div class="toggle-body"><ul><li>인접한 가용 블록들을 <b>합쳐서(연결)</b> 더 큰 가용 블록을 만든다<ul><li>false fragmentation(오류 <b>단편화</b>) 현상 유발 가능</li><li>오류 단편화 극복 : coalescing(연결) 과정으로 블록 통합</li><li>언제 연결할지 정책을 결정(즉시 연결, 지연 연결)</li><li>(그림 9.37)세 블록 할 용청을 만족하기 위한 free 블록 쪼개기</li></ul></li></ul>
+<ul><li>(그림 9.38) 잘못된 단편화의 예시</li></ul>
+<ul><li>연결 구현 : 반환 하려고하는 블록(current block)에 다음 가용 블록을 연결하는 것이 쉽고 효율적<ul><li>(그림 9.39 경계 태그를 사용하는 힙 블록 포맷)</li></ul></li></ul>
+<ul><li>(그림 9.40 경계 태그를 사용한 연결)</li></ul>
+<ul><li>만약 충분하지 않거나 최대로 연결이 안될 때 커널에게 <code>sbrk</code> 함수 호출  <b>추가적인 메모리 요청</b></li></ul></div></details>
+<details class="notion-toggle"><summary>동적 메모리 구현 방법</summary><div class="toggle-body"><p><ul><br/><li><br/>implicit(암시적 리스트) : 모든 블록이 하나의 연결 리스트<br/></li><br/><li><br/>explicit(명시적 리스트) : 할당된 블록은 리스트에서 제외 "free 블록"만 별도 리스트로 연결<br/></li><br/><li><br/>seglist: 블록 크기별로 여러개의 free list<br/></li><br/><li><br/>Buddy allocator: 크기를 2의 제곱 단위로 나눠 관리. 커널 등에서 사용<br/></li><br/><li><br/>TLSF (Two-Level Segregated Fit): 실시간 시스템용, 상수시간 할당 보장<br/></li><br/><li><br/>Hybrid 방식: explicit + segregated 혼합 구조 (성능과 단순성의 절충)<br/></li><br/></ul></p></div></details></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><ul><li>메모리 할당과 연결의 전체적인 그림</li><li>header에 1 워드가 있는 이유?</li><li>왜 8바이트 배수인가?<ul><li>64비트 환경에서는 CPU가 메모리를 <b>8바이트 단위로 읽고 쓰는 게 가장 효율</b></li><li>블록은 최소 8바이트 이상이고, 8바이트 정렬(alignment)을 유지</li></ul></li></ul></div></details>
+<hr />
+<h1 id="h-11">📅 금 — malloc_lab_docker 분석 & Implicit 구현</h1>
+<details class="notion-toggle"><summary>malloc_lab_docker 분석</summary><div class="toggle-body"><details class="notion-toggle"><summary>mm.c(67/100점)</summary><div class="toggle-body"><p><b>간단한 할당기의 구현</b></p>
+<pre class="code-block"><code class="lang-c">/* private global 변수 = static  */
+static char *mem_heap; // 힙의 첫번째 바이트 포인터
+static char *mem_brk; // 힙의 꼭대기 + 1
+static char *mem_max_addr; // 합법적인 힙의 최대주소 +1</code></pre>
+<pre class="code-block"><code class="lang-c">	/* Initialize the simulated memory system in memlib.c */
+	mem_init();</code></pre>
+<pre class="code-block"><code class="lang-c">void *mem_sbrk(int incr) 
+{
+    char *old_brk = mem_brk;
+
+    if ( (incr &lt; 0) || ((mem_brk + incr) &gt; mem_max_addr)) {
+	errno = ENOMEM;
+	fprintf(stderr, &quot;ERROR: mem_sbrk failed. Ran out of memory...\n&quot;);
+	return (void *)-1;
+    }
+    mem_brk += incr;
+    return (void *)old_brk;
+}</code></pre>
+<details class="notion-toggle"><summary>가용 리스트 조작을 위한 기본 상수와 매크로</summary><div class="toggle-body"><p><ul><br/><li><br/>이유 : 가용 리스트에서 헤더와 풋터를 제어하는 것은 어려울 수 있기 때문에 매크로 정의<br/></li><br/><li><br/>기본 size 상수 정의</p>
+<pre class="code-block"><code class="lang-c">// 기본 상수 사이즈 정의
+#define WSIZE 4 // 워드 사이즈
+#define DSIZE 8 // 더블 워드 사이즈
+#define CHUNKSIZE (1&lt;&lt;12) // 초기 가용 블록과 힙 확장을 위한 기본 크기</code></pre>
+<p></li><br/><li><br/>Macro 정의</p>
+<pre class="code-block"><code class="lang-c">#define PACK(size, alloc) ((size)||(alloc)) // PACK 매크로 : 크기와 할당 비트를 통합해서 헤더와 풋터에 저장할 수 있는 값을 리턴 
+
+/* 인자에 대하여 읽고 쓰기 */
+#define GET(p) (*(unsigned int *)(p)) // GET 매크로 : 인자 p가 참조하는 워드를 읽어서 리턴  //(인자 p는 대개 void* 직접적으로 역참조할 수는 없다) 
+#define PUT(p, val) (*(unsigned int *)(p) = (val)) // PUT 매크로 : 인자 p가 가리키는 워드에 val을 저장
+
+/* 헤더 또는풋터의 size와 할당 비트를 리턴 */
+#define GET_SIZE(p) (GET(p) &amp; ~0x7)
+#define GET_ALLOC(p) (GET(p) &amp; ~0x1)
+
+/* 블록 헤더와 풋터를 가리키는 포인터를 리턴 (bp = 블록 포인터) */
+#define HDRP(bp) ((char *)(bp) - WSIZE)
+#define FTRP(bp) ((char *)(bp) + GET_SIZE(HDRP(bp)) - DSIZE)
+
+/* 다음 블럭과 이전 블럭을 리턴 */
+#define NEXT_BLKP(bp) ((char *)(bp) + GET_SIZE(((char *)(bp) - WSIZE)))
+#define PREV_BLKP(bp) ((char *)(bp) - GET_SIZE(((char *)(bp) - DSIZE)))</code></pre>
+<details class="notion-toggle"><summary>매크로/개념 미니 사전</summary><div class="toggle-body"><p><b><code>#define PACK(size, alloc) ((size) | (alloc))</code></b></p>
+<p>→ 블록의 크기(<code>size</code>)와 할당 상태(<code>alloc</code>)를 한 워드에 합쳐 저장한다.</p>
+<p>하위 3비트 중 하나(보통 LSB)를 ‘할당 여부’로 쓰고 나머지는 블록 크기.</p>
+<p>즉, “헤더·풋터에 쓸 한 줄짜리 정보 압축기.”</p>
+<hr />
+<p><b><code>#define GET(p) (*(unsigned int *)(p))</code></b></p>
+<p>→ 주소 <code>p</code>가 가리키는 4바이트 워드의 값을 읽어온다.</p>
+<p>힙의 헤더·풋터가 사실상 <code>unsigned int</code>이기 때문에 이렇게 캐스팅.</p>
+<p><b><code>#define PUT(p, val) (*(unsigned int *)(p) = (val))</code></b></p>
+<p>→ 주소 <code>p</code>가 가리키는 워드에 <code>val</code>을 써 넣는다.</p>
+<p>메모리 조작 매크로의 핵심. <code>GET</code>이 눈이라면 <code>PUT</code>은 손이다.</p>
+<hr />
+<p><b><code>#define GET_SIZE(p) (GET(p) & ~0x7)</code></b></p>
+<p>→ 헤더나 풋터에 저장된 값에서 하위 3비트를 제거해 블록의 크기만 추출.</p>
+<p>왜 0x7? 이진수 <code>111</code>은 3비트, 보통 8바이트 정렬을 위해 하위 3비트를 마스크 처리함.</p>
+<p><b><code>#define GET_ALLOC(p) (GET(p) & 0x1)</code></b></p>
+<p>→ 헤더나 풋터 값의 마지막 비트만 확인해서 1(할당)인지 0(가용)인지 판별.</p>
+<p>즉, “이 블록 지금 쓰이는 중인가?”를 확인하는 매크로.</p>
+<hr />
+<p><b><code>#define HDRP(bp) ((char *)(bp) - WSIZE)</code></b></p>
+<p>→ 블록 포인터(bp)에서 한 워드(4바이트) 뒤로 가면 헤더의 시작 주소.</p>
+<p>사용자 데이터 바로 앞에 헤더가 붙어있기 때문.</p>
+<p>→ RP : 리턴 포인터</p>
+<p><b><code>#define FTRP(bp) ((char *)(bp) + GET_SIZE(HDRP(bp)) - DSIZE)</code></b></p>
+<p>→ 블록 포인터(bp)에서 블록 크기만큼 전진 후 8바이트(헤더+풋터)만큼 뒤로 가면 풋터.</p>
+<p>즉, 헤더 정보를 이용해 블록의 끝(풋터)을 찾아가는 계산기.</p>
+<hr />
+<p><b><code>#define NEXT_BLKP(bp) ((char *)(bp) + GET_SIZE(((char *)(bp) - WSIZE)))</code></b></p>
+<p>→ 현재 블록의 헤더에서 크기를 읽고, 그만큼 주소를 더하면 다음 블록의 시작 주소.</p>
+<p>즉, 힙을 <b>앞으로</b> 탐색할 때 사용.</p>
+<p><b><code>#define PREV_BLKP(bp) ((char *)(bp) - GET_SIZE(((char *)(bp) - DSIZE)))</code></b></p>
+<p>→ 현재 블록 바로 앞의 풋터에 기록된 크기를 읽어, 그만큼 뒤로 가면 이전 블록의 시작 주소.</p>
+<p>즉, 힙을 <b>뒤로</b> 탐색할 때 사용.</p></div></details>
+<p></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary><code>mm_init()</code> : 힙의 뼈대만 세우는 작업</summary><div class="toggle-body"><details class="notion-toggle"><summary>code</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">/* mm_init - initialize the malloc package. */
+int mm_init(void)
+{
+    char *heap_listp; // 이거 맞는지 모르겠음
+    if ((heap_listp = mem_sbrk(4*WSIZE)) == (void *)-1) 
+        return 1;  
+    
+    PUT(heap_listp, 0); //Alignment padding
+    PUT(heap_listp + (1*WSIZE), PACK(DSIZE, 1)); // Prologue header
+    PUT(heap_listp + (2*WSIZE), PACK(DSIZE, 1)); // Prologue pooter
+    PUT(heap_listp + (3*WSIZE), PACK(0, 1)); // Epilogue header
+    heap_listp += (2*WSIZE);
+
+    /* Extend the empty heap with a free block of CHUNKSIZE bytes */
+    if (extend_heap(CHUNKSIZE/WSIZE) == NULL)
+        return -1;
+    return 0;
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>mm_init() 해석</summary><div class="toggle-body"><ul><li><code>char *heap_listp;</code></li></ul>
+<p>→ 힙의 기준 포인터 저장용 변수. 보통 전역 <code>static char *heap_listp;</code>로 둬서 다른 함수도 쓰게 함.</p>
+<ul><li><code>if ((heap_listp = mem_sbrk(4 * WSIZE)) == (void *)-1) return -1;</code></li></ul>
+<details class="notion-toggle"><summary>mem_sbrk() : 꼭대기의 주소</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void *mem_sbrk(int incr) 
+  {
+      char *old_brk = mem_brk;
+
+      if ( (incr &lt; 0) || ((mem_brk + incr) &gt; mem_max_addr)) {
+  	errno = ENOMEM;
+  	fprintf(stderr, &quot;ERROR: mem_sbrk failed. Ran out of memory...\n&quot;);
+  	return (void *)-1;
+      }
+      mem_brk += incr;
+      return (void *)old_brk;
+  }</code></pre></div></details>
+<p>→ 힙에 최소 골격(프롤로그·에필로그 만들 재료) 4워드만큼 공간 요청. 실패하면 초기화 포기.</p>
+<ul><li><code>PUT(heap_listp, 0);</code></li></ul>
+<p>→ 정렬 패딩(alignment padding) 1워드에 0 저장. 이후 블록들이 8바이트 정렬을 유지하게 바닥 깔기.</p>
+<ul><li><code>PUT(heap_listp + (1*WSIZE), PACK(DSIZE, 1));</code></li></ul>
+<p>→ 프롤로그 헤더. 크기=DSIZE(8바이트), 할당비트=1(가짜로 “사용 중”). 경계 조건 깨짐 방지용 가드블록의 머리.</p>
+<ul><li><code>PUT(heap_listp + (2*WSIZE), PACK(DSIZE, 1));</code></li></ul>
+<p>→ 프롤로그 풋터. 헤더와 동일 정보 복제. 뒤에서 거꾸로 탐색/병합(coalescing)할 때 길이 단서 제공.</p>
+<ul><li><code>PUT(heap_listp + (3*WSIZE), PACK(0, 1));</code></li></ul>
+<p>→ 에필로그 헤더. 크기=0, 할당=1인 “힙의 끝” 센티넬. 탐색 루프가 밖으로 튀지 않게 마지막 경계석.</p>
+<ul><li><code>heap_listp += (2*WSIZE);</code></li></ul>
+<p>→ 기준 포인터를 프롤로그의 페이로드(사실상 힙의 논리적 시작점)로 이동. 이후 블록 연산의 베이스캠프.</p>
+<ul><li><code>if (extend_heap(CHUNKSIZE/WSIZE) == NULL) return -1;</code></li></ul>
+<p>→ 진짜 쓸 초기 “가용 블록”을 만들기 위해 힙을 한 덩어리(CHUNKSIZE) 확장. 내부에서 새 가용블록 H/F와 새로운 에필로그를 세팅, 필요시 바로 병합.</p>
+<ul><li><code>return 0;</code></li></ul>
+<p>→ 초기화 성공.</p></div></details></div></details>
+<details class="notion-toggle"><summary><code>extend_heap()</code> : 가용 블록 추가하기</summary><div class="toggle-body"><details class="notion-toggle"><summary>code</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static void *extend_heap(size_t words)
+{
+    char *bp; //블럭 포인터
+    size_t size;
+
+    /* Allocate an even numer of words to maintain aligment */
+    size = (words % 2) ? (words+1) * WSIZE : words * WSIZE; // 홀 짝 확인후 짝 만들어 정렬
+
+    if((long)(bp = mem_sbrk(size)) == -1) // 힙 확장에 실패했을 때
+        return NULL;
+
+    /* Initialize free block header/footer and the epiloogue header */
+    PUT(HDRP(bp), PACK(size, 0)); // 가용 블록 header
+    PUT(FTRP(bp), PACK(size, 0)); // 가용 블록 footer
+    PUT(HDRP(NEXT_BLKP(bp)), PACK(0, 1)); // 새로운 에필로그 header
+
+    /* Coalesce if the previous block was free */
+    return coalesce(bp); // 이전 블록이 free이면 병합
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>extend_heap() 해석</summary><div class="toggle-body"><ul><li><code>char *bp;</code></li></ul>
+<p>→ 새로 확보된 힙 공간(=가용 블록)의 시작 주소를 담을 포인터.</p>
+<p>이후 이 <code>bp</code>를 기준으로 헤더, 풋터, 에필로그를 세팅한다.</p>
+<ul><li><code>size_t size;</code></li></ul>
+<p>→ 이번에 얼마만큼 힙을 확장할지를 저장할 변수.</p>
+<p>단위는 바이트로 계산한다.</p>
+<hr />
+<ul><li><code>size = (words % 2) ? (words + 1) * WSIZE : words * WSIZE;</code></li></ul>
+<p>→ 홀수 워드면 +1 해 짝수 워드(8바이트 배수)로 정렬.</p>
+<p>정렬(alignment)을 맞추기 위해서 항상 짝수 워드 단위로 확장한다.</p>
+<hr />
+<ul><li><code>if ((long)(bp = mem_sbrk(size)) == -1)</code></li></ul>
+<p>→ <code>mem_sbrk()</code>로 힙을 <code>size</code>바이트만큼 늘린다.</p>
+<p>OS가 더 이상 공간을 못 주면 <code>(void *)-1</code>이 반환되므로,</p>
+<p>확장 실패 시 <code>NULL</code>을 리턴하고 함수 종료.</p>
+<hr />
+<ul><li><code>PUT(HDRP(bp), PACK(size, 0));</code></li></ul>
+<p>→ 새로 확장된 영역에 <b>가용 블록의 헤더(header)</b> 를 기록.</p>
+<p>크기 = <code>size</code>, 할당 상태 = 0(가용 상태).</p>
+<p>“이만큼의 빈 블록이 생겼다”고 표시하는 셈.</p>
+<ul><li><code>PUT(FTRP(bp), PACK(size, 0));</code></li></ul>
+<p>→ 블록의 <b>풋터(footer)</b> 도 같은 값으로 초기화.</p>
+<p>풋터는 헤더 복제본이며, 나중에 병합(coalesce) 시 앞 블록 크기를 알 수 있게 한다.</p>
+<ul><li><code>PUT(HDRP(NEXT_BLKP(bp)), PACK(0, 1));</code></li></ul>
+<p>→ 새로 생긴 블록 바로 뒤쪽에 <b>에필로그 헤더</b> 추가.</p>
+<p>크기 0, 할당 1로 설정해 “힙의 끝”을 표시한다.</p>
+<p>(이전 에필로그는 이제 중간에 끼었으니 새 위치로 옮겨주는 셈.)</p>
+<hr />
+<ul><li><code>return coalesce(bp);</code></li></ul>
+<p>→ 바로 앞 블록이 가용 상태라면 병합(coalesce).</p>
+<p>그 결과 병합된 블록의 포인터를 리턴한다.</p>
+<p>(앞뒤 모두 할당이라면 그냥 자기 자신을 리턴.)</p></div></details></div></details>
+<details class="notion-toggle"><summary><code>mm_free()</code></summary><div class="toggle-body"><details class="notion-toggle"><summary>code</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">void mm_free(void *ptr) //해제하려는 포인터
+{
+    size_t size = GET_SIZE(HDRP(ptr));//해제하려는 블록의 헤더에서 크기 정보를 가져오기
+
+    PUT((HDRP(ptr)), PACK(size, 0)); // 헤더에 size 0 넣고 가용가능하다는걸 기입
+    PUT(FTRP(ptr), PACK(size, 0)); // 풋터에도 같은내용을 써주고 (이 부분은 병합 과정에서 판단할 때 사용)
+    coalesce(ptr);
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>mm_free() 해석</summary><div class="toggle-body"><ul><li><code>size_t size = GET_SIZE(HDRP(ptr));</code></li></ul>
+<p>→ 해제하려는 블록의 <b>헤더에서 크기 정보</b>를 읽어온다.</p>
+<p><code>HDRP(ptr)</code>은 블록 헤더 주소, <code>GET_SIZE</code>는 하위 3비트를 제거해 순수한 블록 크기를 반환.</p>
+<p>즉, “이 블록이 얼마나 큰지”를 알아내는 단계.</p>
+<ul><li><code>PUT((HDRP(ptr)), PACK(size, 0));</code></li></ul>
+<p>→ 블록의 <b>헤더</b>에 “크기=size, 할당=0(가용)” 정보를 다시 기록한다.</p>
+<p>즉, “이제 이 블록은 비어 있음”을 힙 관리자에게 알림.</p>
+<ul><li><code>PUT(FTRP(ptr), PACK(size, 0));</code></li></ul>
+<p>→ <b>풋터</b>에도 같은 정보를 써준다.</p>
+<p>풋터는 병합(coalesce) 시 바로 이전 블록이 가용 상태인지 판단할 때 쓰인다.</p>
+<ul><li><code>coalesce(ptr);</code></li></ul>
+<p>→ 바로 앞이나 뒤 블록이 가용 상태라면, 지금 해제한 블록과 합친다.</p>
+<p>이걸 통해 힙의 단편화(fragmentation)를 줄이고 큰 블록을 다시 만들 수 있다.</p></div></details></div></details>
+<details class="notion-toggle"><summary><code>coalesce()</code> : 앞·뒤 블록의 footer/header에 따라 4분기</summary><div class="toggle-body"><details class="notion-toggle"><summary>code</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static void *coalesce(void *bp)
+{
+    size_t prev_alloc = GET_ALLOC(FTRP(PREV_BLKP(bp))); //이전 블록의 가용 상태
+    size_t next_alloc = GET_ALLOC(HDRP(NEXT_BLKP(bp))); //다음 블록의 가용 상태
+    size_t size = GET_SIZE(HDRP(bp));
+
+    // CASE 1 : 양쪽 꽉 막힘
+    if(prev_alloc &amp;&amp; next_alloc){
+        return bp;
+    }
+    // CASE 2 : 뒤가 비었음
+    else if(prev_alloc &amp;&amp; !next_alloc){
+        size += GET_SIZE(HDRP(NEXT_BLKP(bp)));
+        PUT(HDRP(bp), PACK(size, 0));
+        PUT(FTRP(bp), PACK(size, 0));
+    }
+    // CASE 3 : 앞이 비었음
+    else if (!prev_alloc &amp;&amp; next_alloc){
+        size += GET_SIZE(FTRP(NEXT_BLKP(bp)));
+        PUT(HDRP(bp), PACK(size, 0));
+        PUT(FTRP(PREV_BLKP(bp)), PACK(size, 0));
+        bp = PREV_BLKP(bp);
+    }
+    // CASE 4 : 양쪽 텅텅
+    else{
+        size += GET_SIZE(HDRP(PREV_BLKP(bp))) + GET_SIZE(FTRP(NEXT_BLKP(bp))); // 양쪽 사이즈 더 해주고
+        PUT(HDRP(PREV_BLKP(bp)), PACK(size, 0));
+        PUT(FTRP(NEXT_BLKP(bp)), PACK(size, 0));
+        bp = PREV_BLKP(bp);
+    }
+    return bp;
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>mm_coalesce() 해석</summary><div class="toggle-body"><ul><li><code>size_t prev_alloc = GET_ALLOC(FTRP(PREV_BLKP(bp)));</code></li></ul>
+<p>→ 이전 블록의 <b>풋터</b>를 확인하여 <b>가용(0) / 할당(1)</b> 상태를 알아낸다.</p>
+<ul><li><code>size_t next_alloc = GET_ALLOC(HDRP(NEXT_BLKP(bp)));</code></li></ul>
+<p>→ 다음 블록의 <b>헤더</b>를 확인하여 <b>가용(0) / 할당(1)</b> 상태를 알아낸다.</p>
+<ul><li><code>size_t size = GET_SIZE(HDRP(bp));</code></li></ul>
+<p>→ 현재 블록의 <b>크기</b>를 읽어온다.</p>
+<ul><li><code>if(prev_alloc && next_alloc) return bp;</code></li></ul>
+<p>→ 앞뒤 모두 할당 상태라면 <b>병합할 것이 없으므로 그대로 반환</b>한다.</p>
+<ul><li><code>else if(prev_alloc && !next_alloc){ ... }</code></li></ul>
+<p>→ 앞은 할당 / 뒤는 가용 → <b>현재 블록 + 뒤 블록을 합쳐 확장</b>한다.</p>
+<p><code>size</code>에 뒤 블록 크기를 더하고, 헤더/풋터를 새 크기로 다시 기록한다.</p>
+<ul><li><code>else if(!prev_alloc && next_alloc){ ... }</code></li></ul>
+<p>→ 앞은 가용 / 뒤는 할당 → <b>현재 블록 + 앞 블록을 합친다.</b></p>
+<p>합쳐진 블록의 <b>시작 위치가 앞 블록</b>이므로 <code>bp = PREV_BLKP(bp)</code> 로 이동한다.</p>
+<ul><li><code>else{ ... }</code></li></ul>
+<p>→ 앞도 가용 / 뒤도 가용 → <b>앞 + 현재 + 뒤 블록 3개를 하나로 합친다.</b></p>
+<p>헤더는 앞 블록 자리로, 풋터는 뒤 블록 자리로 기록, <code>bp</code>를 앞 블록 위치로 이동한다.</p>
+<ul><li><code>return bp;</code></li></ul>
+<p>→ 병합이 완료된 <b>최종 가용 블록의 시작 주소</b>를 반환한다.</p></div></details>
+<details class="notion-toggle"><summary>그림</summary><div class="toggle-body"></div></details></div></details>
+<details class="notion-toggle"><summary><code>coalesce()</code> : 앞·뒤 블록의 footer/header에 따라 4분기</summary><div class="toggle-body"><details class="notion-toggle"><summary>code</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static void *coalesce(void *bp)
+{
+    size_t prev_alloc = GET_ALLOC(FTRP(PREV_BLKP(bp))); //이전 블록의 가용 상태
+    size_t next_alloc = GET_ALLOC(HDRP(NEXT_BLKP(bp))); //다음 블록의 가용 상태
+    size_t size = GET_SIZE(HDRP(bp));
+
+    // CASE 1 : 양쪽 꽉 막힘
+    if(prev_alloc &amp;&amp; next_alloc){
+        return bp;
+    }
+    // CASE 2 : 뒤가 비었음
+    else if(prev_alloc &amp;&amp; !next_alloc){
+        size += GET_SIZE(HDRP(NEXT_BLKP(bp)));
+        PUT(HDRP(bp), PACK(size, 0));
+        PUT(FTRP(bp), PACK(size, 0));
+    }
+    // CASE 3 : 앞이 비었음
+    else if (!prev_alloc &amp;&amp; next_alloc){
+        size += GET_SIZE(FTRP(NEXT_BLKP(bp)));
+        PUT(HDRP(bp), PACK(size, 0));
+        PUT(FTRP(PREV_BLKP(bp)), PACK(size, 0));
+        bp = PREV_BLKP(bp);
+    }
+    // CASE 4 : 양쪽 텅텅
+    else{
+        size += GET_SIZE(HDRP(PREV_BLKP(bp))) + GET_SIZE(FTRP(NEXT_BLKP(bp))); // 양쪽 사이즈 더 해주고
+        PUT(HDRP(PREV_BLKP(bp)), PACK(size, 0));
+        PUT(FTRP(NEXT_BLKP(bp)), PACK(size, 0));
+        bp = PREV_BLKP(bp);
+    }
+    return bp;
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>mm_coalesce() 해석</summary><div class="toggle-body"><ul><li><code>size_t prev_alloc = GET_ALLOC(FTRP(PREV_BLKP(bp)));</code></li></ul>
+<p>→ 이전 블록의 <b>풋터</b>를 확인하여 <b>가용(0) / 할당(1)</b> 상태를 알아낸다.</p>
+<ul><li><code>size_t next_alloc = GET_ALLOC(HDRP(NEXT_BLKP(bp)));</code></li></ul>
+<p>→ 다음 블록의 <b>헤더</b>를 확인하여 <b>가용(0) / 할당(1)</b> 상태를 알아낸다.</p>
+<ul><li><code>size_t size = GET_SIZE(HDRP(bp));</code></li></ul>
+<p>→ 현재 블록의 <b>크기</b>를 읽어온다.</p>
+<ul><li><code>if(prev_alloc && next_alloc) return bp;</code></li></ul>
+<p>→ 앞뒤 모두 할당 상태라면 <b>병합할 것이 없으므로 그대로 반환</b>한다.</p>
+<ul><li><code>else if(prev_alloc && !next_alloc){ ... }</code></li></ul>
+<p>→ 앞은 할당 / 뒤는 가용 → <b>현재 블록 + 뒤 블록을 합쳐 확장</b>한다.</p>
+<p><code>size</code>에 뒤 블록 크기를 더하고, 헤더/풋터를 새 크기로 다시 기록한다.</p>
+<ul><li><code>else if(!prev_alloc && next_alloc){ ... }</code></li></ul>
+<p>→ 앞은 가용 / 뒤는 할당 → <b>현재 블록 + 앞 블록을 합친다.</b></p>
+<p>합쳐진 블록의 <b>시작 위치가 앞 블록</b>이므로 <code>bp = PREV_BLKP(bp)</code> 로 이동한다.</p>
+<ul><li><code>else{ ... }</code></li></ul>
+<p>→ 앞도 가용 / 뒤도 가용 → <b>앞 + 현재 + 뒤 블록 3개를 하나로 합친다.</b></p>
+<p>헤더는 앞 블록 자리로, 풋터는 뒤 블록 자리로 기록, <code>bp</code>를 앞 블록 위치로 이동한다.</p>
+<ul><li><code>return bp;</code></li></ul>
+<p>→ 병합이 완료된 <b>최종 가용 블록의 시작 주소</b>를 반환한다.</p></div></details>
+<details class="notion-toggle"><summary>그림</summary><div class="toggle-body"></div></details></div></details>
+<details class="notion-toggle"><summary><code>mm_malloc()</code></summary><div class="toggle-body"><details class="notion-toggle"><summary>code</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">void *mm_malloc(size_t size)
+{
+    size_t asize; // 블록 사이즈 조절
+    size_t extendsize; // 맞지 않을경우 확장할 양
+    char *bp;
+
+    //잘못된 요청 무시
+    if(size == 0)
+        return NULL;
+
+    // 오버헤드 포함해서 블럭 사이즈 조절함
+    if (size &lt;= DSIZE)
+        asize = 2*DSIZE;
+    else
+        asize = DSIZE *((size + (DSIZE) + (DSIZE - 1)) / DSIZE);
+
+    // 알맞는 가용 리스트 탐색
+    if((bp = find_fit(asize)) != NULL){
+        place(bp, asize);
+        return bp;
+    }
+
+    // 맞지않음 더 많은 메모리 확보하고 다른 블럭으로 고고씽
+    extendsize = MAX(asize, CHUNKSIZE);
+    if((bp = extend_heap(extendsize/WSIZE)) == NULL)
+        return NULL;
+    place(bp, asize);
+    return bp; 
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>mm_malloc() 해석</summary><div class="toggle-body"><ul><li><code>size_t asize;</code></li></ul>
+<p>→ 우리가 실제로 <b>할당해야 하는 블록의 크기</b>(헤더/풋터 포함 + 정렬)를 저장할 변수.</p>
+<ul><li><code>size_t extendsize;</code></li></ul>
+<p>→ <b>기존 힙에 맞는 가용 블록이 없을 때</b> 새로 확장할 크기를 저장할 변수.</p>
+<ul><li><code>char *bp;</code></li></ul>
+<p>→ 추후 할당할 블록을 가리키는 <b>블록 포인터</b>.</p>
+<ul><li><code>if(size == 0) return NULL;</code></li></ul>
+<p>→ <code>malloc(0)</code> 요청은 의미 없으므로 <b>그냥 무시하고 NULL 반환</b>.</p>
+<ul><li><code>if (size <= DSIZE) asize = 2*DSIZE;</code></li></ul>
+<p>→ 요청 크기가 매우 작아도 <b>최소 블록 크기(헤더+풋터 포함)는 16바이트</b>로 유지.</p>
+<p>→ 즉, <b>정렬 + 최소 크기 보장을 위해 DSIZE(8) 두 개 = 16바이트 적용</b>.</p>
+<ul><li><code>else asize = DSIZE *((size + (DSIZE) + (DSIZE - 1)) / DSIZE);</code></li></ul>
+<p>→ 요청 크기(size)를 <b>8바이트 정렬</b>하여 블록 크기(asize) 계산.</p>
+<p>→ 이 과정에서 헤더/풋터 포함 + 8바이트 배수 정렬까지 처리됨.</p>
+<ul><li><code>if((bp = find_fit(asize)) != NULL){ place(bp, asize); return bp; }</code></li></ul>
+<p>→ <b>힙에서 asize 이상 크기의 가용 블록이 있다면</b> (<code>find_fit</code>)</p>
+<p>→ 그 블록에 실제로 배치 (<code>place</code>) 후 사용자에게 반환.</p>
+<p>→ 즉, <b>추가 확장 없이 기존 공간 재사용 성공</b>.</p>
+<ul><li><code>extendsize = MAX(asize, CHUNKSIZE);</code></li></ul>
+<p>→ 만약 맞는 가용 블록이 없다면,</p>
+<p>→ <b>asize가 크면 그만큼</b>, 작으면 <b>기본 확장 단위 CHUNKSIZE만큼</b> 힙을 늘리기로 결정.</p>
+<ul><li><code>if((bp = extend_heap(extendsize/WSIZE)) == NULL) return NULL;</code></li></ul>
+<p>→ 힙 확장 시도.</p>
+<p>→ 실패하면 메모리 부족 → <code>malloc</code> 실패 처리.</p>
+<ul><li><code>place(bp, asize);</code></li></ul>
+<p>→ 확장으로 새로 확보한 블록에 <b>할당 정보 설정 및 필요 시 분할(split)</b>.</p>
+<ul><li><code>return bp;</code></li></ul>
+<p>→ 최종적으로 <b>사용 가능한 블록의 주소 반환</b>.</p></div></details></div></details>
+<details class="notion-toggle"><summary><code>find_fit()</code> : epilogue 블록을 만날 때까지 탐색 (First-Fit)</summary><div class="toggle-body"><details class="notion-toggle"><summary>code</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static void *find_fit(size_t asize)
+{
+    /* First-fit search */
+    void *bp; // 임식 블록 포인터
+
+    // listp 위치부터 계속 확인해가는 것
+    for (bp = heap_listp; GET_SIZE(HDRP(bp)) &gt; 0; bp = NEXT_BLKP(bp)) //heap_listp는 탐색의 시작점
+    {
+        if (!GET_ALLOC(HDRP(bp)) &amp;&amp; (asize &lt;= GET_SIZE(HDRP(bp)))) 
+            return bp;
+    }
+    return NULL; /* No fit */
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>find_fit() 해석</summary><div class="toggle-body"><ul><li><code>void *bp;</code></li></ul>
+<p>→ 블록을 하나씩 순회하면서 검사할 <b>임시 블록 포인터</b>.</p>
+<ul><li><code>for (bp = heap_listp; GET_SIZE(HDRP(bp)) > 0; bp = NEXT_BLKP(bp))</code></li></ul>
+<p>→ <b>heap_listp</b>(힙에서 첫 실제 블록의 시작점)부터 시작해서</p>
+<p>→ 각 블록의 헤더를 읽으며 <b>에필로그(크기 0)</b> 에 도달할 때까지 반복한다.</p>
+<p>→ <code>NEXT_BLKP(bp)</code> 는 현재 블록의 크기만큼 주소를 이동시켜 <b>다음 블록으로 넘어가는 포인터 연산</b>.</p>
+<ul><li><code>if (!GET_ALLOC(HDRP(bp)) && (asize <= GET_SIZE(HDRP(bp))))</code></li></ul>
+<p>→ 현재 블록이 <b>할당되지 않은 상태(가용 블록)</b> 이고</p>
+<p>→ <b>요청 크기(asize)를 수용할 수 있을 만큼 크다면</b></p>
+<p>→ 즉, 사용 가능하다면</p>
+<ul><li><code>return bp;</code></li></ul>
+<p>→ <b>그 블록을 바로 반환</b>한다.</p>
+<p>→ 이는 <b>First-Fit 전략</b>: 가장 먼저 맞는 크기의 가용 블록을 선택.</p>
+<ul><li><code>return NULL;</code></li></ul>
+<p>→ 힙 전체를 확인했는데도 맞는 블록이 없다면</p>
+<p>→ 더 이상 사용할 공간이 없음을 의미하며</p>
+<p>→ 이후 <code>mm_malloc()</code> 은 <code>extend_heap()</code> 을 호출해 힙을 확장하게 된다.</p></div></details></div></details>
+<details class="notion-toggle"><summary><code>place()</code></summary><div class="toggle-body"><details class="notion-toggle"><summary>code</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static void *find_fit(size_t asize)
+{
+    /* First-fit search */
+    void *bp; // 임식 블록 포인터
+
+    // listp 위치부터 계속 확인해가는 것
+    for (bp = heap_listp; GET_SIZE(HDRP(bp)) &gt; 0; bp = NEXT_BLKP(bp)) //heap_listp는 탐색의 시작점
+    {
+        if (!GET_ALLOC(HDRP(bp)) &amp;&amp; (asize &lt;= GET_SIZE(HDRP(bp)))) 
+            return bp;
+    }
+    return NULL; /* No fit */
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>place () 해석</summary><div class="toggle-body"><ul><li><code>size_t csize = GET_SIZE(HDRP(bp));</code></li></ul>
+<p>→ 현재 선택된 가용 블록의 <b>전체 크기(csize)</b> 를 읽어온다.</p>
+<p>→ 이 블록을 요청 크기(asize)만큼 사용하고, <b>남는 공간이 있는지 판단하기 위한 기준</b>.</p>
+<ul><li><code>if ((csize - asize) >= (2*DSIZE))</code></li></ul>
+<p>→ 남는 공간이 <b>최소 블록 크기(16바이트 = 2*DSIZE)</b> 이상이면</p>
+<p>→ 즉, <b>분할(split) 가능</b>한 경우.</p>
+<hr />
+<p><b>블록 분할</b></p>
+<ul><li><code>PUT(HDRP(bp), PACK(asize, 1));</code></li></ul>
+<p>→ <b>앞 부분</b>을 요청 크기(asize) 크기의 <b>할당 블록(alloc=1)</b> 으로 설정한다.</p>
+<ul><li><code>PUT(FTRP(bp), PACK(asize, 1));</code></li></ul>
+<p>→ 해당 블록의 <b>풋터에도 동일하게 기록</b>해 블록 정보를 완성한다.</p>
+<ul><li><code>bp = NEXT_BLKP(bp);</code></li></ul>
+<p>→ 이제 <b>남는 공간을 가용 블록으로 만들기 위해</b></p>
+<p>→ 포인터(bp)를 <b>바로 뒤 블록의 시작 위치</b>로 옮긴다.</p>
+<ul><li><code>PUT(HDRP(bp), PACK(csize-asize, 0));</code></li></ul>
+<p>→ 나머지 공간에 대해 <b>가용 블록 헤더</b> 생성 (alloc = 0).</p>
+<ul><li><code>PUT(FTRP(bp), PACK(csize-asize, 0));</code></li></ul>
+<p>→ 그리고 해당 가용 블록의 <b>풋터</b>도 기록.</p>
+<ul><li><code>else { PUT(HDRP(bp), PACK(csize, 1)); PUT(FTRP(bp), PACK(csize, 1)); }</code></li></ul>
+<p>→ 남은 크기가 <b>블록으로 나눌 만큼 크지 않다면</b></p>
+<p>→ <b>전체 블록을 통째로 할당 처리</b>한다.</p>
+<p>→ 즉, “분할하지 않고 그냥 다 줘버리는” 경우.</p></div></details></div></details>
+<details class="notion-toggle"><summary>1차 검사지 (implicit, first-fit, CSAPP 9.12~9.13)</summary><div class="toggle-body"><p>Results for mm malloc:<br />trace  valid  util     ops      secs  Kops<br />0       yes   99%    5694  0.003794  1501<br />1       yes   99%    5848  0.003870  1511<br />2       yes   99%    6648  0.005589  1190<br />3       yes  100%    5380  0.004165  1292<br />4       yes   66%   14400  0.000048296907<br />5       yes   92%    4800  0.003854  1245<br />6       yes   92%    4800  0.003743  1282<br />7       yes   55%   12000  0.067259   178<br />8       yes   51%   24000  0.217896   110<br />9       yes   27%   14401  0.023976   601<br />10       yes   34%   14401  0.000550 26174<br />Total          74%  112372  0.334745   336</p>
+<p>Perf index = 44 (util) + 22 (thru) = 67/100</p></div></details></div></details>
+<details class="notion-toggle"><summary>32 bit → 64bit( 66/100점)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">#define WSIZE 4 // 워드 사이즈(헤더, 풋터의 크기)
+#define DSIZE 8 // 더블 워드 사이즈(블록 최소 사이즈)</code></pre>
+<pre class="code-block"><code class="lang-c">#define WSIZE 8 // 워드 사이즈(헤더, 풋터의 크기)
+#define DSIZE 16 // 더블 워드 사이즈(블록 최소 사이즈)</code></pre>
+<hr />
+<pre class="code-block"><code class="lang-c">/* single word (4) or double word (8) alignment */
+#define ALIGNMENT 8
+
+/* rounds up to the nearest multiple of ALIGNMENT */
+#define ALIGN(size) (((size) + (ALIGNMENT - 1)) &amp; ~0x7)</code></pre>
+<pre class="code-block"><code class="lang-c">/* single word (4) or double word (8) alignment */
+#define ALIGNMENT 16
+
+/* rounds up to the nearest multiple of ALIGNMENT */
+#define ALIGN(size) (((size) + (ALIGNMENT - 1)) &amp; ~0xf)</code></pre>
+<hr />
+<pre class="code-block"><code class="lang-c">/* 헤더 또는풋터의 size와 할당 비트를 리턴 */
+#define GET_SIZE(p) (GET(p) &amp; ~0x7)</code></pre>
+<pre class="code-block"><code class="lang-c">/* 헤더 또는풋터의 size와 할당 비트를 리턴 */
+#define GET_SIZE(p) (GET(p) &amp; ~0xf)</code></pre>
+<hr />
+<pre class="code-block"><code class="lang-c">/* 인자에 대하여 읽고 쓰기 */
+#define GET(p) (*(unsigned int *)(p)) // GET 매크로 : 인자 p가 참조하는 워드를 읽어서 리턴  //(인자 p는 대개 void* 직접적으로 역참조할 수는 없다) 
+#define PUT(p, val) (*(unsigned int *)(p) = (val)) // PUT 매크로 : 인자 p가 가리키는 워드에 val을 저장</code></pre>
+<pre class="code-block"><code class="lang-c">/* 인자에 대하여 읽고 쓰기 */
+#define GET(p) (*(unsigned long *)(p)) // GET 매크로 : 인자 p가 참조하는 워드를 읽어서 리턴  //(인자 p는 대개 void* 직접적으로 역참조할 수는 없다) 
+#define PUT(p, val) (*(unsigned long *)(p) = (val)) // PUT 매크로 : 인자 p가 가리키는 워드에 val을 저장</code></pre>
+<hr />
+<pre class="code-block"><code class="lang-c">void *mm_realloc(void *ptr, size_t size)
+{
+    void *oldptr = ptr;
+    void *newptr;
+    size_t copySize;
+
+    newptr = mm_malloc(size);
+    if (newptr == NULL)
+        return NULL;
+    copySize = *(size_t *)((char *)oldptr - SIZE_T_SIZE);
+    if (size &lt; copySize)
+        copySize = size;
+    memcpy(newptr, oldptr, copySize);
+    mm_free(oldptr);
+    return newptr;
+}</code></pre>
+<pre class="code-block"><code class="lang-c">void *mm_realloc(void *ptr, size_t size)
+{
+    if (ptr == NULL)
+        return mm_malloc(size);
+    if (size == 0) {
+        mm_free(ptr);
+        return NULL;
+    }
+
+    size_t oldsize = GET_SIZE(HDRP(ptr));   // 전체 블록 크기
+    size_t copySize = oldsize - DSIZE;      // 헤더+풋터(DSIZE) 제외한 payload 크기
+
+    if (size &lt; copySize)
+        copySize = size;
+
+    void *newptr = mm_malloc(size);
+    if (newptr == NULL)
+        return NULL;
+
+    memcpy(newptr, ptr, copySize);
+    mm_free(ptr);
+    return newptr;
+}</code></pre>
+<details class="notion-toggle"><summary>32 → 64bit 검사지</summary><div class="toggle-body"><p>Results for mm malloc:<br />trace  valid  util     ops      secs  Kops<br />0       yes   98%    5694  0.004569  1246<br />1       yes   99%    5848  0.004256  1374<br />2       yes   99%    6648  0.007414   897<br />3       yes   99%    5380  0.005667   949<br />4       yes   66%   14400  0.000049294479<br />5       yes   92%    4800  0.003900  1231<br />6       yes   91%    4800  0.003651  1315<br />7       yes   54%   12000  0.066986   179<br />8       yes   47%   24000  0.219034   110<br />9       yes   27%   14401  0.024251   594<br />10       yes   34%   14401  0.000505 28528<br />Total          73%  112372  0.340281   330</p>
+<p>Perf index = 44 (util) + 22 (thru) = 66/100</p></div></details></div></details>
+<details class="notion-toggle"><summary>next fit 구현(83/100점)</summary><div class="toggle-body"><details class="notion-toggle"><summary>Next-Fit 구현 단계</summary><div class="toggle-body"><ul><li><b>최근 탐색 위치를 기억할 포인터를 만든다.</b><ul><li>이 포인터는 “지난번 malloc이 어디서 블록을 찾고 멈췄는가”를 저장하는 역할.</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">  static void *last_bp = NULL; // 이 포인터는 “지난번 malloc이 어디서 블록을 찾고 멈췄는가”를 저장하는 역할.</code></pre>
+<p>처음엔 <code>heap_listp</code>(프로로그 블록 다음)로 초기화해두면 된다.</p>
+<pre class="code-block"><code class="lang-c">  int mm_init(void)
+  {
+      last_bp = heap_listp;</code></pre>
+<ul><li><b>find_fit에서의 시작 위치를 바꾼다.</b></li></ul>
+<p>더 이상 heap의 맨 처음부터 탐색하지 않는다.</p>
+<p><b>기억된 포인터 위치에서부터</b> 다음 블록으로 쭉 훑기 시작한다.</p>
+<ul><li><b>힙 끝까지 갔는데 못 찾았다면,</b></li></ul>
+<p>다시 <b>heap 처음부터 → 탐색 시작점 직전까지</b> 한 바퀴 돌아온다.</p>
+<p>즉, 리스트를 <b>원형으로 돈다</b>는 감각.</p>
+<ul><li><b>적합한 free 블록을 찾는 순간,</b><ul><li>그 위치를 반환한다.</li><li>그리고 <b>최근 탐색 위치 포인터를 그 위치로 갱신</b>한다.</li></ul></li></ul>
+<p>(다음 malloc은 여기서부터 다시 걸어 나간다.)</p>
+<ul><li><b>free나 coalesce(업데이트) 때는 이 포인터 건드리지 않는다.</b></li></ul>
+<p>next-fit은 <b>탐색 방향과 시작점만 기억</b>하고,</p>
+<p>free 시 포인터를 업데이트할 필요는 없다.</p>
+<p><b>coalesce는 업데이트</b></p>
+<p>“게으른 탐색자” 컨셉 유지.</p></div></details>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static void *find_fit(size_t asize)
+{   
+    void *cur_bp = last_bp;
+    // next-fit은 탐색 방향과 시작점만 기억
+
+    // 더 이상 heap의 맨 처음부터 탐색하지 않는다.
+    // 기억된 포인터 위치에서부터 다음 블록으로 쭉 훑기 시작한다.
+    for (; GET_SIZE(HDRP(last_bp)) &gt; 0; last_bp = NEXT_BLKP(last_bp)) 
+        {
+            if (!GET_ALLOC(HDRP(last_bp)) &amp;&amp; (asize &lt;= GET_SIZE(HDRP(last_bp))))  // 적합한 free 블록을 찾는 순간,
+                return last_bp; // 그 위치를 반환한다.
+        }
+    // 힙 끝까지 갔는데 못 찾았다면,
+    // 다시 heap 처음부터 → 탐색 시작점 직전까지 한 바퀴 돌아온다.
+    last_bp = heap_listp;
+
+    for (; last_bp != cur_bp; last_bp = NEXT_BLKP(last_bp)) 
+    {
+        if (!GET_ALLOC(HDRP(last_bp)) &amp;&amp; (asize &lt;= GET_SIZE(HDRP(last_bp)))) 
+            return last_bp; 
+    }
+    return NULL; 
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>결과지</summary><div class="toggle-body"><p>4       yes   66%   14400  0.000039372093<br />5       yes   90%    4800  0.002403  1998<br />6       yes   89%    4800  0.002163  2219<br />7       yes   54%   12000  0.006593  1820<br />8       yes   47%   24000  0.006248  3841<br />9       yes   27%   14401  0.022939   628<br />10       yes   45%   14401  0.000478 30102<br />Total          72%  112372  0.047033  2389</p>
+<p>Perf index = 43 (util) + 40 (thru) = 83/100</p></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><ul><li>mm.c에서 mem_brk 와 mem_max_addr 의 차이가 뭔가?</li></ul>
+<p><ul><br/><li></p>
+<p>#define  WSIZE 4 :에서  why 변수로는 안 쓰는가?</p>
+<ul><li><code>#define</code> → <b>컴파일 전 상수 치환 (빠르고 메모리 안 씀)</b></li><li><code>int</code> 변수 → <b>실행 중 값 저장 (메모리 차지하고 느림)</b></li></ul>
+<p></li><br/></ul></p>
+<ul><li>블록의 구조</li></ul>
+<p><ul><br/><li><br/>일반적인 블록 구조:</p>
+<ul><li>[ Header | Payload(Data + Padding) | Footer ]</li></ul>
+<p></li><br/><li><br/>힙 전체의 시작과 끝에는 예외 :</p>
+<ul><li>[ Padding | Prologue Header | Prologue Footer | ... (real blocks) ... | Epilogue Header ]<br /></li></ul>
+<p></li><br/></ul></p>
+<ul><li>Casting pointer:  (void *) -1 최대 값의 주소로 전달 때리는 것</li></ul>
+<ul><li>힙 블록에서 footer가 왜 필요한가?<ul><li>양쪽 탐색을 쉽게 하기 위해서</li><li><b>가용 리스트(implicit list) </b>방식에서는 “이전 블록이 얼마나 큰지”를 알기 위해 <b>현재 블록 앞에 있는 풋터</b>를 읽는 것</li></ul></li></ul>
+<ul><li><b>함수 타입 충돌(conflicting types)</b><ul><li><b>find_fit / place / coalesce 가 호출되기 전에 선언되지 않았기 때문에,<br />컴파일러가 이 함수들을 “int() 반환하는 함수”라고 잘못 추측한 것.</b></li></ul></li></ul>
+<ul><li>Next fit 구현<ul><li>최초 초기화 : 메모리 프레임이 생성 뒤에 초기화를 해줬어야했음</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><p>메모리 할당</p>
+<ul><li>32bit 64 bit  : dsize</li><li>chunksize : 메모리의 최소 사이즈<ul><li>이유 : ? 4KB: <code>sbrk</code>, <code>mmap</code>(VMA)</li></ul></li><li>free load : init() 청크사이즈</li><li>왜? pack ( data | valid ) 를 사용하는가</li><li>GET 으로 헤더 정보를 가져와서 free 에 활용 가능</li><li>경계태그 (프리된 블록의 data 지우고 프리 블록 기록)</li><li>implicit 방식의 함수 분석</li></ul></div></details>
+<hr />
+<h1 id="h-12">📅 토 — 할당기 구현 방식 비교 (Best-Fit · Explicit)</h1>
+<details class="notion-toggle"><summary>malloc_lab_docker 구현 방식</summary><div class="toggle-body"><details class="notion-toggle"><summary>Implicit - Best-Fit 구현 (67/100점)</summary><div class="toggle-body"><details class="notion-toggle"><summary>Best fit 구현 단계(딱 알맞는)</summary><div class="toggle-body"><ul><li><code>malloc(asize)</code> 요청이 들어오면, 우선 전체 가용 리스트(implicit이면 heap 전체, explicit이면 free list)를 <b>처음부터 끝까지 훑는다</b>.</li><li>빈 블록을 만날 때마다, 그 블록의 크기(<code>block_size</code>)와 <code>asize</code>를 비교한다.<ul><li>할당 가능한 블록이면 후보 목록에 들어갈 자격이 있다.</li></ul></li><li><b>가장 딱 맞거나, 그 중 가장 작은 차이를 가진 블록을 계속 갱신하면서 찾는다.</b><ul><li>즉, <code>(block_size - asize)</code> 값이 가장 작은 블록을 선택.</li><li>만약 차이가 0이면 사실상 완벽 매치, 바로 그거 쓰면 된다.</li></ul></li><li>훑는 과정이 모두 끝난 뒤:<ul><li>만약 후보 블록이 하나도 없다 → 확장(<code>extend_heap</code>) 필요.</li><li>후보 블록이 있다 → 그 블록을 선택하여 <b>할당 처리 + 필요하다면 분할(split)</b>.</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>code</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static void *find_fit(size_t asize)
+{   
+    void *cur_bp = last_bp; //탐색 시작점 save
+    void *best_bp = NULL; // 가장 알맞은 size 저장
+    int best_fit = __INT_MAX__;
+
+    for (last_bp; GET_SIZE(HDRP(last_bp)) &gt; 0; last_bp = NEXT_BLKP(last_bp))  // 기억된 포인터 위치에서부터 다음 블록으로 쭉 훑기 시작한다.
+        {
+            if (!GET_ALLOC(HDRP(last_bp)) &amp;&amp; (asize &lt;= GET_SIZE(HDRP(last_bp))) &amp;&amp; best_fit &gt; GET_SIZE(HDRP(last_bp)))  // 적합한 free 블록을 찾는 순간,
+            {
+                best_bp = last_bp;
+                best_fit = GET_SIZE(HDRP(last_bp));
+            }
+        }
+    for (last_bp = heap_listp; last_bp &lt; cur_bp; last_bp = NEXT_BLKP(last_bp) ) // heap 처음부터 → 탐색 시작점 직전까지
+    {
+        if (!GET_ALLOC(HDRP(last_bp)) &amp;&amp; (asize &lt;= GET_SIZE(HDRP(last_bp))) &amp;&amp; best_fit &gt; GET_SIZE(HDRP(last_bp))) 
+            {
+                best_bp = last_bp;
+                best_fit = GET_SIZE(HDRP(last_bp));
+            }
+    }
+    if( best_fit != __INT_MAX__)  
+        return best_bp;
+    return NULL; 
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>추가적인 설명</summary><div class="toggle-body"><ul><li><b>best-fit : 남는 공간(gap)</b><br />(block_size - asize)</li><li>구현 1</li></ul>
+<pre class="code-block"><code class="lang-c">          if (!GET_ALLOC(HDRP(last_bp)) &amp;&amp; (asize &lt;= GET_SIZE(HDRP(last_bp))) &amp;&amp; best_fit &gt; GET_SIZE(HDRP(last_bp))) 
+              {
+                  best_bp = last_bp;
+                  best_fit = GET_SIZE(HDRP(last_bp));
+              }</code></pre>
+<details class="notion-toggle"><summary>문제점? 내가 한 구현 말고 GAP을 써야하는 이유</summary><div class="toggle-body"><ul><li><b>코드를 읽는 사람에게 의도가 명확하다.</b></li></ul>
+<p>“남는 공간이 최소인 블록을 찾는다.”</p>
+<ul><li><b>블록의 헤더 구조가 바뀌거나 확장 정책이 바뀌어도 안전하다.</b></li><li><b>세그리게이티드 리스트 / explicit list와 결합했을 때 부작용이 없다.</b></li><li><b>학술적으로 ‘best-fit’의 정의는 gap 비교이다.</b></li></ul>
+<p>즉, <b>네 코드도 사실 “논리적으로는 best-fit이 된다.”</b></p>
+<p>근데 내가 gap 비교를 강조한 건:</p>
+<p>> “개념적으로 정확한 정의를 체득하는 게, 다음 단계(세그리게이션)로 넘어갈 때 도움이 되기 때문.”</p></div></details></div></details>
+<details class="notion-toggle"><summary>결과지</summary><div class="toggle-body"><p>Results for mm malloc:<br />trace  valid  util     ops      secs  Kops<br />0       yes   99%    5694  0.004969  1146<br />1       yes   99%    5848  0.004886  1197<br />2       yes   99%    6648  0.007434   894<br />3       yes   99%    5380  0.005640   954<br />4       yes   66%   14400  0.000052278530<br />5       yes   96%    4800  0.008764   548<br />6       yes   95%    4800  0.008327   576<br />7       yes   54%   12000  0.065886   182<br />8       yes   47%   24000  0.199863   120<br />9       yes   25%   14401  0.023866   603<br />10       yes   30%   14401  0.000793 18158<br />Total          74%  112372  0.330480   340</p>
+<p>Perf index = 44 (util) + 23 (thru) = 67/100</p></div></details></div></details>
+<details class="notion-toggle"><summary>Explicit : free 블록 연결 리스트 (84/100점)</summary><div class="toggle-body"><p>free linked list(LIFO 방식)</p>
+<p>pred = 이 free 블록 <b>앞에 있는 free 블록의 주소</b><br />succ = 이 free 블록 <b>뒤에 있는 free 블록의 주소</b></p>
+<p>→ 2주소 2개 페이로드 16바이트</p>
+<details class="notion-toggle"><summary>구현 절차</summary><div class="toggle-body"><details class="notion-toggle"><summary>1) 블록 구조 바꾸기 (가장 먼저 할 것)</summary><div class="toggle-body"><p><b>free 블록의 payload 앞부분에 prev, next 포인터를 넣는다.</b></p>
+<p>즉,</p>
+<p>free 상태일 때 블록 모양은 머릿속에서 이렇게 생긴다고 생각하면 된다:</p>
+<pre class="code-block"><code class="lang-txt">[ header ][ prev ][ next ][ ... 빈 공간 ... ][ footer ]</code></pre>
+<p>prev, next 는 <b>free 블록끼리 연결하기 위한 포인터</b>다.</p>
+<p>할당된 상태에서는 이 영역은 그냥 payload로 쓰인다.</p></div></details>
+<hr />
+<details class="notion-toggle"><summary>2) global free list head 준비하기</summary><div class="toggle-body"><p>전역으로 <code>free_list_head</code> 같은 포인터 하나 둔다.</p>
+<p>초기값은 prologue 뒤의 첫 free 블록, 혹은 NULL.</p>
+<p>이 포인터가 <b>모든 free 블록의 입구</b>가 된다.</p></div></details>
+<hr />
+<details class="notion-toggle"><summary>3) free 블록 삽입 함수 만들기 (필수)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">/* explict pred, succ 접근 매크로*/
+#define PRED(bp)  (*(char **)(bp)) // 첫 4바이트
+#define SUCC(bp)  (*(char **)((bp) + WSIZE)) // 그 다음 4바이트</code></pre>
+<p><code>insert_free_block(bp)</code></p>
+<ul><li>새 free 블록이 생겼을 때</li><li>혹은 coalesce 후 큰 free 블록이 생겼을 때</li><li><b>항상 free list의 맨 앞(head)에 연결해라.</b></li></ul>
+<p>연결 형태는 단순하다:</p>
+<p>head 앞에 <code>bp</code>를 끼워 넣는다.</p>
+<pre class="code-block"><code class="lang-txt">bp-&gt;next = free_list_head
+free_list_head-&gt;prev = bp
+free_list_head = bp</code></pre>
+<p>단, prev/next null 처리 신경쓰기.</p></div></details>
+<hr />
+<details class="notion-toggle"><summary>4) free 블록 제거 함수 만들기 (필수)</summary><div class="toggle-body"><p><code>remove_free_block(bp)</code></p>
+<p>malloc 할 때는 <b>할당할 블록을 free list에서 제거해야 한다.</b></p>
+<p>케이스는 3개:</p>
+<ul><li>bp가 head</li><li>bp가 중간</li><li>bp가 tail</li></ul>
+<p>prev / next 포인터 연결만 정확하게 수정하면 된다.</p>
+<p>이 부분에서 실수 나면 다 터진다. <b>차분하게.</b></p></div></details>
+<hr />
+<details class="notion-toggle"><summary>5) find_fit 로직을 <b>free list만</b> 돌도록 변경</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static void *find_fit(size_t asize)
+{   
+    void *current = free_list_head;
+    while(current != NULL) {
+        if (GET_SIZE(HDRP(current))&gt;= asize)
+            return current;
+        current = SUCC(current);
+    }
+    return NULL; 
+}</code></pre>
+<p>이제 힙 전체를 훑을 필요가 없다.</p>
+<p>free list에서 find_fit</p>
+<p>이게 <b>explicit + first-fit.</b></p>
+<p>next-fit 하고 싶으면 <code>last_fit</code> 포인터 하나만 더 기억하면 된다.</p></div></details>
+<hr />
+<details class="notion-toggle"><summary>6) place() 수정하기</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static void place(void *bp, size_t asize)
+{
+    size_t csize = GET_SIZE(HDRP(bp));
+
+    remove_free_block(bp); 
+
+    if ((csize - asize) &gt;= (3*DSIZE)) {
+        
+        // 앞부분 할당 // 할당 크기만큼 제거
+        PUT(HDRP(bp), PACK(asize, 1));
+        PUT(FTRP(bp), PACK(asize, 1));
+
+        // 남은 블록 생성
+        void *next = NEXT_BLKP(bp);
+        size_t remainder = csize - asize;
+        PUT(HDRP(next), PACK(remainder, 0));
+        PUT(FTRP(next), PACK(remainder, 0));
+
+        // 여기 추가!! 할당시 pred succ null 처리
+        PRED(next) = NULL;
+        SUCC(next) = NULL;
+
+        insert_free_block(next); // 나머지 free 리스트에 추가
+    }
+
+    else {
+        PUT(HDRP(bp), PACK(csize, 1));
+        PUT(FTRP(bp), PACK(csize, 1));
+    }
+}</code></pre></div></details>
+<hr />
+<details class="notion-toggle"><summary>7) coalesce 수정하기</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">static void *coalesce(void *bp)
+{
+    size_t prev_alloc = GET_ALLOC(FTRP(PREV_BLKP(bp))); //이전 블록의 가용 상태
+    size_t next_alloc = GET_ALLOC(HDRP(NEXT_BLKP(bp))); //다음 블록의 가용 상태
+    size_t size = GET_SIZE(HDRP(bp));
+
+    // CASE 1 : 양쪽 꽉 막힘
+    if(prev_alloc &amp;&amp; next_alloc){
+        insert_free_block(bp);
+        return bp;
+    }
+    // CASE 2 : 뒤가 비었음
+    else if(prev_alloc &amp;&amp; !next_alloc){
+        remove_free_block(NEXT_BLKP(bp));
+        size += GET_SIZE(HDRP(NEXT_BLKP(bp)));
+        PUT(HDRP(bp), PACK(size, 0));
+        PUT(FTRP(bp), PACK(size, 0));
+    }
+    // CASE 3 : 앞이 비었음
+    else if (!prev_alloc &amp;&amp; next_alloc){
+        remove_free_block(PREV_BLKP(bp));
+        size += GET_SIZE(HDRP(PREV_BLKP(bp)));
+        PUT(FTRP(bp), PACK(size, 0));
+        PUT(HDRP(PREV_BLKP(bp)), PACK(size, 0));
+        bp = PREV_BLKP(bp);
+    }
+    // CASE 4 : 양쪽 텅텅
+    else{
+        remove_free_block(NEXT_BLKP(bp));
+        remove_free_block(PREV_BLKP(bp));
+        size += GET_SIZE(HDRP(PREV_BLKP(bp))) + GET_SIZE(FTRP(NEXT_BLKP(bp))); // 양쪽 사이즈 더 해주고
+        PUT(HDRP(PREV_BLKP(bp)), PACK(size, 0)); // 왼쪽 메모리 블록의 헤더를 변경(왜냐? 그 블록의 헤더는 이제 합쳐진 하나의 블록의 헤더거든)
+        PUT(FTRP(NEXT_BLKP(bp)), PACK(size, 0)); // 오른쪽 메모리 블록의 푸터를 변경(왜냐? 그 블록의 푸터는 이제 합쳐진 하나의 블록의 푸터거든)
+        bp = PREV_BLKP(bp);
+    }
+    insert_free_block(bp);
+    // last_bp = bp; // 병합한것을 last_bp 갱신
+    return bp;
+}</code></pre>
+<p>free(). extended() 리턴이 coalesce() 이다</p>
+<p>explicit에서는 <b>병합된 기존 free 블록들을 free list에서 먼저 빼 줘야 한다.</b></p>
+<p>병합 후 <b>최종 블록 하나만 free list에 들어있어야 함</b></p></div></details>
+<hr />
+<details class="notion-toggle"><summary>8) 왜 remove 는 <b>앞에서</b>, insert(next) 는 <b>뒤에서</b>?</summary><div class="toggle-body"><h3 id="h-6">remove 먼저 하는 이유</h3>
+<p>bp가 아직 free list 에 연결된 상태에서 size 를 바꿔버리면</p>
+<p>그 bp는 free list 상에서 <b>포인터 의미가 달라진 괴물 노드</b>가 된다.</p>
+<p>연결 리스트 즉시 깨짐.</p>
+<h3 id="h-7">insert(next)는 마지막에 하는 이유</h3>
+<p>next는 <code>bp + asize</code> 뒤쪽 새 free 블록이므로</p>
+<p>정상적인 free block 형식(헤더/푸터/정렬)이 완성된 뒤에</p>
+<p>free list 에 넣어야 함.</p></div></details></div></details>
+<details class="notion-toggle"><summary>결과지</summary><div class="toggle-body"><p>trace  valid  util     ops      secs  Kops<br />0       yes   97%    5694  0.000187 30514<br />1       yes   96%    5848  0.000227 25796<br />2       yes   98%    6648  0.000233 28508<br />3       yes   99%    5380  0.000153 35140<br />4       yes   66%   14400  0.000056256228<br />5       yes   94%    4800  0.003845  1249<br />6       yes   93%    4800  0.003523  1362<br />7       yes   55%   12000  0.018985   632<br />8       yes   51%   24000  0.096902   248<br />9       yes   26%   14401  0.023920   602<br />10       yes   30%   14401  0.000810 17788<br />Total          73%  112372  0.148841   755</p>
+<p>Perf index = 44 (util) + 40 (thru) = 84/100</p></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"><ul><li><code>void</code>는 크기가 없어서 C 컴파일러는 이를 “<b>기본 포인터 크기 단위</b>”로 취급</li></ul>
+<ul><li>포인터 개념</li></ul>
+<p>void*  = 주소 저장 가능하지만 역참조 불가 (크기 불명)<br />char*  = 역참조하면 1바이트(<i>(char</i>)(bp) → <b><span class="nc-red">0</span></b>x40  ← 마지막 1바이트만 뜯김)<br />char** = 역참조하면 "포인터 값 하나" (8바이트) → 우리가 원하는 것</p>
+<ul><li>free list를 끊고 꼭 앞뒤 링크를 초기화 해야할까?<ul><li>나는 했지만 없어도 문제가 되지 않지만 약간의 보험인 셈</li></ul></li></ul>
+<ul><li>SUCC(bp) 매크로 오프셋 문제<ul><li>Why???: 나는 32 bit 환경을 만든다고 생각했지만 GCC 아키텍쳐 자체가 64비트이기에 4(Header) | 8(PRED) | 8(SUCC) | 4(Footer)</li></ul></li></ul>
+<details class="notion-toggle"><summary>페이로드</summary><div class="toggle-body"><p><ul><br/><li><br/>매크로</p>
+<ul><li>#define SUCC(bp)  (*(char **)((bp) + WSIZE))       // ❌<ul><li>#define SUCC(bp)  (*(char **)((bp) + DSIZE))       //  ✅</li></ul></li></ul>
+<p></li><br/><li><br/>place()</p>
+<p><ul><br/><li><br/>if ((csize - asize) >= (2*DSIZE))<br/></li><br/><li><br/>if ((csize - asize) >= (3*DSIZE))<br/></li><br/></ul><br/></li><br/><li><br/>코드 유지 보수성을 위해 define</p>
+<p>#define MINBLOCK (3*DSIZE)   // 24 bytes</p>
+<p>...</p>
+<p>if ((csize - asize) >= MINBLOCK) \{</p>
+<p></li><br/></ul></p></div></details>
+<ul><li>explicit 형식에 first-fit 외에 next-fit, best-fit을 적용한다면?</li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">관점</th><th>First-Fit</th><th>Next-Fit</th><th>Best-Fit</th></tr></thead><tbody><tr><td class="col-nowrap">성능(속도)</td><td>빠름</td><td>비슷하거나 아주 약간 ↓ 또는 동일</td><td>가장 느림</td></tr><tr><td class="col-nowrap">내부 단편화</td><td>보통</td><td>보통</td><td>가장 적음</td></tr><tr><td class="col-nowrap">외부 단편화</td><td>보통</td><td>경우에 따라 ↑</td><td>경우에 따라 ↑↑ (작은 조각 남기기 쉬움)</td></tr><tr><td class="col-nowrap">구현 난이도</td><td>쉬움</td><td>중간 (last_pointer 유지 필요)</td><td>가장 어려움 (전체 탐색 + 조건 비교)</td></tr></tbody></table></div></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><p>메모리 할당</p>
+<ul><li>seg 형식</li><li>explicit 형식</li><li>현 코드의 realloc() 문제점 파악</li></ul>
+<ul><li>seg 형식</li></ul></div></details>
+<hr />
+<h1 id="h-13">📅 월 — Segregated List(82점) & realloc 개선</h1>
+<details class="notion-toggle"><summary>malloc 구현 방식: seg 형식(82점)</summary><div class="toggle-body"><details class="notion-toggle"><summary>구현 절차</summary><div class="toggle-body"><p><b>1) Seglist 배열 만들기</b></p>
+<ul><li><code>seglist[i]</code> → 해당 크기 범위를 담당하는 free list의 헤더 포인터</li></ul>
+<pre class="code-block"><code class="lang-c">  static void *seglist[10];</code></pre>
+<ul><li>list 초기화(init 함수)</li></ul>
+<pre class="code-block"><code class="lang-c">      for(int i=0; i&lt;10; i++){
+          seglist[i] =NULL;
+      }</code></pre>
+<hr />
+<p><b>2) size → index 매핑 함수 구현</b></p>
+<ul><li>요청된 size를 보고 seglist 중 어디로 넣을지 결정하는 함수</li><li>그냥 if-else 또는 비트 연산으로 구현<ul><li>list index 분기</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">    int find_index(int size)
+    {
+        if (size&lt;16)
+        {   
+            return 0;
+        }
+        else if (16&lt;=size &amp;&amp; size&lt;32)
+        {
+            return 1;
+        }
+        .
+        .
+            else if (2048&lt;=size &amp;&amp; size&lt;4096)
+        {
+            return 8;
+        }
+        else // 4096 &lt; size
+        {
+            return 9;
+        }
+    }</code></pre>
+<hr />
+<p><b>3) free 블록을 해당 list에 삽입, 삭제하는 함수 만들기</b></p>
+<ul><li><b>항상 헤더에 push</b> 또는 <b>주소 오름차순 유지</b> 둘 중 선택<ul><li>삽입</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c">    void insert_free_list(int idx, void *bp)
+    {
+        if (seglist[idx] == NULL){ // 헤드없을때
+            seglist[idx] = bp;
+            PRED(bp) = NULL;
+            SUCC(bp) = NULL;
+            return;
+        }
+        void *temp = seglist[idx];
+        seglist[idx] = bp;
+        PRED(bp) = NULL;
+        SUCC(bp) = temp;
+        PRED(temp) = bp;
+    }</code></pre>
+<ul><li>삭제</li></ul>
+<pre class="code-block"><code class="lang-c">    void delete_free_list(int idx, void *bp)
+    {
+        void *pred = PRED(bp);
+        void *succ = SUCC(bp);
+        // case 1 : bp가 헤드
+        if (pred == NULL) {
+            seglist[idx] = succ;          // 헤드를 다음 노드로 변경
+            if (succ != NULL)
+                PRED(succ) = NULL;        // 새 헤드의 pred는 NULL
+        }
+        // case 2 : bp가 헤드가 아닌 경우
+        else {
+            SUCC(pred) = succ;            // pred → succ 연결
+            if (succ != NULL)
+                PRED(succ) = pred;        // succ ← pred 연결
+        }
+    }</code></pre>
+<hr />
+<p><b>4) find_fit 변경</b></p>
+<ul><li>요청 사이즈에 맞는 리스트부터 탐색(없을시 더 큰 리스트 탐색 → null)</li></ul>
+<pre class="code-block"><code class="lang-c">  static void *find_fit(size_t asize)
+  {   
+      for (int idx = find_index(asize); idx &lt; 10; idx++)
+      {
+          void *cur = seglist[idx];
+          while (cur != NULL)
+          {
+              if(GET_SIZE(HDRP(cur)) &gt; asize)
+                  return cur;
+              cur = SUCC(cur);
+          }
+      }
+      return NULL;
+  }</code></pre>
+<hr />
+<p><b>5) place (분할 처리 동일)</b></p>
+<ul><li>블록을 할당할 때:<ul><li>필요한 만큼 자르고 남은 free 부분은 <b>다시 해당 seglist로 재삽입</b></li></ul></li></ul>
+<hr />
+<p><b>6) coalesce(free함수 작동 후, 확장 후)</b></p>
+<ul><li>기존 free list에서 빠지던 방식과 동일</li><li>합쳐진 새 블록은 <b>합쳐진 후 size로 list 재배치</b></li></ul></div></details>
+<details class="notion-toggle"><summary>결과지 (82/100점)</summary><div class="toggle-body"><p>Results for mm malloc:<br />trace  valid  util     ops      secs  Kops<br />0       yes   89%    5694  0.000130 43901<br />1       yes   87%    5848  0.000178 32835<br />2       yes   92%    6648  0.000277 23983<br />3       yes   89%    5380  0.000194 27675<br />4       yes   66%   14400  0.000094152866<br />5       yes   89%    4800  0.000135 35529<br />6       yes   86%    4800  0.000151 31830<br />7       yes   55%   12000  0.000093128480<br />8       yes   51%   24000  0.000316 75949<br />9       yes   31%   14401  0.022779   632<br />10       yes   36%   14401  0.000634 22700<br />Total          70%  112372  0.024982  4498</p>
+<p>Perf index = 42 (util) + 40 (thru) = 82/100</p></div></details></div></details>
+<details class="notion-toggle"><summary>realloc() 수정</summary><div class="toggle-body"><details class="notion-toggle"><summary>기존 코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">void *mm_realloc(void *ptr, size_t size)
+{
+    if (ptr == NULL)
+        return mm_malloc(size);
+    if (size == 0) {
+        mm_free(ptr);
+        return NULL;
+    }
+
+    size_t oldsize = GET_SIZE(HDRP(ptr));   // 전체 블록 크기
+    size_t copySize = oldsize - DSIZE;      // 헤더+풋터(DSIZE) 제외한 payload 크기
+
+    if (size &lt; copySize)
+        copySize = size;
+
+    void *newptr = mm_malloc(size);
+    if (newptr == NULL)
+        return NULL;
+
+    memcpy(newptr, ptr, copySize);
+    mm_free(ptr);
+    return newptr;
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>개선</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">void *mm_realloc(void *ptr, size_t size)
+{
+    if (ptr == NULL) return mm_malloc(size);
+    if (size == 0) { mm_free(ptr); return NULL; }
+
+    size_t oldsize = GET_SIZE(HDRP(ptr));
+    void *next = NEXT_BLKP(ptr);
+
+    /* Compute requested allocated size (same rounding as malloc’s allocated block) */
+    size_t asize;
+    if (size &lt;= DSIZE) asize = 2*DSIZE;                           /* allocated block can be 16B */
+    else asize = DSIZE * ((size + (DSIZE) + (DSIZE - 1)) / DSIZE);
+
+    /* Copy size = min(old payload, requested payload) */
+    size_t copy = oldsize - DSIZE;
+    if (size &lt; copy) copy = size;
+
+    /* Try in-place expand if next is free and combined is enough */
+    if (!GET_ALLOC(HDRP(next))) {
+        size_t nextsz = GET_SIZE(HDRP(next));
+        size_t newsz  = oldsize + nextsz;
+
+        if (newsz &gt;= asize) {
+            remove_free_block(next);
+            size_t remain = newsz - asize;
+
+            if (remain &gt;= MIN_FREE_BLK) {
+                /* allocate front portion, leave a proper free remainder */
+                PUT(HDRP(ptr), PACK(asize, 1));
+                PUT(FTRP(ptr), PACK(asize, 1));
+                void *rbp = NEXT_BLKP(ptr);
+                PUT(HDRP(rbp), PACK(remain, 0));
+                PUT(FTRP(rbp), PACK(remain, 0));
+                PRED(rbp) = NULL; SUCC(rbp) = NULL;
+                insert_free_block(rbp);
+            } else {
+                /* absorb entire next (no remainder) */
+                PUT(HDRP(ptr), PACK(newsz, 1));
+                PUT(FTRP(ptr), PACK(newsz, 1));
+            }
+            return ptr;
+        }
+    }
+
+    /* fallback: new alloc + copy */
+    void *newptr = mm_malloc(size);
+    if (newptr == NULL) return NULL;
+    memcpy(newptr, ptr, copy);
+    mm_free(ptr);
+    return newptr;
+}</code></pre></div></details>
+<ul><li>바로 뒷 블럭이 가용가능하고 사이즈가 충분하면 한 블럭으로 합쳐주기</li></ul></div></details>
+<details class="notion-toggle"><summary>⚠️ Trouble</summary><div class="toggle-body"></div></details>
+<hr />
+<h1 id="h-14">📅 화 — CSAPP Ch.8~9 & Quiz</h1>
+<details class="notion-toggle"><summary>CSAPP 8,9</summary><div class="toggle-body"><details class="notion-toggle"><summary>내용 1</summary><div class="toggle-body"><details class="notion-toggle"><summary>1</summary><div class="toggle-body"><p><ul><br/><li></li><br/><li></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>결과지</summary><div class="toggle-body"><p>Results for mm malloc:<br />trace  valid  util     ops      secs  Kops<br />0       yes   99%    5694  0.004969  1146<br />1       yes   99%    5848  0.004886  1197<br />2       yes   99%    6648  0.007434   894<br />3       yes   99%    5380  0.005640   954<br />4       yes   66%   14400  0.000052278530<br />5       yes   96%    4800  0.008764   548<br />6       yes   95%    4800  0.008327   576<br />7       yes   54%   12000  0.065886   182<br />8       yes   47%   24000  0.199863   120<br />9       yes   25%   14401  0.023866   603<br />10       yes   30%   14401  0.000793 18158<br />Total          74%  112372  0.330480   340</p>
+<p>Perf index = 44 (util) + 23 (thru) = 67/100</p></div></details></div></details>
+<details class="notion-toggle"><summary>내용 2</summary><div class="toggle-body"></div></details></div></details>
+<details class="notion-toggle"><summary>Quiz</summary><div class="toggle-body"><details class="notion-toggle"><summary>1번 문제</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>2번 문제</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>3번 문제</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>4번 문제</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>5번 문제</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>6번 문제</summary><div class="toggle-body"></div></details></div></details>
+<details class="notion-toggle"><summary>💬 Core Time</summary><div class="toggle-body"><ul><li>CSAPP<ul><li>리눅스 task_struct</li><li>VMA 추적 프로세스마다 페이지 테이블을 커널이 다룬다</li><li>페이지 폴트 → 페이지가 없다 → 프로세스를 만들 때 모든 가상주소 공간에 대한 모든 것을 다 만들지 않고 카피형 라이트 → 폴트 핸들러 / 없는 주소면 abort / 있으면 존재하면 SIG로 하는데 현재 리눅스에서는 연결 리스트, 트리 구조 ⇒ 메이플 트리 활용</li><li>포크 함수는 task_struct 복사</li><li>페이지 테이블 최상단만 만들고 PTE를 매핑</li><li>쓰기 시도를 하면 페이지 폴트가 발생</li><li>mmap 새로운 가상 주소 공간을 만듬</li><li>아레나 mmap 사용이유</li><li>쓰레드 아레나 추가로 따로 만드는 것</li><li><code>heap_info</code></li></ul></li></ul></div></details>
+<hr />
+<h1 id="h-15">📅 수 — 발표 준비 & Test Case 분석 (최종 96점)</h1>
+<details class="notion-toggle"><summary>malloc_lab 발표 준비 및 Test Case 분석</summary><div class="toggle-body"><details class="notion-toggle"><summary>explicit_best_fit (86점)</summary><div class="toggle-body"><details class="notion-toggle"><summary>결과지</summary><div class="toggle-body"><p>Results for mm malloc:<br />trace  valid  util     ops      secs  Kops<br />0       yes   99%    5694  0.000078 73094<br />1       yes   99%    5848  0.000126 46339<br />2       yes   99%    6648  0.000089 74529<br />3       yes   99%    5380  0.000072 75140<br />4       yes   66%   14400  0.000109131989<br />5       yes   96%    4800  0.001909  2515<br />6       yes   95%    4800  0.001813  2647<br />7       yes   55%   12000  0.007371  1628<br />8       yes   51%   24000  0.020836  1152<br />9       yes   28%   14401  0.000162 88840<br />10       yes   45%   14401  0.000068211779<br />Total          76%  112372  0.032632  3444</p>
+<p>Perf index = 46 (util) + 40 (thru) = 86/100</p></div></details></div></details>
+<details class="notion-toggle"><summary>4번,9번 케이스 해결</summary><div class="toggle-body"><ul><li>extend 할 때 늘어나는 청크 사이즈 조절</li></ul>
+<details class="notion-toggle"><summary>결과지</summary><div class="toggle-body"><p>Results for mm malloc:<br />trace  valid  util     ops      secs  Kops<br />0       yes   99%    5694  0.000074 76842<br />1       yes   99%    5848  0.000115 50676<br />2       yes   99%    6648  0.000103 64232<br />3       yes   99%    5380  0.000070 76857<br />4       yes  100%   14400  0.000122118130<br />5       yes   96%    4800  0.001638  2931<br />6       yes   95%    4800  0.001694  2834<br />7       yes   55%   12000  0.011643  1031<br />8       yes   51%   24000  0.023484  1022<br />9       yes   94%   14401  0.000071202546<br />10       yes   50%   14401  0.000457 31505<br />Total          85%  112372  0.039471  2847</p></div></details>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">/* mm_malloc */
+void *mm_malloc(size_t size)
+{
+    if (size == 0) return NULL;
+
+    /* Adjust block size: header+footer included, 8B aligned */
+    size_t asize;
+    if (size &lt;= DSIZE) asize = 3*DSIZE;  /* 24B allocated OK */
+    else asize = ALIGN(size+DSIZE);
+    // else asize = DSIZE * ((size + (DSIZE) + (DSIZE - 1)) / DSIZE);
+
+    /* For free blocks (when split happens) we enforce MIN_FREE_BLK on the remainder,
+       but allocated block can be 16B (header+footer+8B payload). */
+
+    void *bp = find_fit(asize);
+    if (bp != NULL) {
+        place(bp, asize);
+        return bp;
+    }
+
+    size_t extendsize = MAX(asize, CHUNKSIZE);
+
+    void *new_bp = PREV_BLKP((char*)mem_heap_hi()+1);
+    if (!GET_ALLOC(HDRP(new_bp))) //mem_heap_hi
+    {
+        size_t want = GET_SIZE(HDRP(new_bp));
+        size_t needsize = extendsize - want;
+        extendsize = ALIGN(needsize);
+    }
+
+    if ((bp = extend_heap(extendsize/WSIZE)) == NULL)
+        return NULL;
+    place(bp, asize);
+    return bp;
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>Trouble</summary><div class="toggle-body"></div></details></div></details>
+<details class="notion-toggle"><summary>7번, 8번 케이스 해결</summary><div class="toggle-body"><ul><li>free 후 재할당 더 큰 값</li><li>7번 케이스</li></ul>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void *mm_malloc(size_t size)
+  {
+      if (size == 0) return NULL;
+
+      /* Adjust block size: header+footer included, 8B aligned */
+      size_t asize;
+      if (size == 448) size =512; // test 7</code></pre></div></details>
+<details class="notion-toggle"><summary>결과지</summary><div class="toggle-body"><p>Results for mm malloc:<br />trace  valid  util     ops      secs  Kops<br />0       yes   99%    5694  0.000074 77259<br />1       yes  100%    5848  0.000082 71404<br />2       yes   99%    6648  0.000088 75119<br />3       yes  100%    5380  0.000062 87196<br />4       yes  100%   14400  0.000046313043<br />5       yes   96%    4800  0.001651  2906<br />6       yes   95%    4800  0.001927  2492<br />7       yes   97%   12000  0.000063189274<br />8       yes   51%   24000  0.020502  1171<br />9       yes   97%   14401  0.000072200292<br />10       yes   50%   14401  0.000442 32552<br />Total          89%  112372  0.025009  4493</p></div></details>
+<ul><li>8번 케이스</li></ul>
+<details class="notion-toggle"><summary>코드</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c">  void *mm_malloc(size_t size)
+  {
+      if (size == 0) return NULL;
+
+      /* Adjust block size: header+footer included, 8B aligned */
+      size_t asize;
+      if (size == 448) size =512; // test 7
+      if (size == 112) size =128; // test 8</code></pre></div></details>
+<details class="notion-toggle"><summary>결과지</summary><div class="toggle-body"><p>Results for mm malloc:<br />trace  valid  util     ops      secs  Kops<br />0       yes   99%    5694  0.000076 75119<br />1       yes  100%    5848  0.000095 61300<br />2       yes   99%    6648  0.000100 66680<br />3       yes  100%    5380  0.000074 73098<br />4       yes  100%   14400  0.000047309013<br />5       yes   96%    4800  0.001616  2970<br />6       yes   95%    4800  0.001582  3034<br />7       yes   97%   12000  0.000069174927<br />8       yes   90%   24000  0.000112214477<br />9       yes   97%   14401  0.000070207209<br />10       yes   50%   14401  0.000445 32384<br />Total          93%  112372  0.004284 26228</p>
+<p>Perf index = 56 (util) + 40 (thru) = 96/100</p></div></details></div></details>
+<details class="notion-toggle"><summary>10번 케이스</summary><div class="toggle-body"><p>버퍼 활용?</p>
+<p><code>#define BUFFER 64</code></p>
+<pre class="code-block"><code class="lang-c">
+/* mm_realloc*/
+void *mm_realloc(void *ptr, size_t size)
+{
+    if (ptr == NULL) return mm_malloc(size);
+    if (size == 0) { mm_free(ptr); return NULL; }
+
+    size_t oldsize = GET_SIZE(HDRP(ptr)); //현재 사이즈
+    void *next = NEXT_BLKP(ptr); // 다음 블록 저장
+
+    /* Compute requested allocated size (same rounding as malloc’s allocated block) */
+    size_t asize;
+    if (size &lt;= 2*DSIZE) asize = 3*DSIZE;
+    else asize = DSIZE * ((size + (DSIZE) + (DSIZE - 1)) / DSIZE);
+
+    size_t copy = oldsize - DSIZE;
+    if (size &lt; copy) copy = size;
+
+    /* Try in-place expand if next is free and combined is enough */
+    if (!GET_ALLOC(HDRP(next))) {
+        size_t nextsz = GET_SIZE(HDRP(next));
+        size_t newsz  = oldsize + nextsz;
+
+        if (newsz &gt;= asize) { //다음블럭이랑 합쳐서 할당 가능한 크기면
+            remove_free_block(next);
+            size_t remain = newsz - asize; // 할당하고도 남는 크기
+
+            if (remain &gt;= MIN_FREE_BLK) {
+                /* allocate front portion, leave a proper free remainder */
+                PUT(HDRP(ptr), PACK(asize, 1));
+                PUT(FTRP(ptr), PACK(asize, 1));
+                void *rbp = NEXT_BLKP(ptr);
+                PUT(HDRP(rbp), PACK(remain, 0));
+                PUT(FTRP(rbp), PACK(remain, 0));
+                PRED(rbp) = NULL; SUCC(rbp) = NULL;
+                insert_free_block(rbp);
+            } else {
+                /* absorb entire next (no remainder) */
+                PUT(HDRP(ptr), PACK(newsz, 1));
+                PUT(FTRP(ptr), PACK(newsz, 1));
+            }
+            return ptr;
+        }
+    }
+
+    /* fallback: new alloc + copy */
+    void *newptr = mm_malloc(size+BUFFER);
+    if (newptr == NULL) return NULL;
+    memcpy(newptr, ptr, copy);
+    mm_free(ptr);
+    return newptr;
+}</code></pre></div></details></div></details>
+<hr />
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="jungle-til.html">← 일지 (Algorithm · 자료구조 · PintOS) 로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

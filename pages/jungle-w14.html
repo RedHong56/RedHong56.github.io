@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(14주차) 실력 다지기 | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="jungle-domain.html">나만무 도메인 학습</a><span class="crumb-sep">/</span>
+        <span class="crumb-cur">(14주차) 실력 다지기</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">📚</span>
+        <h1 class="page-h1">(14주차) 실력 다지기</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-red">Projects</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2025</div></div></div>
+      <div class="notion-content">
+        <div class="notion-callout gray_bg"><div class="callout-icon">🤯</div><div class="callout-body"><p><b>Full Stack Study Roadmap — 14주차 실력 다지기</b></p>
+<p>나만무 프로젝트 진입 전 프론트엔드(<code>React</code>) 핵심 기초를 체계적으로 정리한 학습 노트입니다. <b>컴포넌트 · JSX · Props · 렌더링 & Key · State · 이벤트 핸들링</b>까지 공식 문서 기반으로 정리했습니다.</p></div></div>
+<nav class="notion-toc"><a class="toc-h2" href="#h-1">🛠️ 번들러 메모 &amp; 프로젝트 폴더 구조</a></nav>
+<hr />
+<details class="notion-toggle"><summary>🧭 개념 정리 프레임워크 (What · Why · How · When · Compare · Caution)</summary><div class="toggle-body"><details class="notion-toggle"><summary>Definition (한 줄 정의)</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>The Problem & Solution (기존의 문제점, 해결책, 장점)</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>Mechanism (작동 원리, 사전 지식)</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>Usage (사용 시점, 코드 스니펫)</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>Comparison (비교)</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary><b>Caution (주의사항)</b></summary><div class="toggle-body"><ul><li>Common Pitfalls (흔한 실수 & 주의사항)</li><li>Mental Model (멘탈 모델 / 시각화)</li><li>Impact on Rendering (렌더링에 미치는 영향)</li></ul></div></details>
+<details class="notion-toggle"><summary>참고 문헌</summary><div class="toggle-body"></div></details></div></details>
+<details class="notion-toggle"><summary>Frontend 훑어보기</summary><div class="toggle-body"><ul><li><b>React:</b> 사용자 인터페이스(UI)를 렌더링하기 위한 <span discussion-urls="discussion://2c6fee75-3fc3-80c8-9dc3-d3900a5b5321/437fee75-3fc3-814b-8948-c21f3f1093fc/2c6fee75-3fc3-806e-8f80-001c2905544e">JavaScript</span> 라이브러리</li><li><code>npm</code> (Node Package Manager)</li></ul>
+<details class="notion-toggle"><summary>✅ 학습 체크리스트 (Check Box)</summary><div class="toggle-body"><p><b>Step 1: React의 사고방식 (Thinking in React)</b></p>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span><b>Component & JSX</b> (기본 단위)</span></li><li class="todo-item"><span class="todo-box">☑</span><span><b>State & Props</b> (+ <b>Immutability</b>) (데이터 다루기)</span></li></ul>
+<ul><li><i>추천 키워드:</i> <b>Immutability(불변성)</b> — React State 관리의 핵심 대전제</li></ul>
+<p><b>Step 2: 생명주기와 상호작용 (The Lifecycle & Interactivity)</b></p>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span><b>Event Handling</b> (상호작용)</span></li><li class="todo-item"><span class="todo-box">☑</span><span><b>Lifecycle & Hooks</b> (동작 시점 제어 — <code>useEffect</code> 필수)</span></li><li class="todo-item"><span class="todo-box">☐</span><span><b>Virtual DOM & Reconciliation</b> (React의 작동 원리 이해)</span></li></ul>
+<p><b>Step 3: 확장과 데이터 흐름 (Architecture)</b></p>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☐</span><span><b>Routing</b> (페이지 이동)</span></li><li class="todo-item"><span class="todo-box">☐</span><span><b>Global State Management</b> (전역 상태 관리 — Context API, Zustand 등)</span></li><li class="todo-item"><span class="todo-box">☐</span><span><b>Rendering Strategies</b> (CSR, SSR — Next.js)</span></li></ul></div></details>
+<details class="notion-toggle"><summary>Step 1: UI 표현</summary><div class="toggle-body"><details class="notion-toggle"><summary>Component</summary><div class="toggle-body"><details class="notion-toggle"><summary>Component 핵심 개념</summary><div class="toggle-body"><details class="notion-toggle"><summary>Definition</summary><div class="toggle-body"><ul><li>고유한 로직과 모양을 가진 사용자 인터페이스(UI)의 일부</li><li>마크업을 반환하는 자바스크립트 함수</li></ul></div></details>
+<details class="notion-toggle"><summary>Mechanism (작동 원리 & 파일 연결 순서)</summary><div class="toggle-body"><ul><li><b>선언과 중첩</b></li></ul>
+<pre class="code-block"><code class="lang-javascript">/* Define Component */
+function MyButton() {
+  return (
+    &lt;button&gt;
+      I&#x27;m a button
+    &lt;/button&gt;
+  );
+}
+
+/* Use nested Component (MyButton) */
+export default function MyApp() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Welcome to my app&lt;/h1&gt;
+      &lt;MyButton /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+<ul><li><b>연결 순서 (3단 합체)</b></li></ul>
+<ol><li><b><code>App.js</code></b> (부품): 화면 내용을 정의함</li><li><b><code>main.jsx</code></b> (조립가): <code>App.js</code>를 가져와서 HTML에 꽂아 넣음</li><li><b><code>index.html</code></b> (틀): <code>main.jsx</code>를 실행함</li></ol></div></details>
+<details class="notion-toggle"><summary><b>Caution (흔한 실수 & 주의사항)</b></summary><div class="toggle-body"><ul><li>컴포넌트의 이름은 항상 <b>대문자</b>로 시작</li><li>JSX 마크업을 반환</li><li>컴포넌트는 몇 가지 규칙을 제외하면 일반적인 JavaScript 함수</li><li>컴포넌트는 다른 컴포넌트를 렌더링할 수 있지만, <b>그 정의를 중첩해서는 안 됨</b></li></ul>
+<pre class="code-block"><code class="lang-javascript">export default function Gallery() {
+  // 🔴 절대 컴포넌트 안에 다른 컴포넌트를 정의하면 안 됩니다!
+  function Profile() {
+    // ...
+  }
+  // ...
+}</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>Root Component</summary><div class="toggle-body"><ul><li><code>App.js</code>라는 <b>root 컴포넌트 파일</b>에 존재<ul><li>설정에 따라 root 컴포넌트가 다른 파일에 위치할 수도 있음. Next.js처럼 파일 기반으로 <span class="nc-red">라우팅</span>하는 프레임워크일 경우 페이지별로 root 컴포넌트가 다를 수 있음</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>Export & Import</summary><div class="toggle-body"><details class="notion-toggle"><summary>Mechanism: 컴포넌트를 다른 파일로 이동하는 3단계</summary><div class="toggle-body"><ol><li>컴포넌트를 추가할 JS 파일을 <b>생성</b></li><li>새로 만든 파일에서 함수 컴포넌트를 <b>export</b> (<a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/export#using_the_default_export" target="_blank" rel="noopener">default</a> 또는 <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/export#using_named_exports" target="_blank" rel="noopener">named</a> export 방식 사용)</li><li>컴포넌트를 사용할 파일에서 <b>import</b> (적절한 방식을 선택해서 <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/import#importing_defaults" target="_blank" rel="noopener">default</a> 또는 <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/import#import_a_single_export_from_a_module" target="_blank" rel="noopener">named</a>로 import)</li></ol></div></details>
+<details class="notion-toggle"><summary><b>Caution (흔한 실수 & 주의사항)</b></summary><div class="toggle-body"><ul><li>환경/번들러 설정에 따라 import 경로에 <code>.js</code>와 같은 파일 확장자가 생략되기도 함</li></ul></div></details></div></details>
+<details class="notion-toggle"><summary><b>Default vs Named Exports</b></summary><div class="toggle-body"><ul><li><b>한 파일에서는 하나의 </b><i><b>default</b></i><b> export만 존재할 수 있고, </b><i><b>named</b></i><b> export는 여러 개가 존재 가능</b></li></ul>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">구분</th><th>Default Export</th><th>Named Export</th></tr></thead><tbody><tr><td class="col-nowrap"><b>개수 제한</b></td><td>파일당 1개</td><td>무제한 (0개 ~ N개)</td></tr><tr><td class="col-nowrap"><b>내보내기</b></td><td><code>export default ...</code></td><td><code>export ...</code></td></tr><tr><td class="col-nowrap"><b>가져오기 (Import)</b></td><td><code>import A from ...</code> (중괄호 X)</td><td><code>import { A, B } from ...</code> (중괄호 O)</td></tr><tr><td class="col-nowrap"><b>이름 변경</b></td><td>가능 (가져올 때 작명 자유)</td><td>불가능 (별칭 <code>as</code> 사용 필요)</td></tr><tr><td class="col-nowrap"><b>주 사용처</b></td><td>React 페이지, 메인 컴포넌트</td><td>유틸리티 함수, 작은 부품 모음</td></tr></tbody></table></div>
+<pre class="code-block"><code class="lang-javascript">// 1. Named Export (여러 개 가능, 함수 앞에 &#x27;export&#x27; 붙임)
+export function Button() { ... }
+export function Checkbox() { ... }
+
+// 2. Default Export (파일당 하나, &#x27;default&#x27; 키워드 사용)
+// 보통 이 파일의 대표 기능을 내보냄
+export default function MainPage() { ... }
+
+// 받는 방법의 차이 (중요!)
+
+// Default는 중괄호 없이, 자유롭게 이름 지정 가능 (MainPage -&gt; MyPage)
+import MyPage from &#x27;./MyComponents.js&#x27;;
+
+// Named는 중괄호 {} 필수, 이름이 정확히 일치해야 함
+import { Button, Checkbox } from &#x27;./MyComponents.js&#x27;;</code></pre></div></details>
+<details class="notion-toggle"><summary>한 파일에서 여러 컴포넌트를 export/import 하는 방법</summary><div class="toggle-body"><pre class="code-block"><code class="lang-javascript">// Named import 방식
+import { Profile } from &#x27;./Gallery.js&#x27;;
+
+// 마지막으로 &lt;Profile /&gt;을 App 컴포넌트에서 렌더링합니다.
+export default function App() {
+  return &lt;Profile /&gt;;
+}</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>JSX</summary><div class="toggle-body"><details class="notion-toggle"><summary>JSX 핵심 개념</summary><div class="toggle-body"><details class="notion-toggle"><summary>Definition</summary><div class="toggle-body"><ul><li>JavaScript 파일 안에서 HTML과 비슷하게 마크업을 작성할 수 있도록 해주는 JavaScript 확장 문법</li></ul></div></details>
+<details class="notion-toggle"><summary>The Problem & Solution (기존의 문제점, 해결책, 장점)</summary><div class="toggle-body"><ul><li><b>기존의 문제점:</b> HTML, CSS, JavaScript를 분리된 파일로 관리해왔지만, Web이 더욱 인터랙티브해지면서 로직이 내용을 결정하는 경우가 많아짐</li><li><b>해결책:</b> JavaScript가 HTML을 담당하게 됨 — <b>React에서 렌더링 로직과 마크업이 같은 위치에 함께 있게 된 이유</b></li><li><b>장점:</b><ul><li>버튼의 렌더링 로직과 마크업이 함께 있으면 변화가 생길 때마다 서로 동기화 상태를 유지</li><li>서로 관련이 없는 항목들은 분리되어 있으므로 각각 개별적으로 변경하는 것이 더 안전</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>Mechanism (JSX 규칙)</summary><div class="toggle-body"><ul><li><b>하나의 루트 엘리먼트로 반환:</b> 여러 엘리먼트를 반환할 때는 부모 태그나 <code>Fragment</code>로 감싸기</li></ul>
+<pre class="code-block"><code class="lang-javascript">  // 하나의 부모 태그로 wrap
+  &lt;div&gt;&lt;/div&gt; // 또는 &lt;&gt; &lt;/&gt; (이 빈 태그를 Fragment라고 부름)</code></pre>
+<details class="notion-toggle"><summary>Why? 태그를 하나로 감싸야 하는 이유</summary><div class="toggle-body"><ul><li>JSX는 HTML처럼 보이지만 내부적으로는 일반 JavaScript 객체로 변환됨<ul><li>하나의 배열로 감싸지 않은 하나의 함수에서는 두 개의 객체를 동시에 반환할 수 없음</li><li>따라서 또 다른 태그나 <code>Fragment</code>로 감싸지 않으면 두 개의 JSX 태그를 반환할 수 없음</li></ul></li></ul></div></details>
+<ul><li><b>모든 태그는 닫아주기:</b> <code><tag></tag></code> 또는 <code><tag /></code></li><li><b>대부분 Camel Case(낙타 표기법) 사용:</b> 띄어쓰기나 대시(<code>-</code>) 대신 <b>중간 글자를 대문자</b>로 표기 (예: <code>className</code>, <code>strokeWidth</code>)</li></ul></div></details>
+<ul><li><b>참고 문헌:</b> <a href="https://ko.react.dev/reference/react-dom/components/common" target="_blank" rel="noopener">이러한 모든 어트리뷰트는 React DOM 엘리먼트에서 찾을 수 있습니다.</a></li></ul>
+<details class="notion-toggle"><summary><b>Caution (흔한 실수 & 주의사항)</b></summary><div class="toggle-body"><ul><li>JSX와 React는 별개의 개념. 둘은 종종 함께 사용되지만, <a href="https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html#whats-a-jsx-transform" target="_blank" rel="noopener">독립적으로 사용할</a> <i>수도</i> 있음. JSX는 구문 확장이고, React는 자바스크립트 라이브러리</li></ul></div></details></div></details>
+<details class="notion-toggle"><summary><b>중괄호(Curly Braces)가 있는 JSX 안에서 JavaScript 사용하기</b></summary><div class="toggle-body"><ul><li><b>따옴표로 문자열 전달하기:</b><ul><li>동적으로 값을 지정할 때는 <code>" "</code> 대신 <code>{ }</code> 사용</li></ul></li><li><b>중괄호 사용하기 (JavaScript 세계로 연결하는 창):</b><ul><li>중괄호 <code>{ }</code> 사이에서 JavaScript 표현식 사용 가능</li></ul></li><li><b>이중 중괄호(</b><b><code>{{ }}</code></b><b>) 사용하기 (JSX의 CSS와 객체 전달):</b><ul><li>JavaScript 객체 자체가 중괄호로 표시되므로, JSX에서 객체를 전달할 때는 <code>person={{ name: "Hedy Lamarr", inventions: 5 }}</code>처럼 중괄호 쌍으로 한 번 더 감싸야 함</li><li>React에서 꼭 <span discussion-urls="discussion://2c6fee75-3fc3-80c8-9dc3-d3900a5b5321/437fee75-3fc3-81fd-a620-d121fbe430c7/2c7fee75-3fc3-80dc-b67f-001c9fafee71">인라인 스타일</span>을 사용할 필요는 없음</li></ul></li></ul>
+<details class="notion-toggle"><summary>객체 활용 예시</summary><div class="toggle-body"><pre class="code-block"><code class="lang-javascript">const person = {
+  name: &#x27;Gregorio Y. Zara&#x27;,
+  theme: {
+    backgroundColor: &#x27;black&#x27;,
+    color: &#x27;pink&#x27;
+  }
+};
+
+// 사용법
+&lt;div style={person.theme}&gt;
+  &lt;h1&gt;{person.name}&#x27;s Todos&lt;/h1&gt;
+  {/* ❌ 틀린 표현: src=&quot;{baseUrl}{person.imageId}{person.imageSize}.jpg&quot; */}
+  {/* ✅ 올바른 표현: src={baseUrl + person.imageId + person.imageSize + &#x27;.jpg&#x27;} */}
+&lt;/div&gt;</code></pre></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>Props</summary><div class="toggle-body"><details class="notion-toggle"><summary>Definition</summary><div class="toggle-body"><ul><li>JSX 태그에 전달하는 정보</li><li>React 컴포넌트는 <code>props</code>를 이용해 서로 통신</li><li>모든 부모 컴포넌트는 <code>props</code>를 넘겨줌으로써 자식 컴포넌트에 정보를 전달 (<span discussion-urls="discussion://2c6fee75-3fc3-80c8-9dc3-d3900a5b5321/437fee75-3fc3-819d-a15c-dc26d78a407d/2c7fee75-3fc3-8010-8f04-001cf8b2203b">HTML의 Attribute</span>보다 훨씬 범위가 넓음)</li></ul></div></details>
+<details class="notion-toggle"><summary>Mechanism (기본 방식)</summary><div class="toggle-body"><details class="notion-toggle"><summary>컴포넌트에 props를 전달하고 읽는 방법</summary><div class="toggle-body"><pre class="code-block"><code class="lang-javascript">function Avatar() {
+  return (
+    &lt;img
+      className=&quot;avatar&quot;
+      src=&quot;https://i.imgur.com/1bX5QH6.jpg&quot;
+      alt=&quot;Lin Lanying&quot;
+      width={100}
+      height={100}
+    /&gt;
+  );
+}
+
+/////////////////////////////////////////////////////////////
+export default function Profile() {
+  return (
+    &lt;Avatar /&gt; // 어떠한 props도 전달하지 않음
+  );
+}
+
+// 1단계: 자식 컴포넌트에 props 전달하기
+export default function Profile() {
+  return (
+    &lt;Avatar
+      person={{ name: &#x27;Lin Lanying&#x27;, imageId: &#x27;1bX5QH6&#x27; }}
+      size={100}
+    /&gt;
+  );
+}
+
+// 2단계: 자식 컴포넌트 내부에서 props 읽기
+// function Avatar({ person, size }) 형태로 구조 분해 할당하여 쉼표로 구분해 읽기</code></pre></div></details>
+<details class="notion-toggle"><summary>props의 기본값을 지정하는 방법</summary><div class="toggle-body"><ul><li>값이 지정되지 않았을 때 prop에 기본값을 주려면 변수 바로 뒤에 <code>=</code>와 함께 기본값을 넣어 구조 분해 할당</li></ul>
+<pre class="code-block"><code class="lang-javascript">function Avatar({ person, size = 100 }) { // size 기본값 할당
+  // ...
+}
+// size={undefined}로 전달될 때 기본값이 사용됩니다.
+// 그러나 size={null} 또는 size={0}으로 전달된다면 기본값은 사용되지 않음</code></pre></div></details>
+<details class="notion-toggle"><summary>컴포넌트에 JSX를 전달하는 방법 (<code>children</code>)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-javascript">// 컴포넌트 태그 사이에 중첩하여 전달
+&lt;Card&gt;
+  &lt;Avatar /&gt;
+&lt;/Card&gt;
+
+export default function Profile() {
+  return (
+    &lt;Card&gt;
+      &lt;Avatar
+        size={100}
+        person={{
+          name: &#x27;Katsuko Saruhashi&#x27;,
+          imageId: &#x27;YfeOqp2&#x27;
+        }}
+      /&gt;
+    &lt;/Card&gt;
+  );
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>시간에 따라 props가 변하는 방식</summary><div class="toggle-body"><ul><li>Props는 항상 고정되어 있지 않음</li><li><span discussion-urls="discussion://2c6fee75-3fc3-80c8-9dc3-d3900a5b5321/437fee75-3fc3-81f9-914f-d8c1578b4f61/2c7fee75-3fc3-805d-a71e-001ccf9fa50d">props를 변경해야 하는 경우</span></li></ul></div></details></div></details></div></details>
+<details class="notion-toggle"><summary>UI 표현, 렌더링, 키, 트리</summary><div class="toggle-body"><details class="notion-toggle"><summary>조건부 렌더링</summary><div class="toggle-body"><ul><li>React는 <code>if</code> 문, <code>&&</code>, <code>? :</code> 연산자 등 자바스크립트 문법을 사용하여 조건부로 JSX를 렌더링</li><li><b><code>null</code></b><b>을 사용하여 아무것도 반환하지 않기</b></li><li><b>삼항 조건 연산자 (</b><b><code>? :</code></b><b>)</b></li><li><b><span discussion-urls="discussion://2c6fee75-3fc3-80c8-9dc3-d3900a5b5321/437fee75-3fc3-8162-a8cf-ed5876ccbe16/2c7fee75-3fc3-804d-9271-001c0ff87652">논리 AND 연산자</span></b><b> (</b><b><code>&&</code></b><b>)</b></li></ul></div></details>
+<details class="notion-toggle"><summary>List 렌더링</summary><div class="toggle-body"><ul><li>데이터 모음에서 유사한 컴포넌트를 여러 개 표시하고 싶을 때 사용</li><li>React에서 <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter" target="_blank" rel="noopener"><code>filter()</code></a>와 <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map" target="_blank" rel="noopener"><code>map()</code></a>을 사용해 데이터 배열을 필터링하고 컴포넌트 배열로 변환</li></ul>
+<details class="notion-toggle"><summary>사용 예시 (<code>map</code>)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-javascript">const people = [
+  &#x27;Creola Katherine Johnson: mathematician&#x27;,
+  &#x27;Mario José Molina-Pasquel Henríquez: chemist&#x27;,
+  &#x27;Mohammad Abdus Salam: physicist&#x27;,
+  &#x27;Percy Lavon Julian: chemist&#x27;,
+  &#x27;Subrahmanyan Chandrasekhar: astrophysicist&#x27;
+];
+
+export default function List() {
+  const listItems = people.map(person =&gt;
+    &lt;li&gt;{person}&lt;/li&gt;
+  );
+  return &lt;ul&gt;{listItems}&lt;/ul&gt;;
+}</code></pre></div></details>
+<details class="notion-toggle"><summary>사용 예시 (<code>filter</code> + <code>map</code>)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-javascript">import { people } from &#x27;./data.js&#x27;;
+import { getImageUrl } from &#x27;./utils.js&#x27;;
+
+export default function List() {
+  const chemists = people.filter(person =&gt;
+    person.profession === &#x27;chemist&#x27;
+  );
+  const listItems = chemists.map(person =&gt;
+    &lt;li&gt;
+      &lt;img
+        src={getImageUrl(person)}
+        alt={person.name}
+      /&gt;
+      &lt;p&gt;
+        &lt;b&gt;{person.name}:&lt;/b&gt;
+        {&#x27; &#x27; + person.profession + &#x27; &#x27;}
+        known for {person.accomplishment}
+      &lt;/p&gt;
+    &lt;/li&gt;
+  );
+  return &lt;ul&gt;{listItems}&lt;/ul&gt;;
+}</code></pre></div></details>
+<ul><li>화살표 함수는 암시적으로 <code>=></code> 바로 뒤의 식을 반환하므로 별도의 <code>return</code> 문이 필요 없음</li></ul></div></details>
+<details class="notion-toggle"><summary><b><code>key</code></b><b>를 사용해서 리스트 항목을 순서대로 유지</b></summary><div class="toggle-body"><ul><li><code>map()</code> 호출 내부의 JSX 엘리먼트에는 항상 <code>key</code>가 필요: <code><li key={person.id}>...</li></code></li><li><b><code>key</code></b><b>를 가져오는 곳:</b> 데이터베이스의 데이터, 로컬에서 생성된 고유 데이터</li><li><b>Key 규칙:</b><ul><li><b>key는 형제 간에 고유해야 함.</b> 단, <i>다른</i> 배열의 JSX 노드에는 동일한 key를 사용해도 무방</li><li><b>key는 변경되어서는 안 됨.</b> 렌더링 중에 동적으로 key를 생성하지 말 것</li><li><code>key</code>를 전혀 지정하지 않으면 React는 배열 인덱스를 기본으로 사용하지만, 항목 삽입·삭제·정렬 시 순서가 꼬일 수 있음</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary><b>컴포넌트를 </b><b><span discussion-urls="discussion://2c6fee75-3fc3-80c8-9dc3-d3900a5b5321/437fee75-3fc3-8181-ac76-f358f874e0f7/2c7fee75-3fc3-809e-a60a-001c53369d0e">순수하게 유지하기</span></b></summary><div class="toggle-body"><ul><li>순수 함수는 오직 연산만을 수행</li><li><b>사이드 이펙트(Side Effect)</b> 주의</li></ul></div></details>
+<details class="notion-toggle"><summary>렌더 트리</summary><div class="toggle-body"></div></details></div></details>
+<details class="notion-toggle"><summary>알쓸신잡</summary><div class="toggle-body"><p>수년 동안 웹 개발자는 HTML로 내용을, CSS로 디자인을, JavaScript로 로직을 작성해왔습니다.</p>
+<p>→ HTML, CSS, JavaScript를 분리된 파일로 관리하며, 페이지 로직은 JavaScript 안에서 분리되어 동작하고 HTML 안에서는 내용이 마크업되는 구조였습니다.</p></div></details></div></details>
+<details class="notion-toggle"><summary>Step 2: State & Event Handling</summary><div class="toggle-body"><details class="notion-toggle"><summary>State</summary><div class="toggle-body"><details class="notion-toggle"><summary>Definition</summary><div class="toggle-body"><ul><li>시간에 따라 변화하는 데이터</li><li>어떠한 컴포넌트에든 추가할 수 있으며 필요에 따라 업데이트 가능</li><li><b>State: 컴포넌트의 메모리</b></li><li><a href="https://ko.react.dev/reference/react/useState" target="_blank" rel="noopener"><code>useState</code></a> Hook을 사용하면 컴포넌트에 state를 추가할 수 있음</li></ul></div></details>
+<details class="notion-toggle"><summary>Mechanism (작동 원리 & 사용 단계)</summary><div class="toggle-body"><ol><li><code>useState</code> Hook 불러오기: <code>import { useState } from 'react';</code></li><li>기존 일반 변수 초기화 (<code>let index = 0;</code>)를 state 선언으로 교체</li><li>state 변수와 setter 함수 선언: <code>const [index, setIndex] = useState(0);</code></li></ol></div></details>
+<details class="notion-toggle"><summary>Usage (예시)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-javascript">export default function App() {
+  return (
+    &lt;Toolbar
+      onPlayMovie={() =&gt; alert(&#x27;Playing!&#x27;)}
+      onUploadImage={() =&gt; alert(&#x27;Uploading!&#x27;)}
+    /&gt;
+  );
+}
+
+function Toolbar({ onPlayMovie, onUploadImage }) {
+  return (
+    &lt;div&gt;
+      &lt;Button onClick={onPlayMovie}&gt;
+        Play Movie
+      &lt;/Button&gt;
+      &lt;Button onClick={onUploadImage}&gt;
+        Upload Image
+      &lt;/Button&gt;
+    &lt;/div&gt;
+  );
+}
+
+function Button({ onClick, children }) {
+  return (
+    &lt;button onClick={onClick}&gt;
+      {children}
+    &lt;/button&gt;
+  );
+}</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary><a href="https://ko.react.dev/reference/react/useState" target="_blank" rel="noopener"><code>useState</code></a>: React의 내장 함수 (Hook)</summary><div class="toggle-body"><details class="notion-toggle"><summary>예시 (<code>Counter</code>)</summary><div class="toggle-body"><pre class="code-block"><code class="lang-javascript">import { useState } from &#x27;react&#x27;; // 1. 불러오기
+
+export default function Counter() {
+  // 2. 선언하기: [변수명, 변경함수] = useState(초기값);
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;현재 숫자: {count}&lt;/p&gt;
+      {/* 3. 사용하기: 변경함수를 써서 값을 바꿈 */}
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        더하기
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div></details>
+<ol><li>렌더링 간에 데이터를 유지하기 위한 <b>state 변수</b></li><li>변수를 업데이트하고 React가 컴포넌트를 다시 렌더링하도록 유발하는 <b>state setter 함수</b></li></ol>
+<ul><li><b>Challenge:</b> <code>({index + 1} of {sculptureList.length})</code> 인덱스 범위 방어 조건 추가하기</li></ul></div></details>
+<details class="notion-toggle"><summary>이벤트 핸들러 내에서 Prop 읽기, 전달, 명명</summary><div class="toggle-body"><details class="notion-toggle"><summary>명명 (Naming Convention)</summary><div class="toggle-body"><ul><li><b>함수 이름 (Logic):</b> <code>handle</code> + 동사 (예: <code>handleClick</code>, <code>handleLogin</code>)</li><li><b>Props 이름 (Interface):</b> <code>on</code> + 동사 (예: <code>onClick</code>, <code>onLogin</code>, <code>onSubmit</code>)</li></ul></div></details>
+<details class="notion-toggle"><summary>이벤트 핸들러 전달 (Passing Handlers)</summary><div class="toggle-body"><p><b>부모 (</b><b><code>App.jsx</code></b><b> - 사장님)</b></p>
+<pre class="code-block"><code class="lang-javascript">export default function App() {
+  // 1. 사장님이 처리할 로직 (handle)
+  function handleUpload() {
+    alert(&quot;게시물을 업로드합니다! (사장님이 처리함)&quot;);
+  }
+
+  return (
+    &lt;div&gt;
+      {/* 2. 알바생에게 &#x27;onUpload&#x27;라는 이름표를 붙여서 함수(무전기)를 건네줌 */}
+      &lt;Toolbar onUpload={handleUpload} /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+<p><b>자식 (</b><b><code>Toolbar.jsx</code></b><b> - 알바생)</b></p>
+<pre class="code-block"><code class="lang-javascript">// 3. 알바생은 &#x27;onUpload&#x27;라는 무전기를 받음 (Props)
+export default function Toolbar({ onUpload }) {
+  return (
+    &lt;div&gt;
+      {/* 4. 사용자가 버튼을 클릭하면, 받은 무전기(onUpload)를 작동시킴 */}
+      &lt;button onClick={onUpload}&gt;
+        글 올리기
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+<p>👉 <b>핵심:</b> 자식(<code>Toolbar</code>)은 <code>handleUpload</code> 함수가 무슨 일을 하는지 모릅니다. 그냥 시키는 대로 버튼이 눌리면 실행할 뿐입니다.</p></div></details>
+<details class="notion-toggle"><summary>이벤트 핸들러 내에서 Prop 읽기 (Reading Props)</summary><div class="toggle-body"><p><b>자식 (</b><b><code>AlertButton.jsx</code></b><b>)</b></p>
+<pre class="code-block"><code class="lang-javascript">// Props로 message를 받았습니다.
+export default function AlertButton({ message }) {
+  // 이벤트 핸들러 함수
+  function handleClick() {
+    // ★ 핵심: 함수 안에서 바깥의 Props(message)를 마음대로 읽을 수 있습니다.
+    alert(message);
+  }
+
+  return (
+    &lt;button onClick={handleClick}&gt;
+      경고창 띄우기
+    &lt;/button&gt;
+  );
+}</code></pre>
+<p><b>사용 (</b><b><code>App.jsx</code></b><b>)</b></p>
+<pre class="code-block"><code class="lang-javascript">&lt;AlertButton message=&quot;삭제하시겠습니까?&quot; /&gt; {/* 클릭하면 &#x27;삭제...&#x27; 뜸 */}
+&lt;AlertButton message=&quot;로그인이 필요합니다!&quot; /&gt; {/* 클릭하면 &#x27;로그인...&#x27; 뜸 */}</code></pre></div></details></div></details>
+<details class="notion-toggle"><summary>이벤트 전파하기 (Event Propagation)</summary><div class="toggle-body"><ul><li><b>전파(Bubbling)란?</b> 자식 요소의 <code>onClick</code> 작동 이후 부모 컴포넌트의 이벤트 핸들러까지 연쇄적으로 작동하는 현상</li><li><code>e.stopPropagation()</code>: 이벤트 객체(<code>e</code>)에서 호출하여 상위 요소로의 전파를 중단</li></ul></div></details>
+<details class="notion-toggle"><summary>체크 포인트: <code>handleClick</code> vs <code>handleClick()</code></summary><div class="toggle-body"><ul><li><b><code>handleClick</code></b><b> (괄호 없음 — 함수 참조 전달):</b><ul><li><b>의미:</b> "이 비상벨을 누르면, **소방서에 연락해(<code>handleClick</code>)**라고 설정해 둘게요."</li><li><b>결과:</b> 설치할 때는 아무 일도 안 일어남. 나중에 <b>누가 버튼을 눌러야</b> 소방서에 연락됨 (정상)</li></ul></li><li><b><code>handleClick()</code></b><b> (괄호 있음 — 즉시 실행):</b><ul><li><b>의미:</b> "자, 비상벨 설치합니다. <b>소방서에 연락!!(</b><b><code>handleClick()</code></b><b>)</b>"</li><li><b>결과:</b> 비상벨을 벽에 달고 있는 그 순간(렌더링 중)에 <b>바로 소방서에 전화가 걸려버림</b> (오작동)</li></ul></li></ul></div></details></div></details></div></details>
+<hr />
+<h2 id="h-1">🛠️ 번들러 메모 & 프로젝트 폴더 구조</h2>
+<ul><li><b>CSR 번들러:</b> <code>Vite</code>, <code>Webpack</code></li></ul>
+<details class="notion-toggle"><summary>📁 React + shadcn/ui 게시판 프로젝트 폴더 구조</summary><div class="toggle-body"><pre class="code-block"><code class="lang-txt">my-board-app/
+├── node_modules/       (자동 생성됨)
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── ui/         (shadcn이 설치하는 곳)
+│   │   └── board/      [우리가 만든 폴더!]
+│   ├── lib/            (shadcn이 만든 폴더)
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── jsconfig.json       (경로 별칭 등 설정)
+├── tailwind.config.js  (Tailwind 설정 수정)
+└── package.json</code></pre></div></details>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="jungle-domain.html">← 나만무 도메인 학습 로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
