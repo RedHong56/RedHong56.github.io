@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -282,16 +282,7 @@ bool IsMersennePrimeTail(int p, long long divisor = 3, long long mersenne = -1)
 <p>한 줄에 입력할 값은 정수 n입니다.</p>
 <ul><li>출력</li></ul>
 <p>1부터 n까지의 합을 출력합니다. n이 0이면 0을 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>15</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5</td></tr><tr><td class="col-nowrap">출력</td><td>15</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />시작 합 0 → 5 → 9 → 12 → 14 → 15</p>
 <p>1부터 5까지 모두 반영하면 15입니다. 누적 합계가 다음 호출로 제대로 전달되는지 확인합니다.<br /><b>실행에서 확인할 장면</b> 남은 n과 누적값을 동시에 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=0을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -304,16 +295,7 @@ bool IsMersennePrimeTail(int p, long long divisor = 3, long long mersenne = -1)
 <p>한 줄에 입력할 값은 정수 n입니다.</p>
 <ul><li>출력</li></ul>
 <p>1부터 n까지 곱한 값을 출력합니다. n이 0이면 1을 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>120</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5</td></tr><tr><td class="col-nowrap">출력</td><td>120</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />초기 곱 1 → 5 → 20 → 60 → 120 → 120</p>
 <p>5!은 5×4×3×2×1인 120입니다. 곱셈의 초기 누적값은 합계 계산의 0과 역할이 다릅니다.<br /><b>실행에서 확인할 장면</b> 누적값 초기값과 종료 반환값을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=0과 1을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -326,16 +308,7 @@ bool IsMersennePrimeTail(int p, long long divisor = 3, long long mersenne = -1)
 <p>한 줄에 입력할 값은 밑 base와 지수 exp입니다.</p>
 <ul><li>출력</li></ul>
 <p>밑을 지수만큼 곱한 정수를 출력합니다. 지수가 0이면 1을 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3 4</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>81</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 4</td></tr><tr><td class="col-nowrap">출력</td><td>81</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />처음 1에 3을 네 번 곱하면 3 → 9 → 27 → 81</p>
 <p>3을 네 번 곱하면 81입니다. 지수 0에서는 곱하는 작업이 없고 이 문제의 약속에 따라 1을 반환합니다.<br /><b>실행에서 확인할 장면</b> 남은 지수와 곱 누적값을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> exp=0과 base=0을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -348,16 +321,7 @@ bool IsMersennePrimeTail(int p, long long divisor = 3, long long mersenne = -1)
 <p>한 줄에 입력할 값은 정수 a와 b입니다.</p>
 <ul><li>출력</li></ul>
 <p>두 수의 최대공약수를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>84 30</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>6</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>84 30</td></tr><tr><td class="col-nowrap">출력</td><td>6</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />84와 30 → 30과 24 → 24와 6 → 6과 0</p>
 <p>84와 30의 최대공약수는 6입니다. 나머지가 0이 되는 종료 상태를 실제 값으로 확인하세요.<br /><b>실행에서 확인할 장면</b> 다음 인자가 b와 a%b인지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> b=0을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -370,16 +334,7 @@ bool IsMersennePrimeTail(int p, long long divisor = 3, long long mersenne = -1)
 <p>첫 줄에 개수 N(0 이상 20 이하), 다음 줄에 정수 N개를 순서대로 줍니다. N이 0이면 값이 들어갈 줄은 생략합니다.</p>
 <ul><li>출력</li></ul>
 <p>마지막 호출까지 더한 합을 출력합니다. 빈 배열은 0입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />2 -1 5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>6</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />2 -1 5</td></tr><tr><td class="col-nowrap">출력</td><td>6</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />첫 수 2 → −1까지 합 1 → 5까지 합 6</p>
 <p>2,-1,5를 모두 반영하면 6입니다. 다음 위치로 넘어갈 때 지금까지의 합계를 잃지 않습니다.<br /><b>실행에서 확인할 장면</b> 현재 인덱스와 누적합의 의미를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 빈 배열을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -392,16 +347,7 @@ bool IsMersennePrimeTail(int p, long long divisor = 3, long long mersenne = -1)
 <p>첫 줄에 개수 N(1 이상 20 이하), 다음 줄에 정수 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>실제 원소 중 가장 큰 값을 출력합니다. 모두 음수여도 원소 중에서 고릅니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />-8 -2 -5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>-2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />-8 -2 -5</td></tr><tr><td class="col-nowrap">출력</td><td>-2</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />−8로 시작 → −2가 더 큼 → −5를 읽어도 가장 큰 수는 −2</p>
 <p>-8,-2,-5 중 최고 기록은 -2입니다. 입력에 없는 0을 초기 최고 기록으로 고정하면 틀립니다.<br /><b>실행에서 확인할 장면</b> 최대 초기값에 첫 실제 원소를 쓰는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 원소 하나를 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -414,16 +360,7 @@ bool IsMersennePrimeTail(int p, long long divisor = 3, long long mersenne = -1)
 <p>한 줄에 입력할 값은 음수가 아닌 정수입니다.</p>
 <ul><li>출력</li></ul>
 <p>숫자 순서를 뒤집은 정수를 출력합니다. 0이면 0을 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>1200</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>21</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1200</td></tr><tr><td class="col-nowrap">출력</td><td>21</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />일의 자리부터 0, 0, 2, 1 → 앞의 두 0은 수의 크기에 영향 없음</p>
 <p>1200을 뒤집으면 0021 모양이지만 정수 값은 21입니다. 정수 21을 출력하므로 맨 앞에 0이 붙지 않습니다.<br /><b>실행에서 확인할 장면</b> 현재 마지막 자리와 누적 결과를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0과 1001을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -436,16 +373,7 @@ bool IsMersennePrimeTail(int p, long long divisor = 3, long long mersenne = -1)
 <p>첫 줄에 개수 N(0 이상 20 이하), 다음 줄에 정수 N개를 순서대로 줍니다. N이 0이면 값이 들어갈 줄은 생략합니다. 마지막 줄에는 기준이 되는 정수 target을 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>목표와 일치한 칸 수를 출력합니다. 없으면 0을 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>4<br />2 1 2 2<br />2</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4<br />2 1 2 2<br />2</td></tr><tr><td class="col-nowrap">출력</td><td>3</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />첫 2에서 1회 → 1에서 그대로 → 마지막 두 칸을 거쳐 3회</p>
 <p>2는 첫째, 셋째, 넷째 위치에 있어 세 번입니다. 매 호출에서 개수를 다시 0으로 시작하지 않습니다.<br /><b>실행에서 확인할 장면</b> 다음 호출 전에 증가된 개수가 전달되는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> target이 없는 배열을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -458,16 +386,7 @@ bool IsMersennePrimeTail(int p, long long divisor = 3, long long mersenne = -1)
 <p>한 줄에 입력할 값은 구할 항의 번호 n입니다.</p>
 <ul><li>출력</li></ul>
 <p>0번째를 0, 첫째를 1로 할 때 직전 두 항을 더해 얻는 n번째 값을 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>8</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>21</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>8</td></tr><tr><td class="col-nowrap">출력</td><td>21</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />0번부터 0, 1, 1, 2, 3, 5, 8, 13, 21</p>
 <p>F0=0,F1=1에서 시작하면 F8은 21입니다. 두 상태를 갱신할 때 한 값을 먼저 잃지 않도록 주의합니다.<br /><b>실행에서 확인할 장면</b> 두 상태를 순서대로 덮어 써 같은 값이 되지 않는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=0과 1을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -480,16 +399,7 @@ bool IsMersennePrimeTail(int p, long long divisor = 3, long long mersenne = -1)
 <p>한 줄에 입력할 값은 두 함수에 공통으로 넘길 n(0 이상 100 이하)입니다.</p>
 <ul><li>출력</li></ul>
 <p>Sum과 SumTail의 결과만 차례로 출력합니다. 호출 기록은 화면 출력에서 제외합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>4</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>10 10</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4</td></tr><tr><td class="col-nowrap">출력</td><td>10 10</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />복귀하며 더할 때는 1+2+3+4 / 내려가며 더할 때는 4+3+2+1</p>
 <p>두 방식 모두 1+2+3+4인 10을 반환합니다. 출력이 같더라도 호출 스택에서 계산을 마치는 시점은 다를 수 있습니다.<br /><b>실행에서 확인할 장면</b> 일반 재귀의 반환 뒤 덧셈과 꼬리 재귀의 마지막 호출을 비교하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=0과 10을 실행하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>

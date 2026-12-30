@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -43,20 +43,7 @@
 <h3 id="h-2">문제 설명</h3>
 <ul><li>정수 배열 nums 가 주어질 때, 해당 배열을 무작위로 섞는 알고리즘을 설계하세요.</li><li>모든 배열의 순열(permutation)은 동일한 확률로 반환되어야 합니다.</li><li>Solution 클래스를 다음과 같이 구현하세요:<ul><li><code>Solution(int[] nums)</code><br />→ 객체를 배열 nums 로 초기화합니다.</li><li><code>int[] reset()</code><br />→ 배열을 초기 상태로 되돌리고 반환합니다.</li><li><code>int[] shuffle()</code><br />→ 배열을 무작위로 섞은 결과를 반환합니다.<br />TIP : rand() 함수를 활용</li></ul></li></ul>
 <h3 id="h-3">예시</h3>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="70.32986450195312" />
-<col width="369.3298645019531" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>["Solution", "shuffle", "reset", "shuffle"]<br />[[[1, 2, 3]], [], [], []]<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>[null, [3, 1, 2], [1, 2, 3], [1, 3, 2]]</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>["Solution", "shuffle", "reset", "shuffle"]<br />[[[1, 2, 3]], [], [], []]<br /></td></tr><tr><td class="col-nowrap">출력</td><td>[null, [3, 1, 2], [1, 2, 3], [1, 3, 2]]</td></tr></tbody></table></div>
 <h3 id="h-4">설명</h3>
 <pre class="code-block"><code class="lang-c++">Solution solution({ 1, 2, 3 });
 solution.shuffle(); // 예: [3, 1, 2] 반환. [1,2,3]
@@ -161,20 +148,7 @@ pop() // 맨 위 원소 제거
 top() -&gt; int // 맨 위 원소 반환
 getMin() -&gt; int // 현재 스택의 최소값 반환</code></pre>
 <h3 id="h-10">예시</h3>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="70.32986450195312" />
-<col width="369.3298645019531" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>["MinStack","push","push","push","getMin","pop","top","getMin"]<br />[[],[-2],[0],[-3],[],[],[],[]]<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>[null,null,null,null,-3,null,0,-2]<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>["MinStack","push","push","push","getMin","pop","top","getMin"]<br />[[],[-2],[0],[-3],[],[],[],[]]<br /></td></tr><tr><td class="col-nowrap">출력</td><td>[null,null,null,null,-3,null,0,-2]<br /></td></tr></tbody></table></div>
 <h3 id="h-11">설명</h3>
 <pre class="code-block"><code class="lang-c++">MinStack minStack;
 minStack.push(-2); // [-2]

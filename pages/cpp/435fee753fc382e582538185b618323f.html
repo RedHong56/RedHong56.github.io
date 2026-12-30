@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -42,20 +42,7 @@
         <h2 id="h-1">연습 문제</h2>
 <h4 id="h-2">연습 문제 1번:</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>문자열로 구성된 이진트리를 입력 받아주세요.<br />(1차원 배열에 저장하는 형태로 입력이 주어집니다.)<br />(#은 노드가 없음을 의미합니다.)<br />Root노드부터 DFS를 돌리면서<br />대문자 노드를 탐색할 때마다 출력 해 주세요.<br />만약 #MIn#C#O##dE을 입력받았다면</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>#MIn#C#O##dE<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>MICEO</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>#MIn#C#O##dE<br /></td></tr><tr><td class="col-nowrap">출력</td><td>MICEO</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 char arr[64];
@@ -82,20 +69,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 2번:</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>8개의 노드로 구성 된 문자열과<br />대응되는 인접행렬을 입력받아주세요.<br />아래 이미지는 입력 예시에 해당하는 트리입니다.<br />0번 노드부터 DFS로 노드들을 탐색하면서 출력 해 주세요</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>RKFCBICM<br />0 1 1 1 0 0 0 0<br />0 0 0 0 1 1 0 0<br />0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 1 1<br />0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 0 0<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>RKBIFCCM</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>RKFCBICM<br />0 1 1 1 0 0 0 0<br />0 0 0 0 1 1 0 0<br />0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 1 1<br />0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 0 0<br /></td></tr><tr><td class="col-nowrap">출력</td><td>RKBIFCCM</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 char nodes[9];
@@ -128,20 +102,7 @@ int main()
 <h4 id="h-2">연습 문제 3번:</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>6글자를 입력받고 링크드리스트로 다음과 같이 연결시켜주세요<br />ex)<br />head = new Node( );<br />head->left = new Node( );<br />head->right = new Node( );<br />...<br />링크드리스트 노드에 각각 입력받은 문자를 넣어주면 됩니다.<br />만약, ABCDEF 를 입력 받았다면 아래와 같습니다.</p>
 <p>이제 DFS를 돌린결과를 출력 해주세요</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>ABCDEF</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>ABDECF</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>ABCDEF</td></tr><tr><td class="col-nowrap">출력</td><td>ABDECF</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 char text[7];
@@ -189,20 +150,7 @@ int main()
 <h4 id="h-2">연습 문제 4번:</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>노드에 들어갈 숫자 7개를 입력 받으세요.<br />만약 3 5 7 4 2 6 9 를 입력 받았다면 다음과 같습니다.<br />(Root는 1번 index에 저장해야 함을 잊지마세요)</p>
 <p>이제 마지막 노드(Level2)에 있는 숫자들의 합을<br />DFS를 돌려 구해주세요.</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 5 7 4 2 6 9<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>21</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 5 7 4 2 6 9<br /></td></tr><tr><td class="col-nowrap">출력</td><td>21</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 int arr[7];
@@ -225,20 +173,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 5번:</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>0 ~ 5번까지 6개 노드로 구성된 인접행렬을 입력받아주세요.<br />0번 노드부터 BFS를 돌려, 홀수 노드를 찾을 때 마다 출력 해 주세요.<br />만약 위와 같이 트리를 입력받았다면,</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>0 1 0 1 1 0<br />0 0 1 0 0 1<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 3 5<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0 1 0 1 1 0<br />0 0 1 0 0 1<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br /></td></tr><tr><td class="col-nowrap">출력</td><td>1 3 5<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -271,20 +206,7 @@ int main()
 <h4 id="h-2">연습 문제 6번:</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>노드 안에 들어갈 문자 5개를 입력 받으세요.<br />만약 ABCDE 입력 받으면 아래와 같이 저장됩니다.<br />(트리모양은 고정입니다)</p>
 <p>위 트리를 인접행렬로 저장하고, DFS를 돌려 탐색 순서대로 출력하세요.<br />(힌트 : 입력받은 문자열은 배열에 따로 저장해두어야 합니다)</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>ABCDE<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>ABDEC<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>ABCDE<br /></td></tr><tr><td class="col-nowrap">출력</td><td>ABDEC<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 char arr[6];
@@ -317,23 +239,7 @@ int main()
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>총 8개의 숫자를 1차원 배열에 입력받습니다. (1~9 사이 숫자, 0은 없는 노드)<br />BFS를 돌려 탐색 순서대로 값을 출력 해주세요.</p>
 <p>만약 0 3 7 4 2 0 9 6 을 입력 받았다면 위와 같은 트리가 됩니다.</p>
 <ol><li>ex) 0 3 7 4 2 0 9 6 => 출력결과 : 3 7 4 2 9 6</li></ol></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>0 1 2 3 0 0 4 5<br /></td>
-<td>0 3 7 4 2 0 9 6</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 2 3 4 5</td>
-<td>3 7 4 2 9 6</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0 1 2 3 0 0 4 5<br /></td><td>0 3 7 4 2 0 9 6</td></tr><tr><td class="col-nowrap">출력</td><td>1 2 3 4 5</td><td>3 7 4 2 9 6</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -370,23 +276,7 @@ int main()
 <h4 id="h-2">연습 문제 8번:</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>터미네이터의 신경체계가 다음과 같이 트리형태로 되어있다고 합니다.<br />인접행렬 형태로 초기화를 해 주세요.</p>
 <p>이 신경쳬계를 트리로 하드코딩 하고, 나노 탐사로봇이 탐색을 하려고 합니다.<br />BFS 알고리즘을 쓸때 탐사순서대로 출력해주세요.<br />예를들어 E를 입력받았다면,<br />E에서 출발하는 BFS를 돌리면 됩니다. (출력결과 : E H J)<br />예를들어 B를 입력받았다면,<br />B에서 출발하는 BFS를 돌리면 됩니다. (출력결과 : B C D E F G H I J)</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>A</td>
-<td>B</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>A B C D E F G H I J<br /></td>
-<td>B C D E F G H I J</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>A</td><td>B</td></tr><tr><td class="col-nowrap">출력</td><td>A B C D E F G H I J<br /></td><td>B C D E F G H I J</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -432,23 +322,7 @@ int main()
 <p>조상 두더지는 1년에 세마리의 자식을 낳습니다.<br />1년 후 각각의 자식들은 각자 세마리의 자식을 낳습니다.<br />큐를 이용해서 n년 후에는 총 몇마리의 두더지가 있는지 출력 해주세요</p>
 <p>ex)<br />0년 => 1마리<br />1년 => 3마리 + 1마리 = 4마리<br />2년 => 9마리 + 3마리 + 1마리 = 13마리</p>
 <p>> [힌트]<br />Queue에 1을 넣어두고 시작합니다.<br />Head index의 값에 * 3 곱한 값을 큐에 추가하고, Head++ (큐에 3이 적혀<br />집니다)<br />Head index의 값에 * 3 곱한 값을 큐에 추가하고, Head++ (큐에 9가 적혀<br />집니다)<br />이 과정을 n번 반복한 후<br />큐에 적혀있는 숫자들을 모두 더하면 됩니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1</td>
-<td>2</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>4</td>
-<td>13</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1</td><td>2</td></tr><tr><td class="col-nowrap">출력</td><td>4</td><td>13</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -473,23 +347,7 @@ int main()
 <h2 id="h-2">복습 문제</h2>
 <h4 id="h-3">복습 문제 1번:</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>처음 점프를 할 n값을 입력 받으세요.<br />만약,<br />1 을 입력 받으면 3 으로 점프하고,<br />2 를 입력 받으면 1 로 점프합니다.<br />그리고 다음 점프는 바닥에 써 있는 칸만큼 점프를 계속 합니다.<br />도착지점에 도달하면 return을 하게 되어 시작점으로 돌아옵니다.<br />이 과정을 모두 출력 해주세요.<br />(재귀호출로 구현 해 주세요)<br /></p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>5</td>
-<td>1</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>시작 3 2 도착 2 3 시작<br /></td>
-<td>시작 3 1 3 2 도착 2 3 1 3 시작</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5</td><td>1</td></tr><tr><td class="col-nowrap">출력</td><td>시작 3 2 도착 2 3 시작<br /></td><td>시작 3 1 3 2 도착 2 3 1 3 시작</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -526,20 +384,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 2번:</h4>
 <p>추적을 시작 할 index를 입력 받으세요.<br />만약 5를 입력 받았다면, 5번 index 부터 추적을 시작합니다.<br />5번 index를 살펴보면 범인은 4번 index에서 출발했고, 9시에 도착했다는<br />것을 알 수 있습니다.<br />4번 index를 살펴보면 범인은 2번 index에서 출발했고, 8시에 도착했다는<br />것을 알 수 있습니다.<br />2번 index를 살펴보면 범인은 0번 index에서 출발했고, 5시에 도착했다는<br />것을 알 수 있습니다.<br />범죄자의 흔적들을 추적해가면, 마지막에는 -1에 도달합니다.<br />-1이 있는 곳에서 범죄자를 잡을 수 있습니다.<br />범인은 0번 index부터 몇 시에 몇 번 index로 이동했는지<br />순서대로 출력하세요.<br />(재귀를 이용해서 범인을 추적 해 주세요)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>0번index(출발)<br />2번index(5시)<br />4번index(8시)<br />5번index(9시)</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5</td></tr><tr><td class="col-nowrap">출력</td><td>0번index(출발)<br />2번index(5시)<br />4번index(8시)<br />5번index(9시)</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -568,20 +413,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 3번:</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>3x3 배열에 숫자를 입력해 채워줍니다.<br />그리고 가로로 한줄씩 모두 같은 숫자인지 검사하는 프로그램을 작성해주세<br />요.<br />같으면 같은 숫자를 출력, 아니면 (소문자)x를 출력 하세요.</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 3 3<br />5 6 7<br />9 9 9</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3<br />x<br />9</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 3 3<br />5 6 7<br />9 9 9</td></tr><tr><td class="col-nowrap">출력</td><td>3<br />x<br />9</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -621,20 +453,7 @@ int main()
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>입력값은 정렬된 상태로 숫자가 들어옵니다.<br />이 두배열을 합쳐 정렬된 8개의 숫자를 저장 하려고 합니다.</p></div></div>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>이렇게 합치기 위한 알고리즘은<br />비교를 한 후에 작은 숫자를 result배열에 넣고 화살표를 옆으로 옮김니다<br /></p></div></div>
 <p>위와 같은 동작을 반복하면, 정렬된 result 배열을 만들 수 있습니다.<br />위 알고리즘대로 코딩하여 result 배열을 만들고 출력 해주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 5 9 10<br />2 6 9 11<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2 3 5 6 9 9 10 11<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 5 9 10<br />2 6 9 11<br /></td></tr><tr><td class="col-nowrap">출력</td><td>2 3 5 6 9 9 10 11<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -670,23 +489,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 5번:</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>4x5 2차배열이 있습니다.<br />블럭을 입력 받아주세요.<br />사각프레임에 블럭이 있을때, 이블럭을 감싸는 사각프레임의 시작점과 끝점의<br />좌표를 구해주세요.</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>0 1 0 0 0<br />0 1 0 0 0<br />0 1 1 1 0<br />0 0 0 0 0<br /></td>
-<td>0 0 0 0 0 <br />0 0 1 1 0 <br />0 0 1 1 1<br />0 0 0 0 0<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>(0,1)<br />(2,3)<br /></td>
-<td>(1,2)<br />(2,4)</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0 1 0 0 0<br />0 1 0 0 0<br />0 1 1 1 0<br />0 0 0 0 0<br /></td><td>0 0 0 0 0 <br />0 0 1 1 0 <br />0 0 1 1 1<br />0 0 0 0 0<br /></td></tr><tr><td class="col-nowrap">출력</td><td>(0,1)<br />(2,3)<br /></td><td>(1,2)<br />(2,4)</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -719,20 +522,7 @@ int main()
 <p>이 상태에서 아래쪽으로 한칸 돌리면 옆 이미지와 같이 됩니다</p>
 <p>이 상태에서 두번 더 돌리면 아래와 같이 됩니다.<br /></p></div></div>
 <p>이런식으로 동작하는 톱니바퀴가 4개 있습니다.<br />각 톱니바퀴를 돌려 결과를 출력 하려고 합니다.<br />아래의 톱니바퀴 상태 배열을 하드코딩 해 주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1 2 1 2</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>4626<br />3957<br />7213</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1 2 1 2</td></tr><tr><td class="col-nowrap">출력</td><td>4626<br />3957<br />7213</td></tr></tbody></table></div>
 <p>그리고 몇번 돌릴지에 대한 숫자 4개를 입력 받아주세요.<br />이 숫자 4개는 4개의 톱니바퀴를 각각 돌릴 횟수입니다.<br />숫재대로 톱니바퀴를 돌렸을 때 나온 결과를 출력 해주세요.</p>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
@@ -783,20 +573,7 @@ int main()
 <p>지렁이는 1초에 한번씩 오른쪽으로 한칸씩 이동합니다</p>
 <p>한칸씩 이동하면서 수명이 1씩 줄어 듭니다.<br />다음 1초 후에는 수명이 0이되어 지렁이는 죽게 됩니다.<br />만약 지렁이가 수명이 남았지만 맵 밖으로 나가도 죽게 됩니다.<br />(죽은 후에는 숫자 0을 표기하지 않습니다)</p>
 <p>올려놓을 지렁이의 index와 수명을 입력 받고<br />지렁이가 죽을 때 까지 동작 결과를 출력하세요.</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>2 2<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>_ _ 2 _ _<br />_ _ _ 1 _ <br />_ _ _ _ _<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>2 2<br /></td></tr><tr><td class="col-nowrap">출력</td><td>_ _ 2 _ _<br />_ _ _ 1 _ <br />_ _ _ _ _<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -832,20 +609,7 @@ int main()
 <h4 id="h-3">복습 문제 8번:</h4>
 <p>아래 배열에 게임 상태를 나타내는 MAP입니다.<br />색칠된 부분은 벽이고 알파벳은 몬스터의 이름입니다.<br />몬스터의 AI는 단순하여 (오른쪽, 아래, 왼쪽, 위)</p>
 <p><br />만 순서대로 반복해서 움직입니다.<br />1초 후에는 오른쪽으로 움직이고,<br />2초 후에는 아래로 움직이고,<br />3초 후에는 왼쪽,<br />4초 후에는 위,<br />5초 후에는 다시 오른쪽으로 움직입니다.<br />이 몬스터는 벽을 통과하거나 몬스터끼리 겹치지 못합니다.<br />그래서 움직이려고 하는 곳이 막혀있다면 가만히 서있습니다.<br />몬스터는 알파벳 순서대로 움직이게 됩니다.<br />아래 예제에서는 A먼저 움직이고, C움직이고, D가 움직이게 됩니다.<br />MAP을 입력 받고, 5초 후 상황을 출력 해주세요.<br />모든 몬스터는 1초에 한번씩 움직이게 됩니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>_A_<br />#_D<br />C_#<br />#__</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>__A<br />#_D<br />_C<i>#<br />#__</i></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>_A_<br />#_D<br />C_#<br />#__</td></tr><tr><td class="col-nowrap">출력</td><td>__A<br />#_D<br />_C<i>#<br />#__</i></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 char map[4][4];

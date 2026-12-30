@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -44,20 +44,7 @@
 <p>인접 행렬 그래프를 깊이 우선 탐색법으로 탐색 해봅시다.</p>
 <p>[그래프]<br />그래프를 나타내는 인접 행렬을 하드코딩 하세요.<br />출발지점의 노드 값을 입력 받으세요.<br />입력 받는 노드 부터 탐색을 시작할때,<br />DFS로 노드들을 방문할 때마다 노드의 값을 출력해 주세요.<br />한 노드에 여러 노드로 갈 수 있다면,<br />숫자가 작은 노드부터 탐색 해주세요.<br />Ex) 0에서 세개의 노드로 갈 수 있는데, 작은 숫자부터 차례로 2, 3, 5 순으로 탐색이 진행되어야 합니다.</p>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>0, 0, 1, 1, 0, 1,<br />0, 0, 0, 1, 1, 1,<br />0, 0, 0, 0, 1, 1,<br />0, 0, 0, 0, 0, 0,<br />1, 0, 0, 0, 0, 1,<br />0, 0, 0, 0, 0, 0</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>0</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>0 2 4 5 3</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0</td></tr><tr><td class="col-nowrap">출력</td><td>0 2 4 5 3</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -97,20 +84,7 @@ int main()
 <h4 id="h-2">연습 문제  2번:</h4>
 <p>각 노드들을 연결하는 선에는 가중치가 저장되어 있습니다.<br />가중치가 저장되어 있는 그래프를 인접행렬로 하드 코딩하고 출발 지점을 입력 받으세요.<br />출발 지점부터 깊이 우선 탐색법으로 탐색했을때 노드 번호와 가중치 경로의 합을 출력해 주세요.<br />한번 방문한 노드는 다시 방문할 수 없습니다. 출발지점의 가중치 시작 값은 0 입니다.<br />한 노드에 여러 노드가 붙어있다면, 숫자가 작은 순서대로 탐색을 시도 합니다.<br />Ex ) 아래 예제는 0은 2와 4로 이동할 수 있습니다. 2와 4중에 작은 숫자인 2부터 탐색을 시작합니다</p>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>[가중치 테이블]<br />0, 0, 1, 0, 2, 0,<br />5, 0, 3, 0, 0, 0,<br />0, 0, 0, 0, 0, 7,<br />2, 0, 0, 0, 8, 0,<br />0, 0, 9, 0, 0, 0,<br />4, 0, 0, 7, 0, 0</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>0</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>0 0<br />2 1<br />5 8<br />3 15<br />4 23</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0</td></tr><tr><td class="col-nowrap">출력</td><td>0 0<br />2 1<br />5 8<br />3 15<br />4 23</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -151,20 +125,7 @@ int main()
 <h4 id="h-2">연습 문제  3번:</h4>
 <p>트리 자료구조에서 너비 우선 탐색법으로 각 노드를 탐색해주세요.<br />시작 지점 부터, 노드에 방문할 때마다 값을 출력 해주세요.<br />출발지점은 입력으로 주어 집니다.<br />한번 방문 했던 노드는 방문할 수 없습니다.<br />트리 자료구조는 인접행렬로 하드코딩 해주세요.</p>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>0, 1, 0, 0, 1, 0,<br />0, 0, 1, 0, 0, 1,<br />0, 0, 0, 1, 0, 0,<br />0, 0, 0, 0, 0, 0,<br />0, 0, 0, 0, 0, 0,<br />0, 0, 0, 0, 0, 0,</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>0</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>0 1 4 2 5 3</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0</td></tr><tr><td class="col-nowrap">출력</td><td>0 1 4 2 5 3</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -203,20 +164,7 @@ int main()
 <h4 id="h-2">연습 문제  4번:</h4>
 <p>아래에 그래프가 놓여져 있습니다.<br />입력 받은 출발 지점에서 너비 우선 탐색법으로 그래프를 탐색해주세요.<br />한번 방문했던 노드는 다시 방문할 수 없습니다.<br />시작 지점부터 BFS가 끝날때까지 방문한 노드를 출력해주세요.</p>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>0, 0, 0, 0, 1, 0,<br />1, 0, 1, 0, 0, 1,<br />1, 0, 0, 1, 0, 0,<br />1, 1, 0, 0, 0, 0,<br />0, 1, 0, 1, 0, 1,<br />0, 0, 1, 1, 0, 0,</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>0</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>0<br />4<br />1<br />3<br />5<br />2<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0</td></tr><tr><td class="col-nowrap">출력</td><td>0<br />4<br />1<br />3<br />5<br />2<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;queue&gt;
 
@@ -258,23 +206,7 @@ int main()
 <h2 id="h-2">복습 문제</h2>
 <h4 id="h-3">복습 문제  1번:</h4>
 <p>원형시계가 있습니다.<br />몇도 돌릴것인지 90도의 배수로 입력 받아주세요.<br />그리고 시계를 시계방향으로 돌리고, 그 결과를 출력 하세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>180</td>
-<td>450</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>6 3 9 12</td>
-<td>9 6 12 3</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>180</td><td>450</td></tr><tr><td class="col-nowrap">출력</td><td>6 3 9 12</td><td>9 6 12 3</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 int circleClock[4] = { 12, 9, 3, 6 };
@@ -308,23 +240,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제  2번:</h4>
 <p>축구 결승전에서 승부차기를 하게 되었습니다.<br />oxox 이면 첫번째/세번째 사람이 공을 넣은 것입니다.<br />승부차기 할 사람수를 입력 받고, 가능한 경우수를 출력 하세요.<br />(재귀호출로 구현해주세요)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3</td>
-<td>4</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>ooo<br />oox<br />oxo<br />oxx<br />xoo<br />xox<br />xxo<br />xxx</td>
-<td>oooo<br />ooox<br />ooxo<br />ooxx<br />oxoo<br />oxox<br />oxxo<br />oxxx<br />xooo<br />xoox<br />xoxo<br />xoxx<br />xxoo<br />xxox<br />xxxo<br />xxxx<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3</td><td>4</td></tr><tr><td class="col-nowrap">출력</td><td>ooo<br />oox<br />oxo<br />oxx<br />xoo<br />xox<br />xxo<br />xxx</td><td>oooo<br />ooox<br />ooxo<br />ooxx<br />oxoo<br />oxox<br />oxxo<br />oxxx<br />xooo<br />xoox<br />xoxo<br />xoxx<br />xxoo<br />xxox<br />xxxo<br />xxxx<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 int n;
@@ -354,20 +270,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제  3번:</h4>
 <p>아래 배열을 하드 코딩 해주세요.<br />1, 5, 4, 2, -5, -7<br />n을 입력받고, n번째 큰 숫자를 출력 해주세요.<br />만약 3을 입력받았다면, 세 번째로 큰 숫자는 5 > 4 > 2이기 때문에 2를 출력하면 됩니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3</td></tr><tr><td class="col-nowrap">출력</td><td>2</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 void sort(int* arr)
@@ -398,20 +301,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제  4번:</h4>
 <p>0과 1로된 문자열 3개 입력 받으세요. (최대 30글자)<br />2진수라고 생각 했을 때, 가장 큰 숫자를 출력 해주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1001011<br />11110<br />1101110<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1101110</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1001011<br />11110<br />1101110<br /></td></tr><tr><td class="col-nowrap">출력</td><td>1101110</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 int main()
@@ -440,20 +330,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제  5번:</h4>
 <p>후보들을 입력 받으세요.<br />그리고 입력 한 후보 중 몇명을 선출할지 뽑을 인원을 입력 받으세요.(숫자 1개 입력)<br />중복을 허용하여 뽑을 수 있는 후보의 경우를 출력 해주세요.<br />(Backtracking을 이용해서 풀어주세요)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>AGFT<br />2<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>AA<br />AG<br />AF<br />AT<br />GA<br />GG<br />GF<br />GT<br />FA<br />FG<br />FF<br />FT<br />TA<br />TG<br />TF<br />TT</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>AGFT<br />2<br /></td></tr><tr><td class="col-nowrap">출력</td><td>AA<br />AG<br />AF<br />AT<br />GA<br />GG<br />GF<br />GT<br />FA<br />FG<br />FF<br />FT<br />TA<br />TG<br />TF<br />TT</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 char candidate[5];
@@ -489,20 +366,7 @@ int main()
 <h4 id="h-3">복습 문제  6번:</h4>
 <p>A ~ Z 까지 대입을 해봐서 자전거 암호(4자리)를 알아내려고 합니다.<br />아래의 순서대로 대입을 해보려합니다.</p>
 <p>자전거 암호 n개가 존재할때, 몇회만에 각 암호를 해제 할 수 있는지 출력하세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3<br />AAAC<br />ATKC<br />ZBAB<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3<br />13107<br />440078</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />AAAC<br />ATKC<br />ZBAB<br /></td></tr><tr><td class="col-nowrap">출력</td><td>3<br />13107<br />440078</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;string&gt;
 int* times = {0};
@@ -550,23 +414,7 @@ int main()
 <p><h4><br/>복습 문제  7번:<br/></h4></p>
 <p>다섯 숫자를 아래 배열에 입력 받으세요.<br />입력받은 숫자들 중 몇 개를 뽑아서<br />더했을 때 값이 10~20 되는 조합이 총 몇 가지 인지 Counting 해주세요<br />(Backtracking으로 구현 해 주세요)</p>
 <blockquote class="notion-quote"><p>[힌트]<br />이진트리 형태로 생각해보면 됩니다.<br />입력이 1 3 5 7 9 라면<br />첫번째 Level에서는 숫자 1을 쓸지 or 말지<br />두번째 Level에서는 숫자 3을 쓸지 or 말지<br />세번째 Level에서는 숫자 5를 쓸지 or 말지<br />네번째 Level에서는 숫자 7를 쓸지 or 말지<br />다섯번째 Level에서는 숫자 9를 쓸지 or 말지</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>5 4 3 9 1</td>
-<td>1 3 4 7 9<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>16</td>
-<td>18</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5 4 3 9 1</td><td>1 3 4 7 9<br /></td></tr><tr><td class="col-nowrap">출력</td><td>16</td><td>18</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 int arr[5];
@@ -605,20 +453,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제  8번:</h4>
 <p>B, I, A, H 슈퍼영웅들 중 출동할 사람을 순서대로 뽑아야 합니다.<br />척척박사님은 자신의 이름이 다섯글자이기에 영웅B를 시작으로 n번째 사람을 선택합니다.<br />출동하는 영웅들의 순서를 출력 하세요.<br />(큐를 이용하지 않고, For문 or While문을 활용해서 풀어주세요)<br />만약 5를 입력받았다면,<br />항상 다섯번째 사람을 먼저 출동시키면 됩니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>B A H I</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5</td></tr><tr><td class="col-nowrap">출력</td><td>B A H I</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 char arr[5] = &quot;BIAH&quot;;
@@ -667,20 +502,7 @@ int main() {
 }</code></pre>
 <blockquote class="notion-quote"><p>목적 및 힌트 :<br />연산자 중복, 복사 생성자의 종합 응용</p>
 <ul><li>연산자는 SortedArray 객체를 리턴하므로 복사 생성자가 반드시 필요하다.<br />a=b; 연산에서 = 연산자는 객체a의 배열 메모리를 모두 delete 시키고 객체 b의 크기만큼 다시 할당받은 후 객체 b의 배열<br />내용을 복사하도록 작성되어야 한다.</li></ul></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="233.32986450195312" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>배열 출력 : 2 6 20<br />배열 출력 : 7 8 10 30<br />배열 출력 : 2 6 7 8 10 20 30</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td></td></tr><tr><td class="col-nowrap">출력</td><td>배열 출력 : 2 6 20<br />배열 출력 : 7 8 10 30<br />배열 출력 : 2 6 7 8 10 20 30</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 class SortedArray
@@ -782,20 +604,7 @@ int main() {
 }</code></pre>
 <h4 id="h-4">고급 알고리즘 문제  2번:</h4>
 <p>올림픽 100m 달리기에 n명이 출전 했습니다.<br />이중 1, 2, 3 등을 뽑아야하는데 나올 수 있는 경우의 수는 몇 가지인지 출력 해주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>4</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>24</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4</td></tr><tr><td class="col-nowrap">출력</td><td>24</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 class SortedArray
@@ -908,23 +717,7 @@ int main() {
 }</code></pre>
 <h4 id="h-4">고급 알고리즘 문제  3번:</h4>
 <p>3x3으로 이루어진 a 배열과, b 배열을 입력받으세요<br />a의 네모블럭을 왼쪽으로 몇번 돌리면 b네모블럭과 같이 숫자가 배치 되는지<br />그 회전수를 출력 해주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1 1 1<br />2 2 2<br />3 3 3<br />1 2 3<br />1 2 3<br />1 2 3<br /></td>
-<td>1 1 1<br />2 2 2<br />3 3 3<br />3 3 3<br />2 2 2<br />1 1 1<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1</td>
-<td>2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1 1 1<br />2 2 2<br />3 3 3<br />1 2 3<br />1 2 3<br />1 2 3<br /></td><td>1 1 1<br />2 2 2<br />3 3 3<br />3 3 3<br />2 2 2<br />1 1 1<br /></td></tr><tr><td class="col-nowrap">출력</td><td>1</td><td>2</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 int answer[3][3];
@@ -976,20 +769,7 @@ int main()
 }</code></pre>
 <h4 id="h-4">고급 알고리즘 문제  4번:</h4>
 <p>트리의 인접행렬을 입력받고<br />모든 경로를 출력해주세요.(노드는 A ~ F 까지 총 6개)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>0 1 1 0 0 0<br />0 0 0 1 1 1<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>ABD<br />ABE<br />ABF<br />AC</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0 1 1 0 0 0<br />0 0 0 1 1 1<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br /></td></tr><tr><td class="col-nowrap">출력</td><td>ABD<br />ABE<br />ABF<br />AC</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 int tree[6][6];
@@ -1034,32 +814,7 @@ int main()
 }</code></pre>
 <h4 id="h-4">고급 알고리즘 문제  5번:</h4>
 <p>n과 n개의 숫자를 입력 받으세요. ( 1 <= n <= 5 )<br />입력 받은 숫자를 조합하여 가장 작은 세 자리수를 출력 해주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-<col />
-<col />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>4<br />9 1 3 0</td>
-<td>5<br />0 0 0 0 5</td>
-<td>3<br />0 0 0</td>
-<td>2<br />0 1</td>
-<td>2<br />0 0</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>103</td>
-<td>500</td>
-<td>000</td>
-<td>10</td>
-<td>00</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4<br />9 1 3 0</td><td>5<br />0 0 0 0 5</td><td>3<br />0 0 0</td><td>2<br />0 1</td><td>2<br />0 0</td></tr><tr><td class="col-nowrap">출력</td><td>103</td><td>500</td><td>000</td><td>10</td><td>00</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 int n;
@@ -1125,20 +880,7 @@ int main()
 }</code></pre>
 <h4 id="h-4">고급 알고리즘 문제  6번:</h4>
 <p>행과 열의 사이즈를 입력받아주세요.<br />그리고 행과 열 사이즈에 맞는 2차배열을 입력받아주세요.<br />이 중에서 가장 큰 숫자 값 3개와 그 값의 좌표를 출력 하세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 4<br />1 5 2 7<br />1 5 1 6<br />3 3 2 4</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>7(0,3)<br />6(1,3)<br />5(0,1)</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 4<br />1 5 2 7<br />1 5 1 6<br />3 3 2 4</td></tr><tr><td class="col-nowrap">출력</td><td>7(0,3)<br />6(1,3)<br />5(0,1)</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 int y;
@@ -1198,20 +940,7 @@ int main()
 <h4 id="h-4">고급 알고리즘 문제  7번:</h4>
 <p>세명의 이름을 입력 받으세요<br />영희는 순서대로 데이트를 할 상대를 선택해야 합니다.<br /></p>
 <p>월, 화, 수요일까지 총 세 번의 데이트를 하는데, 데이트 가능한 모든 경우를 출력 하세요.<br />(같은 사람을 지목해도 됩니다)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>bob jason tom</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>bob bob bob<br />bob bob jason<br />bob bob tom<br />bob jason bob<br />bob jason jason<br />bob jason tom<br />bob tom bob<br />bob tom jason<br />bob tom tom<br />jason bob bob<br />jason bob jason<br />jason bob tom<br />jason jason bob<br />jason jason jason<br />jason jason tom<br />jason tom bob<br />jason tom jason<br />jason tom tom<br />tom bob bob<br />tom bob jason<br />tom bob tom<br />tom jason bob<br />tom jason jason<br />tom jason tom<br />tom tom bob<br />tom tom jason<br />tom tom tom<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>bob jason tom</td></tr><tr><td class="col-nowrap">출력</td><td>bob bob bob<br />bob bob jason<br />bob bob tom<br />bob jason bob<br />bob jason jason<br />bob jason tom<br />bob tom bob<br />bob tom jason<br />bob tom tom<br />jason bob bob<br />jason bob jason<br />jason bob tom<br />jason jason bob<br />jason jason jason<br />jason jason tom<br />jason tom bob<br />jason tom jason<br />jason tom tom<br />tom bob bob<br />tom bob jason<br />tom bob tom<br />tom jason bob<br />tom jason jason<br />tom jason tom<br />tom tom bob<br />tom tom jason<br />tom tom tom<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;string&gt;
 

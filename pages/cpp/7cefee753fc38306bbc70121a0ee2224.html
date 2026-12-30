@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -42,20 +42,7 @@
         <h2 id="h-1">연습 문제</h2>
 <h4 id="h-2">연습 문제 1번:</h4>
 <p>아래의 2차배열을 하드코딩 해 주세요.<br />\{ATKB\},<br />\{CZFD\},<br />\{HGEI\}<br />문자 1개를 입력받고<br />y, x축의 offset 값을 입력받습니다.<br />입력받은 문자 위치에서 offset만큼 떨어져 있는 곳의 문자를 출력 함수를 구현 하세요.<br />만약 T 2 1를 입력받았다면,<br />T에서 y축으로 + 2 , x축으로 + 1만큼 떨어진<br />알파벳인 E를 출력하시면 됩니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>T 2 1<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>E</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>T 2 1<br /></td></tr><tr><td class="col-nowrap">출력</td><td>E</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -94,20 +81,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 2번:</h4>
 <p>숫자배열을 하드코딩 해주세요.<br />\{3, 5, 9\},<br />\{4, 2, 1\},<br />\{1, 1, 5\}<br />그리고 matching 되는 3x3 비트배열을 입력 받으세요.<br />해당 배열을 masking 함수에 전달인자로 전달한 후<br />masking 처리 후 나온 숫자들의 합을 반환 하는 함수를 구현하세요.<br />그리고 그 반환값을 출력하세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1 0 1<br />0 1 1<br />1 0 0</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>16<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1 0 1<br />0 1 1<br />1 0 0</td></tr><tr><td class="col-nowrap">출력</td><td>16<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -150,23 +124,7 @@ int main()
 <p>아래 배열을 하드코딩 하고, 숫자 2개를 입력받습니다.<br />5 9 4 6 1 5 8<br />첫번째 숫자는 기준점 index 이고,<br />두번째 숫자는 찾을 Target 숫자 값입니다.<br />기준점 index로 부터 오른쪽으로 Target 숫자를 찾습니다.<br />가장 가까운 거리에 있는 Target을 찾아, 그 Offset값을 출력 해 주세요<br />Offset : 기준점에서 얼만큼 떨어져 있는지를 나타내는 값</p>
 <blockquote class="notion-quote"><p>EX</p>
 <p>예로들어 3과 8을 입력받았다면<br />3번 index에서부터 오른쪽으로 숫자 8이 어디있는지 찾아야합니다.<br />가장 가까운 8은 세 번째 떨어진 곳에 존재하므로,<br />Offset값은 3 입니다.</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 8</td>
-<td>1 6</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3</td>
-<td>2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 8</td><td>1 6</td></tr><tr><td class="col-nowrap">출력</td><td>3</td><td>2</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -195,20 +153,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 4번:</h4>
 <p>아래 배열을 하드코딩 해 주세요<br />그리고 숫자 3개를 배열에다가 입력받아주세요<br />3 5 9<br />4 2 1<br />5 1 5<br />isExist함수를 이용해서 각각 입력받은 숫자가<br />하드코딩한 배열안에 존재하는지 출력 해 주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 7 1</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3:존재<br />7:미발견<br />1:존재</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 7 1</td></tr><tr><td class="col-nowrap">출력</td><td>3:존재<br />7:미발견<br />1:존재</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -248,20 +193,7 @@ int main()
 <h4 id="h-2">연습 문제 5번:</h4>
 <p>아래 두 mask 배열을 합쳐주세요.<br />그리고 비어있는 곳의 좌표를 출력하세요</p>
 <div class="notion-columns" style="--cols:2"><div class="notion-column"><p>0001<br />1101<br />1001<br />1111</p></div><div class="notion-column"><p>1111<br />1011<br />1000<br />1000</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>-</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>(2,1)<br />(2,2)</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>-</td></tr><tr><td class="col-nowrap">출력</td><td>(2,1)<br />(2,2)</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 int main()
@@ -296,23 +228,7 @@ int main()
 <h4 id="h-2">연습 문제 6번:</h4>
 <div class="notion-columns" style="--cols:2"><div class="notion-column"><p><배열><br />35411<br />35256</p></div><div class="notion-column"><p><마스킹><br />00100<br />00111</p></div></div>
 <p>위 두 배열을 하드코딩 해주세요.<br />숫자 1개를 입력하고<br />masking 처리된 곳 중 입력 받은 숫자가 존재하는지 안하는지를 출력 해주세요.<br />ex)<br />5를 입력 하면 존재하기 때문에 "5 존재"<br />1을 입력 하면 없기 때문에 "1 없음"</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1</td>
-<td>5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 없음</td>
-<td>5 존재</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1</td><td>5</td></tr><tr><td class="col-nowrap">출력</td><td>1 없음</td><td>5 존재</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -345,23 +261,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 7번:</h4>
 <p>아래와 같이 1차 배열을 하드코딩 해 주세요.<br />vect = \{’B’, ‘T’, ‘K’, ‘I’, ‘G’, ‘Z’\}<br />그리고 문자 4개를 target 이라는 배열에 입력 받으세요<br />target = \{ , , , \}<br />입력받은 문자 중 총 몇 개의 알파벳이 vect배열 안에 존재하는지 출력하는 함수를 만들어 주세요.<br />그리고 그 결과를 출력해주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>A B Y Z</td>
-<td>T K G F</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2</td>
-<td>3</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>A B Y Z</td><td>T K G F</td></tr><tr><td class="col-nowrap">출력</td><td>2</td><td>3</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -384,20 +284,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 8번:</h4>
 <p>아래의 2차배열을 하드코딩으로 입력해주세요.<br />374<br />224<br />225<br />숫자 3개를 target 배열에 입력받아 주세요.<br />각각 vect에 몇개가 있는지 counting 하고, 이중 가장 빈도수가 높은 숫자를 출력 하세요.<br />ex) 입력 = 2 3 4 2는 4개, 3은 1개, 4는 2개</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>2 3 4</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>2 3 4</td></tr><tr><td class="col-nowrap">출력</td><td>2</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -440,20 +327,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 9번:</h4>
 <p>합격자 발표가 났습니다.<br />합격자 명단인 아래의 배열을 하드코딩 해 주세요.<br />3, 7, 4, 1, 2 ,6<br />이제, 존재여부를 찾을 숫자 4개를 univer[2][2] 배열에 입력 받으세요.<br />입력받은 숫자들이 존재하면 OK, 없으면 NO를 예제와 같이 출력 해 주세요.<br />(isExist 함수를 써서 풀어 주세요)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1 3<br />5 9<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>OK OK<br />NO NO</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1 3<br />5 9<br /></td></tr><tr><td class="col-nowrap">출력</td><td>OK OK<br />NO NO</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -490,20 +364,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 10번:</h4>
 <p>아래의 배열을 하드코딩 해 주세요.<br />3, 4,  1, 1, 2, 6, 8, 7, 8, 9, 10<br />getSum(int idx) 함수를 위와 같이 정의 해 주세요. = Index에서 부터 다섯칸의 합을 리턴<br />startIndex를 입력 받고 getSum 함수를 이용해서<br />숫자 다섯개의 합을 출력 해 주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>14</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1</td></tr><tr><td class="col-nowrap">출력</td><td>14</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -526,23 +387,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 11번:</h4>
 <p>두명의 이름을 입력 받으세요.<br />두명의 이름이 완전히 같으면 "동명" 다르면 "남남" 으로 출력 해주세요.<br />(isSame 함수를 이용)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>jason<br />jason</td>
-<td>jason<br />soon</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>동명</td>
-<td>냠냠</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>jason<br />jason</td><td>jason<br />soon</td></tr><tr><td class="col-nowrap">출력</td><td>동명</td><td>냠냠</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -573,20 +418,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 12번:</h4>
 <p>hp, attackpoint 2개의 정보를 가진 Warrior, Magicion, Archer 클래스를 설계해주세요.<br />그리고 각각의 객체를 main 함수 안에서 할당해주세요.<br />Warrior, Magicion, Archer 3개의 객체 원본에 접근 할수 있는 주소를 저장할수 있는 3개의 private 멤버변수를 가질수<br />있는<br />Party클래스를 설계 해주시고<br />Party 객체를 만드신 후 public 멤버함수를 통해서 각각의 warrior, archer, magincion 객체의 주소를 인자로 넘겨 멤버<br />변수에 저장 할 수 있는 객체를 생성해주세요.<br />party 객체를 통해서 3직업의 공격력과 hp를 출력해주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>Warrior : HP (100) Att(20)<br />Archer : HP (100) Att(30)<br />Magicion : HP (100) Att(10)<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td></td></tr><tr><td class="col-nowrap">출력</td><td>Warrior : HP (100) Att(20)<br />Archer : HP (100) Att(30)<br />Magicion : HP (100) Att(10)<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -686,20 +518,7 @@ int main()
 <h2 id="h-2">복습 문제</h2>
 <h4 id="h-3">복습 문제 1번:</h4>
 <p>아래에 그림처럼 vect배열을 하드코딩 하고, 비트배열을 입력 받으세요.<br />vect = 3, 5, 4, 2, 6, 6, 5<br />마스킹 한 후 나오는 값을 7로 바꾸어 출력 해주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>0 1 1 0 1 1 0<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>0770770</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0 1 1 0 1 1 0<br /></td></tr><tr><td class="col-nowrap">출력</td><td>0770770</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -722,23 +541,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 2번:</h4>
 <p>금고 비밀번호는 3 7 4 9 입니다.<br />그리고 네 자리 비밀번호를 input 배열에 입력받고,<br />완전히 동일한 비밀번호인지 isSame 함수를 이용해서 풀어주세요.<br />동일하면 "pass", 그렇지 않으면 "fail" 로 출력 해주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 7 4 9</td>
-<td>5 2 1 1</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>pass<br /></td>
-<td>fail</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 7 4 9</td><td>5 2 1 1</td></tr><tr><td class="col-nowrap">출력</td><td>pass<br /></td><td>fail</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -764,20 +567,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 3번:</h4>
 <p>다이어트를 시작하기 위해 칼로리별로 과일이 몇 개 있는지 counting하려고 합니다.<br />먼저 levelTable 배열을 하드코딩 해 주세요<br />levelTable에서<br />lev0(단계0)은 10 <= x <= 20 사이의 칼로리를,<br />lev1(단계1)은 30 <= x <= 60 사이의 칼로리를,<br />lev2(단계2)는 100 <= x <= 150 사이의 칼로리를,<br />lev3(단계3)은 200 <= x <= 300 사이의 칼로리를 뜻합니다.<br />이제 과일 6개의 칼로리를 입력 받으세요. (숫자 6개 입력)<br />단계0부터 단계3까지 각 단계마다<br />과일이 몇개 있는지 Counting 후 출력 해 주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>15 15 15 40 100 105</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>lev0:3<br />lev1:1<br />lev2:2<br />lev3:0<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>15 15 15 40 100 105</td></tr><tr><td class="col-nowrap">출력</td><td>lev0:3<br />lev1:1<br />lev2:2<br />lev3:0<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -814,20 +604,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 4번:</h4>
 <p>map 배열을 하드코딩하고,<br />\{3, 55, 42\},<br />\{-5, -9, -10\}<br />pix 배열[2][2]에 숫자 4개를 입력받으세요<br />pix배열에 있는 색상값들이 map에 존재하는 컬러인지 확인해주는 함수를 작성 해주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1 10<br />55 -5<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>N N<br />Y Y</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1 10<br />55 -5<br /></td></tr><tr><td class="col-nowrap">출력</td><td>N N<br />Y Y</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -862,20 +639,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 5번:</h4>
 <p>arr배열에 숫자 6개를 입력 받습니다.<br />masking 처리 후 남은값들 중에서 mask = 101010<br />min값을 찾고 min값의 index를 반환하는 함수를 만들어 주세요.<br />그리고 결과를 출력 하세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 5 4 2 5 1<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>arr[0]=3<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 5 4 2 5 1<br /></td></tr><tr><td class="col-nowrap">출력</td><td>arr[0]=3<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -907,20 +671,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 6번:</h4>
 <p>masking 처리 후, 3부터 5사이의 숫자가 존재하는지 출력 하는 함수를 만들어 주세요.<br />(3 <= x <= 5)<br />존재하면 "발견"<br />존재하지 않으면 "미발견<br /><하드코딩하기><br />3, 1, 9<br />7, 2, 1<br />1, 0, 8<br /><입력받기> ⇒ 1 위치에 입력받기<br />111 <br />100<br />100</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1 1 1<br />1 0 0<br />1 0 0<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>발견</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1 1 1<br />1 0 0<br />1 0 0<br /></td></tr><tr><td class="col-nowrap">출력</td><td>발견</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -950,20 +701,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 7번:</h4>
 <p>3 5 4 2<br />위 배열을 하드코딩하고,<br />네 자리 비트배열을 입력 받으세요.<br />마스킹 처리 후, 남은 숫자들의 합을 구해주</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>0 1 0 1<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>7</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0 1 0 1<br /></td></tr><tr><td class="col-nowrap">출력</td><td>7</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -984,20 +722,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 8번:</h4>
 <p>문자 1개를 입력 받으세요.<br />해당 알파벳이 'M'(2,2)로 부터 얼만큼 떨어져있는지 offset값을 출력 하는 함수를 만들어 주세요.<br />ABCDE<br />FGHIJ<br />KLMNO<br />PQRST<br />UVWXY<br />(offset : y,x 기준)<br />예를들어<br />N은 0,1 만큼 떨어져있고,<br />H는 -1,0 만큼 떨어져있습니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>F</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>-1,-2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>F</td></tr><tr><td class="col-nowrap">출력</td><td>-1,-2</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -1018,20 +743,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 9번:</h4>
 <p>계산기 클래스를 만들고 객체(변수)를 한개 생성하세요.<br />계산기 클래스에는 두수의 덧셈, 뻇셈, 나눗셈, 나머지, 곱셈을 계산하는 멤버함수를 구현 해주세요.<br />계산 결과의 반환값을 출력해주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>2 3</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>덧셈 : 5<br />뺄셈 : -1<br />곱셈 : 6<br />나눗셈 : 0<br />나머지 : 0<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>2 3</td></tr><tr><td class="col-nowrap">출력</td><td>덧셈 : 5<br />뺄셈 : -1<br />곱셈 : 6<br />나눗셈 : 0<br />나머지 : 0<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 

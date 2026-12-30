@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -44,20 +44,7 @@
 <p>아래 소스코드는 힙에 노드를 4개 생성한 코드입니다.<br />3을 입력하면 3의 배수로 4개 노드를 생성해 주세요.<br />이제 while문을 이용해서 만들어진 모든 노드를 출력 해 주세요.</p>
 <p>Ex) 3 → 6 → 9 → 12</p>
 <blockquote class="notion-quote"><p>[힌트]<br />cin >> input;<br />for (int i = 1; i<=4; i++) \{<br />addNode(i * input);<br />\}</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3 6 9 12</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3</td></tr><tr><td class="col-nowrap">출력</td><td>3 6 9 12</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 
@@ -107,20 +94,7 @@ int main()
 <p>숫자 하나를 입력으세요 (11 ~ 36 까지 숫자)<br />입력받은 번호에 해당하는 문자 부터 노드 4개만 연결시켜주세요.</p>
 <p>A = 11, Z = 36</p>
 <p>EX) input = 11 Head → A → B → C → D</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>11<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>ABCD<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>11<br /></td></tr><tr><td class="col-nowrap">출력</td><td>ABCD<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 struct Node
@@ -162,23 +136,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 3번:</h4>
 <p>네 종류의 카드가 있습니다. (A,B,C,D)<br />몇 장을 뽑을지 입력받아주세요<br />n장을 뽑으려고 하는데 중복 없이 뽑는 경우를 출력 해주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>2</td>
-<td>3</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>AB<br />AC<br />AD<br />BA<br />BC<br />BD<br />CA<br />CB<br />CD<br />DA<br />DB<br />DC</td>
-<td>ABC<br />ABD<br />ACB<br />...<br />DCB<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>2</td><td>3</td></tr><tr><td class="col-nowrap">출력</td><td>AB<br />AC<br />AD<br />BA<br />BC<br />BD<br />CA<br />CB<br />CD<br />DA<br />DB<br />DC</td><td>ABC<br />ABD<br />ACB<br />...<br />DCB<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 char card[5] = &quot;ABCD&quot;;
@@ -213,20 +171,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 4번:</h4>
 <p>숫자 n을 입력 받고, n개만큼 노드를 만들고 연결 해주세요.<br />들어가는 값은 순차적으로 A, B, C, D... / 1, 2, 3, 4... 입니다.<br />노드를 구성한 후<br />대문자는 for문으로 출력하고<br />숫자들은 while로 모두 출력 해 주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>4</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>A B C D<br />1 2 3 4</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4</td></tr><tr><td class="col-nowrap">출력</td><td>A B C D<br />1 2 3 4</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 
 struct Node
@@ -278,23 +223,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 5번:</h4>
 <p>링크드리스트로 Queue를 만들어주세요.<br />입력의 첫번째 숫자는 Queue에 넣을 문자 갯수(Enqueue)<br />두번째 숫자는 Dequeue 할 갯수 입니다.<br />그 다음 문자들은 Queue에 넣을 문자들 입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 1<br />A B C</td>
-<td>5 2<br />A B C G K</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>B C</td>
-<td>C G K</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 1<br />A B C</td><td>5 2<br />A B C G K</td></tr><tr><td class="col-nowrap">출력</td><td>B C</td><td>C G K</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -358,20 +287,7 @@ int main()
 <h4 id="h-2">연습 문제 6번:</h4>
 <p>숫자와 문자가 섞인 문장을 입력 받습니다.<br />이때 문장 속에서 숫자는 하나만 존재합니다.(최대 15글자)<br />ex1)  ATP1326TTA<br />ex2)  PPPT756<br />이런 숫자와 문자가 섞인 한문장에서 숫자만 파싱하여 5를 더한 숫자를 출력<br />하세요.<br />아래 예제를 참고하세요</p>
 <blockquote class="notion-quote"><p>[Tip]<br />parsing(파싱) : 문장에서 내가 원하는 값을 뽑아내는 처리를 뜻합니다.</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1999POW</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2004<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1999POW</td></tr><tr><td class="col-nowrap">출력</td><td>2004<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -396,20 +312,7 @@ int main()
 <p>> Node member variables = <br />int x, <br />char y</p>
 <p>Node queue[10];<br />이제 입력 개수에 따라 입력이 주어 집니다.</p>
 <p>모두 채운 후, 모든 값을 pop 해주세요.<br />이제 pop을 할때마다 나오는 값을 출력 해주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>4<br />1 A<br />2 B<br />3 C<br />4 D</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 A<br />2 B<br />3 C<br />4 D<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4<br />1 A<br />2 B<br />3 C<br />4 D</td></tr><tr><td class="col-nowrap">출력</td><td>1 A<br />2 B<br />3 C<br />4 D<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -465,20 +368,7 @@ int main()
 <h4 id="h-2">연습 문제 8번:</h4>
 <p>10칸짜리 큐를 만들어주세요.<br />숫자 하나를 입력받고, Enqueue 3회 / Dequeue 3회 반복하는 소스코드를<br />작성 해 주세요.<br />Dequeue할때마다 숫자를 출력하면 됩니다.<br />만약 n이 5라면 아래와 같은 main 함수가 동작되도록 구현 하시면 됩니다</p>
 <p>> EX)<br />if n = 5라면<br />for(int i =0; i<5; i++<br />\{<br /> Enqueue(1)<br /> Enqueue(2)<br /> Enqueue(3)<br />Dequeue()<br />Dequeue()<br />Dequeue()<br />\}</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>123123123123123</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5</td></tr><tr><td class="col-nowrap">출력</td><td>123123123123123</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -523,23 +413,7 @@ int main()
 <p>다음 2차배열을 하드코딩 해주세요</p>
 <p>문자로 된 숫자1개 또는 문자 1개를 입력 받으세요.<br />해당되는 한줄을 출력 하면 됩니다.</p>
 <p>> ex)<br />1을 입력 받으면 2211 출력<br />0을 입력 받으면 3514 출력<br />A를 입력 받으면 3203 출력</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1</td>
-<td>A</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2211</td>
-<td>3203</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1</td><td>A</td></tr><tr><td class="col-nowrap">출력</td><td>2211</td><td>3203</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -576,29 +450,7 @@ int main()
 <h4 id="h-2">연습 문제 10번:</h4>
 <p>꺽쇠 < 와 >, 숫자로 이루어진 한 문장을 입력 받으세요.<br />꺽쇠가 열리면 ('<') 이후에 꺽쇠가 닫혀야 합니다.('>')<br />정상적으로 꺽쇠가 열리고 닫혔는지 판단하는 프로그램을 작성하세요.<br />정상이면 "정상", 비정상이면 "비정상" 출력. (최대 20글자)</p>
 <blockquote class="notion-quote"><ol><li>ex) <35<6<912>>10> => 정상</li><li>ex) 56<7>>65 => 비정상</li><li>ex) >>15<< => 비정상</li><li>ex) 612<>7<>91 => 정상</li></ol></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="135.32176208496094" />
-<col width="100.98843383789062" />
-<col />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td><35<6<912>>10></td>
-<td>612<>7<>91</td>
-<td>56<7>>65 =></td>
-<td>>>15<< =></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>정상</td>
-<td>정상</td>
-<td>비정상</td>
-<td>비정상</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td><35<6<912>>10></td><td>612<>7<>91</td><td>56<7>>65 =></td><td>>>15<< =></td></tr><tr><td class="col-nowrap">출력</td><td>정상</td><td>정상</td><td>비정상</td><td>비정상</td></tr></tbody></table></div>
 <p>스택 사용 X 풀이</p>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;string&gt;
@@ -709,20 +561,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 11번:</h4>
 <p>Text 한문장을 입력 받으세요.<br />그리고 커서 위치를 입력 받으세요.<br />예를 들어 ABCDEF와 커서위치 2를 입력 받았다면<br />AB|CDEF ← index 2번 글자 앞에 위치<br /><br />CMD는 세가지 입니다.<br />L: Left Cursor<br />R: Right Cursor<br />D: Delete Cursor<br />이제 CMD 4개를 입력받고 CMD에 따라 처리를 해주세요.<br />만약 RRLD를 입력 받았다면<br />오른쪽 2칸, 왼쪽 1칸 커서를 이동시키고, Delete를 한번 수행하면 되므로<br />ABC|EF<br />와 같은 상태가 됩니다.<br />커서 위치는 3번 index 글자 앞에 있습니다.<br />명령어를 수행하고 커서가 있는 위치를 출력 해주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>ABCDEF<br />2<br />RRLD<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>ABCDEF<br />2<br />RRLD<br /></td></tr><tr><td class="col-nowrap">출력</td><td>3</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -749,20 +588,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 12번:</h4>
 <p>척척박사님은 B, I, A, H 슈퍼영웅들 중 출동할 사람을 순서대로 뽑아야 합니<br />다.<br />척척박사님은 항상 영웅B를 시작으로 다섯번째 사람을 선택합니다.<br />반복적으로 다섯번째 사람을 선택했을 때, 출동하는 영웅들의 순서를 출력 하<br />세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>B A H I<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td></td></tr><tr><td class="col-nowrap">출력</td><td>B A H I<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -797,20 +623,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 13번:</h4>
 <p>A, B, C 배열에 있는 정예멤버를 선정하여 후보배열에 넣으려 합니다.(A, B,<br />C 배열은 하드코딩)<br />A배열에서 MAX 3명 선출.(가장 큰수 3개)<br />B배열에서 MIN 3명 선출.(가장 작은수 3개)<br />C배열에서 MIN 2명, MAX 1명 선출.(가장 작은수 2개, 가장 큰 수 1개)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>7 6 4<br />1 1 2<br />1 2 9</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td></td></tr><tr><td class="col-nowrap">출력</td><td>7 6 4<br />1 1 2<br />1 2 9</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 

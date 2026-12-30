@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../styles.css?v=6" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -37,7 +37,7 @@
         <div class="notion-callout purple_bg"><div class="callout-icon">🐧</div><div class="callout-body"><p><b>KAIST PintOS (x86-64) 운영체제 커널 구현 — 크래프톤 정글 11기 (Week 9 ~ Week 13)</b></p>
 <ul><li>VM</li></ul>
 <ul><li>Thread, Sytems Calls</li></ul></div></div>
-<ul><li><b>구분</b>: 크래프톤 정글 11기 운영체제 커널 팀 프로젝트</li><li><b>개발 기간</b>: 2025.11 ~ 2025.12 (5주, Week 9 ~ Week 13)</li><li><b>사용 기술</b>: <code>C</code>, <code>x86-64 Assembly</code>, <code>QEMU</code>, <code>GDB</code>, <code>Docker (Ubuntu 22.04)</code>, <code>Makefile</code></li><li><b>학습 원칙</b>: CSAPP · OSTEP 공식 교재 및 KAIST PintOS 스펙을 기반으로 AI 의존을 배제하고, 커널 패닉·테스트 케이스를 직접 디버깅하며 시스템 원리를 체화</li><li><b>원본 일지 아카이브</b>: <span class="mention-chip">일지(Algorithm, 자료구조, PintOS)</span> (<span class="mention-chip">Week 9</span> · <span class="mention-chip">Week 10~ 11</span> · <span class="mention-chip">Week 12~13</span>)</li></ul>
+<ul><li><b>구분</b>: 크래프톤 정글 11기 운영체제 커널 팀 프로젝트</li><li><b>개발 기간</b>: 2025.11 ~ 2025.12 (5주, Week 9 ~ Week 13)</li><li><b>사용 기술</b>: <code>C</code>, <code>x86-64 Assembly</code>, <code>QEMU</code>, <code>GDB</code>, <code>Docker (Ubuntu 22.04)</code>, <code>Makefile</code></li><li><b>학습 원칙</b>: CSAPP · OSTEP 공식 교재 및 KAIST PintOS 스펙을 기반으로 AI 의존을 배제하고, 커널 패닉·테스트 케이스를 직접 디버깅하며 시스템 원리를 체화</li><li><b>원본 일지 아카이브</b>: <a class="mention-link" href="pintos.html">일지(Algorithm, 자료구조, PintOS) ↗</a> (<span class="mention-chip">Week 9</span> · <span class="mention-chip">Week 10~ 11</span> · <span class="mention-chip">Week 12~13</span>)</li></ul>
 <hr />
 <h2 id="h-1">1. 전체 커널 구현 구조 (README)</h2>
 <div class="mermaid-wrap"><pre class="mermaid">flowchart TB

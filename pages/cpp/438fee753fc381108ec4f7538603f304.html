@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -60,16 +60,7 @@
 <p>한 줄에 입력할 값은 삽입할 정수 키 하나입니다.</p>
 <ul><li>출력</li></ul>
 <p>삽입한 실제 노드 수와 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>10</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 VALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>10</td></tr><tr><td class="col-nowrap">출력</td><td>1 VALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />첫 노드는 부모가 없는 루트 → 루트가 검정인지 확인</p>
 <p>키 10 하나가 검정 루트로 존재하면 실제 노드 수 1과 VALID입니다. 빈 자식 NIL은 실제 키 노드 수에 넣지 않습니다.<br /><b>실행에서 확인할 장면</b> 생성된 노드의 색과 루트 부모를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 빈 상태 검증 후 키 하나를 다시 넣으세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -83,16 +74,7 @@
 <p>첫 줄은 노드 수 N입니다. 다음 N줄에 키, 색(B 또는 R), 왼쪽 자식 번호, 오른쪽 자식 번호를 줍니다. 첫 노드가 0번 루트이며 번호는 입력 순서입니다. -1은 검정 NIL입니다.</p>
 <ul><li>출력</li></ul>
 <p>모든 조건을 지키면 VALID, 하나라도 어기면 INVALID를 출력합니다. 이유는 실행 기록에만 적습니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />10 B 1 -1<br />5 R 2 -1<br />2 R -1 -1</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>INVALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />10 B 1 -1<br />5 R 2 -1<br />2 R -1 -1</td></tr><tr><td class="col-nowrap">출력</td><td>INVALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />10의 왼쪽에 빨강 5 → 그 왼쪽에 또 빨강 2 → 연결된 두 빨강 발견</p>
 <p>빨강 5 아래에 빨강 2가 직접 연결되어 있습니다. 검색 순서가 맞아도 빨강이 연속되어 INVALID입니다.<br /><b>실행에서 확인할 장면</b> 검증이 처음 실패한 두 노드의 색을 기록하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 2를 제거하면 유효한지 다시 검사하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -106,16 +88,7 @@
 <p>첫 줄은 노드 수 N입니다. 다음 N줄에 키, 색(B 또는 R), 왼쪽 자식 번호, 오른쪽 자식 번호를 줍니다. 첫 노드가 0번 루트이며 번호는 입력 순서입니다. -1은 검정 NIL입니다.</p>
 <ul><li>출력</li></ul>
 <p>모든 경로의 검정 수를 포함한 검증 조건이 맞으면 VALID, 아니면 INVALID를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />10 B 1 2<br />5 B -1 -1<br />15 R -1 -1</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>INVALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />10 B 1 2<br />5 B -1 -1<br />15 R -1 -1</td></tr><tr><td class="col-nowrap">출력</td><td>INVALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />왼쪽은 10, 5, NIL이 모두 검정 → 오른쪽은 10과 NIL만 검정</p>
 <p>왼쪽은 검정 5를 추가로 지나지만 오른쪽은 빨강 15를 지납니다. 두 경로의 검정 수가 달라 INVALID입니다.<br /><b>실행에서 확인할 장면</b> 왼쪽 경로 3개, 오른쪽 경로 2개의 검정 노드를 실제 세세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 15도 검정으로 바꾸어 유효한지 확인하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -128,16 +101,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 중위 순회한 키, 둘째 줄에 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>4<br />10 5 15 1</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 5 10 15<br />VALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4<br />10 5 15 1</td></tr><tr><td class="col-nowrap">출력</td><td>1 5 10 15<br />VALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />10 아래에 5와 15가 있는 상태에서 5 아래에 1 추가 → 부모와 자식 색을 함께 점검</p>
 <p>1,5,10,15가 모두 남고 전체 색 조건이 VALID여야 합니다. 유효한 최종 모양을 하나로 강제하지 않습니다.<br /><b>실행에서 확인할 장면</b> 새 노드의 부모·삼촌 색과 루트 최종 색을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 반대쪽 20을 추가해 검사하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -150,16 +114,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 중위 순회한 키, 둘째 줄에 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />10 5 7</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>5 7 10<br />VALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />10 5 7</td></tr><tr><td class="col-nowrap">출력</td><td>5 7 10<br />VALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />10보다 작고 5보다 큰 7 → 5의 오른쪽에 새 연결이 생김</p>
 <p>10,5,7 등록 후 조회 결과는 5,7,10입니다. 연결이 정리된 뒤 부모 포인터와 색 조건도 함께 유효해야 합니다.<br /><b>실행에서 확인할 장면</b> 회전 때 부모 연결과 색 변경을 함께 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 각 단계의 검증 결과를 기록하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -172,16 +127,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 중위 순회한 키, 둘째 줄에 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />5 10 7</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>5 7 10<br />VALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />5 10 7</td></tr><tr><td class="col-nowrap">출력</td><td>5 7 10<br />VALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />5보다 크고 10보다 작은 7 → 10의 왼쪽에 새 연결이 생김</p>
 <p>5,10,7 등록 후에도 키는 5,7,10으로 조회되고 VALID여야 합니다. 회전 방향만 바꾸고 연결 갱신을 빠뜨리지 않습니다.<br /><b>실행에서 확인할 장면</b> 좌우 대칭 분기에서 연결 방향을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 앞 문제의 연결 변화와 비교하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -194,16 +140,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>중복을 제외한 실제 노드 수와 검증 결과를 한 줄에 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>5<br />10 5 15 5 10</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3 VALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5<br />10 5 15 5 10</td></tr><tr><td class="col-nowrap">출력</td><td>3 VALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />10, 5, 15를 등록한 뒤 5와 10을 한 번 더 받아도 새 노드 없음</p>
 <p>10과 5를 두 번 요청했지만 실제 키는 5,10,15 세 개입니다. 중복 처리 뒤에도 VALID를 유지해야 합니다.<br /><b>실행에서 확인할 장면</b> 중복 요청이 색 복구나 크기 증가를 유발하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 루트 키만 반복 삽입하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -217,16 +154,7 @@
 <p>첫 줄은 노드 수 N입니다. 다음 N줄에 키, 색(B 또는 R), 왼쪽 자식 번호, 오른쪽 자식 번호를 줍니다. 첫 노드가 0번 루트이며 번호는 입력 순서입니다. -1은 검정 NIL입니다. 마지막 줄에 삭제할 키를 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 삭제 후 중위 순회, 둘째 줄에 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />10 B 1 2<br />5 R -1 -1<br />15 R -1 -1<br />5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>10 15<br />VALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />10 B 1 2<br />5 R -1 -1<br />15 R -1 -1<br />5</td></tr><tr><td class="col-nowrap">출력</td><td>10 15<br />VALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />빨강 5를 지운 자리에는 검정 NIL → 양쪽 경로에서 검정 수는 그대로</p>
 <p>빨강 5만 사라져 10,15가 남습니다. 검색 관계와 검정 경로 수를 포함한 조건이 계속 유효해야 합니다.<br /><b>실행에서 확인할 장면</b> 삭제 전후 각 경로의 검정 수가 유지되는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 15도 삭제하여 루트만 남기세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -239,16 +167,7 @@
 <p>첫 줄은 노드 수 N입니다. 다음 N줄에 키, 색(B 또는 R), 왼쪽 자식 번호, 오른쪽 자식 번호를 줍니다. 첫 노드가 0번 루트이며 번호는 입력 순서입니다. -1은 검정 NIL입니다. 마지막 줄에 삭제할 키를 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 삭제 후 중위 순회, 둘째 줄에 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />10 B 1 2<br />5 B -1 -1<br />15 B -1 -1<br />5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>10 15<br />VALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />10 B 1 2<br />5 B -1 -1<br />15 B -1 -1<br />5</td></tr><tr><td class="col-nowrap">출력</td><td>10 15<br />VALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />검정 5가 빠진 직후 왼쪽의 검정 수가 하나 부족 → 복구 후 양쪽 수를 비교</p>
 <p>5를 제거한 뒤 키는 10,15입니다. 이 두 키가 출력되는 것만으로 끝내지 말고 복구된 색 조건을 검사합니다.<br /><b>실행에서 확인할 장면</b> 삭제된 위치의 검정 수 부족이 복구되는 과정을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 좌우를 바꿔 15 삭제도 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -261,16 +180,7 @@
 <p>첫 줄에 삽입 횟수와 삭제 횟수, 둘째 줄에 삽입할 키, 셋째 줄에 삭제할 키를 처리 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 최종 중위 순회, 둘째 줄에는 모든 단계가 유효하면 VALID, 한 단계라도 실패하면 INVALID를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>7 3<br />20 10 30 5 15 25 35<br />20 5 35</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>10 15 25 30<br />VALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>7 3<br />20 10 30 5 15 25 35<br />20 5 35</td></tr><tr><td class="col-nowrap">출력</td><td>10 15 25 30<br />VALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />처음 일곱 키에서 20 삭제 → 5 삭제 → 35 삭제 → 네 키가 남음</p>
 <p>20,5,35를 차례로 지우면 10,15,25,30이 남습니다. 모든 단계에서 검색, 연결, 색, 검정 수 조건이 유효해야 합니다.<br /><b>실행에서 확인할 장면</b> 루트 삭제, 후계자 이동, NIL 부모 처리, 최종 루트 색을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 모두 삭제한 뒤 재삽입하고 빈 트리 검증도 확인하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>

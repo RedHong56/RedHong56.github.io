@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -42,20 +42,7 @@
         <h2 id="h-1">연습 문제</h2>
 <h4 id="h-2">연습 문제 1번:</h4>
 <p>노드 4개의 연결상태를 입력 받으세요.<br />Cycle이 있는 그래프인지 아닌지 판별하면 됩니다.<br />Cycle을 확인 후 발견 또는 미발견을 출력 해주세요.<br />만약, 다음과 같은 그래프를 입력 받았다면 Cycle이 있으므로 "발견"을 출력하면 됩니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>4<br />A C<br />A B<br />B D<br />C B<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>발견</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4<br />A C<br />A B<br />B D<br />C B<br /></td></tr><tr><td class="col-nowrap">출력</td><td>발견</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
@@ -113,20 +100,7 @@ int main()
 <p>위 그림과 같은 초기 상태에서 시작합니다.<br />따라서, 입력을 받기 전 남아있는 그룹의 수는 총 4개 입니다.<br />이제 그룹으로 합쳐질 n개의 문자 쌍을 입력 받아주세요.<br />n개의 문자 쌍을 모두 Groupping을 했을 때, 최종적으로 몇 개의 그룹이 남아있는지 출력 하세요</p>
 <blockquote class="notion-quote"><p>[예시]</p>
 <p>3<br />G I // G와 I가 속한 그룹을 합침 (현재 그룹수 : 4 --> 3개)<br />D E // D와 E가 속한 그룹을 합침, 하지만 이미 같은 그룹이라 그룹의 수는 변동 없음 (현재 그룹 수 : 3개)<br />H J // H와 J가 속한 그룹을 합침, 하지만 이미 같은 그룹이라 그룹의 수는 변동 없음 (현재 그룹 수 : 3개)<br />출력결과 : 3개</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3<br />G I<br />D E<br />H J<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3개<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />G I<br />D E<br />H J<br /></td></tr><tr><td class="col-nowrap">출력</td><td>3개<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
@@ -171,20 +145,7 @@ int main()
 <h4 id="h-2">연습 문제 3번:</h4>
 <p>숫자 5개를 5칸짜리 target 배열에 입력 받아주세요.<br />그리고 다음 Binary Search Tree를 1차원 배열에 하드코딩 해 주세요</p>
 <p>각 target 숫자가 존재하는지 찾아서 출력 해 주세요<br />(찾는 find함수를 while로 구현하시면 됩니다)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>8 16 9 25 30</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>8:3회만에찾음<br />16:4회만에찾음<br />9:없음<br />25:3회만에찾음<br />30:없음<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>8 16 9 25 30</td></tr><tr><td class="col-nowrap">출력</td><td>8:3회만에찾음<br />16:4회만에찾음<br />9:없음<br />25:3회만에찾음<br />30:없음<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
@@ -234,20 +195,7 @@ int main()
 <h4 id="h-2">연습 문제 4번:</h4>
 <p>BST 자료구조에 값을 넣을 n개의 숫자를 입력받으세요.<br />이제 1 ~ 6 까지 각 숫자들이 BST에 존재하는지 출력하면 됩니다.<br />(insert함수와 find함수는 모두 재귀호출로 구현 해 주세요.)</p>
 <blockquote class="notion-quote"><p>[참고]<br />BST는 Binary Search Tree 자료구조입니다.<br />Binary Search 알고리즘와는 다릅니다.<br />(인터뷰 볼때 혼용하지 마세요, Binary Search는 다음 시간에 배우게 됩니다)</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>4<br />1 3 4 7</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1:O<br />2:X<br />3:O<br />4:O<br />5:X<br />6:X</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4<br />1 3 4 7</td></tr><tr><td class="col-nowrap">출력</td><td>1:O<br />2:X<br />3:O<br />4:O<br />5:X<br />6:X</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
@@ -313,23 +261,7 @@ int main()
 <h4 id="h-2">연습 문제 5번:</h4>
 <p>노드 수와 무방향 그래프의 인접 행렬을 입력받습니다. 연결된 두 노드의 값은 행렬의 양쪽 칸에서 모두 1입니<br />다. 하나라도 사이클이 있으면 cycle 발견 , 없으면 미발견 을 출력합니다.</p>
 <div class="notion-columns" style="--cols:2"><div class="notion-column"><p>위 그래프는 cycle이 존재합니다. (C-D-E)<br />출력결과 : cycle 발견</p></div><div class="notion-column"><p>위 그래프는 cycle이 없습니다.<br />출력결과 : 미발견</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>5<br />0 0 0 1 0<br />0 0 1 0 0<br />0 1 0 1 1<br />1 0 1 0 1<br />0 0 1 1 0<br /></td>
-<td>4<br />0 1 0 0<br />1 0 1 0<br />0 1 0 1<br />0 0 1 0<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>cycle 발견<br /></td>
-<td>미발견</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5<br />0 0 0 1 0<br />0 0 1 0 0<br />0 1 0 1 1<br />1 0 1 0 1<br />0 0 1 1 0<br /></td><td>4<br />0 1 0 0<br />1 0 1 0<br />0 1 0 1<br />0 0 1 0<br /></td></tr><tr><td class="col-nowrap">출력</td><td>cycle 발견<br /></td><td>미발견</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
@@ -400,20 +332,7 @@ int main()
 <p>고기의 납품 이력이 적혀있는 품목 리스트의 내용들을 적절한 자료구조에 저장 해 주세요.<br />그리고 각 번호의 고기들이 각각 몇 등급인지 순차적으로 출력 해주는 프로그램을 제작 해 주세요.</p>
 <p>> 예를들어, 품목 리스트에 다음과 같이 적혀있다고 가정합니다.<br />"3 2" // 3 번과 2 번 고기는 같은 등급입니다.<br />"B 4" // 4 번 고기는 B 등급 입니다.<br />"1 A" // 1 번 고기는 A 등급 입니다.<br />"3 4" // 3 번과 4 번 고기는 같은 등급 입니다.<br />이때 2, 3, 4번 고기 등급은 B 입니다.</p>
 <blockquote class="notion-quote"><p>[입력]<br />품목 리스트의 개수 N, 레스토랑에서 받은 고기 개수 K를 먼저 입력 받습니다.<br />그리고 N개의 품목 리스트를 입력 받습니다.<br />품목리스트는 숫자 2 개 or 1개 문자 + 1개 숫자로 구성되어 있습니다.<br />1 <= N <= 20<br />1 <= K <= 9<br />[출력]<br />1번부터 K번까지 각각 몇 등급인지 순서대로 출력하면 됩니다.<br />품목리스트를 확인했을 때, 무슨 등급인지 알 수 없는 입력데이터는 주어지지 않습니다.</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>6 4<br />3 2<br />B 4<br />1 A<br />3 4<br />3 B<br />A 1<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>ABBB</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>6 4<br />3 2<br />B 4<br />1 A<br />3 4<br />3 B<br />A 1<br /></td></tr><tr><td class="col-nowrap">출력</td><td>ABBB</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
@@ -494,20 +413,7 @@ int main()
 <p>먼저 각 국가의 수와 각 국가의 인구수를 입력 받습니다.<br />그리고 동맹을 맺고 (alliance 명령어), 전쟁을 일으키는 (war 명령어) 상황을 입력받고,<br />살아남은 국가의 수를 출력 해 주세요.</p>
 <blockquote class="notion-quote"><p>[예시]<br />7 // 7개의 국가(N)<br />10 20 30 40 50 60 70 // 각 국가의 인구수<br />5 // 5개의 상황<br />alliance A C // A와 C 동맹<br />alliance F C // F와 C 동맹<br />alliance D B // D와 B 동맹<br />alliance A F // A와 F 동맹 but, 이미 동맹이 되어있으므로 무시<br />war D F // D 동맹국들과 F 동맹국들의 전쟁<br />A + C + F 동맹국의 인구수가 더 많으므로, D와 B 국가는 멸망합니다.<br />따라서 총 5 개의 국가가 살아 남았으므로 출력결과는 5 입니다.<br />[세부조건]</p>
 <ol><li>같은 동맹끼리 전쟁을 일으키지 않습니다.</li><li>동맹을 파기하는 일은 없습니다.</li></ol></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>7<br />10 20 30 40 50 60 70<br />5<br />alliance A C<br />alliance F C<br />alliance D B<br />alliance A F<br />war D F<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>5</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>7<br />10 20 30 40 50 60 70<br />5<br />alliance A C<br />alliance F C<br />alliance D B<br />alliance A F<br />war D F<br /></td></tr><tr><td class="col-nowrap">출력</td><td>5</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
@@ -601,20 +507,7 @@ int main()
 <h4 id="h-2">연습 문제 8번:</h4>
 <p>5개의 숫자를 Binary Search Tree 자료구조에 저장 해 주세요.<br />작거나 같은 숫자는 왼쪽, 큰 숫자는 오른쪽에 저장하는 BST에서<br />DFS를 이용하면 쉽게 숫자를 정렬하여 출력할 수 있습니다.</p>
 <p>BST를 자료구조를 만들고,<br />5개의 숫자를 입력받아 BST에 순서대로 insert 해 주세요.<br />만들어진 이진트리를 탐색하여, 정렬 결과를 출력해 주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>5 7 2 3 1<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 2 3 5 7<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5 7 2 3 1<br /></td></tr><tr><td class="col-nowrap">출력</td><td>1 2 3 5 7<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;

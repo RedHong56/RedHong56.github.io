@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -43,20 +43,7 @@
 <h4 id="h-2">연습 문제 1번:</h4>
 <p>세 문장을 2차 배열(3 x 10)에 입력 받아주세요<br />각 문장의 맨 마지막 글자들을 출력하시면 됩니다<br />각 문장 마지막 글자를 찾는 함수를 만들어서 풀어주세요.</p>
 <blockquote class="notion-quote"><p>함수 원형 : <code>char findChar(char* str)</code> 과 같은 형태로 작성하여 풀어주시면<br />됩니다.</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>MINCODING<br />APPLE<br />SKTOWN</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>GEN</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>MINCODING<br />APPLE<br />SKTOWN</td></tr><tr><td class="col-nowrap">출력</td><td>GEN</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -87,20 +74,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 2번:</h4>
 <p>아래 배열을 하드코딩 해주세요.<br />ABKT<br />KFCF<br />BBQQ<br />TPZF<br />문자 2개를 입력 받아주세요.<br />그리고 입력받은 문자들이 배열에 몇개 존재하는지 찾는 함수를 만들어 출력<br />해주세요.<br />함수 원형 : int findCharCount(char str[4][4]) 와 같은 형태입니다.<br />만약 B, F를 입력 받았다면,<br />B : 3개, F : 3개 총 6개이므로 6을 출력하면 됩니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>B F</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>6</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>B F</td></tr><tr><td class="col-nowrap">출력</td><td>6</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -140,20 +114,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 3번:</h4>
 <p>한 문장과 숫자 하나를 입력 받으세요 (입력 문장은 최대 5글자)<br />그 숫자에 해당하는 배열 index에다가 문자 "A"를 추가한 후 출력 하는 함수<br />를 만들어주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>show<br />2</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>shAow<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>show<br />2</td></tr><tr><td class="col-nowrap">출력</td><td>shAow<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -179,20 +140,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 4번:</h4>
 <p>크기가 4인 배열 A B 두개를 만들고,<br />숫자 8개를 A배열과 B배열에 입력받아주세요<br />1중 for문을 돌려<br />아래의 규칙대로 result 배열을 완성시켜주세요<br />완성된 result 배열을 출력하면 됩니다</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 4 1 2<br />5 3 8 9</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>12 12 4 7</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 4 1 2<br />5 3 8 9</td></tr><tr><td class="col-nowrap">출력</td><td>12 12 4 7</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -223,20 +171,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 5번:</h4>
 <p>문장 하나를 입력받고 제거할 index를 입력 받으세요.<br />그리고 새로 만든 함수에 해당 문장과 index를 전달인자로 전달해주세요.<br />해당하는 index의 글자를 제거하고 출력하는 함수를 만드세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>gtkbacd<br />3<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>gtkacd<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>gtkbacd<br />3<br /></td></tr><tr><td class="col-nowrap">출력</td><td>gtkacd<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -265,20 +200,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 6번:</h4>
 <p>세 문장을 입력받고 이 문장에 M 이라는 글자가 존재하는지 찾아 출력 해 주<br />세요.<br />(각 문장당 최대 10글자)<br />isExist 함수를 이용하여 찾아 주세요.<br />M을 찾으셨다면 M이 존재합니다<br />M을 찾지 못하였다면 M이 존재하지 않습니다<br />를 출력 해 주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>CODING<br />MBC<br />WORLD</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>M이 존재합니다<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>CODING<br />MBC<br />WORLD</td></tr><tr><td class="col-nowrap">출력</td><td>M이 존재합니다<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -309,23 +231,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 7번:</h4>
 <p>아래 배열을 하드코딩 해 주세요<br />M T K C<br />그리고 찾을 문자를 하나 입력받아주세요<br />Flag기법을 쓰지않고, isExist함수를 써서<br />입력받은 문자가 위 배열에 존재하는지 출력 해 주세요<br />"발견" 또는 "미발견"을 출력하시면 됩니다</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>T</td>
-<td>O</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>발견<br /></td>
-<td>미발견</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>T</td><td>O</td></tr><tr><td class="col-nowrap">출력</td><td>발견<br /></td><td>미발견</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -353,26 +259,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 8번:</h4>
 <p>아래 배열을 하드코딩 하고, 문자 2개를 입력받아주세요<br />G K T<br />P A C<br />입력받은 문자 2개가 모두 배열안에 존재한다면 "대발견" 출력,<br />문자 둘 중 하나만 발견된다면 "중발견" 출력,<br />아무 문자도 없다면 "미발견" 출력 해 주세요<br />isExist 함수를 써서 문제를 풀어주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>G A</td>
-<td>A B</td>
-<td>B J</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>대발견</td>
-<td>중발견</td>
-<td>미발견</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>G A</td><td>A B</td><td>B J</td></tr><tr><td class="col-nowrap">출력</td><td>대발견</td><td>중발견</td><td>미발견</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -408,20 +295,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 9번:</h4>
 <p>숫자 6개를 배열에 입력받아 주세요.<br />1차원 배열에 1중 for문을 다음과 같은 규칙 돌려주세요.<br />반복적으로 누적합을 아래와 같이 구하면 됩니다.<br />누적합을 구하는 연산을 함수로 묶어서 구현해주세요.<br />누적합 구하는 함수를 5번 반복실행하여<br />최종적으로 완성된 배열을 출력 해 주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 4 1 4 2 6</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3 7 8 12 14 20<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 4 1 4 2 6</td></tr><tr><td class="col-nowrap">출력</td><td>3 7 8 12 14 20<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -445,20 +319,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 10번:</h4>
 <p>자동차 클래스를 설계하고 객체를 생성하여 화면에 출력해보세요.<br />자동차 클래스는 4개의 Wheel(바퀴) 객체를 가지고 있고 속도와 연료를 가<br />지고 있습니다.<br />적절한 데이터 타입을 활용하여 다음과 같은 클래스를 설계해보세요.<br />모든 멤버변수 값들은 private으로 선언해야 합니다.<br />객체는 다음과 같이 2개 만들어주세요. ferai, avante 객체 2개를 생성하고<br />각각 임의의 맞게 값을 대입해주세요. 그러기 위해선 멤버함수를 따로 선언하<br />여 해당<br />객체의 값을 세팅해줄수 있는 함수를 만들어야 합니다.<br />그리고 PrintData라는 멤버함수를 만들어서 각각의 값을 콘솔창에 출력 가<br />능하게 만들어주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>-</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>feraril<br />speed : 200km<br />fuel : 100l<br />wheel[0] : size 5inch radius 20cm<br />wheel[1] : size 5inch radius 20cm<br />wheel[2] : size 5inch radius 20cm<br />wheel[3] : size 5inch radius 20cm<br />avante<br />speed : 100km<br />fuel : 50l<br />wheel[0] : size 3inch radius 20cm<br />wheel[1] : size 3inch radius 20cm<br />wheel[2] : size 3inch radius 20cm<br />wheel[3] : size 3inch radius 20cm<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>-</td></tr><tr><td class="col-nowrap">출력</td><td>feraril<br />speed : 200km<br />fuel : 100l<br />wheel[0] : size 5inch radius 20cm<br />wheel[1] : size 5inch radius 20cm<br />wheel[2] : size 5inch radius 20cm<br />wheel[3] : size 5inch radius 20cm<br />avante<br />speed : 100km<br />fuel : 50l<br />wheel[0] : size 3inch radius 20cm<br />wheel[1] : size 3inch radius 20cm<br />wheel[2] : size 3inch radius 20cm<br />wheel[3] : size 3inch radius 20cm<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -528,20 +389,7 @@ int main()
 <h2 id="h-2">복습 문제</h2>
 <h4 id="h-3">복습 문제 1번:</h4>
 <p>숫자 3개를 변수 a, b, c에 입력 받으세요.<br />출력함수를 만들어 전달인자로 넘겨주세요.<br />함수 안에서는 a ~ b까지 숫자를 c번 반복해서 출력 해 주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>2 5 3<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2 3 4 5<br />2 3 4 5<br />2 3 4 5<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>2 5 3<br /></td></tr><tr><td class="col-nowrap">출력</td><td>2 3 4 5<br />2 3 4 5<br />2 3 4 5<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -565,20 +413,7 @@ int main()
 <h4 id="h-3">복습 문제 2번:</h4>
 <p>아래와 같이 'A'에서부터 알파벳 순서대로 2차 배열에 값을 채워주세요<br />R L F<br />Q K E<br />P J D<br />O I C<br />N H B<br />M G A<br />(2중 for문을 이용해서 값을 채워주세요)<br />그리고 좌표를 입력 받고, 좌표에 해당하는 값을 출력 해 주세요</p>
 <p>> [힌트] 아래와 같이 for문을 돌리면 됩니다.<br />아래와 같이 for를 돌리면 되는 이유를 생각해보세요<br />for (x=2; x>=0; x--)<br />for (y=5; y>=0; y--)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>0 2</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>F<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0 2</td></tr><tr><td class="col-nowrap">출력</td><td>F<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -609,20 +444,7 @@ int main()
 <p>숫자 6개를 입력받고, 2x3배열에 입력받은 숫자로 값을 채워주세요<br />만약 1, 3, 5, 2, 6, -5를 입력 받았다면, 아래와 같이 값을 채우면 됩니다.<br />그리고<br />max의 좌표를 구해주는 함수와<br />min의 좌표를 구해주는 함수를 각각 만들고,<br />Max와 Min의 좌표를 출력 해주세요.</p>
 <blockquote class="notion-quote"><p>[힌트1]<br />void abc(int* p)<br />\{<br />*p = 100;<br />\}<br />int main()<br />\{<br />int d;<br />abc(&d);<br />cout << d; //100이 출력 됩니다.<br />return 0;<br />\}</p></blockquote>
 <blockquote class="notion-quote"><p>[힌트2]<br />void getMax(int* dy, int* dx);<br />void getMin(int* dy, int* dx);<br />이렇게 두 함수를 만들면 되고,<br />main 함수에서는<br />getMax(&maxY, &maxX);<br />getMin(&minY, &minX);<br />이렇게 함수 호출하면 max좌표와 min좌표를 전달받을 수 있습니다.</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1 3 5 2 6 -5<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>(1,1)<br />(1,2)</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1 3 5 2 6 -5<br /></td></tr><tr><td class="col-nowrap">출력</td><td>(1,1)<br />(1,2)</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -680,20 +502,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 4번:</h4>
 <p>숫자 2개를 먼저 index 0과 index 1에 입력 받으세요<br />그리고 아래 규칙처럼 총 6칸에 숫자를 모두 채운 후<br />두 수의 곱을 구하는 함수를 만들어주세요.<br />해당 함수에 배열의 2개의 인자를 반복적으로 넣어 아래 그림처럼<br />최종적으로 나오는 숫자를 출력 해 주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>4 2<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2048<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4 2<br /></td></tr><tr><td class="col-nowrap">출력</td><td>2048<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -713,20 +522,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 5번:</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>문장 하나를 입력받으세요<br />그리고, 각각의 변수 a, b에 문자를 입력 받아주세요<br />문장에 입력받은 a의 문자값이 있다면, b의 문자값으로 바꾸어주는 함수를<br />만들어 주세요.</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>goodbook<br />o<br />z<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>gzzdbzzk</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>goodbook<br />o<br />z<br /></td></tr><tr><td class="col-nowrap">출력</td><td>gzzdbzzk</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -757,23 +553,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 6번:</h4>
 <p>대문자로 구성된 한 문장을 입력 받으세요. (최대 10글자)<br />한 문장에서 사전순으로 가장 뒤에 나오는 글자의 index와<br />가장 앞에 나오는 글자의 index를 찾아 출력 해 주세요.<br />max, min 함수를 이용해 문제를 풀어주세요.<br />(단, 같은 글자는 입력하지 않습니다.)<br />예로들어 FEBIZ를 입력한다면<br />max에 해당하는 알파벳은 Z 이고, 4번 index에 있습니다.<br />min에 해당하는 알파벳은 B 이고, 2번 index에 있습니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>ABCDE<br /></td>
-<td>FEBIZ</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>4<br />0</td>
-<td>4<br />2<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>ABCDE<br /></td><td>FEBIZ</td></tr><tr><td class="col-nowrap">출력</td><td>4<br />0</td><td>4<br />2<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -821,20 +601,7 @@ int main()
 <h4 id="h-3">복습 문제 7번:</h4>
 <p>7x4 배열을 만들고, 2중 for문을 돌려 아래 그림과 같이 값을 채워주세요.</p>
 <p>그리고 숫자 3개를 입력 받습니다.<br />각 숫자에 해당하는 Line을 0으로 바꾸어주세요.<br />만약 1, 2, 5를 입력 받았다면<br />1번Line, 2번Line, 5번Line을 0으로 채워주는 함수를 만들어 주고<br />연산한후 출력하면 됩니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1 2 5<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 2 3 4<br />0 0 0 0<br />0 0 0 0<br />13 14 15 16<br />17 18 19 20<br />0 0 0 0<br />25 26 27 28<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1 2 5<br /></td></tr><tr><td class="col-nowrap">출력</td><td>1 2 3 4<br />0 0 0 0<br />0 0 0 0<br />13 14 15 16<br />17 18 19 20<br />0 0 0 0<br />25 26 27 28<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -878,20 +645,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 8번:</h4>
 <p>두 문장을 아래와 같이 하드코딩 해 주세요.<br />A 7 9 T K Q<br />M I N C O D<br />두 글자를 입력받고 두 글자의 존재 여부를 출력 해 주세요.<br />isExist 함수를 사용하여 문제를 풀어 주세요.<br />A와 Z를 입력하였다면<br />A : 존재<br />Z : 없음<br />을 출력 해 주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>A Z</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>A : 존재<br />Z : 없음</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>A Z</td></tr><tr><td class="col-nowrap">출력</td><td>A : 존재<br />Z : 없음</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -925,26 +679,7 @@ int main()
 <h4 id="h-3">복습 문제 9번 (Level16.5 사각형 출력하기[난이도 : 4]):</h4>
 <p>숫자 2개와 문자 1개를 입력 받으세요<br />그리고 아래 예제에서 규칙을 찾아 출력 해 주세요<br />(3중 for문을 써서 문제를 풀어주세요)</p>
 <blockquote class="notion-quote"><p>[힌트] 2중 for문을 아래와 같이 감싸면<br />3중 for문으로 해결할 수 있습니다.<br />for (z = 0; z<2; z++)<br />\{<br />// 2중 for문으로 사각형 출력<br />\}</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>2 3 A</td>
-<td>3 5 B</td>
-<td>2 4 R</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>AAA<br />AAA<br />AAA<br />AAA<br /></td>
-<td>BBBBB<br />BBBBB<br />BBBBB<br />BBBBB<br />BBBBB<br />BBBBB<br /></td>
-<td>RRRR<br />RRRR<br />RRRR<br />RRRR<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>2 3 A</td><td>3 5 B</td><td>2 4 R</td></tr><tr><td class="col-nowrap">출력</td><td>AAA<br />AAA<br />AAA<br />AAA<br /></td><td>BBBBB<br />BBBBB<br />BBBBB<br />BBBBB<br />BBBBB<br />BBBBB<br /></td><td>RRRR<br />RRRR<br />RRRR<br />RRRR<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 
@@ -1001,20 +736,7 @@ int main()
 {
 return 0;
 }</code></pre></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>-</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>warriot<br />hp : 200<br />weapon : sword<br />archer<br />hp : 100<br />weapon : bow<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>-</td></tr><tr><td class="col-nowrap">출력</td><td>warriot<br />hp : 200<br />weapon : sword<br />archer<br />hp : 100<br />weapon : bow<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
 #include &lt;iostream&gt;
 

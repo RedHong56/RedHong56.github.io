@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>얌얌 학습기록 | 홍순규 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../styles.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="yamyam-coding.html">얌얌코딩 (전체 과외 기록)</a><span class="crumb-sep">/</span>
+        <span class="crumb-cur">얌얌 학습기록</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../index.html#portfolio">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">📓</span>
+        <h1 class="page-h1">얌얌 학습기록</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">Expertise</div><div class="doc-prop-v"><span class="ntag ntag-pink">Lecture</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">Year</div><div class="doc-prop-v">2026</div></div></div>
+      <div class="notion-content">
+        <h1 id="h-1">기초 문법</h1>
+<details class="notion-toggle"><summary>기타 재밌는 얘기</summary><div class="toggle-body"><ul><li>서버 시행, 독립 시행 / 확률 에관하여 콘텐츠 소비 조절</li></ul></div></details>
+<details class="notion-toggle"><summary>LV2</summary><div class="toggle-body"><ul><li><code>\n</code> 과 <code>endl</code> 의 차이점 버퍼??</li><li>버퍼에 관하여</li></ul></div></details>
+<details class="notion-toggle"><summary>LV4</summary><div class="toggle-body"><ul><li>for문 에서의 변수 지역성<ul><li>지역성과 컴파일에 관하여</li></ul></li><li>“” ‘’ 리터럴들은 왜 감싸야하는가?</li><li>char 배열 끝에 널 캐릭터가 있으면 arr 변수명만 cout해도 전체 출력이 됨<ul><li><code>cout</code>은 <code>\0</code>(메모리 값 0)을 만날 때까지 메모리를 계속 읽습니다.</li></ul></li><li>전역변수를 함수안에서 재선언하면 지역변수인 변수를 사용한다<ul><li>전역변수는 프로그램 시작부터 계산 메모리를 소비하는 것이다</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>LV5</summary><div class="toggle-body"><ul><li><code>int arr[6] = { 0 };</code></li></ul>
+<ul><li>배열을 초기화할 때 선언된 크기보다 적은 개수의 값을 전달하면 다음과 같이 처리<ul><li><b>명시적 초기화</b>: 중괄호 <code>{}</code> 안에 적어준 값(<code>0</code>)이 첫 번째 원소(<code>arr[0]</code>)에 할당됩니다.</li><li><b>자동 초기화</b>: 값이 지정되지 않은 나머지 원소들(<code>arr[1]</code> ~ <code>arr[5]</code>)은 컴파일러에 의해 기본값인 <b><code>0</code></b><b>으로 자동 채워집니다.</b></li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>LV 6</summary><div class="toggle-body"><ul><li>파일경로</li><li>소문자와 대문자 차이 32</li><li>형변환 (큰 데이터에서 작은 데이터로 변환은 권장하지 않음)<ul><li>C 스타일과</li><li>CPP 스타일 static_cast<타입> (변수)</li></ul></li><li>작은거 부터 짜는 습관</li><li>\{\} 컨벤션(과거에 모니터가 작았기에 그렇게 했었다)</li></ul>
+<pre class="code-block"><code class="lang-c++">  for
+  {
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary>LV 7 : 2중배열</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>LV 8 : While문</summary><div class="toggle-body"><ul><li>while 문의 이점: 언제 반복문의 종료를 모를 때</li></ul></div></details>
+<details class="notion-toggle"><summary>LV 9: 구조체</summary><div class="toggle-body"><p><quote></p>
+<p>게임 데이터 만들기를 변수로만 하기엔 힘듬</p>
+<p>들어가기전 함수를 복습할건데 (전달인자가 존재)</p>
+<p>Call by Value → 복사해서 전달<br/></quote></p>
+<ul><li>사용자 정의 자료형</li></ul></div></details>
+<details class="notion-toggle"><summary>LV 10 - 11 포인터 타입 변수</summary><div class="toggle-body"><p><ul><br/><li><br/>주소 저장<br/></li><br/><li><br/>& 참조자와 포인터 차이<br/></li><br/><li><br/>Call by Reference<br/></li><br/><li><br/>해당 변수에 별을 찍으면 해당변수의 위치로 감<br/></li><br/><li><br/>포인터 앞에 타입을 보고 읽어야하는 사이즈<br/></li><br/><li><br/>Flag 기법:<br/></li><br/><li><br/>레퍼런스( 참조자 )</p>
+<ul><li>연산자 우선 순위</li><li>유니티는 포인터가 없음</li><li>별칭 느낌</li></ul>
+<p></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>LV 12 문자열</summary><div class="toggle-body"><p><ul><br/><li><br/>char arr[256] 로는 어디까지 인지 인지가 안됨<br/></li><br/><li><br/>= “ “ 로는 마지막에 <br/> = 널 캐릭터<br/></li><br/><li><br/>예외 처리 길이에서는 -1 존재 할 수 없기에<br/></li><br/><li><br/>행렬은?</p>
+<ul><li>좌표</li><li>행렬의 곱이란 기준만 바뀌는 것임</li></ul>
+<p></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>LV 13 포인터 활용</summary><div class="toggle-body"><ul><li>포인터를 이용한 다중 값 변경</li><li>*(ptr + 1)<ul><li>1 = int 자료 타입 으로</li></ul></li><li>2차원 배열 포인터</li></ul>
+<p><ul><br/><li><br/>int *arr[x]<br/></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>LV 14 정렬 Sort⭐</summary><div class="toggle-body"><p><ul><br/><li><br/>버블 정렬 :</p>
+<ul><li>idx = 0 부터</li><li>다음 idx와 비교 swap 반복</li><li>j 반복 1회에 가장 큰 값은 가장 뒤로 간다 ⇒ <code>j  < length- i</code></li></ul>
+<p></li><br/><li><br/>선택 정렬 :</p>
+<ul><li>idx = 0 부터</li><li>최솟값과 swap</li></ul>
+<p></li><br/><li><br/>삽입 정렬 ⭐</p>
+<ul><li>idx = 1 부터</li><li>선택한 idx 이전 인덱스와 비교 swap</li></ul>
+<p></li><br/><li><br/>궁금증: 문자열의 길이는 \\0 뺀 문자열의 길이<br/></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>LV 15 포인터 타입 변수</summary><div class="toggle-body"></div></details>
+<h1 id="h-2">클래스, 자료구조</h1>
+<details class="notion-toggle"><summary>LV 00 클래스 연습하기</summary><div class="toggle-body"><ul><li>멤버 initialize</li></ul>
+<pre class="code-block"><code class="lang-c++">  	: mName(&quot;&quot;);
+  	, mAge(0);</code></pre></div></details>
+<details class="notion-toggle"><summary>LV 01 클래스와 구조체 차이 (+동작원리)</summary><div class="toggle-body"><ul><li>클래스 변수는 . 으로 접근이 안됨 → 접근제한 지정자 <code>private</code> 가 생략 되어 있는 것</li><li>구조체 → 사용하기 편하라고 자주 사용되는 자료형느낌 → <code>public</code> 이 생략 되어 있는 것</li><li>멤버함수<ul><li>포인터 막 붙이고 하는게 힘들다</li><li><code>(*this)</code> 가 생략</li><li><code>const</code>를 함수 이름 뒤에 붙이기</li><li>함수 = 같은 구조체 메모리가 아니라 코드 영역에 저장</li></ul></li><li>생성자와 소멸자<ul><li>생성자는 구조체 이름과 같다 <code>구조체이름()</code></li><li>() ⇒ <code>defalt</code> 키워드</li><li>함수 오버로딩 <code>구조체이름(타입 매배변수1, 타입 매겨변수 2)</code></li><li>소멸자는</li><li>~구조체이름()</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>LV 02 헤더 파일 분리, 생성자, 소멸자</summary><div class="toggle-body"><p><ul><br/><li><br/>소멸자 : 객체 수명이 끝나면 자동 호출 <code>~클래스()</code><br/></li><br/><li><br/>복사 생성자<br/></li><br/><li><br/>"멤버 초기화 리스트(Member Initializer List)”</p>
+<pre class="code-block"><code class="lang-c++">Vector2D(float x = 0, float y = 0) : mX(x), mY(y) {}</code></pre>
+<p></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>LV 03 연산자 오버로딩 ⭐</summary><div class="toggle-body"><ul><li>너무 길어지고 가독성이 떨어지기에 함수를 이름 대신 기호로 쓰겠다</li><li>전역 함수 또한 가능하다</li><li>ostream → iostream class</li></ul></div></details>
+<details class="notion-toggle"><summary>LV 04 마스킹,  다중 카운트, 다중 플래그, 2차원 Offset</summary><div class="toggle-body"><ul><li>네트워크에서 마스킹을 하는 이유 → 패킷 변조 방지</li></ul></div></details>
+<details class="notion-toggle"><summary>LV05 다이렉트 주소 테이블, 해시 테이블</summary><div class="toggle-body"><ul><li>빌드후 처리하는 옵션이 있음</li><li>렌더링 파이프에서 그래픽 TA 됐는가 렌더링 파이프 라인 정리 포폴만 보고 뽑았다</li><li>왜 패턴을 하느냐 ⇒ 스타듀 밸리 예시</li><li>해시의 기본</li></ul>
+<p><ul><br/><li><br/>값을 인덱스로 사용 함으로써 ⇒ 빠른 접근<br/></li><br/><li><br/>문제점 : 해시의 버킷 사이즈 ⇒ 메모리 이슈, but 속도는 빠름<br/></li><br/><li><br/>작은 데이터에 주로 사용<br/></li><br/><li><br/>Index 충돌 해시 충돌 이슈<br/></li><br/><li><br/>ctrl + F 10<br/></li><br/><li><br/>counting sort 원리로 활용하는 것 ABCD 정렬하듯<br/></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>LV06 다이렉트 기법, 2중포인터</summary><div class="toggle-body"><ul><li>다이렉트 기법</li></ul>
+<p><ul><br/><li><br/>얌얌님이 만드신 자주 사용되는 기법<br/></li><br/><li><br/>2차원 좌표 움직임 (상하좌우/ 대각선) ⇒ 게임 동작<br/></li><br/><li><br/>다차원 배열에서 range check 필수</p>
+<ul><li>배열 사이즈를 한 칸씩 더 만들어서 -1로 채우고 범퍼로 안전하게 진행도 가능</li></ul>
+<p></li><br/></ul></p>
+<ul><li>2중 포인터<ul><li>자주 사용되진않음</li></ul></li><li>다음주는 숙제만 하고 레이트레이싱은 수학 내용 설명 후 진행</li></ul></div></details>
+<details class="notion-toggle"><summary>[CT] SORT, 이분 탐색</summary><div class="toggle-body"><ul><li>병합정렬</li></ul>
+<pre class="code-block"><code class="lang-c++">  void merge(int* arr1, int size1, int* arr2, int size2)
+  {
+  	int arr_idx = size1-- + size2--;
+
+  	while (--arr_idx &gt;= 0)
+  	{
+  		if (arr1[size1] &gt; arr2[size2])
+  		{
+  			arr1[arr_idx] = arr1[size1--];
+  		}
+  		else
+  		{
+  			arr1[arr_idx] = arr2[size2--];
+  		}
+  	}
+  }</code></pre>
+<ul><li>이분 탐색</li></ul>
+<pre class="code-block"><code class="lang-c++">  void firstBadVersion(int s, int n)
+  {
+  	if (s &gt;= n || check != -1) return; // 재귀 트라이
+
+  	int mid = 0;
+  	while (true)
+  	{
+  		if (mid + 1 &gt; bad &amp;&amp; mid - 1 &lt; bad) break;
+
+  		mid = (s + n) / 2;
+  		if (mid - 1 &lt; bad)
+  		{
+  			s = mid;
+  		} 
+  		else if(mid+1 &gt; bad)
+  		{
+  			n = mid;
+  		}
+  	}
+  	check = mid;
+  	return;</code></pre></div></details>
+<details class="notion-toggle"><summary>LV07 재귀함수</summary><div class="toggle-body"><ul><li>왜 중요한가? → 코드를 통해서 돌아가는 것을 시각화할수없다<ul><li>“자기 자신을 호출하는 것” ⇒ 메모리 관점에서 스택에 계속 쌓이다 보니 다 다른 함수로 인식(소스 코드만 같은 코드)</li></ul></li><li>중국 개발자? 재귀 사용 이해 유뮤 = 실력의 기준</li><li>재귀함수 연습 문제들은 그림 꼭 그릴것</li><li>트리 구조 재귀 호출</li></ul></div></details>
+<details class="notion-toggle"><summary>LV08 Cstring 라이브러리</summary><div class="toggle-body"><ul><li>strcmp(비교1, 비교2) ⇒ 동일하면 0 리턴, 다르면 1 리턴</li></ul></div></details>
+<details class="notion-toggle"><summary>LV09 재귀함수 tracking patch, 다차원 배열, 가지치기</summary><div class="toggle-body"><ul><li>배열에 정리하고 push , pop 하는 느낌</li><li>다차원 배열 , dimensional ⇒ 페이지 개념으로</li><li>N-Queen</li><li>가지치기 ⇒ 예외처리<ul><li>1: 특정 조건에 따라 조기 조기 리턴 편한 방식이 달라짐</li><li>2:  중복 없이 카드 3장 뽑기(visited table) ⇒ 확장 시키면 DFS의 원리 단, 스택으로 쉽게 이용한?</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>LV11 재귀함수 가지치기 = nqueen</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>코테 문제 백트레킹</summary><div class="toggle-body"><ul><li>전화번호의 문자 조합</li></ul>
+<pre class="code-block"><code class="lang-c++">  #include &lt;iostream&gt;
+  using namespace std;
+
+  char visited[5] = {};
+
+  char numbers[8][5] = {
+  	&quot;abc&quot;,
+  	&quot;def&quot;,
+  	&quot;ghi&quot;,
+  	&quot;jkl&quot;,
+  	&quot;mno&quot;,
+  	&quot;pqrs&quot;,
+  	&quot;tuv&quot;,
+  	&quot;wxyz&quot;
+  };
+
+  void f(int n)
+  {
+  	if (n &gt;= strlen(input))
+  	{
+  		cout &lt;&lt; &quot;\&quot;&quot; &lt;&lt; visited &lt;&lt; &quot;\&quot;,&quot;;
+  		return;
+  	}
+  	
+  	int pushNum = input[n] - &#x27;0&#x27; - 2;
+  	for (int i = 0; i &lt; strlen(numbers[pushNum]); i++)
+  	{
+  		visited[n] = numbers[pushNum][i];
+  		f(n + 1);
+  		visited[n] = {};
+  	}
+  	return;
+  }
+
+  char input[10];
+  int main()
+  {
+  	cin &gt;&gt; input;
+  	f(0);
+  	
+  	return 0;
+  }</code></pre></div></details>
+<details class="notion-toggle"><summary>LV12 객체 지향 프로그래밍 연습 Part 1</summary><div class="toggle-body"><ul><li>상속이란? 코드를 함축적으로 편하게 사용하기 위해</li><li>메모리에 상속은 부모 클래스로 저장</li><li>부모 클래스 포인터 변수로 자식 변수들을 담을 수 있다<ul><li>문제점: 이제 그 담은 리스트를 한 번에 컨트롤하고 싶을 때 부모의 메서드가 호출이 된다</li><li>⇒ 해결: <code>virtual</code> 가상 함수 포인터 = 가상 함수 테이블에 저장(부모 클래스)</li><li>원리: 테이블(배열 형식이기에 이중 포인터)</li><li>처음 테이블은 부모 클래스의 함수로 덮어져있고 추후에 자식의 함수로 오버라이드 되며 테이블이 덮이는거임</li><li>무조건 오버라이드 받게 하고 싶다 ⇒ 순수 가상함수</li><li>추상 클래스 = 부모 클래스로 객체를 만들일이 없고 못 만들게 할 떄</li></ul></li><li>연습하기: 클래스 구성해보기 문제 2</li></ul></div></details>
+<details class="notion-toggle"><summary>LV13 객체 지향 프로그래밍 연습 Part 2 / 상속, 가상함수의 활용</summary><div class="toggle-body"><ul><li>EX) Engine : 차안에 엔진이 들어있다 ⇒ 하지만 클래스로 하는 것이 아닌 멤버 함수로 해도 된다</li><li>디자인 패턴</li></ul></div></details>
+<details class="notion-toggle"><summary>LV 14? 포인터 복습, Linked List</summary><div class="toggle-body"><p><ul><br/><li><br/>구조체 * 찍고 . 찍기 생략 → 포인터 연산자<br/></li><br/><li><br/>LL 구조체 포인터 활용<br/></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>LV 15 동적할당</summary><div class="toggle-body"><ul><li>메모리구조 ( 코드영역, 전역변수 , 힙, 스택)</li><li><code>New</code> 연산자 동적 할당, <code>delete</code> 메모리 해체</li><li><code>malloc</code> 는 void* 반환 그래서 형변화 필요함</li><li>new 는 void지만 operate 연산자이기에 형변환 필요 X</li><li>delete 같은경우 힙에서 사라지지만 ptr는 계속 그 힙의 주소를 가르키고있음 So, 힙 메모리 가르키던 포인터도 nullptr 대입 연산</li></ul></div></details>
+<details class="notion-toggle"><summary>Templete 문법 , 참조자</summary><div class="toggle-body"><ul><li>템플릿 문법 <code>template <typename T></code>  :  (명칭 바꿀수있지만 일반적으로 T)</li></ul>
+<pre class="code-block"><code class="lang-c++">  template &lt;typename T&gt;
+
+  T Add(T a, T b)
+  {	return a + b;}
+
+  int main(){
+  	int a = Add&lt;int&gt;(1, 2);
+  	float b = Add&lt;float&gt;(1.0f, 2.0f);
+  	double c = Add&lt;double&gt;(1.0, 2.0);
+  	}
+  	// 사용하는 자료형에 맞춰서 타입이 정해짐</code></pre>
+<ul><li>템플릿 특수화</li></ul>
+<pre class="code-block"><code class="lang-c++">  #include&lt;iostream&gt;
+  #include&lt;string&gt;
+  using namespace std;
+
+  template &lt;typename T&gt;
+  void Swap(T&amp; a, T&amp; b)
+  {
+  	T temp = a;
+  	a = b;
+  	b = temp;
+  }
+
+  template &lt;&gt; // 빈 꺾쇠 괄호가 특수화를 의미
+  void Swap&lt;double&gt; (double&amp; a, double&amp; b)
+  {
+  	cout &lt;&lt; &quot;double형은 교환하지 않습니다!&quot; &lt;&lt; endl;
+  }
+  int main()
+  {
+  	int x = 10, y = 20;
+  	Swap(x, y);
+
+  	double a = 1.5, b = 2.5;
+  	Swap(a, b);
+
+  	return 0;
+  }</code></pre>
+<ul><li>자바 제네릭과 cpp 의 템플릿 차이점</li></ul>
+<p><b>핵심 차이점 요약</b></p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap"><b>구분</b></th><th><b>자바의 제네릭 (Java Generic)</b></th><th><b>C++의 템플릿 (C++ Template)</b></th></tr></thead><tbody><tr><td class="col-nowrap"><b>처리 방식</b></td><td><b>타입 소거 (Type Erasure)</b></td><td><b>코드 생성 (Code Generation)</b></td></tr><tr><td class="col-nowrap"><b>컴파일 결과</b></td><td>하나의 클래스 파일만 생성</td><td>사용된 타입의 개수만큼 독립된 클래스 생성</td></tr><tr><td class="col-nowrap"><b>기본 타입 지원</b></td><td><code>int</code>, <code>double</code> 등 기본 타입 직접 사용 불가 (Wrapper 클래스 필요)</td><td><code>int</code>, <code>double</code> 등 기본 타입 직접 사용 가능</td></tr><tr><td class="col-nowrap"><b>메모리/파일 크기</b></td><td>코드 크기가 늘어나지 않음</td><td>타입이 늘어날수록 바이너리 크기가 커짐</td></tr></tbody></table></div>
+<ul><li>참조자 & 자료형 앞에 붙으면 참조자 / 변수 앞에 붙으면 주소</li><li>ya::List 디버깅 3번 숙제 : std::list 함수 5개 구현 clear, count 등</li></ul></div></details>
+<details class="notion-toggle"><summary>LV11 List 클래스 구현하기</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>LV12 String 클래스 구현하기</summary><div class="toggle-body"><ul><li><code>memset()</code></li><li><code>memcpy()</code></li><li>스트링 사이즈 크게 잡는 이유 ⇒ new delete 자원 낭비가 심하기 때문에 ⇒ 오브젝트 풀링</li></ul></div></details>
+<details class="notion-toggle"><summary>LV13 Vector</summary><div class="toggle-body"></div></details>
+<details class="notion-toggle"><summary>[CT] String</summary><div class="toggle-body"><ul><li>실전문제는 숙제로나갈 것</li><li>C# 스트링에서 + 와 스프릿 하면 안되는이유 ⇒ 재할당 자원 문제</li><li>문자열 뒤집기에서 t[s.lengh-1-i] = s[i] error 이유 t = “” capacity 문제</li><li>정수 뒤집기 ⇒ 제약조건 자료형 범위</li></ul></div></details>
+<details class="notion-toggle"><summary>LV14 스택, 큐</summary><div class="toggle-body"><p><ul><br/><li><br/>스택: UI → LL 와 Arr로 구현하기 둘의 쓰임새와 차이점은? 일반적으로 자원의 낭비가 덜한 스택의 양이다 → Arr 활용도</p>
+<ul><li>수정 삭제는 끝에서 일어나기에 Head, [0] 접근이기에 복잡도 동일</li></ul>
+<p></li><br/><li><br/>큐: 대기열 큐, event<br/></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>LV15 트리, 그래프</summary><div class="toggle-body"><p><ul><br/><li><br/>선형, 비선형 자료구조 ⇒ 결정적인 차이 순회하는데 for문으로 가능한가 아닌가<br/></li><br/><li><br/>문제풀때는 일반적으로 인접 행렬을 사용</p>
+<ul><li>노선도같은 경우 변동이 없을때 인접행렬을 사용할 수 있다.</li><li>인접 행렬에서 왕복 가능한 무방향 일 때(주대각 기준으로 전치 행렬) , 삼각 행렬 col < row = 상삼각 행렬만 확인하여 시간 복잡도 줄일 수 있다.</li></ul>
+<p></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>LV16 트리, 그래프 DFS 순회</summary><div class="toggle-body"><ul><li>그래프 표현하기</li></ul>
+<p><ul><br/><li><br/>인접행렬<br/></li><br/><li><br/>링크드리스트<br/></li><br/><li><br/>2진트리 → 1차원 배열로 표현가능 ⇒</p>
+<ul><li>L = Node *2 / R = Node *2+1</li></ul>
+<p></li><br/></ul></p>
+<ul><li>순회<ul><li>DFS, BFS 두 종류가 있음</li></ul></li><li>게임에서 그래프 시스템 사용 ⇒ 워프</li></ul></div></details>
+<details class="notion-toggle"><summary>LV17 BFS 순회</summary><div class="toggle-body"><ul><li>넓이 우선 탐색 ⇒ 옆으로 순회가 된다 = level 단위</li></ul></div></details>
+<details class="notion-toggle"><summary>LV18 DFS/BFS 최소 여행 비용</summary><div class="toggle-body"><ul><li>BFS는 경로를 알 수가 없어 경로를 기록해야함<ul><li>Node 안에 방문 기록 배열 만들어 넘기기</li><li>next node에서 복사하여서 기록 이어가는 것 DFS와 다르게 본인 인덱스를 체킹</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>계획 1115</summary><div class="toggle-body"><ul><li>게임 로직 클라이언트 → 그래픽스 → 수학<ul><li>파이프 라인은 빠져 있음</li><li>다음 시간에 유니티 환경 구성</li><li>고급 알고리즘 LV 02 까지 하고 환경 구성하는 것</li><li>쉐이더 관련 효과는 싹 다 빼고</li><li>클라 우선(소영님 한 달 쉬는 동안)</li><li>고급 알고리즘 LV 01 - 03 하고 유니티 셋팅</li><li>자소서 검수</li></ul></li></ul></div></details>
+<h1 id="h-3">고급 알고리즘</h1>
+<details class="notion-toggle"><summary>11/22 시간 복잡도, 공간 복잡도, 메모리 패딩</summary><div class="toggle-body"><ul><li>공간 복잡도<ul><li>요즘 신경을 덜 쓰는 추세</li><li>VS 설정에서 스택 사이즈 변경 가능</li><li>64bit 컴파일 만 사용</li></ul></li><li>시간 복잡도<ul><li>O(1)</li><li>DAT의 단점 = 중복 발생 ⇒ 충돌 발생 So, logN이 현존하는 데이터 중 가장 빠름</li><li>O(Logn) = 밑 수 2로 컴퓨터에서 생각하면 됨</li><li>log가 무엇을 의미 하는가</li><li>ex = 4byte로 계산하고 8byte로 표현할 수 도있다</li><li>O(N) = 마지노선</li><li><b>고정적인 사이즈(상수)면 O(1)으로 본다</b></li></ul></li><li>메모리 패딩(Byte padding)<ul><li>VScode 확장  <code>struct Rayout 2022</code></li><li>short type 2바이트인데 4바이트 사용</li><li>cpu가 빠르게 읽기 위해</li><li>클라이언트에서는 별로 안 중요한데 네트워크에서 중요</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>11/22 컨테이너 / STL 활용</summary><div class="toggle-body"><p><ul><br/><li><br/>배열처럼 돌아가지만 트리이고, 이터레이터 받아야함<br/></li><br/><li><br/>set<br/></li><br/><li><br/>iteraor - 연산자가 구현되있어 값이 return 나옴<br/></li><br/><li><br/>unordered_map ⇒ DAT 로 구현(해시 기반 → 빠르지만, 중복 주의), C# 딕셔너리는 리스트로 처리가 되는데 CPP은 데이터가 씹힘<br/></li><br/><li></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>11/29 이진 트리, 유니온 파인드, 최대 힙, 최소 힙</summary><div class="toggle-body"><ul><li>유니온 파인드<ul><li>자료구조로 보기 힘듦 = 단순하기 때문에</li><li>게임에서 , DFS, BFS 연산량 많은 것을 for 문 하나로 줄일 수 있기에 배움</li></ul></li><li>최소 힙, 최대 힙<ul><li>기본 베이스 - 이진 트리</li><li>루트의 값에 따라</li><li>최댓값, 최솟값 = O(1)</li><li>cpp = priority queue</li><li>재귀 형식이기 때문에 체크하면서 내려감</li><li>std::swap</li><li>이번 숙제에서만 힙 직접 구현해서 풀기</li></ul></li></ul></div></details>
+<details class="notion-toggle"><summary>12/13 길찾기 알고리즘</summary><div class="toggle-body"><p><ul><br/><li><br/>DFS 사실상 선택지가 아님 잘못 선택했을 때 의미 없는곳 다 탐색 하게 됨</p>
+<ul><li>전위, 중위, 후위 순회</li><li>순열</li><li>조합은 A와 할까 말까? ⇒ 이진 트리로 가는 것</li></ul>
+<p></li><br/><li><br/>So BFS를 사용 A star? 도 사용<br/></li><br/><li><br/>지금까지 한것들은 다 메모가 다 있고</p>
+<ul><li>과제 내고 숙제한거 = 과목 별로 노션 페이지 만들기 → 다음 주 (12/20)까지 - 이미지 추가하기</li></ul>
+<p></li><br/><li></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>12/20  이력서 상담, 가중치 그래프, 다익스트라</summary><div class="toggle-body"><p><ul><br/><li><br/>이력서</p>
+<p><ul><br/><li><br/>포폴 - 어떤 게임 만들었는지 :<br/></li><br/><li><br/>영상 링크 걸고<br/></li><br/><li><br/>프로젝트 설명은 - 리드미 쓰기<br/></li><br/><li><br/><span discussion-urls="discussion://436fee75-3fc3-8042-9038-fc04da69983f/43cfee75-3fc3-807b-bb4e-fbbad385cf32/43cfee75-3fc3-80fc-a1f6-001ccbdceec2">얌얌님 과외기록는 - CPP , 알고리즘, 자료구조로 분리 </span></p>
+<ul><li><span discussion-urls="discussion://436fee75-3fc3-8042-9038-fc04da69983f/43cfee75-3fc3-8007-8a47-e58d5cf200ea/43cfee75-3fc3-80fc-a1f6-001ccbdceec2">이 프로젝트는 AI를 사용하지 않고 순순 직접 작성한 프로젝트 입니다.</span></li></ul>
+<p></li><br/><li><br/><span discussion-urls="discussion://436fee75-3fc3-8042-9038-fc04da69983f/43cfee75-3fc3-800b-8bda-c19b24979f5c/43cfee75-3fc3-80fc-a1f6-001ccbdceec2">다음주 27일에 뺄 것들 확인할 것</span><br/></li><br/><li><br/><span discussion-urls="discussion://436fee75-3fc3-8042-9038-fc04da69983f/43cfee75-3fc3-8095-b26a-cfb45854e343/43cfee75-3fc3-80fc-a1f6-001ccbdceec2">사진 프로필 사진 다시 찍기 not 증명사진</span><br/></li><br/></ul><br/></li><br/><li><br/>재귀함수 순열의 단점 : 연산이 너무 많다</p>
+<ul><li>→ for문으로 해결 : 순열 알고리즘 (시간 복잡도 해결) ⭐<ul><li>맨 오른쪽 부터 숫자를 2개씩 비교 arr[len] > arr[len-1] 이 조건</li><li>arr[len-1] 보다 큰 index 를 찾는 j 반복</li><li>arr[j] 와 arr[i]를 swap</li><li>j = len 으로 초기화 후</li><li>i < j 동안 스왑해주며 반복</li></ul></li></ul>
+<details class="notion-toggle"><summary>code</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c++">  #include &lt;iostream&gt;
+
+  char History[5] = &quot;&quot;;
+  char Cards[5] = &quot;1234&quot;;
+  int Visited[10] = {};
+
+  void Dfs(int level)
+  {
+      if (level == 4)
+      {
+          std::cout &lt;&lt; History &lt;&lt; std::endl;
+          return;
+      }
+
+      for (int i = 0; i &lt; 4; i++)
+      {
+          if (Visited[i] == 0)
+          {
+              History[level] = Cards[i];
+              Visited[i] = 1;
+              Dfs(level + 1);
+              Visited[i] = 0;
+              History[level] = 0;
+          }
+      }
+  }
+
+  int NextPermutation(int* data, int n)
+  {
+      int i = n - 1;
+      while (i &gt; 0 &amp;&amp; data[i - 1] &gt;= data[i])
+      {
+          i -= 1;
+      }
+      if (i &lt;= 0)
+          return 0;
+
+      int j = n - 1;
+      while (data[j] &lt;= data[i - 1])
+      {
+          j -= 1;
+      }
+
+      int temp = data[i - 1];
+      data[i - 1] = data[j];
+      data[j] = temp;
+
+      j = n - 1;
+      while (i &lt; j)
+      {
+          temp = data[i];
+          data[i] = data[j];
+          data[j] = temp;
+          i += 1;
+          j -= 1;
+      }
+      return 1;
+  }
+
+  int main()
+  {
+      Dfs(0);
+      std::cout &lt;&lt; &quot;===========nextPermutation===========&quot; &lt;&lt; std::endl;
+
+      int data[4] = { 1, 2, 3, 4 };
+      int x;
+      int n = 4;
+      int result;
+
+      while (true)
+      {
+          for (x = 0; x &lt; 4; x++)
+          {
+              std::cout &lt;&lt; data[x];
+          }
+          std::cout &lt;&lt; std::endl;
+
+          result = NextPermutation(data, n);
+          if (result == 0)
+          {
+              break;
+          }
+      }
+
+      return 0;
+  }</code></pre></div></details>
+<p></li><br/><li><br/>가중치</p>
+<ul><li>DFS는 매개변수로 가중치를 넘기면 되지만</li><li>BFS는 이전 노드에서 가중치를 가지고 있어야한다 → 어디로 뻗을지 모르기에 그때그때 계산해서 갱신</li></ul>
+<p></li><br/><li><br/>MST = 지하철 노선도 찾기</p>
+<ul><li>일단 정렬, 싼 값 부터 체크하기</li><li>유니온 파인드로 연결</li></ul>
+<p></li><br/><li><br/>다익스트라<br/></li><br/></ul></p></div></details>
+<details class="notion-toggle"><summary>12/27 길찾기 마무리, 완전 탐색, 백트레킹, A* 길찾기</summary><div class="toggle-body"><ul><li>완전탐색이란?</li><li>백트레킹이란? = 정답이 아니네? 돌아가기</li><li>용어는 후순위 구현이 선순위</li><li><windows.h></li></ul>
+<pre class="code-block"><code class="lang-txt">  system(&quot;cls&quot;);
+  Sleep(1000);</code></pre>
+<details class="notion-toggle"><summary><code>code</code></summary><div class="toggle-body"><pre class="code-block"><code class="lang-c++">  #include &lt;iostream&gt;
+  #include &lt;algorithm&gt;
+  #include &lt;vector&gt;
+  #include &lt;Windows.h&gt;
+
+  using namespace std;
+
+  char Map[9][10] =
+  {
+      &quot;#########&quot;,
+      &quot;#...#...#&quot;,
+      &quot;#...#...#&quot;,
+      &quot;#..#....#&quot;,
+      &quot;###...###&quot;,
+      &quot;#....#..#&quot;,
+      &quot;#...#...#&quot;,
+      &quot;#...#...#&quot;,
+      &quot;#########&quot;
+  };
+
+  void PrintMap()
+  {
+      for (int i = 0; i &lt; 9; i++)
+      {
+          
+          for (int j = 0; j &lt; 9; j++)
+          {
+              
+              cout &lt;&lt; Map[i][j];
+          }
+          
+          cout &lt;&lt; endl;
+          
+          
+      }
+  }
+
+  void FloodFill(int y, int x)
+  {
+     
+      if (Map[y][x] == &#x27;.&#x27;)
+      {
+          Map[y][x] = &#x27;#&#x27;;
+          system(&quot;cls&quot;);
+          PrintMap();
+          Sleep(1000);
+
+          FloodFill(x, y + 1);
+          FloodFill(x - 1, y);
+          FloodFill(x, y - 1);
+          FloodFill(x + 1, y);
+      }
+  }
+  int main()
+  {
+      PrintMap();
+
+      cout &lt;&lt; &quot;=======================================&quot; &lt;&lt; endl;
+      FloodFill(4, 4);
+
+      PrintMap();
+    
+
+      return 0;
+  }</code></pre></div></details>
+<ul><li>A* = 게임에서 주로 사용(스타, 디아블로)<ul><li>무조건으로 좋냐? 그건 아니다 롤체같은경우는 42칸이라 = DFS, BFS가 훨씬 빠름</li><li>G, H, F = 온 비용, 남은 비용, 예상 총 비용</li><li>priority queue로 = 비용 줄이기</li></ul></li></ul>
+<details class="notion-toggle"><summary><code>Code</code></summary><div class="toggle-body"><pre class="code-block"><code class="lang-c++">  #include &lt;iostream&gt;
+  #include &lt;algorithm&gt;
+  #include &lt;vector&gt;
+  #include &lt;queue&gt;
+  using namespace std;
+
+  const int Rows = 7;
+  const int Cols = 9;
+
+  // 0은 길, 1은 벽입니다. 맵의 가장자리는 모두 벽으로 둘러쌉니다.
+  const int Map[Rows][Cols] =
+  {
+      { 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+      { 1, 0, 0, 0, 0, 0, 0, 0, 1 },
+      { 1, 0, 0, 1, 1, 0, 0, 0, 1 },
+      { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+      { 1, 0, 0, 1, 1, 0, 0, 0, 1 },
+      { 1, 0, 0, 0, 0, 0, 0, 0, 1 },
+      { 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+  };
+
+  int dir[4][2] =
+  {
+      -1,0,
+      1,0,
+      0,-1,
+      0,1
+  };
+
+  struct Point
+  {
+      int row;
+      int col;
+  };
+  Point start(3,1), dest(3,7);
+
+  // f = g + h
+  struct Node
+  {
+      Point pos;
+      int g;
+      int h; // y2-y1 + x2- x1
+
+      bool operator&lt;(const Node&amp; other) const
+      {
+          int f = g + h;
+          int otherF = other.g + other.h;
+
+          if (f != otherF)
+          {
+              return f &gt; otherF;
+          }
+
+          if (h != other.h)
+          {
+              return h &gt; other.h;
+          }
+
+          if (pos.row != other.pos.row)
+          {
+              return pos.row &gt; other.pos.row;
+          }
+
+          return pos.col &gt; other.pos.col;
+
+      }
+
+
+  };
+
+  int Manhatten(Point from, Point to)
+  {
+      return abs(from.row - to.row) + abs(from.col - to.col);
+  }
+
+  bool CanMove(Point pos) // 경계체크 + 막혀있는지 확인
+  {
+      return pos.row &gt;= 0 &amp;&amp; pos.row &lt; Rows &amp;&amp;
+          pos.col &gt;= 0 &amp;&amp; pos.col &lt; Cols &amp;&amp;
+          Map[pos.row][pos.col] == 0;
+  }
+
+  int main()
+  {
+      priority_queue&lt;Node&gt; pq;
+      
+      const Point directions[] =
+      {
+          {-1,0}, {1,0}, {0,-1}, {0,1}
+      };
+
+      if (!CanMove(start) || !CanMove(dest))
+      {
+          cout &lt;&lt; &quot;No PATH\n&quot;;
+          return 0;
+      }
+
+      int bestG[Rows][Cols] = {};
+      Point parent[Rows][Cols] = {};
+      for (int row = 0; row &lt; Rows; ++row)
+      {
+          fill(bestG[row], bestG[row] + Cols, -1);
+      }
+      priority_queue&lt;Node&gt; open;
+      bestG[start.row][start.col] = 0;
+      open.push({ start, 0, Manhatten(start, dest) });
+
+      bool found = false;
+      while (!open.empty())
+      {
+          Node current = open.top();
+          open.pop();
+          Point pos = current.pos;
+
+          if (current.g != bestG[pos.row][pos.col])
+              continue;
+
+          if (pos.row == dest.row &amp;&amp; pos.col == dest.col)
+          {
+              found = true;
+              break;
+          }
+
+          for (Point dir : directions)
+          {
+              Point next = { pos.row + dir.row, pos.col + dir.col };
+              if (!CanMove(next))
+                  continue;
+
+              int nextG = current.g + 1;
+              int oldG = bestG[next.row][next.col];
+
+              if (oldG != -1 &amp;&amp; nextG &gt;= oldG) // 이게 목표를 향하는 if문
+                  continue;
+
+              bestG[next.row][next.col] = nextG;
+              parent[next.row][next.col] = pos;
+              open.push({ next, nextG, Manhatten(next, dest) });
+
+          }
+      }
+      if (!found)
+      {
+          cout &lt;&lt; &quot;No Path\n&quot;;
+          return 0;
+      }
+
+      vector&lt;Point&gt; path;
+      Point step = dest;
+      while (step.row != start.row || step.col != start.col)
+      {
+          path.push_back(step);
+          step = parent[step.row][step.col];
+      }
+      path.push_back(start);
+      reverse(path.begin(), path.end());
+
+      cout &lt;&lt; &quot;Distance = &quot; &lt;&lt; bestG[dest.row][dest.col] &lt;&lt; &#x27;\n&#x27;;
+      for (Point point : path)
+      {
+          cout &lt;&lt; &quot;(&quot; &lt;&lt; point.row &lt;&lt; &quot;, &quot; &lt;&lt; point.col &lt;&lt; &quot;)\n&quot;;
+      }
+
+
+      return 0;
+  }#include &lt;iostream&gt;
+  #include &lt;algorithm&gt;
+  #include &lt;vector&gt;
+  #include &lt;queue&gt;
+  using namespace std;
+
+  const int Rows = 7;
+  const int Cols = 9;
+
+  // 0은 길, 1은 벽입니다. 맵의 가장자리는 모두 벽으로 둘러쌉니다.
+  const int Map[Rows][Cols] =
+  {
+      { 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+      { 1, 0, 0, 0, 0, 0, 0, 0, 1 },
+      { 1, 0, 0, 1, 1, 0, 0, 0, 1 },
+      { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+      { 1, 0, 0, 1, 1, 0, 0, 0, 1 },
+      { 1, 0, 0, 0, 0, 0, 0, 0, 1 },
+      { 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+  };
+
+  int dir[4][2] =
+  {
+      -1,0,
+      1,0,
+      0,-1,
+      0,1
+  };
+
+  struct Point
+  {
+      int row;
+      int col;
+  };
+  Point start(3,1), dest(3,7);
+
+  // f = g + h
+  struct Node
+  {
+      Point pos;
+      int g;
+      int h; // y2-y1 + x2- x1
+
+      bool operator&lt;(const Node&amp; other) const
+      {
+          int f = g + h;
+          int otherF = other.g + other.h;
+
+          if (f != otherF)
+          {
+              return f &gt; otherF;
+          }
+
+          if (h != other.h)
+          {
+              return h &gt; other.h;
+          }
+
+          if (pos.row != other.pos.row)
+          {
+              return pos.row &gt; other.pos.row;
+          }
+
+          return pos.col &gt; other.pos.col;
+
+      }
+
+
+  };
+
+  int Manhatten(Point from, Point to)
+  {
+      return abs(from.row - to.row) + abs(from.col - to.col);
+  }
+
+  bool CanMove(Point pos) // 경계체크 + 막혀있는지 확인
+  {
+      return pos.row &gt;= 0 &amp;&amp; pos.row &lt; Rows &amp;&amp;
+          pos.col &gt;= 0 &amp;&amp; pos.col &lt; Cols &amp;&amp;
+          Map[pos.row][pos.col] == 0;
+  }
+
+  int main()
+  {
+      priority_queue&lt;Node&gt; pq;
+      
+      const Point directions[] =
+      {
+          {-1,0}, {1,0}, {0,-1}, {0,1}
+      };
+
+      if (!CanMove(start) || !CanMove(dest))
+      {
+          cout &lt;&lt; &quot;No PATH\n&quot;;
+          return 0;
+      }
+
+      int bestG[Rows][Cols] = {};
+      Point parent[Rows][Cols] = {};
+      for (int row = 0; row &lt; Rows; ++row)
+      {
+          fill(bestG[row], bestG[row] + Cols, -1);
+      }
+      priority_queue&lt;Node&gt; open;
+      bestG[start.row][start.col] = 0;
+      open.push({ start, 0, Manhatten(start, dest) });
+
+      bool found = false;
+      while (!open.empty())
+      {
+          Node current = open.top();
+          open.pop();
+          Point pos = current.pos;
+
+          if (current.g != bestG[pos.row][pos.col])
+              continue;
+
+          if (pos.row == dest.row &amp;&amp; pos.col == dest.col)
+          {
+              found = true;
+              break;
+          }
+
+          for (Point dir : directions)
+          {
+              Point next = { pos.row + dir.row, pos.col + dir.col };
+              if (!CanMove(next))
+                  continue;
+
+              int nextG = current.g + 1;
+              int oldG = bestG[next.row][next.col];
+
+              if (oldG != -1 &amp;&amp; nextG &gt;= oldG) // 이게 목표를 향하는 if문
+                  continue;
+
+              bestG[next.row][next.col] = nextG;
+              parent[next.row][next.col] = pos;
+              open.push({ next, nextG, Manhatten(next, dest) });
+
+          }
+      }
+      if (!found)
+      {
+          cout &lt;&lt; &quot;No Path\n&quot;;
+          return 0;
+      }
+
+      vector&lt;Point&gt; path;
+      Point step = dest;
+      while (step.row != start.row || step.col != start.col)
+      {
+          path.push_back(step);
+          step = parent[step.row][step.col];
+      }
+      path.push_back(start);
+      reverse(path.begin(), path.end());
+
+      cout &lt;&lt; &quot;Distance = &quot; &lt;&lt; bestG[dest.row][dest.col] &lt;&lt; &#x27;\n&#x27;;
+      for (Point point : path)
+      {
+          cout &lt;&lt; &quot;(&quot; &lt;&lt; point.row &lt;&lt; &quot;, &quot; &lt;&lt; point.col &lt;&lt; &quot;)\n&quot;;
+      }
+
+
+      return 0;
+  }</code></pre></div></details></div></details>
+<h1 id="h-4">컴퓨터 그래픽스</h1>
+<details class="notion-toggle"><summary>08/30 레이 트레이싱 1주안에 끝내기</summary><div class="toggle-body"><ul><li>2\. 이미지 출력 까지 숙제 (git hub = 라이센스 MIT)<ul><li>언리얼같은거로 체크하고 만들기</li></ul></li></ul>
+<p>→ 끝나면 최종적으로 쿠다 정도 까지만 할 것</p>
+<p>→ 그래픽스가 무엇인지 부터 보기</p>
+<ul><li>렌더링 파이프 라인 : 2차원 모니터에 3차원을 표현하는 것</li><li>레스터라이제이션 파이프라인 = GPU</li><li>레이트레이싱 → 패싱 트레이싱<ul><li>디즈니 애니메이션</li><li>3개가 제한임 보통</li><li>언리얼 사운드 디자인</li></ul></li><li>포톤 매핑</li><li>볼륨 렌더링 = 의료쪽</li><li>NeRF = AI 이건 컴퓨터 비전에 가까운 렌더링?</li><li>쿠다는 병렬이기에 디버깅이 안됨 따라서 직렬 계산으로 한뒤에 쿠다로 수행 하는 것이 좋음</li></ul></div></details>
+<details class="notion-toggle"><summary>09/21 - 10/04 추석 특집 6번까지 ( 더 할 수 있으면 더 해도 됨)</summary><div class="toggle-body"><p><bookmark source="https://www.yamyamcoding.com/be10b08b-d5e5-47f7-a470-dffc4579284a" /></p></div></details>
+<ul><li>사람인 → 언리얼, 유니티, C++, C# 순서로 다 넣기<ul><li>신입 - 3년까지 다 넣기</li><li>월요일 촬영 사진 프로필 촬영으로 다시하기 , not 증명사진</li><li>git <a href="http://hub.io" target="_blank" rel="noopener">hub.io</a> 로 바꾸고 다시 얌얌님께 공유하기</li></ul></li></ul>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="yamyam-coding.html">← 얌얌코딩 (전체 과외 기록) 로 돌아가기</a>
+        <a class="back-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

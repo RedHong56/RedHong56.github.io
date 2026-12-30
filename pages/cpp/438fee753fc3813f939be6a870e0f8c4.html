@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -60,16 +60,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 균형을 맞춘 루트 키, 둘째 줄에 중위 순회한 키를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />30 20 10</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>20<br />10 20 30</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />30 20 10</td></tr><tr><td class="col-nowrap">출력</td><td>20<br />10 20 30</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />30 아래 20, 그 왼쪽에 10 → 가운데 키 20을 기준으로 양옆에 10과 30</p>
 <p>30,20,10을 등록하면 균형 회복 후 20이 루트입니다. 트리 모양이 달라져도 중위 순회에서 키는 10, 20, 30 순으로 나옵니다.<br /><b>실행에서 확인할 장면</b> 회전 전후 부모·자식 연결과 높이를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 삽입마다 중위 순서를 기록하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -82,16 +73,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 최종 루트 키, 둘째 줄에 작은 키부터 중위 순회한 결과를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />10 20 30</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>20<br />10 20 30</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />10 20 30</td></tr><tr><td class="col-nowrap">출력</td><td>20<br />10 20 30</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />10 오른쪽 20, 다시 오른쪽 30 → 중간 키 20의 양쪽에 10과 30</p>
 <p>10,20,30 등록 후 루트는 20입니다. 오른쪽 치우침을 고쳐도 세 키의 정렬 관계는 바뀌지 않습니다.<br /><b>실행에서 확인할 장면</b> 왼쪽 회전 뒤 이전 루트의 높이부터 갱신되는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 30,20,10 실행과 좌우를 비교하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -104,16 +86,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 삽입을 마친 루트 키, 둘째 줄에 중위 순회 결과를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />30 10 20</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>20<br />10 20 30</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />30 10 20</td></tr><tr><td class="col-nowrap">출력</td><td>20<br />10 20 30</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />30의 왼쪽 10 아래에 20이 오른쪽으로 들어감 → 크기 순서는 10, 20, 30</p>
 <p>30의 왼쪽 10 아래에 20이 들어옵니다. 최종 루트 20과 중위 순서 10,20,30을 함께 확인합니다.<br /><b>실행에서 확인할 장면</b> 첫 회전 결과가 부모의 자식 연결에 반영되는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 각 회전 직후의 연결을 그림으로 기록하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -126,16 +99,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 삽입을 마친 루트 키, 둘째 줄에 중위 순회 결과를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />10 30 20</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>20<br />10 20 30</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />10 30 20</td></tr><tr><td class="col-nowrap">출력</td><td>20<br />10 20 30</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />10의 오른쪽 30 아래에 20이 왼쪽으로 들어감 → 가운데 키가 두 가지를 나눔</p>
 <p>10의 오른쪽 30 아래에 20이 들어온 뒤 최종 루트는 20입니다. 값만 옮기고 연결이나 높이를 남겨두지 않습니다.<br /><b>실행에서 확인할 장면</b> 두 번 회전 사이 잃어버린 하위 트리가 없는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 앞 문제와 대칭으로 비교하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -148,16 +112,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 실제 노드 수, 둘째 줄에 중복을 한 번만 기록한 중위 순회 결과를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>5<br />20 10 30 10 20</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3<br />10 20 30</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5<br />20 10 30 10 20</td></tr><tr><td class="col-nowrap">출력</td><td>3<br />10 20 30</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />20, 10, 30까지 세 개 등록 → 다시 들어온 10과 20은 추가하지 않음</p>
 <p>10과 20을 다시 넣어도 실제 노드는 세 개입니다. 조회 결과 역시 10,20,30 각각 한 번입니다.<br /><b>실행에서 확인할 장면</b> 중복 요청에서 높이와 원소 수가 바뀌지 않는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 같은 키만 반복하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -170,16 +125,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>실제 높이와 검증 결과를 한 줄에 씁니다. 모든 조건을 지키면 VALID, 아니면 INVALID를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>5<br />10 20 30 40 50</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3 VALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5<br />10 20 30 40 50</td></tr><tr><td class="col-nowrap">출력</td><td>3 VALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />루트 20의 왼쪽 10, 오른쪽 40 → 40 아래 30과 50까지 세 층</p>
 <p>다섯 키 등록 후 실제 높이는 3입니다. 저장 높이와 각 노드의 높이 차이 조건을 모두 만족해야 VALID입니다.<br /><b>실행에서 확인할 장면</b> 루트뿐 아니라 모든 하위 노드의 높이를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 1~10까지 순서 삽입한 트리도 검사하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -192,16 +138,7 @@
 <p>첫 줄에 삽입 횟수와 삭제 횟수, 둘째 줄에 삽입할 키, 셋째 줄에 삭제할 키를 처리 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 남은 키의 중위 순회, 둘째 줄에 삭제 후 높이를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>4 1<br />20 10 30 5<br />5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>10 20 30<br />2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4 1<br />20 10 30 5<br />5</td></tr><tr><td class="col-nowrap">출력</td><td>10 20 30<br />2</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />10 아래 5를 지우면 10은 잎이 됨 → 20의 양쪽에 잎 하나씩</p>
 <p>잎 5를 지우면 10,20,30이 남고 높이는 2입니다. 삭제 전 높이 3을 그대로 보고하지 않습니다.<br /><b>실행에서 확인할 장면</b> 삭제 후 돌아오는 경로의 높이 갱신을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 없는 키 삭제 시 상태가 유지되는지 확인하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -215,16 +152,7 @@
 <p>첫 줄에 삽입 횟수와 삭제 횟수, 둘째 줄에 삽입할 키, 셋째 줄에 삭제할 키를 처리 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 남은 키의 중위 순회, 둘째 줄에 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>4 1<br />20 10 30 5<br />10</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>5 20 30<br />VALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4 1<br />20 10 30 5<br />10</td></tr><tr><td class="col-nowrap">출력</td><td>5 20 30<br />VALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />10의 자식 5가 남음 → 20의 왼쪽에 5가 이어지고 오른쪽은 30</p>
 <p>10을 지워도 자식 5는 남아 5,20,30이 됩니다. 삭제 후에도 검색 순서와 높이 균형이 유효해야 합니다.<br /><b>실행에서 확인할 장면</b> 남은 자식 5가 올바른 부모에 연결되는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 루트가 자식 하나인 경우도 삭제하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -237,16 +165,7 @@
 <p>첫 줄에 삽입 횟수와 삭제 횟수, 둘째 줄에 삽입할 키, 셋째 줄에 삭제할 키를 처리 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 삭제 후 중위 순회, 둘째 줄에 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>7 1<br />20 10 30 5 15 25 35<br />20</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>5 10 15 25 30 35<br />VALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>7 1<br />20 10 30 5 15 25 35<br />20</td></tr><tr><td class="col-nowrap">출력</td><td>5 10 15 25 30 35<br />VALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />왼쪽에 5, 10, 15가 있고 오른쪽에 25, 30, 35가 있음 → 20만 삭제</p>
 <p>20만 사라지고 나머지 여섯 키가 오름차순으로 조회됩니다. 최종 루트 모양보다 누락 없는 자료와 VALID 판정을 확인합니다.<br /><b>실행에서 확인할 장면</b> 키 교체 뒤 실제 제거 위치부터 균형을 갱신하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 여러 번 루트를 삭제해 빈 트리까지 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -259,16 +178,7 @@
 <p>첫 줄에 삽입 횟수와 삭제 횟수, 둘째 줄에 삽입할 키, 셋째 줄에 삭제할 키를 처리 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>첫 줄에 최종 중위 순회 결과를 씁니다. 둘째 줄에는 모든 단계의 조건이 맞으면 VALID, 한 단계라도 틀리면 INVALID를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>6 2<br />30 10 20 40 50 25<br />10 40</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>20 25 30 50<br />VALID</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>6 2<br />30 10 20 40 50 25<br />10 40</td></tr><tr><td class="col-nowrap">출력</td><td>20 25 30 50<br />VALID</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />여섯 키에서 10을 빼면 다섯 개 → 40까지 빼면 네 개</p>
 <p>10과 40만 삭제되어 20,25,30,50이 남습니다. 정렬된 출력뿐 아니라 실제 높이와 모든 균형 조건도 확인합니다.<br /><b>실행에서 확인할 장면</b> 매 요청 직후 모든 노드의 순서·높이·균형을 검사하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 전부 삭제한 뒤 7을 넣어 재사용하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>

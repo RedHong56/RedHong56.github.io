@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -42,20 +42,7 @@
         <h2 id="h-1">연습문제</h2>
 <h4 id="h-2">연습 문제 1번:</h4>
 <p>문장을 입력 받고, 입력 받은 문장을 5번 출력 합니다 (for문 이용)<br />ex) 만약 "ABC"를 입력하셨다면 ABC를 5번 반복해서 출력하면 됩니다</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>CODING</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>CODING<br />CODING<br />CODING<br />CODING<br />CODING<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>CODING</td></tr><tr><td class="col-nowrap">출력</td><td>CODING<br />CODING<br />CODING<br />CODING<br />CODING<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -73,20 +60,7 @@ int main()
 <p>문자열 2개를 char 배열 2개에 입력 받아주세요<br />그리고 각 문자열의 길이를 출력 해 주세요<br />ex) "ABCD", "BBQ"를 입력하셨다면 4와 3을 출력하시면 됩니다<br />(문자열 길이 구할 때 break; 쓰는 것 잊지 마세요)</p>
 <p>> [TIP] 문자열 하드코딩 하는 방법1 - 기존 방법<br />char vect[5] = \{'A', 'B', 'C', 'D', '\\0'\};<br />이렇게 한 글자씩 넣을 수 있습니다<br />맨 마지막에 추가한 '\\0' 이라는 문자는 NULL문자(널문자)라고 합니다.<br />문장의 끝을 나타내는 문자 입니다<br />C언어 규칙에 따라 문자열 마지막에는 NULL문자가 있어야 된 다는 것을 알아두세요<br /></p>
 <blockquote class="notion-quote"><p>[TIP] 문장 하드코딩 하는 방법2 - 더 쉬운 방법<br />char vect[5] = "ABCD";<br />이렇게 하게 되면 문자열 끝에 NULL문자가 자동으로 들어갑니다<br />만약 "BBQ" 라는 문자열을 하드코딩하려면 배열 4칸짜리를 만들어야 합니다.<br />만약 "ABCDE"라는 문자열을 하드코딩하려면 배열 6칸짜리를 만들어야 합니다.<br />char vect[3] = "BBQ";  //버그발생 : NULL문자 넣을 공간이 없음<br />char vect[4] = "BBQ";  //정상 소스코드</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>ABCD<br />BBQ</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>4 3</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>ABCD<br />BBQ</td></tr><tr><td class="col-nowrap">출력</td><td>4 3</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -115,23 +89,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 3번:</h4>
 <p>하나의 숫자를 입력 받아 주세요. 2중 for문을 이용하여 아래와 같이 출력 해 주세요.<br />배열을 사용하지 말아주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>4</td>
-<td>9</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>4444<br />3333<br />2222<br />1111</td>
-<td>9999<br />8888<br />7777<br />6666</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4</td><td>9</td></tr><tr><td class="col-nowrap">출력</td><td>4444<br />3333<br />2222<br />1111</td><td>9999<br />8888<br />7777<br />6666</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -153,23 +111,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 4번:</h4>
 <p>한 개의 숫자를 입력받고, 2중 for문을 이용하여 아래와 같이 출력 해 주세요.<br />(입력 받은 숫자만큼 라인을 출력 해 주세요)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>4</td>
-<td>3</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>123<br />123<br />123<br />123</td>
-<td>123<br />123<br />123</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4</td><td>3</td></tr><tr><td class="col-nowrap">출력</td><td>123<br />123<br />123<br />123</td><td>123<br />123<br />123</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -190,23 +132,7 @@ int main()
 <h4 id="h-2">연습 문제 5번:</h4>
 <p>숫자 하나를 입력받으세요<br />그리고 2차배열에 아래와 같은 모양으로 값을 채운 후 출력 해 주세요</p>
 <blockquote class="notion-quote"><p>[힌트] <br /> 만약에 출력할 내용이 0이라면 띄어쓰기로 출력하고,  그렇지 않다면 배열 값 출력<br />주의 : 배열 안에 띄어쓰기를 넣는 것이 아닙니다.<br />(int형 2차 배열 안에 문자 ' '를 넣지 말아주세요)</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1</td>
-<td>2</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>—12<br />-345 <br />6789</td>
-<td>—23<br />-456<br />789(10)</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1</td><td>2</td></tr><tr><td class="col-nowrap">출력</td><td>—12<br />-345 <br />6789</td><td>—23<br />-456<br />789(10)</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -245,20 +171,7 @@ int main()
 <h4 id="h-2">연습 문제 6번:</h4>
 <ul><li>PDF는 T 까지 안나와 있음</li></ul>
 <p>전역배열에 아래와 같은 문장을 하드코딩 해 주세요<br />M I N Q U E S T<br />그리고 Length함수를 만들어주세요<br />Length함수 : 문자 하나를 받아서, 그 문자가 있는 배열의 index를 return 해주는 함수.<br />main함수에서 문자 3개를 입력 받고 Length함수를 3번 호출해서<br />각 단어들이 몇 번째 index에 있는지 각각 출력 해 주는 프로그램을 작성 해 주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>M<br />S<br />T</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>M=0<br />S=6<br />T=7</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>M<br />S<br />T</td></tr><tr><td class="col-nowrap">출력</td><td>M=0<br />S=6<br />T=7</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -291,20 +204,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 7번:</h4>
 <p>문자열 한개를 입력받으세요 최대 10글자입니다<br />그리고 문자 3개를 추가로 더 입력받으세요<br />세 문자가 각각 문장에서 몇 개 존재하는지 출력하시면 됩니다<br />(문자열의 길이를 먼저 구해야 합니다. 문자열의 길이를 구할 때 break 잊지 마세요)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>ABCAA12341<br />A<br />1<br />C</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>A=3<br />1=2<br />C=1<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>ABCAA12341<br />A<br />1<br />C</td></tr><tr><td class="col-nowrap">출력</td><td>A=3<br />1=2<br />C=1<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -335,20 +235,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 8번:</h4>
 <p>아래와 같은 "DATAPOWER"라는 문장을 하드코딩 해 주세요<br />D A T A P O W<br />그리고 숫자 2개를 변수 a, b에다가 입력 받으세요 (a <= b)<br />9칸짜리 문자 배열을 하나 더 만들고<br />변수 a ~ 변수 b 까지 index에 해당하는 문자들을 새로운 배열에 값을 옮겨주세요<br />ex) 만약 3 6 이렇게 입력하셨다면<br />3번 index ~ 6번 index의 값을 아래와 같이 새로운 배열에 값을 채우면 됩니다</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 6</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>APOW</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 6</td></tr><tr><td class="col-nowrap">출력</td><td>APOW</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -378,23 +265,7 @@ int main()
 <p>6 5 4<br />    3 2<br />        1</p>
 <p>그리고 그 문자가 대문자라면<br />6<br />4 5<br />1 2 3<br />이렇게 채워주세요<br />빈칸은 띄어쓰기로 바꾸어서 출력 해 주세요</p>
 <blockquote class="notion-quote"><p>만약에 출력할 내용이 0이라면 띄어쓰기로 출력하고,<br />그렇지 않다면 배열 값 출력</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>D</td>
-<td>7</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>6<br />45<br />123<br /></td>
-<td>6 5 4<br />   3 2<br />       1</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>D</td><td>7</td></tr><tr><td class="col-nowrap">출력</td><td>6<br />45<br />123<br /></td><td>6 5 4<br />   3 2<br />       1</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -448,20 +319,7 @@ int main()
 <h4 id="h-2">연습 문제 10번:</h4>
 <p>숫자1개와 문자 1개를 입력받아주세요<br />그리고 5 x 5 배열을 0으로 초기화 해 주세요<br />아래와 같이 해당 숫자에 해당하는 줄에 문자들로 한 줄 채워주시면 됩니다<br /></p>
 <p>그리고 빈 공간은 모두 0으로 바꾸어서 출력하시면 됩니다</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>5 A</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>00000<br />00000<br />00000<br />00000<br />EDCBA<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5 A</td></tr><tr><td class="col-nowrap">출력</td><td>00000<br />00000<br />00000<br />00000<br />EDCBA<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -495,20 +353,7 @@ int main()
 <h2 id="h-2">복습문제</h2>
 <h4 id="h-3">복습 문제 1번:</h4>
 <p>변수 int x, y를 가진 NODE 라는 구조체 Type을 만들어주세요<br />구조체 Type 변수 ta, tb를 만드세요<br />ta.x와 tb.x 에 각각 숫자를 입력받아주세요 (숫자 2개 입력)<br />ta.y에는 ta.x + 5 값을 채워주세요<br />tb.y에는 tb.x - 5 값을 채워주세요<br />그리고 각각의 값들을 출력 해 주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>ta.x=3<br />ta.y=8<br />tb.x=5<br />tb.y=0<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 5</td></tr><tr><td class="col-nowrap">출력</td><td>ta.x=3<br />ta.y=8<br />tb.x=5<br />tb.y=0<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -535,23 +380,7 @@ int main()
 <p>int형 변수 a, b를 만들고 숫자 2개를 입력 받아주세요<br />char형 변수 c, d를 만들고 문자 2개를 입력 받아주세요<br />이제 Pointer 변수 4개를 만들고 각각 가르켜주세요 (pointing)</p>
 <p>이제 p1 ~ p4만을 이용해서 문제를 푸시면 됩니다<br />p3가 가르키고 있는 값을, p1이 가르키는 값 만큼 반복해서 출력 하시면 됩니다<br />p4가 가르키고 있는 값을, p2이 가르키는 값 만큼 반복해서 출력 하시면 됩니다</p>
 <blockquote class="notion-quote"><p>[HINT] 포인터의 기능<br />포인터는 어떤 변수를 가르키고 있으면, 가르키고 있는 변수 값을 읽거나 바꿀 수 있습니다<br />이렇게 포인터는 가르키고 있는 값을 원격조정을 할 수 있는 능력을 가지고 있지요<br />이러한 포인터의 능력을 사용해서 문제를 풀어보세요</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1 3<br />A B<br /></td>
-<td>3 5 A B</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>A<br />BBB</td>
-<td>pointer를 이용하여 A를 3번 출력<br />pointer를 이용하여 B를 5번 출력</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1 3<br />A B<br /></td><td>3 5 A B</td></tr><tr><td class="col-nowrap">출력</td><td>A<br />BBB</td><td>pointer를 이용하여 A를 3번 출력<br />pointer를 이용하여 B를 5번 출력</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -577,23 +406,7 @@ int main()
 <h4 id="h-3">복습 문제 3번:</h4>
 <p>아래와 같은 전역배열 하드코딩 해 주세요<br />D A D<br />Q W Q<br />A S D<br />A S D<br />main함수에서 문자 하나를 입력받고 find함수로 보내주세요<br />find함수는 전역배열에 전달 받은 문자가 존재하는지 확인 후 출력하는 함수입니다</p>
 <ul><li>만약 존재한다면 "존재" 출력</li><li>만약 존재하지 않다면 "없음" 출력</li></ul>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>A</td>
-<td>K</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>존재</td>
-<td>없음</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>A</td><td>K</td></tr><tr><td class="col-nowrap">출력</td><td>존재</td><td>없음</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -631,20 +444,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 4번:</h4>
 <p>5 x 5 배열을 만들고 전부 0으로 초기화 시켜주세요<br />숫자 1개를 입력받으세요<br />그리고 그 숫자로 2차배열의 테두리를 채워주세요<br />(1중 for문을 4번써서 테두리를 채워주시면 됩니다)<br />ex) 만약 숫자 5를 입력받았다면<br />5 5 5 5 5<br />5 -  -  - 5<br />5 -  -  - 5<br />5 -  -  - 5<br />5 5 5 5 5<br />빈칸은 언더바('_') 로 바꾸어서 출력 해 주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>55555<br />5___5<br />5___5<br />5___5<br />55555<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5</td></tr><tr><td class="col-nowrap">출력</td><td>55555<br />5___5<br />5___5<br />5___5<br />55555<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -679,20 +479,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 5번:</h4>
 <p>0~9까지 저장될 수 있는 마법의 현황판이 있습니다<br />아래와 같은 2차배열을 하드코딩 해 주세요<br />4 5 4 5 4<br />8 9 8 9 8<br />1 2 1 2 1<br />4 5 4 5 4<br />6 7 6 7 6<br />이제 (y, x)좌표를 5번 입력받습니다.<br />주의 : (y축 , x축) 순서대로 입력받습니다<br />입력받을 때 마다 해당 좌표에 있는 값을 1씩 더해 주세요.<br />이 현황판의 숫자가 10 이 되면 다시 0으로 바뀌어야 합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>0 0<br />0 0<br />0 0<br />1 1<br />1 2<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>75454<br />80998<br />12121<br />45454<br />67676</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0 0<br />0 0<br />0 0<br />1 1<br />1 2<br /></td></tr><tr><td class="col-nowrap">출력</td><td>75454<br />80998<br />12121<br />45454<br />67676</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -730,26 +517,7 @@ int main()
 <h4 id="h-3">복습 문제 6번:</h4>
 <p>main함수에서 vect[100]을 선언 해 주세요.</p>
 <ol><li>임의의 문장 하나를 입력받고 그 문장 길이를 구해주세요.</li><li>그리고 문장의 맨 마지막 문자가 문장안에 총 몇개 있는지 counting 하고 출력 해 주세요.<br />대/소문자를 구분합니다.</li></ol>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>HarryPotter</td>
-<td>coffee</td>
-<td>Test<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>11<br />3</td>
-<td>6<br />2<br /></td>
-<td>4<br />1<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>HarryPotter</td><td>coffee</td><td>Test<br /></td></tr><tr><td class="col-nowrap">출력</td><td>11<br />3</td><td>6<br />2<br /></td><td>4<br />1<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -779,23 +547,7 @@ int main()
 <h4 id="h-3">복습 문제 7번:</h4>
 <p>문자열 3개를 입력받으세요<br />세 문장 중 가장 긴 문장을 출력 해 주세요</p>
 <blockquote class="notion-quote"><p>[힌트]<br />일단 각 문자열의 길이를 각각 구합니다.<br />세 문자열의 길이 중 가장 긴 길이를 찾아, 그 길이에 해당하는 문자열을 출력</p></blockquote>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>MINCODING<br />ABC<br />Quest<br /></td>
-<td>BBQ<br />CODING<br />KFC<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>MINCODING</td>
-<td>CODING<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>MINCODING<br />ABC<br />Quest<br /></td><td>BBQ<br />CODING<br />KFC<br /></td></tr><tr><td class="col-nowrap">출력</td><td>MINCODING</td><td>CODING<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -837,20 +589,7 @@ int main()
 }</code></pre>
 <h4 id="h-3">복습 문제 8번:</h4>
 <p>2차원 배열(3x3)을 하나 만들어 주세요.<br />그리고 숫자 하나를 입력 받아 주세요.<br />만약 1을 입력 받았다면 아래의 규칙과 같이 배열을 채워주고 출력 해 주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>001<br />023<br />456<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1</td></tr><tr><td class="col-nowrap">출력</td><td>001<br />023<br />456<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 

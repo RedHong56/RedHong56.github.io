@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -42,20 +42,7 @@
         <h2 id="h-1">연습 문제</h2>
 <h4 id="h-2">연습 문제 1번: 힙에 구조체 변수 만들기</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>BBQ구조체를 만들어주세요<br />그리고 new연산자 또는 malloc 함수를 이용하여 힙에 변수를 만들어 주세요.<br />그리고 숫자 2개를 이곳에 입력 받고 5를 더한 값을 출력 해주세요.</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1 4<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>6 9<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1 4<br /></td></tr><tr><td class="col-nowrap">출력</td><td>6 9<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -77,20 +64,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 2번: new(malloc)으로 변수 만들기</h4>
 <p>new (or malloc)을 이용하여 char 변수 3개를 만들어주세요.<br />그리고 문자 3개를 이 변수에 입력 받고,<br />모두 대문자 인지 아닌지 구분하는 프로그램을 작성해주세요.<br />모두 대문자이면 "모두대문자"<br />소문자가 하나라도 있으면 "소문자있음" 이라고 출력하세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>A K T<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>모두대문자<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>A K T<br /></td></tr><tr><td class="col-nowrap">출력</td><td>모두대문자<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -120,20 +94,7 @@ int main()
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>new 또는 malloc 을 이용해서 아래의 그림처럼 연결 해주세요<br />(입력 및 출력 값은 없습니다)</p>
 <blockquote class="notion-quote"><p>힌트<br /></p>
 <p>① head 포인터가  필요합니다.<br />② head -> left = new or malloc ()<br />head -> right = new or malloc ()<br />head -> right -> left = new or malloc ()</p></blockquote></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>-</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>-</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>-</td></tr><tr><td class="col-nowrap">출력</td><td>-</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -164,20 +125,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 4번: 흔적을 쫓아가자</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>다음 그림과 같이 노드를 만들어주세요<br />이제 한 문장을 입력받아주세요.<br />H는 Head가 가르키는 값을 출력하라는 의미이고,<br />HR은 Head->Right 값을 출력하라는 의미입니다.<br />또 만약<br />HLL을 입력받는다면 Head->Left->Left의 값을 출력하고<br />HRR을 입력받는다면 Head->Right->Right 값을 출력하라는 의미입니다.<br />H / HR / HL / HLL / HLR에 대해 적합한 값을 출력하는 프로그램을 작성 해<br />주세요</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>HLR</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>E</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>HLR</td></tr><tr><td class="col-nowrap">출력</td><td>E</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -217,20 +165,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 5번: 동굴 탐험하기</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>new / malloc을 이용해서 위와같은 노드를 구성해주세요.<br />이제 while문을 이용해서 처음부터 끝까지 출력 해주세요.<br />(입력은 없습니다)</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>-</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3 5 4 2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>-</td></tr><tr><td class="col-nowrap">출력</td><td>3 5 4 2</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -259,20 +194,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 6번: 마지막 노드를 찾아라</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>총 5개의 문자를 입력받습니다.<br />new 또는 malloc을 활용해, 입력받은 문자들을 링크드리스트에 저장 해 주세요.<br />만약 Q T P K Q 를 입력받았다면 아래와 같이 링크드리스트가 만들어집니다.<br />그리고 head pointer를 이용하여 가장 마지막 노드의 값을 출력하세요.</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>Q T P K Q<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>Q</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>Q T P K Q<br /></td></tr><tr><td class="col-nowrap">출력</td><td>Q</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -306,20 +228,7 @@ int main()
 <h4 id="h-2">연습 문제 7번: 아침드라마 : 삼각관계</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>아침드라마의 재미는 연인들의 관계입니다.<br />화살표는 사랑하는 사람을 나타낸 표식입니다.<br />아래와 같은 구성으로 관계가 되어 있을때 링크드리스트로 구현해주세요.</p>
 <p>이제 head를 이용해서 son의 Love1과 Love2가 누구인지 출력 해주세요</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td></td>
-</tr>
-<tr>
-<td>출력</td>
-<td></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td></td></tr><tr><td class="col-nowrap">출력</td><td></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -379,20 +288,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 8번: 조합한 숫자에 5 더하기</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>숫자 하나만 입력 받으세요. (int 변수에다가 숫자 하나 입력받으세요)<br />6자리 숫자만 입력할 수 있습니다.<br />두 번째 자리 숫자와 네 번째 자리 숫자를 추출하고 조합하세요<br />그리고 만들어진 두 자리 숫자에 5를 더한 값을 출력 해주세요.</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>354129<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>47</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>354129<br /></td></tr><tr><td class="col-nowrap">출력</td><td>47</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -415,20 +311,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 9번: 내려오는 물방을 갯수 세기</h4>
 <p>4 x 4 배열을 입력받아주세요. #은 빈칸을 의미합니다.<br />각 세로줄마다 몇개의 문자가 있는지 출력 하세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>#AFG<br />B##E<br />###D<br />#E##<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 2 1 3<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>#AFG<br />B##E<br />###D<br />#E##<br /></td></tr><tr><td class="col-nowrap">출력</td><td>1 2 1 3<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -456,23 +339,7 @@ int main()
 <h4 id="h-2">연습 문제 10번: 짝궁</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>B와 F로 된 문장을 입력 받고 짝이 맞는지 알려주는 프로그램을 작성해주세<br />요.<br />(최대 글자수는 10글자)<br />B는 Begin을 뜻하고(시작)  F는 Finish를 뜻합니다.(종료)<br />그리고 B와 F는 서로 짝이 맞아야 합니다.<br />아래 내용을 참고하세요.</p></div></div>
 <p>BBFF인 경우는 짝이 맞습니다 시작이 2번 되었으니 끝 신호가 2번 와야 하기 때문입니다 짝이 맞으면 "짝이맞음" 출력 <br />안맞으면 "짝이안맞음" 출력</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>BFBFBF<br /></td>
-<td>FBBF</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>짝이맞음<br /></td>
-<td>짝이 안맞음</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>BFBFBF<br /></td><td>FBBF</td></tr><tr><td class="col-nowrap">출력</td><td>짝이맞음<br /></td><td>짝이 안맞음</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -515,20 +382,7 @@ int main()
 <h4 id="h-2">연습 문제 11번: 블럭 굴리기</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>아래 그림과 같이 3 x 3의 네모블럭이 있습니다. 하드코딩 하세요. <br />\{-, 5, 4 , <br />3, -, -,<br /> - ,- 1\}<br />그리고 숫자 하나를 입력 받으세요.<br />이 입력 숫자는 블럭을 오른쪽으로 굴릴 횟수 입니다.<br />입력한 숫자만큼 오른쪽으로 굴려 숫자 위치가 변경된 상태를 출력 해주세요.<br />빈칸은 언더바('_')로 바꾸어서 출력 해 주세요</p></div></div>
 <p>> [HINT]<br />오른쪽으로 한번 굴리면 좌표가 어떻게 바뀌는지 써 보세요 숫자가 들어있는 cube[3][3] 배열이 있고 돌린 결과를 저장할 result[3][3] 배열을 한 개 더 만든다.<br />이동할 좌표 (y, x) ( result[3][3] <-- cube[3][3] )<br />0,2 <-- 0,0<br />1,2 <-- 0,1<br />2,2 <-- 0,2<br />0,1 <-- 1,0<br />1,1 <-- 1,1<br />2,1 <-- 1,2<br />0,0 <-- 2,0<br />1,0 <-- 2,1<br />2,0 <-- 2,2<br />위 이동 좌대로 for문을 돌리면<br />for (y=0; y<3; y++) \{<br />for (x=0; x<3; x++) \{<br />result[<i>][</i>] = input[y][x];<br />\}<br />\}</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>4_1<br />5__<br />_3_</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3</td></tr><tr><td class="col-nowrap">출력</td><td>4_1<br />5__<br />_3_</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -577,20 +431,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 12번: 배열 만들어 값 넣기</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>2진수형태의 한 문장을 입력 받으세요.(15글자)<br />그리고 5자리씩 끊어서<br />배열 3개에 넣고 출력 해주세요.</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>011011010101101<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>01101<br />10101<br />01101<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>011011010101101<br /></td></tr><tr><td class="col-nowrap">출력</td><td>01101<br />10101<br />01101<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -619,20 +460,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 13번: min과 max 찾기</h4>
 <div class="notion-columns" style="--cols:1"><div class="notion-column"><p>6개의 숫자와 m과 x로 된 한 문장을 입력 받아주세요.<br />m은 min값을 의미하고, x는 max값을 의마합니다.<br />Command[0]부터~[5]까지 순서대로 탐색하면서<br />m이면 min값을, x면 max값을 Number배열에서 찾아 출력 하세요.<br />Number에 같은 숫자는 입력되지 않습니다.<br />한번 출력한 숫자는 다시 출력하지 않습니다.</p></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3 7 4 0 9 6<br />mxmmxx<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>093476<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 7 4 0 9 6<br />mxmmxx<br /></td></tr><tr><td class="col-nowrap">출력</td><td>093476<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -680,23 +508,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 14번: 주사위 던지기</h4>
 <p>주사위 n개로 나올 수 있는 눈금을 모두 출력 해주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-<col />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>2</td>
-<td>3</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>11<br />12<br />…<br />64<br />65<br />66</td>
-<td>111<br />112<br />124<br />...<br />666</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>2</td><td>3</td></tr><tr><td class="col-nowrap">출력</td><td>11<br />12<br />…<br />64<br />65<br />66</td><td>111<br />112<br />124<br />...<br />666</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -735,20 +547,7 @@ arr1.PrintArray();
 arr2.PrintArray();
 return 0;
 }</code></pre></div></div>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td></td>
-</tr>
-<tr>
-<td>출력</td>
-<td></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td></td></tr><tr><td class="col-nowrap">출력</td><td></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -100,16 +100,7 @@ Output: 8</code></pre>
 <p>한 줄에 입력할 값은 부호 없는 8비트 정수입니다.</p>
 <ul><li>출력</li></ul>
 <p>이진수로 썼을 때 1인 자리 수를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>13</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>13</td></tr><tr><td class="col-nowrap">출력</td><td>3</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />13은 00001101 → 오른쪽부터 0, 2, 3번 자리가 켜짐</p>
 <p>13의 하위 8비트는 00001101이며 1이 세 개입니다. 십진수의 자릿수나 숫자 합을 세지 않습니다.<br /><b>실행에서 확인할 장면</b> 매 단계 검사한 비트와 누적 개수를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0과 255를 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -122,16 +113,7 @@ Output: 8</code></pre>
 <p>한 줄에 입력할 값은 8비트 정수 두 개입니다.</p>
 <ul><li>출력</li></ul>
 <p>두 값에서 서로 다른 비트의 개수를 출력합니다. 모자란 앞자리는 0으로 맞춥니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>10 12</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>10 12</td></tr><tr><td class="col-nowrap">출력</td><td>2</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />10은 00001010, 12는 00001100 → 1번과 2번만 다름</p>
 <p>10은 00001010, 12는 00001100입니다. 서로 다른 자리는 두 곳이므로 결과는 2입니다.<br /><b>실행에서 확인할 장면</b> 두 수와 XOR 결과를 이진·정수로 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 같은 두 수를 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -144,16 +126,7 @@ Output: 8</code></pre>
 <p>한 줄에 입력할 값은 0 이상 255 이하인 정수입니다.</p>
 <ul><li>출력</li></ul>
 <p>앞쪽 0을 포함한 여덟 자리의 순서를 뒤집은 뒤 십진수로 쓴 값을 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>13</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>176</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>13</td></tr><tr><td class="col-nowrap">출력</td><td>176</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />00001101의 순서를 뒤집으면 10110000 → 128+32+16</p>
 <p>00001101을 뒤집으면 10110000이며 십진수로 176입니다. 앞의 0을 생략한 네 자리만 뒤집지 않습니다.<br /><b>실행에서 확인할 장면</b> 현재 입력 비트와 결과의 이동을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0,1,128을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -166,16 +139,7 @@ Output: 8</code></pre>
 <p>첫 줄에 개수 N(0 이상 30 이하), 다음 줄에 정수 N개를 순서대로 줍니다. N이 0이면 값이 들어갈 줄은 생략합니다.</p>
 <ul><li>출력</li></ul>
 <p>0부터 N까지 수 중 등장하지 않은 수를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3<br />3 0 1</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3<br />3 0 1</td></tr><tr><td class="col-nowrap">출력</td><td>2</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />후보 0, 1, 2, 3 중 3과 0과 1을 지우면 2만 남음</p>
 <p>0,1,3이 있으므로 2가 빠졌습니다. 배열 길이는 3이지만 번호 범위는 0~3 네 종류입니다.<br /><b>실행에서 확인할 장면</b> 전체 범위의 끝 n도 포함하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0 또는 n이 빠진 배열을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -188,16 +152,7 @@ Output: 8</code></pre>
 <p>한 줄에 입력할 값은 행 번호 n입니다.</p>
 <ul><li>출력</li></ul>
 <p>맨 위의 1을 0번 행으로 두고 양 끝은 1, 안쪽은 바로 위 두 수의 합으로 만든 n번 행을 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>4</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 4 6 4 1</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4</td></tr><tr><td class="col-nowrap">출력</td><td>1 4 6 4 1</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />직전 행 1, 3, 3, 1 → 안쪽 세 값은 1+3, 3+3, 3+1</p>
 <p>4번째 줄은 다섯 값 1,4,6,4,1입니다. 줄 번호와 그 줄에 들어갈 값의 수를 구별하세요.<br /><b>실행에서 확인할 장면</b> 같은 배열을 고쳐 쓸 때 아직 계산에 필요한 이전 줄의 값이 지워지지 않는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=0과 1을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -210,16 +165,7 @@ Output: 8</code></pre>
 <p>괄호로 이루어진 한 줄을 입력합니다. 빈 줄도 허용합니다.</p>
 <ul><li>출력</li></ul>
 <p>가장 나중에 연 괄호부터 종류가 맞게 전부 닫히면 YES, 아니면 NO를 출력합니다. 빈 줄도 YES입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>([]\{\})</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>YES</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>([]\{\})</td></tr><tr><td class="col-nowrap">출력</td><td>YES</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />대괄호를 닫고 중괄호를 닫은 다음 처음의 소괄호를 닫음</p>
 <p>([]\{\})는 안쪽 대괄호와 중괄호가 닫힌 뒤 바깥 소괄호가 닫힙니다. 열림과 닫힘의 개수뿐 아니라 순서도 확인합니다.<br /><b>실행에서 확인할 장면</b> 빈 스택에서 닫는 괄호를 읽지 않는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> ]와 ([)]를 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -232,16 +178,7 @@ Output: 8</code></pre>
 <p>한 줄에 입력할 값은 원래 값과 오른쪽부터 0으로 세는 비트 번호 k입니다.</p>
 <ul><li>출력</li></ul>
 <p>그 자리를 1로 만든 값과 0으로 만든 값을 각각 십진수로 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>10 0</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>11 10</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>10 0</td></tr><tr><td class="col-nowrap">출력</td><td>11 10</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />원본 1010 → 0번을 켜면 1011 / 원본에서 0번을 끄면 1010</p>
 <p>10의 0번 비트를 켜면 11이고 끄면 그대로 10입니다. 첫 결과를 두 번째 계산의 원본으로 바꾸지 않습니다.<br /><b>실행에서 확인할 장면</b> 두 연산이 같은 원본을 사용하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 이미 켜진 k번 비트를 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -254,16 +191,7 @@ Output: 8</code></pre>
 <p>한 줄에 입력할 값은 8비트 정수 한 개입니다.</p>
 <ul><li>출력</li></ul>
 <p>여덟 자리의 0과 1을 각각 맞바꾼 십진수를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>250</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5</td></tr><tr><td class="col-nowrap">출력</td><td>250</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />00000101의 각 자리를 바꾸면 11111010</p>
 <p>00000101의 반대는 11111010으로 250입니다. 정수 전체 폭을 반전한 음수 값을 그대로 출력하지 않습니다.<br /><b>실행에서 확인할 장면</b> 정수 전체 반전과 하위 8비트 결과를 구별하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0과 255를 실행하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -276,16 +204,7 @@ Output: 8</code></pre>
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 정수 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>한 번만 나타난 정수 하나를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>5<br />7 3 7 5 5</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5<br />7 3 7 5 5</td></tr><tr><td class="col-nowrap">출력</td><td>3</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />7 두 개와 5 두 개를 한 쌍씩 묶으면 3만 남음</p>
 <p>7과 5는 각각 두 번이고 3만 한 번입니다. 중복을 지운 목록 전체가 아니라 한 번호 3을 출력합니다.<br /><b>실행에서 확인할 장면</b> XOR 누적값이 각 입력 뒤 어떻게 바뀌는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 유일한 값이 0인 입력을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -298,16 +217,7 @@ Output: 8</code></pre>
 <p>첫 줄에 초기 값과 명령 수 Q, 다음 Q줄에 명령과 비트 번호를 줍니다. 오른쪽 끝이 0번입니다. SET은 켜기, CLEAR는 끄기, TOGGLE은 상태 바꾸기입니다.</p>
 <ul><li>출력</li></ul>
 <p>모든 명령을 적용한 십진 정수를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>0 4<br />SET 1<br />SET 3<br />TOGGLE 1<br />CLEAR 3</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>0</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>0 4<br />SET 1<br />SET 3<br />TOGGLE 1<br />CLEAR 3</td></tr><tr><td class="col-nowrap">출력</td><td>0</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />00000000 → 00000010 → 00001010 → 00001000 → 00000000</p>
 <p>1번과 3번을 켠 뒤 1번을 반전해 끄고 3번도 끄면 모두 꺼집니다. 최종 정수 상태는 0입니다.<br /><b>실행에서 확인할 장면</b> 각 명령 후 실제 비트값을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 같은 SET을 두 번, TOGGLE을 두 번 실행해 비교하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>

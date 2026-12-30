@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -116,20 +116,7 @@ int main()
 	}
 	return 0;
 }</code></pre>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>21</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1</td></tr><tr><td class="col-nowrap">출력</td><td>21</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 using namespace std;
 
@@ -226,20 +213,7 @@ int main()
 <h4 id="h-2">연습 문제 2번:</h4>
 <p>숫자 n과 n개의 숫자를 입력 받아주세요. (4 <= n <= 100,000)<br />만약 9을 입력받고, (n = 9)<br />7 2 4 3 2 1 1 9 2를 입력받았다면 arr[9] = \{7,2,4,3,2,1,1,9,2\}</p>
 <p>배열에서 연속 되어있는 네 칸의 합을 구했을 때,<br />가장 작은 값이 몇 인지 출력 해 주세요<br />위 예제에서는 최소 합은 7 입니다. (3 + 2 + 1 + 1)<br />Sliding Window 알고리즘을 써서 풀어주세요</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>9<br />7 2 4 3 2 1 1 9 2<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>7</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>9<br />7 2 4 3 2 1 1 9 2<br /></td></tr><tr><td class="col-nowrap">출력</td><td>7</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 using namespace std;
@@ -316,20 +290,7 @@ int main()
 {
 return 0;
 }</code></pre>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>1</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>40</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>1</td></tr><tr><td class="col-nowrap">출력</td><td>40</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++"></code></pre>
 <h4 id="h-2">연습 문제 4번:</h4>
 <p>아래와 같이 다섯 글자로 이루어진 5개 문자열을을 string배열에 입력받습니다.<br />먼저 세로 1번 Line (노랑)과 세로 3번 Line (빨강)을 교체합니다.</p>
@@ -337,20 +298,7 @@ return 0;
 <p>A B C D E,<br />Q W E R T,<br />Z X C V B,<br />O P E R A,<br />M O P A M</p></div><div class="notion-column"><p><교체 후></p>
 <p>A D C B E,<br />Q R E W T,<br />Z V C X B,<br />O R E P A,<br />M A P O M</p></div></div>
 <p>이제 한 줄씩 비교하여 MAPOM 이라는 문자열이 존재하는지 찾으면 됩니다.<br />char배열에 먼저 입력받고, string으로 MAPOM을 검색 해 주세요.<br />만약 다섯줄 중 MAPOM이 발견된다면 yes, 아니면 no를 출력 해 주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>ABCDE<br />QWERT<br />ZXCVB<br />OPERA<br />MOPAM<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>yes<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>ABCDE<br />QWERT<br />ZXCVB<br />OPERA<br />MOPAM<br /></td></tr><tr><td class="col-nowrap">출력</td><td>yes<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
@@ -384,20 +332,7 @@ int main()
 <h4 id="h-2">연습 문제 5번:</h4>
 <p>숫자 N과 N개의 문자열을 입력받습니다.<br />문자열을 배열 [0] ~ [N-1] index에 저장하면 됩니다.<br />이제, N개의 문자열 중 2개만 선택하여 새로운 문자열을 만들어보려고 합니다.<br />첫 번째로 선택한 문자열은 반드시 두 번째로 선택한 문자열보다 더 왼쪽에 있는 문자열이어야 합니다.<br />( 즉, [첫 번째 문자열 index] < [두 번째 문자열 index] )<br />2개의 문자열을 선택하여<br />"HITSMUSIC" 이라는 문장을 만들 수 있는 방법이 총 몇 가지인지 출력 해 주세요.</p>
 <p>> [EX] 다음과 같이 7개의 문장을 입력받았다면<br /><br />HITS HI HITSM MUSIC SMU SIC USIC<br />만들 수 있는 총 경우는<br />[0] + [3] = HITSMUSIC<br />[2] + [6] = HITSMUSIC<br />답은 2 입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="312.32408142089844" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>7<br />HITS HI HITSM MUSIC SMU SIC USIC<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>7<br />HITS HI HITSM MUSIC SMU SIC USIC<br /></td></tr><tr><td class="col-nowrap">출력</td><td>2</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
@@ -428,20 +363,7 @@ int main()
 <h4 id="h-2">연습 문제 6번:</h4>
 <p>사유지에 버스를 주차하려고 합니다.<br />만약 이 버스가 차지하는 칸이 세 칸이고,<br />0~2번 칸에 주차를 한다면 주차요금은 (1 + 2 + 3 = 6) 6만원 입니다.<br />그런데 5~7번 칸에 주차를 한다면 주차요금은 (1 + 0 + 1 = 2) 2만원으로 최저요금입니다.</p>
 <p>도로별 주차요금 (9칸)을 하드코딩 해 주세요.<br />버스가 차지하는 칸 수를 입력받았을 때,<br />최저요금은 얼마인지 찾아서 출력 해 주세요.<br />(*Sliding Window 알고리즘으로 풀어주세요)</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>3</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3</td></tr><tr><td class="col-nowrap">출력</td><td>2</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
@@ -469,20 +391,7 @@ int main()
 }</code></pre>
 <h4 id="h-2">연습 문제 7번:</h4>
 <p>n개의 문자열을 입력 받아주세요. (최대 20개)<br />길이 순으로(오름차순), 그리고 같은 길이 일때는 사전순(오름차순)으로 정렬하여 출력 해 주세요.<br />만약 아래와 같이 7개 문자열을 입력받았다면,<br />ABC, B, TTS, FRIENDS, TRUE, LOVE, MORETIM<br />길이 순 + 사전순으로 정렬하면 다음과 같습니다.<br />B, ABC, TTS, LOVE, TRUE, FRIENDS, MORETIM</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>7<br />ABC<br />B<br />TTS<br />FRIENDS<br />TRUE<br />LOVE<br />MORETIM<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>B<br />ABC<br />TTS<br />LOVE<br />TRUE<br />FRIENDS<br />MORETIM<br /></td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>7<br />ABC<br />B<br />TTS<br />FRIENDS<br />TRUE<br />LOVE<br />MORETIM<br /></td></tr><tr><td class="col-nowrap">출력</td><td>B<br />ABC<br />TTS<br />LOVE<br />TRUE<br />FRIENDS<br />MORETIM<br /></td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
@@ -520,20 +429,7 @@ int main()
 <p>숫자 2개(P, N)을 입력 받습니다.<br />P는 숫자 반죽입니다. 숫자 반죽을 불에 구울수록 2배로 커지고,<br />다 익으면 뒤집는 동작을 반복하여 부침개를 완성하곤 합니다.</p>
 <ol><li>숫자에 2를 곱합니다. ex) 123 --> 246</li><li>숫자를 뒤집습니다. ex) 246 --> 642</li></ol>
 <p>위와 같은 행동을 N번 반복한 후, 만들어지는 숫자를 출력 해 주세요.<br />만약 123 4를 입력받았다면,<br />1회 : 123 x 2 = 246 --> 642<br />2회 : 642 x 2 = 1284 --> 4821<br />3회 : 4821 x 2 = 9642 --> 2469<br />4회 : 2469 x 2 = 4938 --> 8394<br />정답은 8394 입니다.<br />3926 x 2 = 7852 --> 2587<br />2587 x 2 = 5174 --> 4715<br />4715 x 2 = 9430 --> 349<br />349 x 2 = 698 --> 896</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="165.33334350585938" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>123<br />4<br /></td>
-</tr>
-<tr>
-<td>출력</td>
-<td>8394</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>123<br />4<br /></td></tr><tr><td class="col-nowrap">출력</td><td>8394</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
@@ -573,20 +469,7 @@ int main()
 <h4 id="h-2">연습 문제 9번:</h4>
 <p>할아버지가 가지고 계신 빌딩들의 일부를 내게 물려주신다고 합니다.<br />부담스러워 극구 거절했지만, 결국 받아들이기로 했습니다.<br />빌딩의 startIndex와 endIndex를 할아버지께 말씀드리면 그 빌딩들을 받을 수 있습니다.<br />최대 수익을 얻을 수 있게끔 startIndex와 endIndex를 구해봅시다.</p>
 <p>[입력]<br />빌딩의 개수가 먼저 입력이되고,<br />빌딩마다 수익률이 입력됩니다.<br />[출력]<br />최대 수익이 되는 빌딩의 startIndex와 endIndex를 구해주세요.</p>
-<div class="table-wrap"><table class="notion-table">
-<colgroup>
-<col width="49.333343505859375" />
-<col width="259.32408142089844" />
-</colgroup>
-<tr>
-<td>입력</td>
-<td>14<br />1 2 3 2 -3 0 1 -8 3 2 3 -1 2 -3</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>8 12</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>14<br />1 2 3 2 -3 0 1 -8 3 2 3 -1 2 -3</td></tr><tr><td class="col-nowrap">출력</td><td>8 12</td></tr></tbody></table></div>
 <pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -53,7 +53,7 @@
 <pre class="code-block"><code class="lang-c++"></code></pre>
 <h4 id="h-2">연습 문제 4번: Roman to Integer</h4>
 <p><b>문제 설명</b><br />로마 숫자는 다음과 같은 7개의 기호로 구성되어 있습니다:</p>
-<div class="table-wrap"><table class="notion-table"><thead><tr><th>기호</th><th>값</th></tr></thead><tbody><tr><td>I</td><td>1</td></tr><tr><td>V</td><td>5</td></tr><tr><td>X</td><td>10</td></tr><tr><td>L</td><td>50</td></tr><tr><td>C</td><td>100</td></tr><tr><td>D</td><td>500</td></tr><tr><td>M</td><td>1000</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th class="col-nowrap">기호</th><th class="col-nowrap">값</th></tr></thead><tbody><tr><td class="col-nowrap">I</td><td class="col-nowrap">1</td></tr><tr><td class="col-nowrap">V</td><td class="col-nowrap">5</td></tr><tr><td class="col-nowrap">X</td><td class="col-nowrap">10</td></tr><tr><td class="col-nowrap">L</td><td class="col-nowrap">50</td></tr><tr><td class="col-nowrap">C</td><td class="col-nowrap">100</td></tr><tr><td class="col-nowrap">D</td><td class="col-nowrap">500</td></tr><tr><td class="col-nowrap">M</td><td class="col-nowrap">1000</td></tr></tbody></table></div>
 <p>로마 숫자는 일반적으로 큰 숫자에서 작은 숫자 순서로 왼쪽에서 오른쪽으로 나열됩니다.<br />하지만 작은 숫자가 큰 숫자 앞에 오는 경우, 해당 값을 감산합니다.<br />예를 들어:<br /><code>IV</code>  → 4 ( <code>5 - 1</code> )<br /><code>IX</code>  → 9 ( <code>10 - 1</code> )<br /><code>XL</code>  → 40 ( <code>50 - 10</code> )<br /><code>XC</code>  → 90 ( <code>100 - 10</code> )<br /><code>CD</code>  → 400 ( <code>500 - 100</code> )<br /><code>CM</code>  → 900 ( <code>1000 - 100</code> )<br /><b>예시</b><br /><b>예제 1</b><br /><b>입력:</b> <code>"III"</code><br /><b>출력:</b> <code>3</code><br /><b>설명:</b> 1 + 1 + 1 = 3<br /><b>예제 2</b><br /><b>입력:</b> <code>"LVIII"</code><br /><b>출력:</b> <code>58</code><br /><b>설명:</b> 50(L) + 5(V) + 3(I+I+I) = 58<br /><b>예제 3</b><br /><b>입력:</b> <code>"MCMXCIV"</code><br /><b>출력:</b> <code>1994</code><br /><b>설명:</b> 1000(M) + 900(CM) + 90(XC) + 4(IV)<br /><b>제약 조건</b><br />입력 문자열 <code>s</code> 의 길이는 1 이상 15 이하입니다.<br /><code>s</code> 는 <code>'I', 'V', 'X', 'L', 'C', 'D', 'M'</code> 만 포함합니다.<br /><code>s</code> 는 항상 유효한 로마 숫자로 주어지며, 범위는 [1, 3999] 입니다.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
 <h2 id="h-2">레벨 테스트</h2>
@@ -66,16 +66,7 @@
 <p>한 줄에 입력할 값은 마지막 정수 n(1 이상 30 이하)입니다.</p>
 <ul><li>출력</li></ul>
 <p>1부터 n까지 각 수에 해당하는 표시를 한 칸씩 띄워 씁니다. 두 조건을 만족하면 AB 한 개입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>6</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 A B A 5 AB</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>6</td></tr><tr><td class="col-nowrap">출력</td><td>1 A B A 5 AB</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />2와 4는 A, 3은 B → 6은 두 조건을 함께 만족</p>
 <p>6은 2와 3의 배수여서 AB입니다. 한 조건을 먼저 만족했다고 A나 B 하나만 표시하지 않습니다.<br /><b>실행에서 확인할 장면</b> 공배수 조건을 먼저 처리하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=1과 3을 실행하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -88,16 +79,7 @@
 <p>한 줄에 입력할 값은 상한 n입니다.</p>
 <ul><li>출력</li></ul>
 <p>n보다 작은 소수의 개수를 출력합니다. 0과 1은 소수가 아닙니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>10</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>4</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>10</td></tr><tr><td class="col-nowrap">출력</td><td>4</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />10보다 작은 2, 3, 5, 7만 약수가 두 개</p>
 <p>10 미만의 소수는 2,3,5,7 네 개입니다. 0과 1은 소수에 포함하지 않습니다.<br /><b>실행에서 확인할 장면</b> 0과 1이 제외되는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=0,1,2,3을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -110,16 +92,7 @@
 <p>한 줄에 입력할 값은 검사할 정수 하나입니다.</p>
 <ul><li>출력</li></ul>
 <p>약수가 1과 자기 자신뿐인 2 이상의 수이면 YES, 아니면 NO를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>49</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>NO</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>49</td></tr><tr><td class="col-nowrap">출력</td><td>NO</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />49는 7×7이므로 1과 자기 자신 이외의 약수가 있음</p>
 <p>49는 7×7이므로 소수가 아닙니다. 제곱근에 해당하는 약수도 검사 범위에 포함해야 합니다.<br /><b>실행에서 확인할 장면</b> 제곱근 경계의 약수를 빠뜨리지 않는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 1,2,97을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -132,16 +105,7 @@
 <p>한 줄에 입력할 값은 검사할 양의 정수 n입니다.</p>
 <ul><li>출력</li></ul>
 <p>3을 0번 이상 곱한 결과와 같으면 YES, 아니면 NO를 출력합니다. 1도 YES입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>81</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>YES</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>81</td></tr><tr><td class="col-nowrap">출력</td><td>YES</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />1 → 3 → 9 → 27 → 81</p>
 <p>81은 3을 네 번 곱한 값이므로 YES입니다. 3으로 한 번 나누어진다고 모두 거듭제곱인 것은 아닙니다.<br /><b>실행에서 확인할 장면</b> 마지막 남은 값이 1인지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 1과 45를 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -154,16 +118,7 @@
 <p>한 줄에 입력할 값은 정수 a와 b입니다.</p>
 <ul><li>출력</li></ul>
 <p>두 수를 모두 나누는 가장 큰 양의 정수를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>48 18</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>6</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>48 18</td></tr><tr><td class="col-nowrap">출력</td><td>6</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />48과 18은 둘 다 6으로 나누어지며 6보다 큰 공통 약수는 없음</p>
 <p>48과 18은 모두 6으로 나뉘고 더 큰 공통 단위는 없습니다. 한쪽 수만 나누어지는 단위는 제외합니다.<br /><b>실행에서 확인할 장면</b> 나머지와 다음 단계 두 수를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0 7과 같은 두 수를 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -176,16 +131,7 @@
 <p>한 줄에 입력할 값은 양의 정수 두 개입니다.</p>
 <ul><li>출력</li></ul>
 <p>두 수의 공통 배수 중 가장 작은 양의 정수를 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>12 18</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>36</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>12 18</td></tr><tr><td class="col-nowrap">출력</td><td>36</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />12, 24, 36과 18, 36이 처음 만나는 수는 36</p>
 <p>12주기와 18주기가 처음 다시 만나는 때는 36입니다. 두 수를 단순히 더한 30은 공통 배수가 아닙니다.<br /><b>실행에서 확인할 장면</b> 공약수로 나눈 값과 곱셈 결과를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 서로소와 같은 수로 실행하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -198,16 +144,7 @@
 <p>한 줄에 입력할 값은 양의 정수 n입니다.</p>
 <ul><li>출력</li></ul>
 <p>1과 n을 포함한 서로 다른 약수를 작은 순서대로 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>12</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 2 3 4 6 12</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>12</td></tr><tr><td class="col-nowrap">출력</td><td>1 2 3 4 6 12</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />곱이 12가 되는 짝은 1과 12, 2와 6, 3과 4</p>
 <p>12의 가능한 크기는 1,2,3,4,6,12입니다. 각 크기는 작은 순서로 한 번씩 표시합니다.<br /><b>실행에서 확인할 장면</b> 제곱수의 가운데 약수를 중복 출력하지 않는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 1과 36을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -220,16 +157,7 @@
 <p>한 줄에 입력할 값은 정수 n입니다.</p>
 <ul><li>출력</li></ul>
 <p>팩토리얼의 맨 오른쪽부터 이어지는 0의 개수를 출력합니다. 0!은 1이므로 결과는 0입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>25</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>6</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>25</td></tr><tr><td class="col-nowrap">출력</td><td>6</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />5, 10, 15, 20에서 5가 하나씩 → 25에서 두 개 추가</p>
 <p>25!의 끝에는 0이 여섯 개 이어집니다. 0의 전체 등장 개수가 아니라 끝에서 연속된 0의 수입니다.<br /><b>실행에서 확인할 장면</b> 5의 배수와 25의 배수 기여를 구별하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0,5,100을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -242,16 +170,7 @@
 <p>한 줄에 입력할 값은 로마 숫자 한 단어입니다.</p>
 <ul><li>출력</li></ul>
 <p>변환한 십진 정수를 출력합니다. I는 1, V는 5, X는 10이고 IV와 IX는 각각 4와 9입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>XXIX</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>29</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>XXIX</td></tr><tr><td class="col-nowrap">출력</td><td>29</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />X와 X로 20 → 뒤의 IX가 9를 더함</p>
 <p>XXIX는 10+10+9로 29입니다. 마지막 IX를 1+10으로 더하면 표지의 의미가 달라집니다.<br /><b>실행에서 확인할 장면</b> 현재 문자보다 다음 문자가 큰 경우를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> III,IV,XXXIX를 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -264,16 +183,7 @@
 <p>한 줄에 입력할 값은 음수가 아닌 정수 하나입니다.</p>
 <ul><li>출력</li></ul>
 <p>반복을 끝냈을 때 남는 한 자리 숫자를 출력합니다. 처음부터 한 자리면 그대로 씁니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>9875</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>9875</td></tr><tr><td class="col-nowrap">출력</td><td>2</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />9+8+7+5=29 → 2+9=11 → 1+1=2</p>
 <p>9875는 29, 이어 11, 이어 2가 됩니다. 첫 자릿수 합 29에서 종료하지 않습니다.<br /><b>실행에서 확인할 장면</b> 한 차례 합계와 다음 입력값을 구분하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0과 이미 한 자리인 수를 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>

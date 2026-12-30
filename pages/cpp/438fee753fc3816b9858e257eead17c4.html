@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../../styles.css?v=6" />
+  <link rel="stylesheet" href="../../styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -60,16 +60,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 정수 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>0부터 5까지 순서대로 빈도 여섯 개를 출력합니다. 나오지 않은 수의 빈도는 0입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>5<br />0 2 2 5 0</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2 0 2 0 0 1</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5<br />0 2 2 5 0</td></tr><tr><td class="col-nowrap">출력</td><td>2 0 2 0 0 1</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />0은 두 번, 2도 두 번, 5는 한 번 → 나머지 자리는 0</p>
 <p>0과 2는 각각 두 건, 5는 한 건입니다. 나머지 종류는 0이므로 결과에 여섯 값이 필요합니다.<br /><b>실행에서 확인할 장면</b> 빈도 배열의 마지막 유효 인덱스를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0과 5만 있는 입력을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -82,16 +73,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 정수 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>모든 값을 등장 횟수만큼 작은 순서대로 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>5<br />3 0 3 1 0</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>0 0 1 3 3</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5<br />3 0 3 1 0</td></tr><tr><td class="col-nowrap">출력</td><td>0 0 1 3 3</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />0 두 개 → 1 한 개 → 3 두 개</p>
 <p>0 두 개, 1 한 개, 3 두 개를 나열해 0,0,1,3,3입니다. 전체 길이도 다섯 개로 유지합니다.<br /><b>실행에서 확인할 장면</b> 종류당 한 번이 아니라 빈도만큼 출력하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 같은 수만 반복하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -104,16 +86,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 정수 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>음수도 포함해 작은 순서대로 모든 값을 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>5<br />-2 3 -5 0 -2</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>-5 -2 -2 0 3</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5<br />-2 3 -5 0 -2</td></tr><tr><td class="col-nowrap">출력</td><td>-5 -2 -2 0 3</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />−5 한 번, −2 두 번, 0과 3이 한 번씩</p>
 <p>-5,-2,-2,0,3 순서입니다. 빈도 배열의 위치를 그대로 출력해 음수 값이 사라지지 않게 합니다.<br /><b>실행에서 확인할 장면</b> 원래 값과 배열 인덱스 변환을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> -5와 5를 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -126,16 +99,7 @@
 <p>첫 줄에 등록 수 N과 질의 수 Q, 다음 줄에 등록할 정수 N개, 마지막 줄에 조회할 정수 Q개를 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>입력한 번호별로 등장 횟수를 질의 순서대로 출력합니다. 없는 번호는 0입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>3 3<br />1000000000 7 1000000000<br />7 8 1000000000</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>1 0 2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>3 3<br />1000000000 7 1000000000<br />7 8 1000000000</td></tr><tr><td class="col-nowrap">출력</td><td>1 0 2</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />7 한 건 → 8 없음 → 10억 두 건</p>
 <p>7은 한 번, 8은 없음, 10억 번호는 두 번입니다. 질의 결과는 이 순서대로 1,0,2입니다.<br /><b>실행에서 확인할 장면</b> 없는 키 조회 전후 저장 크기를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 기록이 비어 있는 경우를 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -148,16 +112,7 @@
 <p>첫 줄에 단어 수 N, 둘째 줄에 공백으로 구분한 단어 N개를 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>가장 자주 나온 단어와 횟수를 출력합니다. 동점이면 사전순으로 처음인 단어를 고릅니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>5<br />pear apple pear apple plum</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>apple 2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5<br />pear apple pear apple plum</td></tr><tr><td class="col-nowrap">출력</td><td>apple 2</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />pear와 apple이 두 번씩 등장 → apple이 사전순에서 앞섬</p>
 <p>apple과 pear가 두 번씩이라 사전순이 앞선 apple을 선택합니다. 첫 등장 순서로 동점을 결정하지 않습니다.<br /><b>실행에서 확인할 장면</b> 해시 순회 순서와 무관한 동점 처리를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 단어 입력 순서를 바꾸세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -170,16 +125,7 @@
 <p>첫 줄에 단어 수 N, 둘째 줄에 공백으로 구분한 단어 N개를 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>각 단어를 처음 등장한 순서대로 한 번씩 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>5<br />cat dog cat ant dog</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>cat dog ant</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>5<br />cat dog cat ant dog</td></tr><tr><td class="col-nowrap">출력</td><td>cat dog ant</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />cat과 dog 첫 등록 → 다음 cat 생략 → ant 추가 → 끝의 dog 생략</p>
 <p>cat,dog,ant가 처음 나타난 순서입니다. 뒤의 cat와 dog는 목록을 늘리지 않습니다.<br /><b>실행에서 확인할 장면</b> 각 단어를 처음 읽었던 순서대로 결과가 나오는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 전부 같은 단어로 실행하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -192,16 +138,7 @@
 <p>첫 줄에 명령 수 Q가 주어집니다. 다음 Q줄에 명령을 한 줄에 하나씩 실행 순서대로 줍니다. 각 명령은 ADD 또는 REMOVE 뒤에 키와 양의 수량이 옵니다. 처음 수량은 모두 0입니다.</p>
 <ul><li>출력</li></ul>
 <p>ADD로 등록된 키를 오름차순으로 한 줄에 키와 최종 수량 한 쌍씩 씁니다. 수량이 0이 된 키도 포함합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>4<br />ADD A 3<br />ADD B 2<br />REMOVE A 2<br />REMOVE B 3</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>A 1<br />B 2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>4<br />ADD A 3<br />ADD B 2<br />REMOVE A 2<br />REMOVE B 3</td></tr><tr><td class="col-nowrap">출력</td><td>A 1<br />B 2</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />A는 3에서 2를 빼고 1 → B는 2에서 3을 뺄 수 없어 2 유지</p>
 <p>A는 3에서 2를 빼 1입니다. B의 3개 제거는 재고 2개로 불가능해 B는 2를 유지합니다.<br /><b>실행에서 확인할 장면</b> 실패한 감소에서 수량이 유지되는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 수량을 정확히 0까지 줄여도 등록 키는 출력하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -214,16 +151,7 @@
 <p>한 줄에 입력할 값은 영문 문자열 한 개입니다.</p>
 <ul><li>출력</li></ul>
 <p>등장한 소문자만 알파벳순으로 한 줄에 하나씩 문자와 횟수를 콜론으로 붙여 씁니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>AaBbA</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>a:3<br />b:2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>AaBbA</td></tr><tr><td class="col-nowrap">출력</td><td>a:3<br />b:2</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />A와 a를 합쳐 세 번 → B와 b를 합쳐 두 번</p>
 <p>A와 a를 합쳐 a가 세 번이고 b가 두 번입니다. 대문자 A를 별도 결과 행으로 만들지 않습니다.<br /><b>실행에서 확인할 장면</b> 변환 전후 키가 같은 항목을 가리키는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 대문자만 있는 입력을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -236,16 +164,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 정수 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>두 번 이상 나온 번호의 종류 수와 그 번호들의 등장 횟수 합을 출력합니다. 중복이 없으면 0 0을 출력합니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>6<br />2 2 2 5 5 7</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>2 5</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>6<br />2 2 2 5 5 7</td></tr><tr><td class="col-nowrap">출력</td><td>2 5</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />2가 세 건, 5가 두 건 → 중복 번호는 두 종류, 해당 기록은 총 다섯 건</p>
 <p>중복 종류는 2와 5 두 개입니다. 해당 기록은 2 세 건과 5 두 건을 합한 다섯 건입니다.<br /><b>실행에서 확인할 장면</b> 중복 종류 수와 중복 기록 수를 구별하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 중복 없는 목록을 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
@@ -258,16 +177,7 @@
 <p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 정수 N개를 순서대로 줍니다.</p>
 <ul><li>출력</li></ul>
 <p>자주 나온 수부터 원래 횟수만큼 나열합니다. 빈도가 같으면 작은 값이 먼저입니다.</p>
-<div class="table-wrap"><table class="notion-table">
-<tr>
-<td>입력</td>
-<td>7<br />3 1 3 2 2 1 3</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>3 3 3 1 1 2 2</td>
-</tr>
-</table></div>
+<div class="table-wrap"><table class="notion-table"><tbody><tr><td class="col-nowrap">입력</td><td>7<br />3 1 3 2 2 1 3</td></tr><tr><td class="col-nowrap">출력</td><td>3 3 3 1 1 2 2</td></tr></tbody></table></div>
 <p>> <b><예제 진행 과정></b><br />3은 세 번 → 1과 2는 두 번씩이므로 작은 1부터 두 번</p>
 <p>3은 세 번이라 먼저 나옵니다. 두 번씩인 1과 2는 작은 1부터 각각 두 개씩 표시합니다.<br /><b>실행에서 확인할 장면</b> 비교 기준과 반복 출력 횟수를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 모든 빈도가 같은 경우를 시험하세요.</p>
 <pre class="code-block"><code class="lang-c++"></code></pre>
