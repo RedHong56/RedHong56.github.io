@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV14 Sort (Bubble, Select, Insertion) | C++ 기초 문법 &amp; OOP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-basic-oop.html">C++ 기초 문법 &amp; OOP</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV14 Sort (Bubble, Select, Insertion)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-basic-oop.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV14 Sort (Bubble, Select, Insertion)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 문법</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-08-16</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">버블·선택·삽입 정렬 직접 구현 및 비교</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>변수 a, b 에다가 숫자 2개를 입력받으세요<br />그리고 a ~ b까지 while을 사용해서 출력 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>2 5<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2 3 4 5<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+    int a, b;
+    cin &gt;&gt; a &gt;&gt; b;
+    if (a &gt; b) return -1;
+
+    while (a &lt;= b)
+    {
+        cout &lt;&lt; a &lt;&lt; &#x27; &#x27;;
+        a++;
+    }
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>숫자 1개를 입력받으세요<br />그 숫자를 5번씩 3 줄을 출력하시면 됩니다<br />이중 while을 사용해서 풀어주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3<br /></td>
+<td>5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>33333<br />33333<br />33333</td>
+<td>55555<br />55555<br />55555</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+    int a;
+    cin &gt;&gt; a;
+
+    int i = 0;
+
+    while (i &lt;= 2)
+    {
+        int j = 0;
+        while (j &lt;= 4)
+        {
+            cout &lt;&lt; a;
+            j++;
+        }
+        cout &lt;&lt; &#x27;\n&#x27;;
+        i++;
+    }
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번:</h4>
+<p><b>*이중 while을 이용하는 문제입니다</b><br />문자 1개를 입력 받으세요<br />그 문자부터 순차적으로 아래와 같이 배열에 값을 채워주세요<br />(중첩된 이중 while 사용)</p>
+<p>> 주의 : 빈 공간은 빈칸으로 바꾸어서 출력 해 주세요<br />NULL문자를 출력하려고 하면 ERROR가 발생합니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>A</td>
+<td>D</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>DEF<br />BC<br />A</td>
+<td>GHI<br />EF<br />D<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+    char arr[3][3] = {&#x27; &#x27;};
+    char a;
+    cin &gt;&gt; a;
+    
+    int i = 2;
+    int x = 0;
+    while (i &gt;= 0)
+    {
+        int j = 0;
+        while (j &lt;= x)
+        {
+            arr[i][j] = a;
+            a++;
+            j++;
+        }
+        x++;
+        i--;
+    }
+
+
+    for (int i = 0; i &lt; 3; i ++)
+    {
+        for (int j = 0; j &lt; 3; j ++)
+        {
+            cout &lt;&lt; arr[i][j];
+        }
+        cout &lt;&lt; &#x27;\n&#x27;;
+    }
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번: ⭐MAX_IDX 만 사용하기(선택 정렬로 풀어보기)</h4>
+<p>숫자 6개를 입력받아주세요<br />그 문자를 정렬한 후 출력 해 주세요 (내림차순)</p>
+<p>> [TIP] select sort (선택정렬)<br />이중 for문을 돌면서 한 쪽으로 작거나 큰 숫자를 몰아주는 방식입니다<br />영상을 보면서 어떻게 코딩해야 하는지 방법을 생각 해 보세요<br />맨 처음 동작 해설 : 숫자 3이 처음 선택되고, 숫자3과 숫자 0을 비교한 후 자리를 교체 합니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 5 1 6 5 8</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>8 6 5 5 3 1</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+void select_sort(int* arr)
+{
+    for (int i = 0; i &lt; 5; i++)
+    {
+        int max = INT_MIN; // = arr[max_idx] 초기화는 = i;
+        int temp = arr[i];
+        int idx = -1;
+        for (int j = i + 1; j &lt; 6; j++)
+        {
+            if (arr[j] &gt; max)
+            {
+                max = arr[j];
+                idx = j;
+            }
+        }
+        if (idx != -1)
+        {
+            arr[i] = arr[idx];
+            arr[idx] = temp;
+            idx = -1;
+        }
+        
+    }
+}
+
+void print(int *arr)
+{
+    for (int i = 0; i &lt; 6; i++)
+    {
+        cout &lt;&lt; arr[i] &lt;&lt; &#x27; &#x27;;
+    }
+}
+
+int main()
+{   
+    int arr[6];
+    for (int i = 0; i &lt; 6; i++)
+        cin &gt;&gt; arr[i];
+
+    select_sort(arr);
+    print(arr);
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번: 버블 정렬로 풀어보기 ⭐</h4>
+<p>한 문장을 입력받아주세요<br />문장을 알파벳 순서대로 정렬하여 출력 해 주세요</p>
+<p>> [HINT] char변수에 저장되는 문자는 사실, 숫자로 구성 되어 있습니다<br />char w = 'A';  //w에는 숫자 65가 저장되어 있음<br />그리고 이 문제를 풀기 위해서는<br />입력받은 문장이 몇 글자인지 알아내야 합니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>ANDBBQ</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>ABBDNQ</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int strLen(char* arr)
+{
+    int len = 0;
+    for (int i = 0; i &lt; 256; i++)
+    {
+        if (arr[i] == &#x27;\0&#x27;)
+        {
+            len = i;
+            return len;
+        }
+    }
+}
+
+// 오름차순
+void bubble_sort(char* arr)
+{
+    int len = strLen(arr);
+    for (int i = 0; i &lt; len; i++)
+    {
+        for (int j = 0; j &lt; len - 1; j++)
+        {
+            if (arr[j] &gt; arr[j+1])
+            {
+                char temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j+1] = temp;
+            }
+        }
+    }
+}
+
+int main()
+{
+    char arr[256];
+    cin &gt;&gt; arr;
+
+    bubble_sort(arr);
+
+    for (int i = 0; i &lt; strLen(arr); i++)
+    {
+        cout &lt;&lt; arr[i];
+    }
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번:</h4>
+<p>아래 문장 3개를 하드코딩 해 주세요<br />"BBQWORLD"<br />"KFCAPPLE"<br />"LOT"<br />그리고 문자 1개를 입력받아주세요.<br />세 문장중에서 입력받은 문자가 몇 개 있는지 출력 해 주세요</p>
+<blockquote class="notion-quote"><p>[TIP] 여러 문장을 하드코딩 하는 방법<br />char vect[2][5] = \{"BBQA", "KFC"\};<br />이렇게 하면 이렇게 배열에 값이 채워집니다<br />B B Q A \\0<br />K F C \\0 \\0</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>B</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{   
+    char vect[3][9] =
+    {
+        {&quot;BBQWORLD&quot;},
+        {&quot;KFCAPPLE&quot;},
+        {&quot;LOT&quot;}
+    };
+
+    char a;
+    cin &gt;&gt; a;
+    int cnt = 0;
+    for (int i = 0; i &lt; 3; i++)
+    {
+        for (int j = 0; j &lt; 3; j++)
+        {
+            if (vect[i][j] == &#x27;\0&#x27;) continue;
+
+            if (a == vect[i][j]) cnt++;
+        }
+    }
+
+    cout &lt;&lt; cnt;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<p>main 함수에서 3 x 3 배열을 만들고 Magic이라는 함수로 배열을 보내주세요 (함수호출)<br />magic함수에서 아래와 같이 중첩 2중for문을 돌려 배열을 채워주세요<br />1 2 3<br />  4 5<br />     6<br />이제 output함수에서 3 x 3배열을 출력 해 주세요<br />이때 빈칸은 " "공백으로 바꾸어서 출력 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>123<br />-45<br />—6</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+void Magic(int (*arr)[3])
+{
+    int a = 1;
+    int x = 0;
+    for (int i = 0; i &lt; 3; i++)
+    {
+        for (int j = x; j &lt; 3; j++)
+        {
+            arr[i][j] = a;
+            a++;
+        }
+        x++;
+    }
+}
+
+void Output(int (*arr)[3])
+{
+    for (int i = 0; i &lt; 3; i++)
+    {
+        for (int j = 0; j &lt; 3; j++)
+        {
+            if (arr[i][j]) cout &lt;&lt; arr[i][j];
+            else cout &lt;&lt; &#x27; &#x27;;
+        }
+        cout &lt;&lt; &#x27;\n&#x27;;
+    }
+}
+
+int main()
+{   
+    int arr[3][3] = {0};
+ 
+    Magic(arr);
+    Output(arr);
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 8번:</h4>
+<p>세 문장을 입력받고, 문장의 길이를 출력하는 프로그램을 만들고자 합니다</p>
+<ul><li>main함수<ul><li>세 문장을 저장할 수 있는 3 x 10 배열을 만들고, 이곳에 세 문장을 입력 받으세요</li><li>CountLine함수에 문장배열을 넘겨주세요</li></ul></li><li>CountLine함수<ul><li>전달받은 문장배열에 있는 세 문장의 길이를 구한 후, 문장과 길이를 출력 해 주세요</li></ul></li></ul>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>DATA<br />TOPCON<br />BBQ</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4=DATA<br />6=TOPCON<br />3=BBQ</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+void CountLine(char (*arr)[10])
+{
+    int len[3] = { 0 };
+
+    for (int i = 0; i &lt; 3; i++)
+    {
+        //길이 측정
+        for (int j = 0; j &lt; 10; j++)
+        {
+            if (arr[i][j] == &#x27;\0&#x27;)
+            {
+                len[i] = j;
+            }
+        }
+
+        // 출력
+        cout &lt;&lt; len[i] &lt;&lt; &#x27;=&#x27; &lt;&lt; arr[i] &lt;&lt; &#x27;\n&#x27;;
+    }
+}
+
+int main()
+{   
+    char arr[3][10];
+    for (int i = 0; i &lt; 3; i++)
+        cin &gt;&gt; arr[i];
+
+    CountLine(arr);
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 9번:</h4>
+<p>최대 5글자인 문장 4개를 입력받아주세요 (2차배열에 입력받아주세요)<br />입력받은 문장에서 알파벳 A, B가 모두 존재하면 "대발견" 출력<br />알파벳 A, B중 하나만 존재하면 "중발견" 출력<br />알파벳 A, B가 모두 존재하지 않으면 "미발견" 출력</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>SHOW<br />YOUR<br />JASON<br />DATA<br /></td>
+<td>Alchemy<br />Beta<br />Chris<br />DAS</td>
+<td>GHOST<br />HONG<br />SOON<br />KYU</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>중발견</td>
+<td>대발견</td>
+<td>미발견</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+bool A = false, B = false;
+int main()
+{   
+    char arr[4][6];
+    for (int i = 0; i &lt; 4; i++)
+    {
+        cin &gt;&gt; arr[i];
+        
+        // AB 확인
+        for (int j = 0; j &lt; 6; j++)
+        {
+            if (arr[i][j] == &#x27;\0&#x27;) continue;
+
+            if (arr[i][j] == &#x27;A&#x27;) A = true;
+            if (arr[i][j] == &#x27;B&#x27;) B = true;
+        }
+    }
+
+    // 결과 출력
+    if (A &amp;&amp; B) cout &lt;&lt; &quot;대발견&quot;;
+    else if (A || B) cout &lt;&lt; &quot;중발견&quot;;
+    else cout &lt;&lt; &quot;미발견&quot;;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 10번:</h4>
+<p>2차배열에 두 문장을 입력받아주세요 (최대 5글자)<br />그리고 12칸짜리 1차원 char배열을 선언 해 주세요<br />입력받은 두 문장을 1차원 배열에 옮긴 후 출력 해 주세요</p>
+<p>> [HINT] 먼저 두 문장의 길이를 먼저 구해야 합니다<br />그리고 for문을 각각 돌려 1차배열에 값을 채우면 됩니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>World<br />BBQ</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>WorldBBQ</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int strLen(char (*arr))
+{
+    int len = 0;
+    for (int i = 0; i &lt; 6; i++)
+    {
+        if (arr[i] == &#x27;\0&#x27;)
+        {
+            len = i;
+            return len;
+        }
+    }
+}
+
+int main()
+{   
+    char arr[2][6];
+    for (int i = 0; i &lt; 2; i++)
+        cin &gt;&gt; arr[i];
+
+    char answer[12] = { &#x27; &#x27; };
+
+    // str 1 길이
+    int len1 = strLen(arr[0]);
+    int len2 = strLen(arr[1]);
+
+    for (int i = 0; i &lt; 12; i++)
+    {
+        if ( i &lt; len1)
+            answer[i] = arr[0][i];
+        else if (i &lt; len1+len2)
+            answer[i] = arr[1][i - len1];
+
+        // 출력
+        cout &lt;&lt; answer[i];
+    }
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 11번: 삽입 정렬 사용하기(오름차순) ⭐</h4>
+<p>D A T A W \\0<br />B B Q K \\0 \\0<br />위와 같이 문장 2개를 2차배열에 하드코딩 해 주세요<br />숫자 하나를 입력받습니다<br />입력받은 숫자가 홀수면 윗줄을 정렬하고<br />입력받은 숫자가 짝수면 아랫줄을 정렬 해 주세요<br />ex) 만약 1을 입력받았다면 홀수이므로 윗줄만 정렬해야 합니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3<br /></td>
+<td>4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>AADTW<br />BBKQ</td>
+<td>AADTW<br />BBKQ</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+// 삽입정렬 (오름차순)
+void injection_sort(char *arr)
+{
+    for (int i = 1; i &lt; 6; i++)
+    {
+        if (arr[i] == &#x27;\0&#x27;) break;
+        
+        int temp = arr[i];
+        int j = i - 1;
+        for (;j &gt;= 0; j--)
+        {
+
+            if (temp &lt; arr[j])
+            {
+                arr[j + 1] = arr[j];
+            }
+            else
+                break;
+        }
+        arr[j + 1] = temp;
+
+    }
+}
+
+int main()
+{   
+    char arr[2][6] =
+    {
+        {&quot;DATAW&quot;},
+        {&quot;QKBB&quot;}
+    };
+
+    int a;
+    cin &gt;&gt; a;
+
+    if (a % 2)
+        injection_sort(arr[0]);
+    else
+        injection_sort(arr[1]);
+
+    // 출력
+    for (int i = 0; i &lt; 2; i++)
+    {
+        for (int j = 0; j &lt; 6; j++)
+        {
+            cout &lt;&lt; arr[i][j];
+        }
+        cout &lt;&lt; &#x27;\n&#x27;;
+    }
+
+    return 0;
+}</code></pre>
+<ul><li>처음  나의 삽입 정렬 코드 → j 하나로 이동하는 idx값 추적하는 법</li></ul>
+<pre class="code-block"><code class="lang-c++">  void injection_sort(char *arr)
+  {
+      for (int i = 1; i &lt; 6; i++)
+      {
+          if (arr[i] == &#x27;\0&#x27;) break;
+          
+          int idx = i;
+          
+          for (int j = i - 1; j &gt;= 0; j--)
+          {
+
+              if (arr[idx] &lt; arr[j])
+              {
+                  int temp = arr[idx];
+                  arr[idx] = arr[j];
+                  arr[j] = temp;
+                  idx--;
+              }
+              else
+                  break;
+          }
+
+      }
+  }</code></pre>
+<h4 id="h-2">연습 문제 12번:</h4>
+<p>아래와 같은 문장을 하드코딩 해 주세요<br />P O T I O \\0<br />A B C D E \\0<br />Y O U R E \\0<br />그리고 변수 a, b에 숫자 2개를 입력받아주세요<br />각 문장에서 a ~ b에 해당하는 칸의 글자를 뽑아내어 출력 하시면 됩니다<br />(2중 for문을 이용하세요, a <= b)<br />만약 1 ~ 3을 입력하였다면 1번칸 ~ 3번칸에 해당하는 글자들을 뽑으면 됩니다<br />P O T I O \\0<br />A B C D E \\0<br />Y O U R E \\0</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>OTIBCDOUR</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+    char arr[3][6] =
+    {
+        {&quot;POTIO&quot;},
+        {&quot;ABCDE&quot;},
+        {&quot;YOURE&quot;}
+    };
+
+    int a, b;
+    cin &gt;&gt; a &gt;&gt; b;
+
+    for (int i = 0; i &lt; 3; i++)
+    {
+        for (int j = a; j &lt;= b; j++)
+        {
+            cout &lt;&lt; arr[i][j];
+        }
+    }
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 13번:</h4>
+<p>char 변수 2개를 만들고 문자 2개를 입력받아주세요<br />그리고 그 문자를 가르키는 포인터 2개를 만들어주세요<br />포인터만을 이용하여 두개의 char변수를 SWAP 하고 출력 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>D A</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>A D</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+    char a, b;
+    cin &gt;&gt; a &gt;&gt; b;
+
+    char* pa = &amp;a, * pb = &amp;b;
+
+    char temp = *pa;
+    *pa = *pb;
+    *pb = temp;
+
+    cout &lt;&lt; a &lt;&lt; &#x27; &#x27; &lt;&lt; b;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 14번:</h4>
+<p>두 문장을 하나의 이차배열에 입력받아주세요 (최대 8글자)<br />B a c k L o g<br />B a c k B t<br />두 문장에서 같은 index에 있지만 다른 글자가 몇개인지 Counting 하여 출력 해 주세요<br />만약 "BackLog" "BackBt" 두 문장을 입력받았다면 다른 글자는 총 3글자 입니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>BackLog<br />BackBt</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+    char arr[2][8] =
+    {
+        {&quot;BackLog&quot;},
+        {&quot;BackBt&quot;}
+    };
+
+    int cnt = 0;
+
+    for (int i = 0; i &lt; 8; i++)
+    {
+        if (arr[0][i] == &#x27;\0&#x27; &amp;&amp; arr[1][i] == &#x27;\0&#x27;) break;
+
+        if (arr[0][i] != arr[1][i]) cnt++;
+    }
+
+    cout &lt;&lt; cnt;
+    return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="303fee753fc383d38da3017a43633a74.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-basic-oop.html">목록으로</a>
+        <a class="back-btn" href="7f1fee753fc38373862b018cb4f0c123.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

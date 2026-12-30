@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV19_1 CodingTest Prep: Design | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV19_1 CodingTest Prep: Design</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV19_1 CodingTest Prep: Design</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 알고리즘</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-11-15</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h1 id="h-1">1.배열 섞기 (Shuffle an Array)</h1>
+<h3 id="h-2">문제 설명</h3>
+<ul><li>정수 배열 nums 가 주어질 때, 해당 배열을 무작위로 섞는 알고리즘을 설계하세요.</li><li>모든 배열의 순열(permutation)은 동일한 확률로 반환되어야 합니다.</li><li>Solution 클래스를 다음과 같이 구현하세요:<ul><li><code>Solution(int[] nums)</code><br />→ 객체를 배열 nums 로 초기화합니다.</li><li><code>int[] reset()</code><br />→ 배열을 초기 상태로 되돌리고 반환합니다.</li><li><code>int[] shuffle()</code><br />→ 배열을 무작위로 섞은 결과를 반환합니다.<br />TIP : rand() 함수를 활용</li></ul></li></ul>
+<h3 id="h-3">예시</h3>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="70.32986450195312" />
+<col width="369.3298645019531" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>["Solution", "shuffle", "reset", "shuffle"]<br />[[[1, 2, 3]], [], [], []]<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>[null, [3, 1, 2], [1, 2, 3], [1, 3, 2]]</td>
+</tr>
+</table></div>
+<h3 id="h-4">설명</h3>
+<pre class="code-block"><code class="lang-c++">Solution solution({ 1, 2, 3 });
+solution.shuffle(); // 예: [3, 1, 2] 반환. [1,2,3]
+의 어떤 순열도 동일한 확률로 나올 수 있음
+solution.reset(); // [1, 2, 3] 반환 (초기 상태로
+복원)
+solution.shuffle(); // 예: [1, 3, 2] 반환 (무작위 순
+열)</code></pre>
+<h3 id="h-5">제약 조건</h3>
+<ul><li>1 <= nums.length <= 50</li><li>10⁶ <= nums[i] <= 10⁶</li><li>배열의 모든 원소는 서로 다름</li><li>reset() 과 shuffle() 은 총 최대 10,000번 호출될 수 있음</li></ul>
+<pre class="code-block"><code class="lang-c++">class Solution
+{
+vector&lt;int&gt; original;
+int n;
+public:
+Solution(const vector&lt;int&gt;&amp; nums)
+{
+}
+vector&lt;int&gt; reset()
+{
+}
+vector&lt;int&gt; shuffle()
+{
+//make a copy of the original
+vector&lt;int&gt; shuffled = original;
+return shuffled;
+}
+};</code></pre>
+<h3 id="h-6">작성 코드</h3>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+class Solution
+{
+	vector&lt;int&gt; original;
+	int n;
+public:
+	Solution(const vector&lt;int&gt;&amp; nums)
+	{
+		original = nums;
+	}
+	vector&lt;int&gt; reset()
+	{
+		return original;
+	}
+	vector&lt;int&gt; shuffle()
+	{
+		//make a copy of the original
+		vector&lt;int&gt; shuffled = original;
+		int len = original.size();
+		bool* checkUse = new bool[len](false);
+
+		for (int i = 0; i &lt; len; i++)
+		{
+			int idx = rand() % len;
+			while (true)
+			{
+				idx = rand() % len;
+				if (!checkUse[idx])
+				{
+					checkUse[idx] = true;
+					break;
+				}
+			}
+
+			shuffled[i] = original[idx];
+		}
+
+		delete[] checkUse;
+
+		return shuffled;
+	}
+};
+
+void print(vector&lt;int&gt; v)
+{
+	for (int i = 0; i &lt; v.size(); i++)
+		cout &lt;&lt; v[i] &lt;&lt; &#x27; &#x27;;
+	cout &lt;&lt; endl;
+}
+
+int main()
+{
+	Solution solution({ 1, 2, 3 });
+	vector sample = solution.shuffle(); // 예: [3, 1, 2] 반환. [1,2,3]의 어떤 순열도 동일한 확률로 나올 수 있음
+	print(sample);
+	sample = solution.reset(); // [1, 2, 3] 반환 (초기 상태로복원)
+	print(sample);
+	print(solution.shuffle()); // 예: [1, 3, 2] 반환 (무작위 순열)
+	
+}</code></pre>
+<h1 id="h-7">2.Min Stack (최솟값을 추적하는 스택)</h1>
+<h3 id="h-8">문제 설명</h3>
+<p>다음 연산들을 **상수 시간(O(1))**에 지원하는 스택을 설계하세요:</p>
+<ul><li><code>push(int val)</code> : 스택에 원소 val 을 추가합니다.</li><li><code>pop()</code> : 스택의 맨 위 원소를 제거합니다.</li><li><code>top()</code> : 스택의 맨 위 원소를 반환합니다.</li><li><code>getMin()</code> : 스택 내 최소값을 반환합니다.</li></ul>
+<h3 id="h-9">클래스 정의</h3>
+<ul><li>모든 연산은 O(1) 시간 복잡도로 수행되어야 합니다.</li><li>다음과 같이 MinStack 클래스를 구현하세요:</li></ul>
+<pre class="code-block"><code class="lang-c++">MinStack() // 스택 객체 초기화
+push(int val) // val을 스택에 삽입
+pop() // 맨 위 원소 제거
+top() -&gt; int // 맨 위 원소 반환
+getMin() -&gt; int // 현재 스택의 최소값 반환</code></pre>
+<h3 id="h-10">예시</h3>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="70.32986450195312" />
+<col width="369.3298645019531" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>["MinStack","push","push","push","getMin","pop","top","getMin"]<br />[[],[-2],[0],[-3],[],[],[],[]]<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>[null,null,null,null,-3,null,0,-2]<br /></td>
+</tr>
+</table></div>
+<h3 id="h-11">설명</h3>
+<pre class="code-block"><code class="lang-c++">MinStack minStack;
+minStack.push(-2); // [-2]
+minStack.push(0); // [-2, 0]
+minStack.push(-3); // [-2, 0, -3]
+minStack.getMin(); // =&gt; -3
+minStack.pop(); // [-2, 0]
+minStack.top(); // =&gt; 0
+minStack.getMin(); // =&gt; -2</code></pre>
+<h3 id="h-12">제약 조건</h3>
+<ul><li>2³¹ <= val <= 2³¹ - 1</li><li>pop , top , getMin 는 항상 비어 있지 않은 스택에서 호출됩니다.</li><li>최대 30,000 번까지 push , pop , top , getMin 함수가 호출될 수 있습니다</li></ul>
+<h3 id="h-13">작성 코드</h3>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+struct Node
+{
+	int val;
+	Node* next;
+	Node* prev;
+};
+
+class MinStack
+{
+public:
+	MinStack() : min(INT_MAX), size(0), head(nullptr), tail(nullptr) {};
+	~MinStack() 
+	{
+		if (head == nullptr) return;
+
+		Node* t = head-&gt;next;
+		while (t != nullptr)
+		{
+			delete t-&gt;prev;
+			t = t-&gt;next;
+		}
+		delete t;
+		head = nullptr;
+		tail = nullptr;
+	}
+	void push(int data)
+	{
+		Node* t = new Node(data, nullptr, nullptr);
+		size++;
+
+		if (min &gt; data) min = data;
+
+		if (head == nullptr)
+		{
+			head = t;
+			tail = t;
+		}
+		else
+		{
+			tail-&gt;next = t;
+			t-&gt;prev = tail;
+			tail = t;
+		}
+	}
+	int getMin() 
+	{
+		std::cout &lt;&lt; &quot;MIN:&quot; &lt;&lt; min &lt;&lt; endl;
+		return min; 
+	}
+	void pop()
+	{
+		if (head == nullptr) return;
+
+		if (head == tail)
+		{
+			min = INT_MAX;
+			delete head;
+			head = nullptr;
+			tail = nullptr;
+			size--;
+		}
+		else
+		{
+			Node* t = tail-&gt;prev;
+			delete tail;
+			tail = t;
+			tail-&gt;next = nullptr;
+			size--;
+		}
+	}
+	int top() 
+	{
+		int t = tail ? tail-&gt;val : -1;
+		std::cout &lt;&lt; &quot;TOP:&quot; &lt;&lt; t &lt;&lt; endl;
+		
+		return t;
+	}
+	void printStk()
+	{
+		Node* t = head;
+		std::cout &lt;&lt; &quot;STK: &quot;;
+		while (t != tail)
+		{
+			std::cout &lt;&lt; t-&gt;val &lt;&lt; &#x27; &#x27;;
+			t = t-&gt;next;
+		}
+		std::cout &lt;&lt; t-&gt;val &lt;&lt; &#x27; &#x27; &lt;&lt; endl;
+	}
+
+private:
+	int min;
+	int size;
+	Node* head;
+	Node* tail;
+};
+
+int main()
+{
+	MinStack minStack;
+	minStack.push(-2); // [-2]
+	minStack.printStk();
+	minStack.push(0); // [-2, 0]
+	minStack.printStk();
+	minStack.push(-3); // [-2, 0, -3]
+	minStack.printStk();
+
+	minStack.getMin(); // =&gt; -3
+	minStack.pop(); // [-2, 0]
+	minStack.printStk();
+	minStack.top(); // =&gt; 0
+	minStack.getMin(); // =&gt; -2
+	minStack.printStk();
+	
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="4f3fee753fc38299b203819e6d76b354.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="539fee753fc383bcb8ac012bd28d2d62.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

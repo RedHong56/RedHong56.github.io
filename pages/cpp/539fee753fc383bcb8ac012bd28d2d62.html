@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV19_2 CodingTest Design | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV19_2 CodingTest Design</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV19_2 CodingTest Design</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 알고리즘</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-11-15</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">2. 틱택토, 4. set 설계</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h1 id="h-1">1. 2차원 벡터 평탄화 (Flatten 2D Vector)</h1>
+<h3 id="h-2">설명</h3>
+<p>2차원 벡터(2D vector)를 1차원처럼 순회할 수 있도록 평탄화(flatten) 하는 이터레이터(iterator)를 설계하세요. 이 이터레이터는 next 와 hasNext 연산을 지원해야 합니다.</p>
+<p><code>Vector2D</code> 클래스를 구현하세요:</p>
+<ul><li><code>Vector2D(int[][] vec)</code> : 2차원 벡터 vec 로 객체를 초기화합니다.</li><li><code>next()</code> : 2차원 벡터에서 다음 원소를 반환하고, 포인터를 한 칸 앞으로 이동합니다. next 호출은 항상 유효하다고 가정해도 됩니다.</li><li><code>hasNext()</code> : 아직 반환하지 않은 원소가 남아 있으면 true , 없으면 false 를 반환합니다.</li></ul>
+<h3 id="h-3">예시</h3>
+<pre class="code-block"><code class="lang-c++">입력
+[&quot;Vector2D&quot;, &quot;next&quot;, &quot;next&quot;, &quot;next&quot;, &quot;hasNext&quot;, &quot;hasNext&quot;, &quot;next&quot;, &quot;hasNext&quot;]
+[[[[1, 2], [3], [4]]], [], [], [], [], [], [], []]
+출력
+[null, 1, 2, 3, true, true, 4, false]
+설명
+Vector2D vector2D = new Vector2D([[1, 2], [3], [4]]);
+vector2D.next(); // 1 반환
+vector2D.next(); // 2 반환
+vector2D.next(); // 3 반환
+vector2D.hasNext(); // True 반환
+vector2D.hasNext(); // True 반환
+vector2D.next(); // 4 반환
+vector2D.hasNext(); // False 반환</code></pre>
+<h3 id="h-4">주의사항</h3>
+<ol><li><code>Vector2D</code> 에 선언한 클래스 변수/정적 변수(static/class variables)는 여러 테스트 케이스에 걸쳐 유지될 수 있으므로, 반드시 초기화(RESET) 해주세요. 자세한 내용은 여기를 참고하세요.</li><li><code>next()</code> 호출은 항상 유효합니다. 즉, next() 가 호출될 때는 2차원 벡터에 최소 한 개 이상의 다음 원소가 존재합니다.</li></ol>
+<h3 id="h-5">제약 조건</h3>
+<ul><li>0 <= vec.length <= 200</li><li>0 <= vec[i].length <= 500</li><li>-500 <= vec[i][j] <= 500</li><li>next 와 hasNext 는 최대 10\^5 번 호출됩니다.</li></ul>
+<h3 id="h-6">작성 코드</h3>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+class Vector2D
+{
+public:
+	Vector2D(const vector&lt;vector&lt;int&gt;&gt;&amp; arr) :Arr(arr), C(0), R(0) {}
+	int next() 
+	{
+		if (!hasNext()) return Arr[C][R];
+		int t = Arr[C][R];
+		R++;
+		if (Arr[C].size() == R)
+		{
+			R = 0;
+			C += 1;
+		}
+		return t;
+	}
+	bool hasNext() 
+	{
+		if (C == Arr.size()) return false;
+		return true;
+	}
+private:
+	vector&lt;vector&lt;int&gt;&gt; Arr;
+	int C;
+	int R;
+};
+
+int main()
+{
+	Vector2D* vector2D = new Vector2D({ {1,2}, {3}, {4} });
+	cout &lt;&lt;  vector2D-&gt;next(); // 1 반환
+	cout &lt;&lt; vector2D-&gt;next(); // 2 반환
+	cout &lt;&lt;  vector2D-&gt;next(); // 3 반환
+	cout &lt;&lt; vector2D-&gt;hasNext(); // True 반환
+	cout &lt;&lt; vector2D-&gt;hasNext(); // True 반환
+	cout &lt;&lt; vector2D-&gt;next(); // 4 반환
+	cout &lt;&lt; vector2D-&gt;hasNext(); // False 반환
+	
+	return 0;
+}</code></pre>
+<h1 id="h-7">2. 틱택토 설계 (Design Tic-Tac-Toe)</h1>
+<h3 id="h-8">설명</h3>
+<p><code>n x n</code> 보드에서 두 명이 플레이하는 틱택토 게임에 대해 아래 규칙을 가정합니다:</p>
+<ol><li>각 수는 항상 유효하며, 비어 있는 칸에만 놓입니다.</li><li>승리 조건이 달성되면 더 이상 수를 둘 수 없습니다.</li><li>어떤 플레이어가 가로/세로/대각선 중 하나에 자신의 표시를 n 개 연속으로 놓으면<br />승리합니다.</li></ol>
+<p><code>TicTacToe</code> 클래스를 구현하세요:</p>
+<ul><li>TicTacToe(int n) : 보드 크기 n 으로 객체를 초기화합니다.</li><li>int move(int row, int col, int player) : player (id가 1 또는 2인 플레이어)가<br />(row, col) 칸에 표시를 둡니다. 수는 항상 유효하며, 두 플레이어는 번갈아 수를둡니다. 반환값은 다음과 같습니다.<ul><li>수를 둔 뒤 승자가 없으면 0</li><li>player 1이 승리하면 1</li><li>player 2가 승리하면 2</li></ul></li></ul>
+<h3 id="h-9">예시</h3>
+<pre class="code-block"><code class="lang-c++">입력
+[&quot;TicTacToe&quot;, &quot;move&quot;, &quot;move&quot;, &quot;move&quot;, &quot;move&quot;, &quot;move&quot;, &quot;move&quot;, &quot;move&quot;]
+[[3], [0, 0, 1], [0, 2, 2], [2, 2, 1], [1, 1, 2], [2, 0, 1], [1, 0, 2], [2, 1,
+1]]
+출력
+[null, 0, 0, 0, 0, 0, 0, 1]
+설명
+TicTacToe ticTacToe = new TicTacToe(3);
+player 1은 &quot;X&quot;, player 2는 &quot;O&quot;라고 가정합니다.
+ticTacToe.move(0, 0, 1); // 0 반환 (승자 없음)
+|X| | |
+| | | | // player 1이 (0, 0)에 둠
+| | | |
+ticTacToe.move(0, 2, 2); // 0 반환 (승자 없음)
+|X| |O|
+| | | | // player 2가 (0, 2)에 둠
+| | | |
+ticTacToe.move(2, 2, 1); // 0 반환 (승자 없음)
+|X| |O|
+| | | | // player 1이 (2, 2)에 둠
+| | |X|
+ticTacToe.move(1, 1, 2); // 0 반환 (승자 없음)
+|X| |O|
+| |O| | // player 2가 (1, 1)에 둠
+| | |X|
+ticTacToe.move(2, 0, 1); // 0 반환 (승자 없음)
+|X| |O|
+| |O| | // player 1이 (2, 0)에 둠
+|X| |X|
+ticTacToe.move(1, 0, 2); // 0 반환 (승자 없음)
+|X| |O|
+|O|O| | // player 2가 (1, 0)에 둠
+|X| |X|
+ticTacToe.move(2, 1, 1); // 1 반환 (player 1 승리)
+|X| |O|
+|O|O| | // player 1이 (2, 1)에 둠
+|X|X|X|</code></pre>
+<h3 id="h-10">제약 조건</h3>
+<ul><li>2 <= n <= 100</li><li>player 는 1 또는 2 입니다.</li><li>0 <= row, col < n</li><li>서로 다른 move 호출에 대해 (row, col) 은 항상 유일합니다(같은 칸에 두 번 두지않음).</li><li>move 는 최대 n\^2 번 호출됩니다.</li></ul>
+<h3 id="h-11">추가 질문(Follow-up): move() 연산을 매번 O(n\^2) 보다 더 빠르게 할 수 있나요?</h3>
+<ul><li>왜 O(N*N)? → O(4N) 아닌가</li></ul>
+<h3 id="h-12">작성 코드</h3>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+class TicTacToe
+{
+public:
+	TicTacToe(int n) : Board(n, vector&lt;int&gt;(n, 0)) {}
+	bool Check(int col, int row, int player)
+	{
+		bool check = true;
+		// 2,4
+		for (int i = 0; i &lt; Board.size(); i++)
+		{
+			if (Board[i][i] != player )  check = false;
+		}
+		if (check) return check;
+		// 1,3
+		check = true;
+		for (int i = 0; i &lt; Board.size(); i++)
+		{
+			if (Board[i][Board.size() - 1 - i] != player)  check = false;
+		}
+		if (check) return check;
+
+		// 가로
+		check = true;
+		for (int i = 0; i &lt; Board.size(); i++)
+		{
+			if (Board[col][i] != player)  check = false;
+		}
+		if (check) return check;
+		
+		// 세로
+		check = true;
+		for (int i = 0; i &lt; Board.size(); i++)
+		{
+			if (Board[i][row] != player)  check = false;
+		}
+		if (check) return check;
+
+		return check;
+	}
+	int move(int col, int row, int player)
+	{
+		if (col &lt; 0 || col &gt;= Board.size() || row &lt; 0 || row &gt;= Board.size()) return -1;
+
+		if (Board[col][row] != 0)  return -1;
+
+		Board[col][row] = player;
+
+		if (Check(col, row, player)) return player;
+
+		return 0;
+	}
+
+private:
+	vector&lt;vector&lt;int&gt;&gt; Board;
+};
+
+int main()
+{
+	TicTacToe* ticTacToe = new TicTacToe(3);
+
+	cout &lt;&lt;  ticTacToe-&gt;move(0, 0, 1); // 0 반환 (승자 없음)s
+
+	cout &lt;&lt;  ticTacToe-&gt;move(0, 2, 2); // 0 반환 (승자 없음)
+
+	cout &lt;&lt;  ticTacToe-&gt;move(2, 2, 1); // 0 반환 (승자 없음)
+
+	cout &lt;&lt;  ticTacToe-&gt;move(1, 1, 2); // 0 반환 (승자 없음)
+
+	cout &lt;&lt;  ticTacToe-&gt;move(2, 0, 1); // 0 반환 (승자 없음)
+
+	cout &lt;&lt;  ticTacToe-&gt;move(1, 0, 2); // 0 반환 (승자 없음)
+
+	cout &lt;&lt; ticTacToe-&gt;move(2, 1, 1); // 1 반환 (player 1 승리)
+
+}</code></pre>
+<h3 id="h-13">메모</h3>
+<ul><li>벡터 초기화 vector(size , val)</li><li>Board(n, vector<int>(n, 0))</li></ul>
+<h1 id="h-14">3. 이진 트리 직렬화/역직렬화 (Serialize and<br />Deserialize Binary Tree)</h1>
+<h3 id="h-15">설명</h3>
+<p>직렬화(Serialization) 란 자료구조/객체를 비트 시퀀스 형태로 변환하는 과정입니다.<br />이렇게 변환하면 파일이나 메모리 버퍼에 저장하거나, 네트워크를 통해 전송한 뒤, 동일하거나 다른 환경에서 다시 복원할 수 있습니다.<br />이진 트리를 직렬화하고 역직렬화하는 알고리즘을 설계하세요. 직렬화/역직렬화 방식에는 제한이 없습니다. 핵심은 이진 트리를 문자열로 직렬화할 수 있고, 그 문자열을 이용해 원래 트리 구조로 복원(역직렬화) 할 수 있어야 한다는 점입니다.</p>
+<p>추가 설명(Clarification):<br />입출력 형식은 LeetCode에서 이진 트리를 직렬화하는 방식과 동일합니다. 다만 반드<br />시 이 포맷을 따라야 하는 것은 아니며, 창의적으로 다른 접근을 사용해도 됩니다.</p>
+<h3 id="h-16">예시</h3>
+<p>예시 1:</p>
+<p>입력: root = [1,2,3,null,null,4,5]<br />출력: [1,2,3,null,null,4,5]</p>
+<p>예시 2:</p>
+<p>입력: root = []<br />출력: []</p>
+<h3 id="h-17">제약 조건</h3>
+<ul><li>트리 노드 수는 [0, 10\^4] 범위입니다.</li><li>-1000 <= Node.val <= 1000</li></ul>
+<h3 id="h-18">작성 코드</h3>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+struct Node
+{
+	int val;
+	Node* left;
+	Node* right;
+};
+
+class Tree
+{
+public:
+	Tree() : Head(nullptr) {}
+
+	void insert(int data) 
+	{
+		Node* newNode = new Node(data, nullptr, nullptr);
+		if (Head == nullptr)
+		{
+			if (data == 0) return; // 루트가 NULL인 경우 무시
+			Head = new Node(data);
+			Queue.push(Head);
+		}
+		else
+		{
+			Node* t = Queue.front();
+			if (CheckLeft)
+			{
+				t-&gt;left = newNode;
+				CheckLeft = false;
+			}
+			else
+			{
+				t-&gt;right = newNode;
+				CheckLeft = true;
+				Queue.pop();
+			}
+			Queue.push(newNode);
+		}
+	}
+
+	void order()
+	{
+		queue&lt;Node*&gt; q;
+		if (Head == nullptr) return;
+
+		q.push(Head);
+		while (!q.empty())
+		{
+			Node* t = q.front();
+			q.pop();
+			cout &lt;&lt; t-&gt;val &lt;&lt; &#x27; &#x27;;
+			if (t-&gt;left) q.push(t-&gt;left);
+			if (t-&gt;right)q.push(t-&gt;right);
+			
+		}
+	}
+
+private:
+	Node* Head;
+	queue&lt;Node*&gt; Queue;
+	bool CheckLeft = true;
+};
+
+int main()
+{
+	Tree t;
+	int data1[7] = {1,2,3,0,0,4,5};
+	for (auto i : data1)
+		t.insert(i);
+
+	t.order();
+
+	return 0;
+}</code></pre>
+<h1 id="h-19">4. 삽입/삭제/랜덤 추출 O(1) (Insert Delete<br />GetRandom O(1)) ⭐</h1>
+<h3 id="h-20">설명</h3>
+<p><code>RandomizedSet</code> 클래스를 구현하세요:</p>
+<ul><li><code>RandomizedSet()</code> : RandomizedSet 객체를 초기화합니다.</li><li><code>bool insert(int val)</code> : 값 val 이 없다면 set에 삽입합니다. 삽입이 새로 일어났다면 true , 이미 존재했다면 false 를 반환합니다.</li><li><code>bool remove(int val)</code> : 값 val 이 있다면 set에서 삭제합니다. 삭제에 성공하면true , 존재하지 않으면 false 를 반환합니다.</li><li><code>int getRandom()</code> : 현재 set에 있는 원소 중 하나를 랜덤으로 반환합니다(이 메서드가 호출될 때 최소 한 개 이상의 원소가 존재함이 보장됩니다). 각 원소는 <span class="nc-red">동일한 확률로 반환</span>되어야 합니다.</li></ul>
+<p><b><span class="nc-red">각 함수는 평균적으로 O(1) 시간 복잡도로 동작하도록 구현해야 합니다.</span></b></p>
+<h3 id="h-21">예시</h3>
+<pre class="code-block"><code class="lang-c++">입력
+[&quot;RandomizedSet&quot;, &quot;insert&quot;, &quot;remove&quot;, &quot;insert&quot;, &quot;getRandom&quot;, &quot;remove&quot;, &quot;insert&quot;,
+&quot;getRandom&quot;]
+[[], [1], [2], [2], [], [1], [2], []]
+출력
+[null, true, false, true, 2, true, false, 2]
+설명
+RandomizedSet randomizedSet = new RandomizedSet();
+randomizedSet.insert(1); // 1 삽입, true 반환
+randomizedSet.remove(2); // 2 없음, false 반환
+randomizedSet.insert(2); // 2 삽입, true 반환. set = [1,2]
+randomizedSet.getRandom(); // 1 또는 2 중 랜덤 반환
+randomizedSet.remove(1); // 1 삭제, true 반환. set = [2]
+randomizedSet.insert(2); // 이미 있음, false 반환
+randomizedSet.getRandom(); // 원소가 2뿐이므로 항상 2 반환</code></pre>
+<h3 id="h-22">제약 조건</h3>
+<ul><li><b><span class="nc-red">2\^31 <= val <= 2\^31 - 1</span></b></li><li>insert , remove , getRandom 은 최대 2 * 10\^5 번 호출됩니다.</li><li>getRandom 이 호출될 때 자료구조에는 최소 1개의 원소가 존재합니다.</li></ul>
+<h3 id="h-23">작성 코드</h3>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include 
+#define SIZE 1000000
+
+class RandomizedSet
+{
+public:
+	
+private:
+	
+};
+
+int main()
+{
+	RandomizedSet* randomizedSet = new RandomizedSet();
+	randomizedSet-&gt;insert(1); // 1 삽입, true 반환
+	randomizedSet-&gt;remove(2); // 2 없음, false 반환
+	randomizedSet-&gt;insert(2); // 2 삽입, true 반환. set = [1,2]
+	randomizedSet-&gt;getRandom(); // 1 또는 2 중 랜덤 반환
+	randomizedSet-&gt;remove(1); // 1 삭제, true 반환. set = [2]
+	randomizedSet-&gt;insert(2); // 이미 있음, false 반환
+	randomizedSet-&gt;getRandom(); // 원소가 2뿐이므로 항상 2 반환
+
+	return 0;
+}</code></pre>
+<ul><li>음수 처리 어떻게 할건가 -2의 30 승 같은 경우 ⇒ map을 따로 관리? → 결과 원본 arr의 idx만 가지고 있는다?</li><li>배열로 현재 삽입된 숫자를 관리한다면 삭제 같은 경우 O(n)<ul><li>LL로 관리 하면 탐색에서 시간 복잡도 초과</li></ul></li></ul>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="6c2fee753fc3828d97de8135bf6920ba.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="a18fee753fc3839fa01f81601a5b7918.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

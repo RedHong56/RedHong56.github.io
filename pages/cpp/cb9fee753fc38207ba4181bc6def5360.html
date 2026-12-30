@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV13_2 Implement Vector Class (ya::Vector 직접 구현) | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV13_2 Implement Vector Class (ya::Vector 직접 구현)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV13_2 Implement Vector Class (ya::Vector 직접 구현)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">자료구조 직접구현</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-10-18</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">복사 생성자·대입 연산자, memset 대신 반복문 복사</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h3 id="h-1"><code>main</code></h3>
+<pre class="code-block"><code class="lang-c++">
+int main()
+{
+	sk::Vector&lt;int&gt; vec;
+	std::cout &lt;&lt; &quot;=== 기본 동작 테스트 ===&quot; &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;초기 크기: &quot; &lt;&lt; vec.size() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;초기 용량: &quot; &lt;&lt; vec.capacity() &lt;&lt; std::end
+		l;
+	for (int i = 1; i &lt;= 5; i++)
+		vec.push_back(i);
+	std::cout &lt;&lt; &quot;\n5개 요소 추가 후:&quot; &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;크기: &quot; &lt;&lt; vec.size() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;용량: &quot; &lt;&lt; vec.capacity() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;요소들: &quot;;
+	for (size_t i = 0; i &lt; vec.size(); i++)
+		std::cout &lt;&lt; vec[i] &lt;&lt; &quot; &quot;;
+	std::cout &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;반복자로 출력: &quot;;
+	for (auto it = vec.begin(); it != vec.end(); ++it)
+		std::cout &lt;&lt; *it &lt;&lt; &quot; &quot;;
+	
+	std::cout &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;\n=== resize 테스트 ===&quot; &lt;&lt; std::endl;
+	vec.resize(15, 99);
+	vec[0] = 2;
+	vec[10] = 2;
+	std::cout &lt;&lt; &quot;resize(15, 99) 후:&quot; &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;크기: &quot; &lt;&lt; vec.size() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;처음 15개 요소: &quot;;
+	for (size_t i = 0; i &lt; vec.size(); i++)
+		std::cout &lt;&lt; vec[i] &lt;&lt; &quot; &quot;;
+	std::cout &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;\n=== 접근 함수 테스트 ===&quot; &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;첫 번째 요소: &quot; &lt;&lt; vec.front() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;마지막 요소: &quot; &lt;&lt; vec.back() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;\n=== 복사 생성자 테스트 ===&quot; &lt;&lt; std::endl; 
+	sk::Vector&lt;int&gt; vec2 = vec;
+	std::cout &lt;&lt; &quot;원본과 복사본 비교: &quot; &lt;&lt; (vec == vec2 ? &quot;같음&quot; : &quot;다름&quot;) &lt;&lt; std::endl;
+	vec2[0] = 100;
+	std::cout &lt;&lt; &quot;복사본 수정 후 비교: &quot; &lt;&lt; (vec == vec2 ? &quot;같음&quot; : &quot;다름&quot;) &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;원본 첫 요소: &quot; &lt;&lt; vec[0] &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;복사본 첫 요소: &quot; &lt;&lt; vec2[0] &lt;&lt; std::endl;
+	return 0;
+}</code></pre>
+<h3 id="h-2">작성 코드</h3>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+#define INIT_SIZE 15
+namespace sk
+{
+	template &lt;typename T&gt;
+	class Vector
+	{
+		T* mVec;
+		int mCapacity;
+		int mSize;
+
+	public:
+		Vector() 
+		{
+			mSize = 0;
+			mCapacity = INIT_SIZE * 1.5;
+			mVec = new T[mCapacity];
+		}
+		Vector(const Vector&amp; other)
+		{
+			mSize = other.mSize;
+			mCapacity = other.mCapacity;
+			mVec = new T[mCapacity];
+			for (int i = 0; i &lt; mSize; ++i)
+			{
+				mVec[i] = other.mVec[i];
+			}
+		}
+		~Vector() 
+		{
+			delete[] mVec;
+			mVec = nullptr;
+		}
+
+		int size() { return mSize; }
+		int capacity() { return mCapacity; }
+		void push_back(T val) 
+		{
+			if (mSize &gt;= mCapacity)
+			{
+				mCapacity = mSize * 1.5;
+				T* t = new T[mCapacity];
+
+				for(int i = 0; i &lt; mSize; i++)
+					t[i] = mVec[i];
+
+				delete[] mVec;
+				mVec = t;
+			}
+			mVec[mSize++] = val;
+		}
+
+		T&amp; operator[](int idx) { return mVec[idx]; }
+
+		T* begin() { return mVec; }
+		T* end() { return mVec+mSize; }
+
+		void resize(int rSize, T val)
+		{
+			if (rSize &gt; mCapacity)
+			{
+				T* t = new T[rSize];
+				for (int i = 0; i &lt; mSize; ++i) t[i] = mVec[i];
+				for (int i = mSize; i &lt; rSize; ++i) t[i] = val;
+				delete[] mVec;
+				mVec = t;
+				mCapacity = rSize;
+			}
+			else if (rSize &gt; mSize)
+			{
+				for (int i = mSize; i &lt; rSize; ++i)
+				{
+					mVec[i] = val;
+				}
+			}
+			mSize = rSize;
+		}
+		T front() { return mVec[0]; }
+		T back() { return mVec[mSize-1]; }
+
+		Vector&amp; operator=(const Vector&amp; other)
+		{
+			if (this != &amp;other)
+			{
+				if (mCapacity &lt; other.mCapacity)
+				{
+					delete[] mVec;
+					mCapacity = other.mCapacity;
+					mVec = new T[mCapacity];
+				}
+				mSize = other.mSize;
+				for (size_t i = 0; i &lt; mSize; i++)
+					mVec[i] = other.mVec[i];
+			}
+			return *this;
+		}
+
+		bool operator==(Vector&amp; vec2)
+		{
+			if (mSize != vec2.mSize) return false;
+			for (int i = 0; i &lt; mSize; ++i)
+			{
+				if (mVec[i] != vec2.mVec[i]) return false;
+			}
+			return true;
+		}
+
+
+	};
+}
+
+int main()
+{
+	sk::Vector&lt;int&gt; vec;
+	std::cout &lt;&lt; &quot;=== 기본 동작 테스트 ===&quot; &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;초기 크기: &quot; &lt;&lt; vec.size() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;초기 용량: &quot; &lt;&lt; vec.capacity() &lt;&lt; std::endl;
+	for (int i = 1; i &lt;= 5; i++)
+		vec.push_back(i);
+	std::cout &lt;&lt; &quot;\n5개 요소 추가 후:&quot; &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;크기: &quot; &lt;&lt; vec.size() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;용량: &quot; &lt;&lt; vec.capacity() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;요소들: &quot;;
+	for (size_t i = 0; i &lt; vec.size(); i++)
+		std::cout &lt;&lt; vec[i] &lt;&lt; &quot; &quot;;
+	std::cout &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;반복자로 출력: &quot;;
+	for (auto it = vec.begin(); it != vec.end(); ++it)
+		std::cout &lt;&lt; *it &lt;&lt; &quot; &quot;;
+	
+	std::cout &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;\n=== resize 테스트 ===&quot; &lt;&lt; std::endl;
+	vec.resize(15, 99);
+	vec[0] = 2;
+	vec[10] = 2;
+	std::cout &lt;&lt; &quot;resize(15, 99) 후:&quot; &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;크기: &quot; &lt;&lt; vec.size() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;처음 15개 요소: &quot;;
+	for (size_t i = 0; i &lt; vec.size(); i++)
+		std::cout &lt;&lt; vec[i] &lt;&lt; &quot; &quot;;
+	std::cout &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;\n=== 접근 함수 테스트 ===&quot; &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;첫 번째 요소: &quot; &lt;&lt; vec.front() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;마지막 요소: &quot; &lt;&lt; vec.back() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;\n=== 복사 생성자 테스트 ===&quot; &lt;&lt; std::endl; 
+	sk::Vector&lt;int&gt; vec2 = vec;
+	std::cout &lt;&lt; &quot;원본과 복사본 비교: &quot; &lt;&lt; (vec == vec2 ? &quot;같음&quot; : &quot;다름&quot;) &lt;&lt; std::endl;
+	vec2[0] = 100;
+	std::cout &lt;&lt; &quot;복사본 수정 후 비교: &quot; &lt;&lt; (vec == vec2 ? &quot;같음&quot; : &quot;다름&quot;) &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;원본 첫 요소: &quot; &lt;&lt; vec[0] &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;복사본 첫 요소: &quot; &lt;&lt; vec2[0] &lt;&lt; std::endl;
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="39ffee753fc38217b87d81dda212e620.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="dfffee753fc382918fcf01d230534f4e.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

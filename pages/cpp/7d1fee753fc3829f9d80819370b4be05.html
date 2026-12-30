@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV09 Struct | C++ 기초 문법 &amp; OOP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-basic-oop.html">C++ 기초 문법 &amp; OOP</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV09 Struct</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-basic-oop.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV09 Struct</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 문법</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-08-02</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">복습문제 7 정적 배열 원소 변경</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>4 3 6 1 3 1 5<br />위와 같이 8칸짜리 배열을 하드코딩 해 주세요<br />숫자 하나를 입력 받으세요<br />그리고 입력받은 숫자가 몇개 존재하는지 출력 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>숫자1 개수는 2개</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int arr[8] = { 4,3,6,1,3,1,5 };
+
+	int a;
+	cin &gt;&gt; a;
+
+	int cnt = 0;
+	for (int i = 0; i &lt; 8; i++)
+	{
+		if (arr[i] == a) cnt++;
+	}
+
+	cout &lt;&lt; &quot;숫자&quot; &lt;&lt; a &lt;&lt; &quot;개수는&quot; &lt;&lt; cnt &lt;&lt; &quot;개&quot;;
+	return 0;
+ }</code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>아래 문자배열을 하드코딩 해 주세요<br />A B C D E<br />E A B A B<br />A C D E R<br />문자 하나를 입력받으세요<br />입력받은 문자가 2차 배열에 3개이상 (>=3) 존재할 경우에는 "대발견" 출력<br />입력받은 문자가 2차 배열에 1~2개 존재하는 경우 "발견" 출력<br />0개라면 "미발견" 출력 해 주세요</p>
+<ol><li>ex) 만약 B를 입력받았다면, B가 3개 존재하므로 "대발견"을 출력하시면 됩니다.</li></ol>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>A</td>
+<td>G</td>
+<td>R</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>대발견</td>
+<td>미발견</td>
+<td>발견</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[3][5] =
+	{
+		{&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;},
+		{&#x27;E&#x27;, &#x27;A&#x27;, &#x27;B&#x27;, &#x27;A&#x27;, &#x27;B&#x27;},
+		{&#x27;A&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;, &#x27;R&#x27;}
+	};
+	char c;
+	cin &gt;&gt; c;
+
+	int cnt = 0;
+	for (int i = 0; i &lt; 3; i++)
+		for (int j = 0; j &lt; 5; j++)
+			if (arr[i][j] == c) cnt++;
+
+	if (cnt &gt;= 3) cout &lt;&lt; &quot;대발견&quot;;
+	else if(cnt &gt;=1) cout &lt;&lt; &quot;발견&quot;;
+	else cout &lt;&lt; &quot;미발견&quot;;
+
+	return 0;
+ }</code></pre>
+<h4 id="h-2">연습 문제 3번:</h4>
+<p>다음 6칸짜리 배열을 하드코딩 해 주세요<br />A F G A B C<br />문자 2개를 입력 받으세요.<br />입력받은 문자 2개 모두 존재하면 "와2개" 출력<br />입력받은 문자 중 1개만 존재하면 "오1개" 출력<br />입력받은 문자가 하나도 없으면 "우0개" 출력</p>
+<p>> [HINT1] <br />count1, count2 변수를 2개 만드세요<br />그리고 for문을 돌려 찾는 숫자가 발견될 때 마다 counting을 해 주세요.<br />count에 1 이상 값이 들어있으면, 그 숫자가 배열에 존재한다는 뜻 입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>Z A</td>
+<td>A G</td>
+<td>R K</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>오1개</td>
+<td>와2개</td>
+<td>우0개</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[6] = { &#x27;A&#x27;, &#x27;F&#x27;, &#x27;G&#x27;, &#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27; };
+	char a, b;
+	cin &gt;&gt; a &gt;&gt; b;
+
+	bool Is_a = 0, Is_b = 0;
+
+	for (int i = 0; i &lt; 6; i++)
+	{
+		if (arr[i] == a) Is_a = true;
+		if (arr[i] == b) Is_b = true;
+	}
+
+	if (Is_a &amp;&amp; Is_b) cout &lt;&lt; &quot;와2개&quot;;
+	else if (Is_a || Is_b) cout &lt;&lt; &quot;오1개&quot;;
+	else cout &lt;&lt; &quot;우0개&quot;;
+
+	return 0;
+ }</code></pre>
+<h4 id="h-2">연습 문제 4번:</h4>
+<p>3 4 2 5 7 9<br />6칸짜리 배열을 하드코딩 해 주세요<br />그리고 index를 2개를 변수 a, b에 입력받아주세요 (숫자 2개를 입력받으세요)<br />a와 b index에 있는 배열값을 SWAP 하신 후<br />배열을 전체 출력하시면 됩니다.<br />ex)만약 0 1을 입력받았다면 0번 index값과 1번 index값을 SWAP(교체) 하여<br />4 3 2 5 7 9 를 출력하시면 됩니다.</p>
+<p>> [HINT] <br />변수 a와 변수 b를 SWAP 하는 방법<br />temp라는 변수를 하나 더 만든 후<br />temp = a;<br />a = b;<br />b = temp;</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>0 4</td>
+<td>0 1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>7 4 2 5 3 9</td>
+<td>4 3 2 5 7 9</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int arr[6] = { 3, 4, 2, 5, 7, 9 };
+
+	int i, j;
+	cin &gt;&gt; i &gt;&gt; j;
+
+	int temp = arr[i];
+	arr[i] = arr[j];
+	arr[j] = temp;
+
+	for (int k = 0; k &lt; 6; k++)
+		cout &lt;&lt; arr[k] &lt;&lt; &#x27; &#x27;;
+
+	return 0;
+ }</code></pre>
+<h4 id="h-2">연습 문제 5번:</h4>
+<p>int x, int y가 들어가 있는 구조체 ABC를 정의하고,<br />ABC 구조체 변수 t를 선언 해 주세요<br />t.x와 t.y에 두 수를 입력받고 합을 출력 해 주세요</p>
+<blockquote class="notion-quote"><p>[HINT] 구조체란 여러 변수들을 묶은 새로운 Type을 만드는 것입니다.<br />우리가 흔히 쓰는 Type은 int type / char type이 있습니다.<br />이런 변수 Type들을 한 덩어리로 묶어버리는 새로운 Type을 구조체라고 합니다.<br />구조체를 쓰기 위해서는</p>
+<ol><li>구조체를 정의한다</li><li>구조체 변수를 선언한다</li></ol>
+<p>이렇게 두 단계로 이루어집니다.<br />3. 먼저 ABC라는 구조체를 정의하는 방법:<br />struct ABC<br />\{<br />int x;<br />int y;<br />\};<br />이제 ABC라는 새로운 Type을 만들었습니다.<br />이 새로운 Type으로 된 변수를 만들어야 합니다.<br />ABC t; //이제 t라는 구조체 변수가 만들어 졌습니다.<br />ex) 사용방법<br />t.x = 1;<br />t.y = 2;</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>B</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+struct ABC
+{
+	int x;
+	int y;
+};
+
+int main()
+{
+	ABC t;
+	cin &gt;&gt; t.x &gt;&gt; t.y;
+
+	cout &lt;&lt; t.x + t.y;
+
+	return 0;
+ }</code></pre>
+<h4 id="h-2">연습 문제 6번:</h4>
+<p>3 x 3 배열에 A ~ I까지 값을 2중 for문을 돌려 채워주세요<br />(하드코딩이 아닙니다! 2중 for문을 돌려야 합니다.)<br />A B C<br />D E F<br />G H I<br />그리고 y, x좌표 2 쌍을 입력받아주세요 (숫자4개 입력)<br />그리고 2개의 좌표의 값을 서로 SWAP해주시면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>0 0<br />1 1<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>EBC<br />DAF<br />GHI<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[3][3];
+
+	char c = &#x27;A&#x27;;
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; 3; j++)
+		{
+			arr[i][j] = c;
+			c++;
+		}
+	}
+	pair&lt;int, int&gt; a, b;
+	cin &gt;&gt; a.first &gt;&gt; a.second;
+	cin &gt;&gt; b.first &gt;&gt; b.second;
+
+	char temp= arr[a.first][a.second];
+	arr[a.first][a.second] = arr[b.first][b.second];
+	arr[b.first][b.second] = temp;
+
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; 3; j++)
+		{
+			cout &lt;&lt; arr[i][j];
+		}
+		cout &lt;&lt; &#x27;\n&#x27;;
+	}
+
+	return 0;
+ }</code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<p>3 4<br />2 6<br />7 1<br />2 8<br />1 9<br />1 2<br />학생들이 6x2 배열에 두명씩 짝을 지어서 6줄로 앉아있습니다. (학생의 상태를 입력 받으면 됩니다)<br />선생님은 짝꿍 끼리 숫자를 비교했을 때, 숫자가 더 큰 사람이 왼쪽에 앉히려고 합니다.</p>
+<ol><li>선생님의 지시에 따라 SWAP을 한 후 배열을 출력해주세요</li><li>그리고 자리를 교체한 사람이 총 몇사람인지 출력 해 주세요</li></ol>
+<p>> [TIP]<br />1중 for문으로 풀면 됩니다! (6번 반복)<br />그리고 table[x][0] 과 table[x][1]을 비교하여 SWAP한 후<br />SWAP할때마다 Counting 해보시면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 4<br />2 6<br />7 1<br />2 8<br />1 9<br />1 2<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4 3<br />6 2<br />7 1<br />8 2<br />9 1<br />2 1<br />5명<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int swap_cnt = 0;
+void swap(int&amp; a, int&amp; b)
+{
+	// 큰 사람을 왼쪽으로
+	if(b &gt; a)
+	{
+		int temp = a;
+		a = b;
+		b = temp;
+		swap_cnt++;
+	}
+}
+
+int main()
+{
+	//swap, swqp 횟수
+	int arr[6][2];
+	for (int i = 0; i &lt; 6; i++)
+		cin &gt;&gt; arr[i][0] &gt;&gt; arr[i][1];
+
+	//cout &lt;&lt; &#x27;\n&#x27; &lt;&lt; &quot;배치결과:\n&quot;;
+
+	for (int i = 0; i &lt; 6; i++)
+	{
+		swap(arr[i][0], arr[i][1]);
+		cout &lt;&lt; arr[i][0] &lt;&lt; &#x27; &#x27; &lt;&lt; arr[i][1] &lt;&lt; endl;
+	}
+	cout &lt;&lt; swap_cnt &lt;&lt; &quot;명&quot;;
+	return 0;
+ }</code></pre>
+<h4 id="h-2">연습 문제 8번:</h4>
+<p>main함수 에서 2개의 숫자를 입력 받아 주세요.<br />입력 받은 두 숫자를 BBQ 함수로 보내 주세요.<br />BBQ 함수 안에서 두 개의 숫자의  합, 차, 곱, 몫의 값을 구하여 출력 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>6 3<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>합:9<br />차:3<br />곱:18<br />몫:2<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+void BBQ(int&amp; a, int&amp; b)
+{
+	cout &lt;&lt; &quot;합:&quot; &lt;&lt; a + b &lt;&lt; endl;
+	cout &lt;&lt; &quot;차:&quot; &lt;&lt; a - b &lt;&lt; endl;
+	cout &lt;&lt; &quot;곱:&quot; &lt;&lt; a * b &lt;&lt; endl;
+	cout &lt;&lt; &quot;몫:&quot; &lt;&lt; a / b &lt;&lt; endl;
+}
+
+int main()
+{
+	int a, b;
+	cin &gt;&gt; a &gt;&gt; b;
+	BBQ(a, b);
+	return 0;
+ }</code></pre>
+<h4 id="h-2">연습 문제 9번:</h4>
+<p>아래의 2x3배열을 전역으로 선언 해 주고, 하드 코딩 해 주세요.<br />FEW<br />DCA<br />main 함수에서 문자 하나를 입력 받고,<br />findCh 함수로 입력 받은 문자를 보내주세요.<br />findCh 함수에서는 전달받은 문자가 전역 배열에 존재하는지<br />counting을 이용해서 알아낸 뒤, 존재 여부를 출력 해 주세요.<br />발견 또는 미발견을 출력하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>W</td>
+<td>G</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>발견</td>
+<td>미발견</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+char arr[2][3] = {
+	{&#x27;F&#x27;, &#x27;E&#x27;, &#x27;W&#x27;},
+	{&#x27;D&#x27;, &#x27;C&#x27;, &#x27;A&#x27;}
+};
+
+//확인 함수
+void findCh(char c)
+{
+	bool cnt = false;
+	for (int i = 0; i &lt; 2; i++)
+		for (int j = 0; j &lt; 3; j++)
+			if (arr[i][j] == c) cnt = true;
+	
+	if(cnt)
+		cout &lt;&lt; &quot;발견&quot;;
+	else
+		cout &lt;&lt; &quot;미발견&quot;;
+}	
+
+int main()
+{
+	char c;
+	cin &gt;&gt; c;
+	findCh(c);
+}</code></pre>
+<h4 id="h-2">연습 문제 10번:</h4>
+<p>5개 문자를 배열에 입력 받아주세요.<br />for문으로 배열을 탐색을 하며<br />한 글자씩 checkChar함수로 보내주세요<br />(for문 안에 checkChar 함수호출 소스코드를 넣으면 됩니다)<br />checkChar( ) 함수는 한 글자를 받아서<br />대문자인지, 소문자인지 구분해 주는 함수입니다.<br />전달 받은 글자가 대문자라면 "대"<br />전달 받은 글자가 소문자라면 "소"<br />를 출력하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>A y Q G r</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>대소대대소</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+void checkChar(char c)
+{
+	if (c&gt;=65 &amp;&amp; c&lt;= 65+26) cout &lt;&lt; &quot;대&quot;;
+	else if (c &gt;= 97 &amp;&amp; c &lt;= 97 + 26)cout &lt;&lt; &quot;소&quot;;
+}
+
+int main()
+{
+	char arr[5];
+	for (int i = 0; i &lt; 5; i++)
+	{
+		cin &gt;&gt; arr[i];
+		checkChar(arr[i]);
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 11번:</h4>
+<p>Person이라는 구조체를 정의 해 주세요.<br />이 구조체는 int age, int height 이렇게 두 변수값을 가지고 있습니다.<br />그리고 Person 구조체 변수 a, b를 선언 해 주세요<br />Input함수에서<br />숫자 4개를 순서대로, 구조체변수 a.age, a.height, b.age, b.height에다가 입력 받아주세요.<br />Output함수에서<br />구조체변수 a와 b가 가지고 있는 age, height의 평균을 구해서 출력 해세요.<br />(소수점은 버립니다)</p>
+<ol><li>ex) 만약 50 60 70 80 을 입력받았다면<br />두 사람 a와 b의 age 평균은 (50 + 70) / 2 = 60<br />두 사람 a와 b의 height 평균은 (60 + 80) / 2 = 70<br />따라서 정답은 60 70 입니다</li></ol>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>50 60 70 80</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>60 70</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+struct Person
+{
+	int age;
+	int height;
+};
+
+void Output(Person a, Person b)
+{
+	cout &lt;&lt; (a.age + b.age) / 2 &lt;&lt; &#x27; &#x27; &lt;&lt; (a.height + b.height) / 2;
+}
+int main()
+{
+	Person a, b;
+	cin &gt;&gt; a.age &gt;&gt; a.height &gt;&gt; b.age &gt;&gt; b.height;
+	Output(a, b);
+	return 0;
+}</code></pre>
+<h2 id="h-2">복습 문제</h2>
+<h4 id="h-3">복습 문제 1번:</h4>
+<p>아래와같이 배열A와 배열B를 하드코딩 해 주세요<br />배열A<br />2 1 2 4 5<br />배열B<br />2 5 3<br />4 5 7<br />8 7 2<br />숫자를 하나 입력받고<br />배열 A와 배열 B를 뒤져서, 입력받은 숫자가 몇개 있는지 출력 해 주세요</p>
+<ol><li>ex) 만약 숫자2를 입력받았다면,<br />배열A에서는 2개를 발견할 수 있고, 배열B에서도 2개를 발견할 수 있으니 더해서<br />4를 출력하시면 됩니다.</li></ol>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3</td>
+<td>4</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">복습 문제 2번:</h4>
+<p>문자 5개를 1차배열에 입력 받아주세요<br />그리고 입력받은 문자 중, 문자 'A'가 몇개 존재하는지 counting해서 출력해주세요<br />그런 후 문자 A의 index도 출력 해 주세요.</p>
+<ol><li>ex) 만약 A b c d A 를 입력받았다면 이렇게 출력하시면 됩니다<br />문자A는 2개발견<br />0번<br />4번</li></ol>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>A b c d A<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>A b c d A<br />0번<br />4번</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[5];
+	for (int i = 0; i &lt; 5; i++) cin &gt;&gt; arr[i];
+
+	int cnt = 0;
+	for (int i = 0; i &lt; 5; i++)
+	{
+		if (arr[i] == &#x27;A&#x27;)
+		{
+			cnt++;
+		}
+	}
+
+	cout &lt;&lt; &quot;문지A는 &quot; &lt;&lt; cnt &lt;&lt; &quot;개 발견&quot; &lt;&lt; endl;
+	for (int i = 0; i &lt; 5; i++)
+	{
+		if (arr[i] == &#x27;A&#x27;)
+		{
+			cout &lt;&lt; i &lt;&lt; &quot;번&quot; &lt;&lt; endl;
+		}
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 3번:</h4>
+<p>D A A<br />B C D<br />E F A<br />A A D<br />F G E<br />위 배열을 하드코딩 해 주세요<br />그리고 문자 하나를 입력받아주세요.<br />그 문자가 있는 곳의 좌표를 모두 출력하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>A</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>(0,1)<br />(0,2)<br />(2,2)<br />(3,0)<br />(3,1)</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[5][3] = {
+		{&#x27;D&#x27;, &#x27;A&#x27;, &#x27;A&#x27;},
+		{&#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;},
+		{&#x27;E&#x27;, &#x27;F&#x27;, &#x27;A&#x27;},
+		{&#x27;A&#x27;, &#x27;A&#x27;, &#x27;D&#x27;},
+		{&#x27;F&#x27;, &#x27;G&#x27;, &#x27;E&#x27;}
+	};
+
+	char c;
+	cin &gt;&gt; c;
+
+	for (int i = 0; i &lt; 5; i++)
+	{
+		for (int j = 0; j &lt; 3; j++)
+		{
+			if (arr[i][j] == c)
+			{
+				cout &lt;&lt; &#x27;(&#x27; &lt;&lt; i &lt;&lt; &#x27;,&#x27; &lt;&lt; j &lt;&lt; &#x27;)&#x27; &lt;&lt; endl;
+			}
+		}
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 4번:</h4>
+<p>10 3 20<br />60 30 40<br />20 30 40<br />3x3 배열이 있습니다.<br />이 배열을 하드코딩 해 주고, 숫자를 2개 입력받아주세요<br />만약 변수 a와 b에다가 숫자를 입력받았다고 하면<br />a 보다 같거나 크고<br />b보다 같거나 작은<br />값이 총 몇개인지 출력 해 주세요</p>
+<ol><li>ex) 30 40을 입력했다면, 30 ~ 40 의 값이 몇개인지 세서 출력하면 됩니다.</li></ol>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>30 40</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int arr[3][3] =
+	{
+		{10, 3, 20},
+		{60, 30, 40},
+		{20, 30, 40}
+	};
+	int a, b;
+	cin &gt;&gt; a &gt;&gt; b;
+	if (a &gt; b) return 0;
+
+	int cnt = 0;
+	for (int i = 0; i &lt; 3; i++)
+		for (int j = 0; j &lt; 3; j++)
+			if (a &lt;= arr[i][j] &amp;&amp; b &gt;= arr[i][j])
+				cnt++;
+
+	cout &lt;&lt; cnt;
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 5번:</h4>
+<p>input함수에서 문자 6개를 2 x 3 배열에 입력받아주세요 (2중 for문 이용)<br />findUpper함수에서 대문자가 몇개인지 세고 출력 해 주세요<br />findLower함수에서 소문자가 몇개인지 세고 출력 해 주세요<br />main함수에서는 input함수, findUpper함수, findLower함수를 각각 한번씩 호출하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>D F A B C e</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>대문자5개<br />소문자1개<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+void input(char (&amp;arr)[2][3])
+{
+	for (int i = 0; i &lt; 2; i++)
+		for (int j = 0; j &lt; 3; j++)
+			cin &gt;&gt; arr[i][j];
+}
+void findUpper(char(&amp;arr)[2][3])
+{
+	int cnt=0;
+	for (int i = 0; i &lt; 2; i++)
+		for (int j = 0; j &lt; 3; j++)
+		{
+			if (arr[i][j] &gt;= 65 &amp;&amp; arr[i][j] &lt;= 65 + 26)
+				cnt++;
+		}
+	cout &lt;&lt; &quot;대문자&quot; &lt;&lt; cnt &lt;&lt; &quot;개&quot; &lt;&lt; endl;
+}
+void findLower(char(&amp;arr)[2][3])
+{
+	int cnt = 0;
+	for (int i = 0; i &lt; 2; i++)
+		for (int j = 0; j &lt; 3; j++)
+		{
+			if (arr[i][j] &gt;= 97 &amp;&amp; arr[i][j] &lt;= 97 + 26)
+				cnt++;
+		}
+	cout &lt;&lt; &quot;소문자&quot; &lt;&lt; cnt &lt;&lt; &quot;개&quot; &lt;&lt; endl;
+}
+
+int main()
+{
+	char arr[2][3];
+	input(arr);
+	findUpper(arr);
+	findLower(arr);
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 6번:</h4>
+<p>3 5 14<br />2 3 9<br />6 2 7<br />3x3 배열을 하드코딩 해 주세요<br />그리고 숫자 1개를 입력받아주세요<br />그 숫자의 배수가 몇개있는지 출력 해 주세요</p>
+<ol><li>ex) 만약 7을 입력받았다면 7의 배수가 2개 있으므로 답은 2 입니다</li></ol>
+<p>> [TIP]<br />몇 배수 인지 판단하는 방법은<br />MOD 연산자 (%)를 사용하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int arr[3][3] = {
+		{ 3, 5, 14 },
+		{ 2, 3, 9 },
+		{ 6, 2, 7 }
+	};
+
+	int a;
+	cin &gt;&gt; a;
+
+	int cnt = 0;
+	for (int i = 0; i &lt; 3; i++)
+		for (int j = 0; j &lt; 3; j++)
+			if (arr[i][j] % a == 0) cnt++;
+
+	cout &lt;&lt; cnt;
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 7번:</h4>
+<p>PROJECT 라는 구조체를 정의 해 주세요<br />PROJECT 안에는 다음과 같은 변수들을 묶습니다.</p>
+<ul><li>int num;</li><li>char id;</li><li>int vect[4];<br />그리고 PROJECT 타입의 구조체 변수 z를 하나 만들어주세요.<br />이제 0보다 큰 숫자 하나를 입력받아주세요.<br />만약 한자리 수를 입력 받았다면 z에 다음 값을 채워주세요<br />num : 5 / id : 'G' / vect: \{1, 2, 3, 4\}<br />만약 두자리 수를 입력 받았다면 z에 다음 값을 채워주세요<br />num : 8 / id : 'T' / vect: \{5, 1, 2, 3\}<br />만약 세자리 수 '이상'이면 z에 다음 값을 채워주세요<br />num : 10 / id : 'Q' / vect: \{9, 1, 6, 2\}<br />이제 z.num과 z.id값과 z.vect값을 모두 출력해주세요</li></ul>
+<p>> [힌트]<br />배열에 다음과 같이 숫자를 넣는 것은 불가능합니다.<br />int vect[5];<br />vect[5] = \{ 1, 2, 3, 4\}; // Runtime Error<br />한꺼번에 숫자를 넣는 것은 배열 만들때만 가능합니다.<br />int vect[5] = \{ 1, 2, 3, 4 \}; // 가능<br />배열을 만들고 난 뒤에는 숫자를 하나씩 넣어줘야 합니다.<br />int vect[5];<br />vect[0] = 1;<br />vect[1] = 2;<br />vect[2] = 3;<br />vect[4] = 4;</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>10</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>8<br />T<br />5 1 2 3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+struct PROJECT
+{
+	int num;
+	char id;
+	int vect[4];
+};
+
+int main()
+{
+	PROJECT z;
+	int a;
+	cin &gt;&gt; a;
+	if (a &lt; 1) 
+		return 0;
+	else if (a &gt;= 100)
+	{
+		z.num = 10;
+		z.id = &#x27;Q&#x27;;
+		z.vect[0] = 9;
+		z.vect[1] = 1;
+		z.vect[2] = 6;
+		z.vect[3] = 2;
+
+	}
+	else if (a &gt;= 10)
+	{
+		z.num = 8;
+		z.id = &#x27;T&#x27;;
+		z.vect[0] = 5;
+		z.vect[1] = 1;
+		z.vect[2] = 2;
+		z.vect[3] = 3;
+	}
+	else // 한자리 수
+	{
+		z.num = 5;
+		z.id = &#x27;G&#x27;;
+		z.vect[0] = 1;
+		z.vect[1] = 2;
+		z.vect[2] = 3;
+		z.vect[3] = 4;
+	}
+
+	cout &lt;&lt; z.num &lt;&lt; &#x27;\n&#x27; &lt;&lt; z.id &lt;&lt; &#x27;\n&#x27; &lt;&lt; 
+		z.vect[0] &lt;&lt; &#x27; &#x27; &lt;&lt;
+		z.vect[1] &lt;&lt; &#x27; &#x27; &lt;&lt; 
+		z.vect[2] &lt;&lt; &#x27; &#x27; &lt;&lt; 
+		z.vect[3];
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 8번:</h4>
+<p>먼저 숫자를 하나 입력 받아 주세요.<br />입력 받은 숫자가 홀수라면<br />숫자 하나 더 입력을 받은 후, 그 숫자를 BBQ에 보내주세요.<br />입력 받은 숫자가 짝수라면<br />문자 하나 더 입력을 받은 후, 그 문자를 KFC에 보내주세요.<br />BBQ함수는<br />1 ~ 전달받은 숫자 까지 출력하는 함수입니다.<br />KFC함수는<br />전달받은 문자를 7회 반복해서 출력하는 함수입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>4<br />A</td>
+<td>5<br />7</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>AAAAAAA</td>
+<td>1234567</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+void BBQ(int num)
+{
+	for (int i = 1; i &lt;= num; i++)
+		cout &lt;&lt; i;
+}
+
+void KFC(char c)
+{
+	for (int i = 0; i &lt; 7; i++)
+		cout &lt;&lt; c;
+}
+
+int main()
+{
+	int a;
+	cin &gt;&gt; a;
+	if (a % 2 == 1)
+	{
+		int b;
+		cin &gt;&gt; b;
+		BBQ(b);
+	}
+	else
+	{
+		char c;
+		cin &gt;&gt; c;
+		KFC(c);
+	}
+
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="e5efee753fc382ba994a0174a09a6cee.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-basic-oop.html">목록으로</a>
+        <a class="back-btn" href="220fee753fc382848aed81ddfd033b2d.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

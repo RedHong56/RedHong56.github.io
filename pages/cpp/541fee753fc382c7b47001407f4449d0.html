@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV10 Heap, Linked List | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV10 Heap, Linked List</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV10 Heap, Linked List</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">자료구조 직접구현</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-10-11</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번: 힙에 구조체 변수 만들기</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>BBQ구조체를 만들어주세요<br />그리고 new연산자 또는 malloc 함수를 이용하여 힙에 변수를 만들어 주세요.<br />그리고 숫자 2개를 이곳에 입력 받고 5를 더한 값을 출력 해주세요.</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 4<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>6 9<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+struct BBQ
+{
+	int a;
+	int b;
+};
+
+int main()
+{
+	BBQ* ptr = new BBQ;
+	cin &gt;&gt; ptr-&gt;a &gt;&gt; ptr-&gt;b;
+
+	cout &lt;&lt; ptr-&gt;a + 5 &lt;&lt; ptr-&gt;b + 5;
+	delete ptr;
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번: new(malloc)으로 변수 만들기</h4>
+<p>new (or malloc)을 이용하여 char 변수 3개를 만들어주세요.<br />그리고 문자 3개를 이 변수에 입력 받고,<br />모두 대문자 인지 아닌지 구분하는 프로그램을 작성해주세요.<br />모두 대문자이면 "모두대문자"<br />소문자가 하나라도 있으면 "소문자있음" 이라고 출력하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>A K T<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>모두대문자<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char* a, * b, * c;
+	a = new char;
+	b = new char;
+	c = new char;
+
+	cin &gt;&gt; *a &gt;&gt; *b &gt;&gt; *c;
+	int cnt = 0;
+	if (&#x27;A&#x27; &lt;= *a &amp;&amp; *a &lt;= &#x27;Z&#x27;) cnt++;
+	if (&#x27;A&#x27; &lt;= *b &amp;&amp; *b &lt;= &#x27;Z&#x27;) cnt++;
+	if (&#x27;A&#x27; &lt;= *c &amp;&amp; *c &lt;= &#x27;Z&#x27;) cnt++;
+
+	if (cnt == 3) cout &lt;&lt; &quot;모두대문자&quot;;
+	else cout &lt;&lt; &quot;소문자있음&quot;;
+
+	delete a;
+	delete b;
+	delete c;
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번: 트리식으로 링크드리스트 구현하기</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>new 또는 malloc 을 이용해서 아래의 그림처럼 연결 해주세요<br />(입력 및 출력 값은 없습니다)</p>
+<blockquote class="notion-quote"><p>힌트<br /></p>
+<p>① head 포인터가  필요합니다.<br />② head -> left = new or malloc ()<br />head -> right = new or malloc ()<br />head -> right -> left = new or malloc ()</p></blockquote></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>-</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+struct Node
+{
+	int data;
+	Node* left;
+	Node* right;
+};
+
+int main()
+{
+	Node* head = new Node;
+	head-&gt;data = 3;
+	head-&gt;left = new Node;
+	head-&gt;left-&gt;data = 7;
+	head-&gt;right = new Node;
+	head-&gt;right-&gt;data = 6;
+
+	head-&gt;right-&gt;left = new Node;
+	head-&gt;right-&gt;left-&gt;data = 2;
+	
+	delete	head-&gt;right-&gt;left;
+	delete	head-&gt;right;
+	delete	head-&gt;left;
+	delete	head;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번: 흔적을 쫓아가자</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>다음 그림과 같이 노드를 만들어주세요<br />이제 한 문장을 입력받아주세요.<br />H는 Head가 가르키는 값을 출력하라는 의미이고,<br />HR은 Head->Right 값을 출력하라는 의미입니다.<br />또 만약<br />HLL을 입력받는다면 Head->Left->Left의 값을 출력하고<br />HRR을 입력받는다면 Head->Right->Right 값을 출력하라는 의미입니다.<br />H / HR / HL / HLL / HLR에 대해 적합한 값을 출력하는 프로그램을 작성 해<br />주세요</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>HLR</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>E</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+struct Node
+{
+	char data;
+	Node* left;
+	Node* right;
+};
+
+int main()
+{
+	Node* n1 = new Node(&#x27;D&#x27;, nullptr, nullptr);
+	Node* n2 = new Node(&#x27;E&#x27;, nullptr, nullptr);
+
+	Node* n3 = new Node(&#x27;C&#x27;, nullptr, nullptr);
+	Node* n4 = new Node(&#x27;B&#x27;, n1, n2);
+
+	Node* n5 = new Node(&#x27;A&#x27;, n4, n3);
+	Node* head = n5;
+
+	char input[4] = &quot;&quot;;
+	cin &gt;&gt; input;
+	for (int i = 0; i &lt; strlen(input); i++)
+	{
+		if (input[i] == &#x27;L&#x27;) head = head-&gt;left;
+		else if (input[i] == &#x27;R&#x27;) head = head-&gt;right;
+	}
+	cout &lt;&lt; head-&gt;data;
+
+	delete n1;
+	delete n2;
+	delete n3;
+	delete n4;
+	delete n5;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번: 동굴 탐험하기</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>new / malloc을 이용해서 위와같은 노드를 구성해주세요.<br />이제 while문을 이용해서 처음부터 끝까지 출력 해주세요.<br />(입력은 없습니다)</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 5 4 2</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+struct Node
+{
+	int data;
+	Node* next;
+};
+
+int main()
+{
+	Node* n1 = new Node(2, nullptr);
+	Node* n2 = new Node(4, n1);
+	Node* n3 = new Node(5, n2);
+	Node* n4 = new Node(3, n3);
+	Node* head = n4;
+
+	while (head != nullptr)
+	{
+		cout &lt;&lt; head-&gt;data &lt;&lt; &#x27; &#x27;;
+		Node* t = head;
+		head = head-&gt;next;
+		delete t;
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번: 마지막 노드를 찾아라</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>총 5개의 문자를 입력받습니다.<br />new 또는 malloc을 활용해, 입력받은 문자들을 링크드리스트에 저장 해 주세요.<br />만약 Q T P K Q 를 입력받았다면 아래와 같이 링크드리스트가 만들어집니다.<br />그리고 head pointer를 이용하여 가장 마지막 노드의 값을 출력하세요.</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>Q T P K Q<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>Q</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+struct Node
+{
+	char data;
+	Node* next;
+};
+
+int main()
+{
+	Node* head = new Node(&#x27;\0&#x27;, nullptr);
+	Node* tail = head;
+	for (int i = 0; i &lt; 5; i++)
+	{
+		tail-&gt;next = new Node(&#x27;\0&#x27;, nullptr);
+		tail = tail-&gt;next;
+		cin &gt;&gt; tail-&gt;data;
+	}
+	cout &lt;&lt; tail-&gt;data;
+
+	while (tail != nullptr)
+	{
+		tail = head-&gt;next;
+		delete head;
+		head = tail;
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 7번: 아침드라마 : 삼각관계</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>아침드라마의 재미는 연인들의 관계입니다.<br />화살표는 사랑하는 사람을 나타낸 표식입니다.<br />아래와 같은 구성으로 관계가 되어 있을때 링크드리스트로 구현해주세요.</p>
+<p>이제 head를 이용해서 son의 Love1과 Love2가 누구인지 출력 해주세요</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td></td>
+</tr>
+<tr>
+<td>출력</td>
+<td></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+struct Node
+{
+	char name[16];
+	Node* love1;
+	Node* love2;
+};
+bool check[4] = { false };
+Node* result = nullptr;
+
+Node* FindSon(Node* head, int level)
+{
+	if (head == nullptr || check[level] || level &gt;= 3) return nullptr;
+
+	if (!strcmp(head-&gt;name, &quot;son&quot;))
+	{
+		result = head;
+		return result;
+	}
+		
+
+
+	check[level] = true;
+	FindSon(head-&gt;love1, level + 1);
+	FindSon(head-&gt;love2, level+1);
+	check[level] = false;
+
+	return  result;
+}
+
+int main()
+{
+
+	Node* n1 = new Node(&quot;girlfriend&quot;);
+	Node* n2= new Node(&quot;boyfriend&quot;, n1, nullptr);
+	Node* n3 = new Node(&quot;son&quot;, n1, n2);
+	n1-&gt;love1 = n3; n1-&gt;love2 = n2;
+	Node* n4 = new Node(&quot;wife&quot;, nullptr, n3);
+	Node* n5 = new Node(&quot;boss&quot;, n4, n3);
+	n4-&gt;love1 = n5;
+
+	Node* head = n5;
+	
+	Node* son = FindSon(head, 0);
+
+	cout &lt;&lt; son-&gt;love1-&gt;name &lt;&lt; son-&gt;love2-&gt;name;
+
+	delete n1;
+	delete n2;
+	delete n3;
+	delete n4;
+	delete n5;
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 8번: 조합한 숫자에 5 더하기</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>숫자 하나만 입력 받으세요. (int 변수에다가 숫자 하나 입력받으세요)<br />6자리 숫자만 입력할 수 있습니다.<br />두 번째 자리 숫자와 네 번째 자리 숫자를 추출하고 조합하세요<br />그리고 만들어진 두 자리 숫자에 5를 더한 값을 출력 해주세요.</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>354129<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>47</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int a;
+	cin &gt;&gt; a;
+
+	if (a &gt; 999999 || a&lt;111111)
+	{
+		cout &lt;&lt; &quot;숫자 길이 문제&quot;;
+		return 0;
+	}
+
+	int  result = (a % 100 - a % 10) / 10;
+	result += (a % 10000 - a % 100 - a % 10) / 100;
+	cout &lt;&lt; result + 5;
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 9번: 내려오는 물방을 갯수 세기</h4>
+<p>4 x 4 배열을 입력받아주세요. #은 빈칸을 의미합니다.<br />각 세로줄마다 몇개의 문자가 있는지 출력 하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>#AFG<br />B##E<br />###D<br />#E##<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 2 1 3<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[4][5];
+	for (int i = 0; i &lt; 4; i++)
+		cin &gt;&gt; arr[i];
+
+	int result[4] = { 0 };
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		for (int j = 0; j &lt; 4; j++)
+		{
+			if (arr[j][i] != &#x27;#&#x27;)
+				result[i]++;
+		}
+	}
+	for (int i = 0; i &lt; 4; i++)
+		cout &lt;&lt; result[i] &lt;&lt; &#x27; &#x27;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 10번: 짝궁</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>B와 F로 된 문장을 입력 받고 짝이 맞는지 알려주는 프로그램을 작성해주세<br />요.<br />(최대 글자수는 10글자)<br />B는 Begin을 뜻하고(시작)  F는 Finish를 뜻합니다.(종료)<br />그리고 B와 F는 서로 짝이 맞아야 합니다.<br />아래 내용을 참고하세요.</p></div></div>
+<p>BBFF인 경우는 짝이 맞습니다 시작이 2번 되었으니 끝 신호가 2번 와야 하기 때문입니다 짝이 맞으면 "짝이맞음" 출력 <br />안맞으면 "짝이안맞음" 출력</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>BFBFBF<br /></td>
+<td>FBBF</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>짝이맞음<br /></td>
+<td>짝이 안맞음</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+bool result[5] = { false };
+int idx = 0;
+int main()
+{
+	char arr[10];
+	cin &gt;&gt; arr;
+	for (int i = 0; i &lt; strlen(arr); i++)
+	{
+		if (arr[i] == &#x27;B&#x27;)
+		{
+			if (result[idx]) idx++;
+			
+			result[idx] = true;
+		}
+		else
+		{
+			if (!result[idx])
+			{
+				cout &lt;&lt; &quot;짝이 안맞음&quot;;
+				return 0;
+			}
+
+			result[idx--] = false;
+			if (idx &lt; 0) idx = 0;
+		}
+	}
+	if (result[idx])
+	{
+		cout &lt;&lt; &quot;짝이 안맞음&quot;;
+		return 0;
+	}
+
+	cout &lt;&lt; &quot;짝이 맞음&quot;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 11번: 블럭 굴리기</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>아래 그림과 같이 3 x 3의 네모블럭이 있습니다. 하드코딩 하세요. <br />\{-, 5, 4 , <br />3, -, -,<br /> - ,- 1\}<br />그리고 숫자 하나를 입력 받으세요.<br />이 입력 숫자는 블럭을 오른쪽으로 굴릴 횟수 입니다.<br />입력한 숫자만큼 오른쪽으로 굴려 숫자 위치가 변경된 상태를 출력 해주세요.<br />빈칸은 언더바('_')로 바꾸어서 출력 해 주세요</p></div></div>
+<p>> [HINT]<br />오른쪽으로 한번 굴리면 좌표가 어떻게 바뀌는지 써 보세요 숫자가 들어있는 cube[3][3] 배열이 있고 돌린 결과를 저장할 result[3][3] 배열을 한 개 더 만든다.<br />이동할 좌표 (y, x) ( result[3][3] <-- cube[3][3] )<br />0,2 <-- 0,0<br />1,2 <-- 0,1<br />2,2 <-- 0,2<br />0,1 <-- 1,0<br />1,1 <-- 1,1<br />2,1 <-- 1,2<br />0,0 <-- 2,0<br />1,0 <-- 2,1<br />2,0 <-- 2,2<br />위 이동 좌대로 for문을 돌리면<br />for (y=0; y<3; y++) \{<br />for (x=0; x<3; x++) \{<br />result[<i>][</i>] = input[y][x];<br />\}<br />\}</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4_1<br />5__<br />_3_</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int cube[3][3] = { 0,5,4,3,0,0,0,0,1 };
+
+void rotate()
+{
+	int result[3][3] = {0};
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; 3; j++)
+		{
+			result[j][2 - i] = cube[i][j];
+		}
+	}
+	//copy
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; 3; j++)
+		{
+			cube[i][j] = result[i][j];
+		}
+	}
+}
+
+int main()
+{
+	int a;
+	cin &gt;&gt; a;
+
+	for (int i = 0; i &lt; a; i++)
+		rotate();
+
+	// 출력
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; 3; j++)
+		{
+			if (cube[i][j] == 0) cout &lt;&lt; &#x27;_&#x27;;
+			else cout &lt;&lt; cube[i][j];
+		}
+		cout &lt;&lt; &#x27;\n&#x27;;
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 12번: 배열 만들어 값 넣기</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>2진수형태의 한 문장을 입력 받으세요.(15글자)<br />그리고 5자리씩 끊어서<br />배열 3개에 넣고 출력 해주세요.</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>011011010101101<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>01101<br />10101<br />01101<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char binary[16];
+	cin &gt;&gt; binary;
+	char result[3][5];
+
+	for (int i = 0; i &lt; 15; i++)
+	{
+		int col = i / 5;
+		int row = i - (col * 5);
+
+		result[col][row] = binary[i];
+	}
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; 5; j++)
+		{
+			cout &lt;&lt; result[i][j];
+		}
+		cout &lt;&lt; &#x27;\n&#x27;;
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 13번: min과 max 찾기</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>6개의 숫자와 m과 x로 된 한 문장을 입력 받아주세요.<br />m은 min값을 의미하고, x는 max값을 의마합니다.<br />Command[0]부터~[5]까지 순서대로 탐색하면서<br />m이면 min값을, x면 max값을 Number배열에서 찾아 출력 하세요.<br />Number에 같은 숫자는 입력되지 않습니다.<br />한번 출력한 숫자는 다시 출력하지 않습니다.</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 7 4 0 9 6<br />mxmmxx<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>093476<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int nums[6];
+void sort()
+{
+	for (int i = 1; i &lt; 6; i++)
+	{
+		int val = nums[i];
+		int j = i - 1;
+		while (j &gt;= 0 &amp;&amp; nums[j] &gt; val)
+		{
+			nums[j + 1] = nums[j];
+			j--;
+		}
+		nums[j + 1] = val;
+	}
+}
+
+int main()
+{
+
+	char str[7];
+	for (int i = 0; i &lt; 6; i++)
+		cin &gt;&gt; nums[i];
+	cin &gt;&gt; str;
+
+	sort();
+
+	int min = 0;
+	int max = 5;
+	for (int i = 0; i &lt; 6; i++)
+	{
+		if (str[i] == &#x27;m&#x27;)
+		{
+			cout &lt;&lt; nums[min++];
+		}
+		else
+		{
+			cout &lt;&lt; nums[max--];
+		}
+	}
+	
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 14번: 주사위 던지기</h4>
+<p>주사위 n개로 나올 수 있는 눈금을 모두 출력 해주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>11<br />12<br />…<br />64<br />65<br />66</td>
+<td>111<br />112<br />124<br />...<br />666</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int dice;
+char path[10] = { &#x27;\0&#x27; };
+
+void f(int level)
+{
+	if (level &gt;= dice)
+	{
+		cout &lt;&lt; path &lt;&lt; &#x27;\n&#x27;;
+		return;
+	}
+
+	for (int i = 1; i &lt;= 6; i++)
+	{
+		path[level] = i + &#x27;0&#x27;;
+		f(level + 1);
+		path[level] = &#x27;\0&#x27;;
+	}
+}
+
+int main()
+{
+	cin &gt;&gt; dice;
+	f(0);
+	return 0;
+}</code></pre>
+<p><h4><br/>연습 문제 15번:<br/></h4></p>
+<div class="notion-columns" style="--cols:2"><div class="notion-column"><p>임의 길이의 int형 배열을 다룰 수 있는 Array 클래스를 작성해보라<br />멤버 변수로는 배열의 크기 (int count_), 배열 포인터(int* arr_) 를 가지고 있다.<br />객체 생성 시 각 원소의 값은 rand 함수를 사용하여 임의의 값(0~9)로 채우도록 하라<br />소멸자에서는 동적으로 생성한 메모리를 해체해야한다<br />다음 main 함수와 같이 실행 될 수 있도록 만들어보라</p></div><div class="notion-column"><pre class="code-block"><code class="lang-c++">int main()
+{
+srand(time(NULL));
+Array arr1(3);
+Array arr2(5);
+arr1.PrintArray();
+arr2.PrintArray();
+return 0;
+}</code></pre></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td></td>
+</tr>
+<tr>
+<td>출력</td>
+<td></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+class Array
+{
+public:
+	int count_;
+	int* arr_;
+	Array(int size)
+	{
+		count_ = size;
+		arr_ = new int[size];
+		for (int i = 0; i &lt; size; i++)
+		{
+			arr_[i] = rand() % 10;
+		}
+	}
+	~Array()
+	{
+			delete[] arr_;
+	}
+
+	void PrintArray()
+	{ 
+		for (int i = 0; i &lt; count_; i++)
+			cout &lt;&lt; arr_[i];
+		cout &lt;&lt; &#x27;\n&#x27;;
+	}
+};
+
+int main()
+{
+	srand(time(NULL));
+	Array arr1(3);
+	Array arr2(5);
+	arr1.PrintArray();
+	arr2.PrintArray();
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="f29fee753fc3828dbbb0017735804993.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="43efee753fc383bdae5801a6a1d99bd1.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

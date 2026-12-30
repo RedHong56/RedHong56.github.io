@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV18 Path Search, Min Travel Cost | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV18 Path Search, Min Travel Cost</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV18 Path Search, Min Travel Cost</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 알고리즘</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-11-15</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">복습 6번 (BFS 노드별 경로 복사 기록)</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제  1번:</h4>
+<p>인접 행렬 그래프를 깊이 우선 탐색법으로 탐색 해봅시다.</p>
+<p>[그래프]<br />그래프를 나타내는 인접 행렬을 하드코딩 하세요.<br />출발지점의 노드 값을 입력 받으세요.<br />입력 받는 노드 부터 탐색을 시작할때,<br />DFS로 노드들을 방문할 때마다 노드의 값을 출력해 주세요.<br />한 노드에 여러 노드로 갈 수 있다면,<br />숫자가 작은 노드부터 탐색 해주세요.<br />Ex) 0에서 세개의 노드로 갈 수 있는데, 작은 숫자부터 차례로 2, 3, 5 순으로 탐색이 진행되어야 합니다.</p>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>0, 0, 1, 1, 0, 1,<br />0, 0, 0, 1, 1, 1,<br />0, 0, 0, 0, 1, 1,<br />0, 0, 0, 0, 0, 0,<br />1, 0, 0, 0, 0, 1,<br />0, 0, 0, 0, 0, 0</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>0 2 4 5 3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+
+int matrix[6][6] =
+{
+	0, 0, 1, 1, 0, 1,
+	0, 0, 0, 1, 1, 1,
+	0, 0, 0, 0, 1, 1,
+	0, 0, 0, 0, 0, 0,
+	1, 0, 0, 0, 0, 1,
+	0, 0, 0, 0, 0, 0
+};
+int path[6] = { 0 };
+
+void dfs(int node)
+{
+
+	std::cout &lt;&lt; node &lt;&lt; &#x27; &#x27;;
+	for (int i = 0; i &lt; 6; i++)
+	{
+		if (matrix[node][i] == 0) continue;
+
+		if (path[i]) continue;
+		path[i] = true;
+		dfs(i);
+	}
+}
+
+int main()
+{	
+	int start;
+	std::cin &gt;&gt; start;
+	path[start] = true;
+	dfs(start);
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제  2번:</h4>
+<p>각 노드들을 연결하는 선에는 가중치가 저장되어 있습니다.<br />가중치가 저장되어 있는 그래프를 인접행렬로 하드 코딩하고 출발 지점을 입력 받으세요.<br />출발 지점부터 깊이 우선 탐색법으로 탐색했을때 노드 번호와 가중치 경로의 합을 출력해 주세요.<br />한번 방문한 노드는 다시 방문할 수 없습니다. 출발지점의 가중치 시작 값은 0 입니다.<br />한 노드에 여러 노드가 붙어있다면, 숫자가 작은 순서대로 탐색을 시도 합니다.<br />Ex ) 아래 예제는 0은 2와 4로 이동할 수 있습니다. 2와 4중에 작은 숫자인 2부터 탐색을 시작합니다</p>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>[가중치 테이블]<br />0, 0, 1, 0, 2, 0,<br />5, 0, 3, 0, 0, 0,<br />0, 0, 0, 0, 0, 7,<br />2, 0, 0, 0, 8, 0,<br />0, 0, 9, 0, 0, 0,<br />4, 0, 0, 7, 0, 0</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>0 0<br />2 1<br />5 8<br />3 15<br />4 23</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+
+int matrix[6][6] =
+{
+	0, 0, 1, 0, 2, 0,
+	5, 0, 3, 0, 0, 0,
+	0, 0, 0, 0, 0, 7,
+	2, 0, 0, 0, 8, 0,
+	0, 0, 9, 0, 0, 0,
+	4, 0, 0, 7, 0, 0
+};
+int min = INT_MAX;
+int visited[6] = { 0 };
+
+void dfs(int node, int cost)
+{
+	std::cout &lt;&lt; node &lt;&lt; &#x27; &#x27; &lt;&lt; cost &lt;&lt; std::endl;
+	for (int i = 0; i &lt; 6; i++)
+	{
+		if (matrix[node][i] == 0) continue;
+		if (visited[i]) continue;
+
+		visited[i] = true;
+		dfs(i, cost + matrix[node][i]);
+	}
+}
+
+int main()
+{	
+	int start;
+	std::cin &gt;&gt; start;
+	visited[start] = true;
+	dfs(start, 0);
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제  3번:</h4>
+<p>트리 자료구조에서 너비 우선 탐색법으로 각 노드를 탐색해주세요.<br />시작 지점 부터, 노드에 방문할 때마다 값을 출력 해주세요.<br />출발지점은 입력으로 주어 집니다.<br />한번 방문 했던 노드는 방문할 수 없습니다.<br />트리 자료구조는 인접행렬로 하드코딩 해주세요.</p>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>0, 1, 0, 0, 1, 0,<br />0, 0, 1, 0, 0, 1,<br />0, 0, 0, 1, 0, 0,<br />0, 0, 0, 0, 0, 0,<br />0, 0, 0, 0, 0, 0,<br />0, 0, 0, 0, 0, 0,</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>0 1 4 2 5 3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+
+int matrix[6][6] =
+{
+	0, 1, 0, 0, 1, 0,
+	0, 0, 1, 0, 0, 1,
+	0, 0, 0, 1, 0, 0,
+	0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0,
+};
+
+int main()
+{	
+	int start;
+	std::cin &gt;&gt; start;
+	std::queue&lt;int&gt; q;
+	q.push(start);
+
+	while (!q.empty())
+	{
+		int t = q.front();
+		std::cout &lt;&lt; t &lt;&lt; &#x27; &#x27;;
+		for (int i = 0; i &lt; 6; i++)
+		{
+			if (matrix[t][i] == 0) continue;
+
+			q.push(i);
+		}
+		q.pop();
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제  4번:</h4>
+<p>아래에 그래프가 놓여져 있습니다.<br />입력 받은 출발 지점에서 너비 우선 탐색법으로 그래프를 탐색해주세요.<br />한번 방문했던 노드는 다시 방문할 수 없습니다.<br />시작 지점부터 BFS가 끝날때까지 방문한 노드를 출력해주세요.</p>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>0, 0, 0, 0, 1, 0,<br />1, 0, 1, 0, 0, 1,<br />1, 0, 0, 1, 0, 0,<br />1, 1, 0, 0, 0, 0,<br />0, 1, 0, 1, 0, 1,<br />0, 0, 1, 1, 0, 0,</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>0<br />4<br />1<br />3<br />5<br />2<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+
+int matrix[6][6] =
+{
+	0, 0, 0, 0, 1, 0,
+	1, 0, 1, 0, 0, 1,
+	1, 0, 0, 1, 0, 0,
+	1, 1, 0, 0, 0, 0,
+	0, 1, 0, 1, 0, 1,
+	0, 0, 1, 1, 0, 0,
+};
+int visited[6] = { 0 };
+
+int main()
+{	
+	int start;
+	std::cin &gt;&gt; start;
+	std::queue&lt;int&gt; q;
+	q.push(start);
+	visited[start] = 1;
+
+	while (!q.empty())
+	{
+		int t = q.front();
+		std::cout &lt;&lt; t &lt;&lt; std::endl;
+		for (int i = 0; i &lt; 6; i++)
+		{
+			if (visited[i]) continue;
+			if (matrix[t][i] == 0) continue;
+			visited[i] = 1;
+			q.push(i);
+		}
+		q.pop();
+	}
+
+	return 0;
+}</code></pre>
+<h2 id="h-2">복습 문제</h2>
+<h4 id="h-3">복습 문제  1번:</h4>
+<p>원형시계가 있습니다.<br />몇도 돌릴것인지 90도의 배수로 입력 받아주세요.<br />그리고 시계를 시계방향으로 돌리고, 그 결과를 출력 하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>180</td>
+<td>450</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>6 3 9 12</td>
+<td>9 6 12 3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int circleClock[4] = { 12, 9, 3, 6 };
+
+void rotate()
+{
+	int t = circleClock[0];
+	circleClock[0] = circleClock[1];
+	circleClock[1] = circleClock[3];
+	circleClock[3] = circleClock[2];
+	circleClock[2] = t;
+}
+int main()
+{	
+	int times;
+
+	std::cin &gt;&gt; times;
+	 
+	times /= 90;
+	times %= 4;
+
+	for (int i = 0; i &lt; times; i++)
+	{
+		rotate();
+	}
+	
+	for (int i = 0; i &lt; 4; i++)
+		std::cout &lt;&lt; circleClock[i] &lt;&lt; &#x27; &#x27;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제  2번:</h4>
+<p>축구 결승전에서 승부차기를 하게 되었습니다.<br />oxox 이면 첫번째/세번째 사람이 공을 넣은 것입니다.<br />승부차기 할 사람수를 입력 받고, 가능한 경우수를 출력 하세요.<br />(재귀호출로 구현해주세요)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>ooo<br />oox<br />oxo<br />oxx<br />xoo<br />xox<br />xxo<br />xxx</td>
+<td>oooo<br />ooox<br />ooxo<br />ooxx<br />oxoo<br />oxox<br />oxxo<br />oxxx<br />xooo<br />xoox<br />xoxo<br />xoxx<br />xxoo<br />xxox<br />xxxo<br />xxxx<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int n;
+char path[10] = { &#x27;\0&#x27; };
+char list[2] = { &#x27;o&#x27;, &#x27;x&#x27; };
+
+void f(int level)
+{
+	if (level &gt;= n)
+	{
+		std::cout &lt;&lt; path &lt;&lt; std::endl;
+		return;
+	}
+
+	for (int i = 0; i &lt; 2; i++)
+	{
+		path[level] = list[i];
+		f(level + 1);
+		path[level] = &#x27;\0&#x27;;
+	}
+}
+int main()
+{	
+	std::cin &gt;&gt; n;
+	f(0);
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제  3번:</h4>
+<p>아래 배열을 하드 코딩 해주세요.<br />1, 5, 4, 2, -5, -7<br />n을 입력받고, n번째 큰 숫자를 출력 해주세요.<br />만약 3을 입력받았다면, 세 번째로 큰 숫자는 5 > 4 > 2이기 때문에 2를 출력하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+void sort(int* arr)
+{
+	for (int i = 1; i &lt; 6; i++)
+	{
+		int temp = arr[i];
+		int j = i - 1;
+		for (; j &gt;= 0; j--)
+		{
+			if (arr[j] &gt; temp)
+				break;
+
+			arr[j + 1] = arr[j];
+		}
+		arr[j+1] = temp;
+	}
+}
+
+int main()
+{	
+	int arr[6] = { 1,5,4,2,-5,-7 };
+	int n = 3;
+	std::cin &gt;&gt; n;
+	sort(arr);
+	std::cout &lt;&lt; arr[n - 1];
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제  4번:</h4>
+<p>0과 1로된 문자열 3개 입력 받으세요. (최대 30글자)<br />2진수라고 생각 했을 때, 가장 큰 숫자를 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1001011<br />11110<br />1101110<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1101110</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{	
+	char arr[3][30];
+	for (int i = 0; i &lt; 3; i++)
+		std::cin &gt;&gt; arr[i];
+
+	int max = 0;
+
+	for (int i = 0; i &lt; 3; i++)
+	{
+		int len = 0;
+		for (int j = 0; j &lt; strlen(arr[i]); j++)
+		{
+			len *= 2;
+			if (arr[i][j] == &#x27;1&#x27;)
+				len ++;
+		}
+		if (len &gt; strlen(arr[max]))
+			max = i;
+	}
+
+	std::cout &lt;&lt; arr[max];
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제  5번:</h4>
+<p>후보들을 입력 받으세요.<br />그리고 입력 한 후보 중 몇명을 선출할지 뽑을 인원을 입력 받으세요.(숫자 1개 입력)<br />중복을 허용하여 뽑을 수 있는 후보의 경우를 출력 해주세요.<br />(Backtracking을 이용해서 풀어주세요)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>AGFT<br />2<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>AA<br />AG<br />AF<br />AT<br />GA<br />GG<br />GF<br />GT<br />FA<br />FG<br />FF<br />FT<br />TA<br />TG<br />TF<br />TT</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+char candidate[5];
+int n;
+char* path ;
+
+void backtracking(int level)
+{
+	if (level &gt;= n)
+	{
+		std::cout &lt;&lt; path &lt;&lt; std::endl;
+		return;
+	}
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		path[level] = candidate[i];
+		backtracking(level + 1);
+		path[level] = &#x27;\0&#x27;;
+	}
+}
+
+int main()
+{	
+	
+	std::cin &gt;&gt; candidate &gt;&gt; n;
+	path = new char[n+1](&#x27;\0&#x27;);
+	backtracking(0);
+	delete[] path;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제  6번:</h4>
+<p>A ~ Z 까지 대입을 해봐서 자전거 암호(4자리)를 알아내려고 합니다.<br />아래의 순서대로 대입을 해보려합니다.</p>
+<p>자전거 암호 n개가 존재할때, 몇회만에 각 암호를 해제 할 수 있는지 출력하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3<br />AAAC<br />ATKC<br />ZBAB<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3<br />13107<br />440078</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+int* times = {0};
+std::string* arr;
+std::string path(4,&#x27;\0&#x27;);
+
+void getCount(int level, int idx)
+{
+
+	if (level &gt;= 4)
+	{
+		times[idx]++;
+		if (path == arr[idx])
+			std::cout &lt;&lt; times[idx] &lt;&lt; std::endl;
+
+		return;
+	}
+
+	for (int i = &#x27;A&#x27;; i &lt;= &#x27;Z&#x27;; i++)
+	{
+		path[level] = i;
+		getCount(level + 1, idx);
+		path[level] = &#x27;\0&#x27;;
+	}
+}
+
+int main()
+{	
+	int n;
+	std::cin &gt;&gt; n;
+	arr = new std::string[n];
+	times = new int[n] {};
+	for (int i = 0; i &lt; n; i++)
+		std::cin &gt;&gt; arr[i];
+
+	for (int i = 0; i &lt; n; i++)
+		getCount(0, i);
+
+	delete[] arr;
+	delete[] times;
+
+	return 0;
+}</code></pre>
+<ul><li>char* 포이넡 cin 접근 불가 ⇒ 오버 플로우,  std::string name(size, val)</li></ul>
+<p><h4><br/>복습 문제  7번:<br/></h4></p>
+<p>다섯 숫자를 아래 배열에 입력 받으세요.<br />입력받은 숫자들 중 몇 개를 뽑아서<br />더했을 때 값이 10~20 되는 조합이 총 몇 가지 인지 Counting 해주세요<br />(Backtracking으로 구현 해 주세요)</p>
+<blockquote class="notion-quote"><p>[힌트]<br />이진트리 형태로 생각해보면 됩니다.<br />입력이 1 3 5 7 9 라면<br />첫번째 Level에서는 숫자 1을 쓸지 or 말지<br />두번째 Level에서는 숫자 3을 쓸지 or 말지<br />세번째 Level에서는 숫자 5를 쓸지 or 말지<br />네번째 Level에서는 숫자 7를 쓸지 or 말지<br />다섯번째 Level에서는 숫자 9를 쓸지 or 말지</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>5 4 3 9 1</td>
+<td>1 3 4 7 9<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>16</td>
+<td>18</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int arr[5];
+int cnt;
+int path[5];
+void sum(int level, int val)
+{
+	if (level &gt;= 5) return;
+
+	path[level] = arr[level];
+	sum(level + 1, val + arr[level]);
+
+	if (val + arr[level] &gt;= 10 &amp;&amp; val + arr[level] &lt;= 20)
+	{
+		cnt++;
+		for (int i = 0; i &lt; 5; i++)
+		{
+			std::cout &lt;&lt; path[i] &lt;&lt; &#x27; &#x27;;
+		}
+		std::cout &lt;&lt; std::endl;
+	}
+
+	path[level] = 0;
+	sum(level + 1, val);
+}
+
+int main()
+{
+	for (int i = 0; i &lt; 5; i++)
+		std::cin &gt;&gt; arr[i];
+
+	sum(0, 0);
+	std::cout &lt;&lt; cnt;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제  8번:</h4>
+<p>B, I, A, H 슈퍼영웅들 중 출동할 사람을 순서대로 뽑아야 합니다.<br />척척박사님은 자신의 이름이 다섯글자이기에 영웅B를 시작으로 n번째 사람을 선택합니다.<br />출동하는 영웅들의 순서를 출력 하세요.<br />(큐를 이용하지 않고, For문 or While문을 활용해서 풀어주세요)<br />만약 5를 입력받았다면,<br />항상 다섯번째 사람을 먼저 출동시키면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>B A H I</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+char arr[5] = &quot;BIAH&quot;;
+int n;
+
+int main()
+{	
+	std::cin &gt;&gt; n;
+	for (int i = 0; i &lt; 4; i++)
+	{
+		std::cout &lt;&lt; arr[((n - 1) % 4) + i] &lt;&lt; &#x27; &#x27;;
+	}
+	
+	return 0;
+}</code></pre>
+<h2 id="h-3">고급 알고리즘 준비 문제</h2>
+<h4 id="h-4">고급 알고리즘 문제  1번:</h4>
+<p>정수 배열을 항상 증가 순으로 유지하는 SortedArray 클래스를 작성하려고 한다.<br />아래의 main() 함수가 작동할 만큼만 SortedArray 클래스를 작성하고 +와 = 연산자도 작성하라.</p>
+<pre class="code-block"><code class="lang-c++">class SortedArray
+{
+public:
+	SortedArray(); // p는 NULL로 size는 0으로 초기화
+	SortedArray(SortedArray&amp; src); // 복사 생성자
+	SortedArray(int p[], int size); // 생성자. 정수 배열과 크기를 전달받음
+	~SortedArray(); // 소멸자
+	SortedArray operator+ (SortedArray&amp; op2); // 현재 배열에 op2 배열 추가
+	SortedArray&amp; operator= (const SortedArray&amp; op2); // 현재 배열에 op2 배열 복사
+	void show(); // 배열의 원소 출력
+	void sort(); // 정수 배열을 오름차순으로 정렬
+
+private:
+	int size; // 현재 배열의 크기
+	int* p; // 정수 배열에 대한 포인터
+};
+int main() {
+	int n[] = { 2, 20, 6 };
+	int m[] = { 10, 7, 8, 30 };
+	SortedArray a(n, 3), b(m, 4), c;
+
+	c = a + b; // +, = 연산자 작성 필요
+	// + 연산자가 SortedArray 객체를 리턴하므로 복사 생성자 필요
+
+	a.show();
+	b.show();
+	c.show();
+}</code></pre>
+<blockquote class="notion-quote"><p>목적 및 힌트 :<br />연산자 중복, 복사 생성자의 종합 응용</p>
+<ul><li>연산자는 SortedArray 객체를 리턴하므로 복사 생성자가 반드시 필요하다.<br />a=b; 연산에서 = 연산자는 객체a의 배열 메모리를 모두 delete 시키고 객체 b의 크기만큼 다시 할당받은 후 객체 b의 배열<br />내용을 복사하도록 작성되어야 한다.</li></ul></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="233.32986450195312" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>배열 출력 : 2 6 20<br />배열 출력 : 7 8 10 30<br />배열 출력 : 2 6 7 8 10 20 30</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+class SortedArray
+{
+public:
+	SortedArray() : size(0), p(nullptr) {} // p는 NULL로 size는 0으로 초기화
+	SortedArray(SortedArray&amp; src) // 복사 생성자
+	{
+		size = src.size;
+		p = new int[size];
+		for (int i = 0; i &lt; size; i++)
+		{
+			p[i] = src.p[i];
+		}
+	}
+	SortedArray(int p[], int size) // 생성자. 정수 배열과 크기를 전달받음
+	{
+		this-&gt;size = size;
+		this-&gt;p = new int[size];
+		for (int i = 0; i &lt; size; i++)
+		{
+			this-&gt;p[i] = p[i];
+		}
+	}
+	~SortedArray() // 소멸자s
+	{
+		delete[] p;
+	} 
+	SortedArray operator+ (SortedArray&amp; op2) // 현재 배열에 op2 배열 추가
+	{
+		SortedArray t(*this);
+		t.size = size + op2.size;
+		t.p = new int[t.size];
+	
+		//op1 copy
+		for (int i = 0; i &lt; size; i++)
+		{
+			t.p[i] = p[i];
+		}
+		// op2 copy
+		for (int i = size; i &lt; t.size; i++)
+		{
+			t.p[i] = op2.p[i-size];
+		}
+
+		return t;
+	}
+	SortedArray&amp; operator= (const SortedArray&amp; op2) // 현재 배열에 op2 배열 복사
+	{
+		size = op2.size;
+		delete[] p;
+		p = new int[size];
+		for (int i = 0; i &lt; size; i++)
+			p[i] = op2.p[i];
+
+		return *this;
+	}
+	void show() // 배열의 원소 출력
+	{
+		std::cout &lt;&lt; &quot;배열 출력: &quot;;
+		for (int i = 0; i &lt; size; i++)
+		{
+			std::cout &lt;&lt; p[i] &lt;&lt; &#x27; &#x27;;
+		}
+		std::cout &lt;&lt; std::endl;
+	}
+	void sort() // 정수 배열을 오름차순으로 정렬
+	{
+		for (int i = 0; i &lt; size - 1; i++)
+		{
+			for (int j = i; j &lt; size; j++)
+			{
+				if (p[i] &gt; p[j])
+				{
+					int t = p[i];
+					p[i] = p[j];
+					p[j] = t;
+				}
+			}
+		}
+	}
+
+private:
+	int size; // 현재 배열의 크기
+	int* p; // 정수 배열에 대한 포인터
+};
+
+int main() {
+	int n[] = { 2, 20, 6 };
+	int m[] = { 10, 7, 8, 30 };
+	SortedArray a(n, 3), b(m, 4), c;
+
+	c = a + b; // +, = 연산자 작성 필요
+	// + 연산자가 SortedArray 객체를 리턴하므로 복사 생성자 필요
+
+	a.show();
+	b.show();
+	c.show();
+}</code></pre>
+<h4 id="h-4">고급 알고리즘 문제  2번:</h4>
+<p>올림픽 100m 달리기에 n명이 출전 했습니다.<br />이중 1, 2, 3 등을 뽑아야하는데 나올 수 있는 경우의 수는 몇 가지인지 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>24</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+class SortedArray
+{
+public:
+	SortedArray() : size(0), p(nullptr) {} // p는 NULL로 size는 0으로 초기화
+	SortedArray(SortedArray&amp; src) // 복사 생성자
+	{
+		size = src.size;
+		p = new int[size];
+		for (int i = 0; i &lt; size; i++)
+		{
+			p[i] = src.p[i];
+		}
+	}
+	SortedArray(int p[], int size) // 생성자. 정수 배열과 크기를 전달받음
+	{
+		this-&gt;size = size;
+		this-&gt;p = new int[size];
+		for (int i = 0; i &lt; size; i++)
+		{
+			this-&gt;p[i] = p[i];
+		}
+	}
+	~SortedArray() // 소멸자s
+	{
+		delete[] p;
+	} 
+	SortedArray operator+ (SortedArray&amp; op2) // 현재 배열에 op2 배열 추가
+	{
+		SortedArray t(*this);
+		t.size = size + op2.size;
+		t.p = new int[t.size];
+	
+		//op1 copy
+		for (int i = 0; i &lt; size; i++)
+		{
+			t.p[i] = p[i];
+		}
+		// op2 copy
+		for (int i = size; i &lt; t.size; i++)
+		{
+			t.p[i] = op2.p[i-size];
+		}
+
+		return t;
+	}
+	SortedArray&amp; operator= (const SortedArray&amp; op2) // 현재 배열에 op2 배열 복사
+	{
+		size = op2.size;
+		delete[] p;
+		p = new int[size];
+		for (int i = 0; i &lt; size; i++)
+			p[i] = op2.p[i];
+
+		return *this;
+	}
+	void show() // 배열의 원소 출력
+	{
+		std::cout &lt;&lt; &quot;배열 출력: &quot;;
+		for (int i = 0; i &lt; size; i++)
+		{
+			std::cout &lt;&lt; p[i] &lt;&lt; &#x27; &#x27;;
+		}
+		std::cout &lt;&lt; std::endl;
+	}
+	void sort() // 정수 배열을 오름차순으로 정렬
+	{
+		for (int i = 0; i &lt; size - 1; i++)
+		{
+			for (int j = i; j &lt; size; j++)
+			{
+				if (p[i] &gt; p[j])
+				{
+					int t = p[i];
+					p[i] = p[j];
+					p[j] = t;
+				}
+			}
+		}
+	}
+
+private:
+	int size; // 현재 배열의 크기
+	int* p; // 정수 배열에 대한 포인터
+};
+
+int main() {
+	int n[] = { 2, 20, 6 };
+	int m[] = { 10, 7, 8, 30 };
+	SortedArray a(n, 3), b(m, 4), c;
+
+	c = a + b; // +, = 연산자 작성 필요
+	// + 연산자가 SortedArray 객체를 리턴하므로 복사 생성자 필요
+
+	a.show();
+	b.show();
+	c.show();
+
+	std::cout &lt;&lt; &quot;-----Sort-----&quot; &lt;&lt; std::endl;
+	a.sort();
+	b.sort();
+	c.sort();
+
+	a.show();
+	b.show();
+	c.show();
+	
+	return 0;
+}</code></pre>
+<h4 id="h-4">고급 알고리즘 문제  3번:</h4>
+<p>3x3으로 이루어진 a 배열과, b 배열을 입력받으세요<br />a의 네모블럭을 왼쪽으로 몇번 돌리면 b네모블럭과 같이 숫자가 배치 되는지<br />그 회전수를 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 1 1<br />2 2 2<br />3 3 3<br />1 2 3<br />1 2 3<br />1 2 3<br /></td>
+<td>1 1 1<br />2 2 2<br />3 3 3<br />3 3 3<br />2 2 2<br />1 1 1<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int answer[3][3];
+int arr[3][3];
+int cnt;
+
+void rotate(int(*copy)[3])
+{
+	cnt++;
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; 3; j++)
+		{
+			copy[2 - j][i] = arr[i][j];
+		}
+	}
+	for (int i = 0; i &lt; 3; i++)
+		for (int j = 0; j &lt; 3; j++) 
+			arr[i][j] = copy[i][j];
+}
+bool checkArr()
+{
+	for (int i = 0; i &lt; 3; i++)
+		for (int j = 0; j &lt; 3; j++)
+			if (arr[i][j] != answer[i][j])
+				return false;
+
+	return true;
+}
+
+int main()
+{
+	int result[3][3];
+
+	for (int i = 0; i &lt; 3; i++)
+		for (int j = 0; j &lt; 3; j++)
+			std::cin &gt;&gt; arr[i][j];
+
+	for (int i = 0; i &lt; 3; i++)
+		for (int j = 0; j &lt; 3; j++)
+			std::cin &gt;&gt; answer[i][j];
+	
+	while (!checkArr())
+	{
+		rotate(result);
+	}
+	std::cout &lt;&lt; cnt;
+	return 0;
+}</code></pre>
+<h4 id="h-4">고급 알고리즘 문제  4번:</h4>
+<p>트리의 인접행렬을 입력받고<br />모든 경로를 출력해주세요.(노드는 A ~ F 까지 총 6개)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>0 1 1 0 0 0<br />0 0 0 1 1 1<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br />0 0 0 0 0 0<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>ABD<br />ABE<br />ABF<br />AC</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int tree[6][6];
+char nodes[6] = { &#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;, &#x27;F&#x27; };
+char path[5] = {&#x27;\0&#x27;};
+
+bool check(int node)
+{
+	for (int i = 0; i &lt; 6; i++)
+		if (tree[node][i]) return false;
+	return true;
+}
+
+void dfs(int level, int node)
+{
+	if (check(node))
+	{
+		path[level] = nodes[node];
+		std::cout &lt;&lt; path &lt;&lt; std::endl;
+		path[level] = &#x27;\0&#x27;;
+		return;
+	}
+	
+	for (int i = 0; i &lt; 6; i++)
+	{
+		path[level] = nodes[node];
+		if (!tree[node][i]) continue;
+		dfs(level + 1, i);
+		path[level] = &#x27;\0&#x27;;
+	}
+}
+int main()
+{
+	for (int i = 0; i &lt; 6; i++)
+		for (int j = 0; j &lt; 6; j++)
+			std::cin &gt;&gt; tree[i][j];
+
+	path[0] = nodes[0];
+	dfs(0, 0);
+
+	return 0;
+}</code></pre>
+<h4 id="h-4">고급 알고리즘 문제  5번:</h4>
+<p>n과 n개의 숫자를 입력 받으세요. ( 1 <= n <= 5 )<br />입력 받은 숫자를 조합하여 가장 작은 세 자리수를 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>4<br />9 1 3 0</td>
+<td>5<br />0 0 0 0 5</td>
+<td>3<br />0 0 0</td>
+<td>2<br />0 1</td>
+<td>2<br />0 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>103</td>
+<td>500</td>
+<td>000</td>
+<td>10</td>
+<td>00</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int n;
+int* arr;
+
+void sort(int* a)
+{
+	for (int i = 1; i &lt; n; i++)
+	{
+		int j;
+		int val = a[i];
+		for (j = i - 1; j &gt;= 0; j--)
+		{
+			if (val &gt; a[j]) break;
+
+			a[j + 1] = a[j];
+		}
+		a[j+1] = val;
+	}
+}
+
+int main()
+{
+	std::cin &gt;&gt; n;
+	arr = new int[n];
+	int zero = 0;
+	for (int i = 0; i &lt; n; i++)
+	{
+		std::cin &gt;&gt; arr[i];
+		if (arr[i] == 0) zero++;
+	}
+
+	sort(arr);
+	int printNum = n &lt; 3 ? n : 3;
+	
+	// 고려해야하는 것 사이에 있는 0
+	if (n == zero)
+	{
+		for (int i = 0; i &lt; zero; i++)
+			std::cout &lt;&lt; 0;
+	}
+	else
+	{
+		std::cout &lt;&lt; arr[zero];
+		printNum--;
+		
+		for (int i = 0; i &lt; zero &amp;&amp; printNum &gt; 0; i++)
+		{
+			std::cout &lt;&lt; 0;
+			printNum--;
+		}
+		for (int i = zero + 1; i &lt; n &amp;&amp; printNum &gt; 0; i++)
+		{
+			std::cout &lt;&lt; arr[i];
+			printNum--;
+		}
+
+	}
+
+	delete[] arr;
+
+	return 0;
+}</code></pre>
+<h4 id="h-4">고급 알고리즘 문제  6번:</h4>
+<p>행과 열의 사이즈를 입력받아주세요.<br />그리고 행과 열 사이즈에 맞는 2차배열을 입력받아주세요.<br />이 중에서 가장 큰 숫자 값 3개와 그 값의 좌표를 출력 하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 4<br />1 5 2 7<br />1 5 1 6<br />3 3 2 4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>7(0,3)<br />6(1,3)<br />5(0,1)</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int y;
+int x;
+int** arr;
+
+int main()
+{
+	std::cin &gt;&gt; y &gt;&gt; x;
+	arr = new int*[y];
+	for (int i = 0; i &lt; y; i++)
+		arr[i] = new int[x];
+
+	for (int i = 0; i &lt; y; i++)
+		for (int j = 0; j &lt; x; j++)
+			std::cin &gt;&gt; arr[i][j];
+	int max[3][3] = {0};
+
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; y; j++)
+		{
+			for (int k = 0; k &lt; x; k++)
+			{
+				if (i == 0 &amp;&amp; arr[j][k] &gt; max[i][i])
+				{
+					max[i][i] = arr[j][k];
+					max[i][(i + 1) % 3] = j;
+					max[i][(i + 2) % 3] = k;
+				}
+				else
+				{
+					if (arr[j][k] &gt; max[i][i] &amp;&amp; arr[j][k] &lt; max[i - 1][i - 1])
+					{
+						max[i][i] = arr[j][k];
+						max[i][(i + 1) % 3] = j;
+						max[i][(i + 2) % 3] = k;
+					}
+				}
+			}
+		}
+	}
+
+	for (int i = 0; i &lt; 3; i++)
+	{
+		std::cout &lt;&lt; max[i][i] &lt;&lt; &#x27;(&#x27; &lt;&lt; max[i][(i + 1) % 3] &lt;&lt; &#x27;,&#x27; &lt;&lt; max[i][(i + 2) % 3] &lt;&lt; &#x27;)&#x27; &lt;&lt; std::endl;
+	}
+
+
+	for (int i = 0; i &lt; y; i++)
+		delete[] arr[i];
+
+	delete[] arr;
+
+	return 0;
+}</code></pre>
+<h4 id="h-4">고급 알고리즘 문제  7번:</h4>
+<p>세명의 이름을 입력 받으세요<br />영희는 순서대로 데이트를 할 상대를 선택해야 합니다.<br /></p>
+<p>월, 화, 수요일까지 총 세 번의 데이트를 하는데, 데이트 가능한 모든 경우를 출력 하세요.<br />(같은 사람을 지목해도 됩니다)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>bob jason tom</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>bob bob bob<br />bob bob jason<br />bob bob tom<br />bob jason bob<br />bob jason jason<br />bob jason tom<br />bob tom bob<br />bob tom jason<br />bob tom tom<br />jason bob bob<br />jason bob jason<br />jason bob tom<br />jason jason bob<br />jason jason jason<br />jason jason tom<br />jason tom bob<br />jason tom jason<br />jason tom tom<br />tom bob bob<br />tom bob jason<br />tom bob tom<br />tom jason bob<br />tom jason jason<br />tom jason tom<br />tom tom bob<br />tom tom jason<br />tom tom tom<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+std::string names[3];
+std::string path[3];
+
+void dfs(int day)
+{
+	if (day &gt; 2)
+	{
+		for (int i = 0; i &lt; 3; i++)
+			std::cout &lt;&lt; path[i] &lt;&lt; &#x27; &#x27;;
+		std::cout &lt;&lt; std::endl;
+		return;
+	}
+	for (int i = 0; i &lt; 3; i++)
+	{
+		path[day] = names[i];
+		dfs(day + 1);
+		path[day] = &quot;&quot;;
+	}
+}
+
+int main()
+{
+	for (int i = 0; i &lt; 3; i++)
+		std::cin &gt;&gt; names[i];
+	dfs(0);
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="435fee753fc382e582538185b618323f.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="6c2fee753fc3828d97de8135bf6920ba.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

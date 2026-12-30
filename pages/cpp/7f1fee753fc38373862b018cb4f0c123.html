@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV15 Pointer Type Variables and String | C++ 기초 문법 &amp; OOP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-basic-oop.html">C++ 기초 문법 &amp; OOP</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV15 Pointer Type Variables and String</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-basic-oop.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV15 Pointer Type Variables and String</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 문법</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-08-16</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>아래와 같이 vect라는 배열에 하드코딩 해 주세요<br />3 5 1 1 2 3 2<br />4칸짜리 1차원 배열에 숫자 4개를 입력받아주세요<br />입력받은 각 숫자가 vect 배열 안에 몇개 존재하는지 출력 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>4 1 2 3<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4=0개<br />1=2개<br />2=2개<br />3=2개</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+    int vect[7] = { 3,5,1,1,2,3,2 };
+    int arr[4];
+    for (int i = 0; i &lt; 4; i++)
+        cin &gt;&gt; arr[i];
+
+    for (int i = 0; i &lt; 4; i++)
+    {
+        int cnt = 0;
+        for (int j = 0; j &lt; 7; j++)
+        {
+            if (arr[i] == vect[j])
+                cnt++;
+        }
+
+        cout &lt;&lt; arr[i] &lt;&lt; &#x27; &#x27; &lt;&lt; cnt &lt;&lt; &quot;개&quot; &lt;&lt; &#x27;\n&#x27;;
+    }
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>아래 배열을 하드코딩 해 주세요<br />10 50 40 20 30 40<br />이제 6칸짜리 새로운 배열을 하나 더 만들고 숫자 6개를 입력받으세요<br />그리고 각각의 숫자보다 큰 값이 몇개 있는지 Count해서 출력 해 주세요<br />만약 15 35 80 35 45 5를 입력받았다면<br />15 35 80 35 45 5<br />이렇게 배열에 값을 채우고, 하드코딩한 배열에 입력받은 값보다 큰 숫자가 몇개 존재하는지<br />출력 하시면 됩니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>15 35 80 35 45 5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>15=5개<br />35=3개<br />80=0개<br />35=3개<br />45=1개<br />5=6개<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+    int arr[6] = { 10, 50, 40, 20, 30, 40 };
+    
+    int input[6];
+    for (int i = 0; i &lt; 6; i++)
+        cin &gt;&gt; input[i];
+
+    for (int i = 0; i &lt; 6; i++)
+    {
+        int cnt = 0;
+        for (int j = 0; j &lt; 6; j++)
+        {
+            if (input[i] &lt; arr[j])
+            {
+                cnt++;
+            }
+        }
+        cout &lt;&lt; input[i] &lt;&lt; &#x27;=&#x27; &lt;&lt; cnt &lt;&lt; &quot;개&quot; &lt;&lt; &#x27;\n&#x27;;
+    }
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번:</h4>
+<p>두 문장을 입력받아주세요 (최대 5글자)<br />그리고 각 문장을 정렬 합니다<br />정렬한 문장을 한 문장으로 옮기고 출력 해 주세요</p>
+<p>> [힌트]<br />가장 먼저 각 문장이 몇 글자인지 알아야 합니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>DCBA<br />QWLBB</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>ABCDBBLQW</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int strLen(char* arr)
+{
+    for (int i = 0; i &lt; 6; i++)
+    {
+        if (arr[i] == &#x27;\0&#x27;)
+        {
+            return i;
+        }
+    }
+}
+
+// 오름차순
+void injection_sort(char* arr)
+{
+    for (int i = 1; i &lt; strLen(arr); i++)
+    {
+        int j = i - 1;
+        char temp = arr[i];
+        for (; j &gt;= 0; j--)
+        {
+            if (arr[j] &gt; temp) // 선택한것과 비교
+            {
+                arr[j + 1] = arr[j];
+            }
+            else 
+                break;
+        }
+        arr[j+1] = temp;
+    }
+}
+
+int main()
+{
+    char arr[2][6] = { &#x27;\0&#x27; };
+
+    // input, sorted
+    for (int i = 0; i &lt; 2; i++)
+    {
+        cin &gt;&gt; arr[i];
+        injection_sort(arr[i]);
+    }
+    
+    // merge
+    char result[12] = {&#x27; &#x27;};
+    
+    int len = strLen(arr[0]);
+    for (int i = 0; i &lt; 12; i++)
+    {
+        if (i &lt; len)
+            result[i] = arr[0][i];
+        else
+        {
+            if (arr[1][i - len] == &#x27;\0&#x27;) break;
+            result[i] = arr[1][i-len];
+        }
+    }
+
+    // 출력
+    for (int i = 0; i &lt; 12; i++)
+        cout &lt;&lt; result[i];
+        
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번:</h4>
+<p>두 문장을 입력받아주세요 (최대 6글자)<br />두 문장이 완전히 같은 문장이라면 "같음"<br />다른문장이라면 "다름" 을 출력 해 주세요</p>
+<p>> [HINT] 두 문장이 모두 같은문장인지 파악하기 위해서는<br />일단 각 문장의 길이를 비교 해 봅니다.<br />조건1. 두 문장의 길이가 같은지<br />조건2. 다른 글자가 없는지<br />이 두 가지를 검사하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>MINS<br />MINST<br /></td>
+<td>MINS<br />MINS<br /></td>
+<td>MINS<br />MINT<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>다름</td>
+<td>같음</td>
+<td>다름</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int strLen(char *arr)
+{
+    for (int i = 0; i &lt; 6; i++)
+    {
+        if (arr[i] == &#x27;\0&#x27;)
+        {
+            return i;
+        }
+    }
+}
+
+int main()
+{
+    char A[6], B[6];
+    cin &gt;&gt; A &gt;&gt; B;
+
+    if (strLen(A) != strLen(B))
+    {
+        cout &lt;&lt; &quot;다름&quot;;
+        return 0;
+    }
+    else
+    {
+        for (int i = 0; i &lt; strLen(A); i++)
+        {
+            if (A[i] != B[i])
+            {
+                cout &lt;&lt; &quot;다름&quot;;
+                return 0;
+            }
+        }
+    }
+    cout &lt;&lt; &quot;같음&quot;;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번:</h4>
+<p>1000 ~ 9999 사이의 숫자 1개를 입력받아주세요<br />(문장으로 입력받지 않고 int형 변수에 입력 받습니다)<br />숫자를 쪼개서 각 자리 숫자를 4개의 변수에 옮겨담고, 각 자리를 따로 따로 출력 해 주세요</p>
+<blockquote class="notion-quote"><p>[HINT] MOD 연산자를 활용해보세요<br />/10, %10 등등 나눗셈과 MOD연산자를 잘 활용하면<br />각 자릿수를 쪼갤 수 있습니다<br />ex) t = 13<br />int a = t / 10; //앞자리<br />int b = t % 10; //뒷자리</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>5127<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>숫자5<br />숫자1<br />숫자2<br />숫자7<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+    int input;
+    cin &gt;&gt; input;
+    if ( input &lt; 1000 || input &gt; 9999 ) return 0;
+
+    int arr[4] = { 0 };
+    int mod = 1000;
+    
+    for (int i = 0; i &lt; 4; i++)
+    {
+        arr[i] = input / mod;
+        input -= arr[i] * mod;
+        mod /= 10;
+
+        cout &lt;&lt; &quot;숫자&quot; &lt;&lt; arr[i] &lt;&lt; &#x27;\n&#x27;;
+    }
+    
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번:</h4>
+<p>6명의 학생들이 일렬로 앉아있습니다.<br />앞사람과 뒷사람의 성적차이가 3보다 작게(<3) 차이가 나게끔 자리를 앉아야합니다<br />6명의 학생들 성적을 입력받고, 순차적으로 배열에 값을 넣어주세요<br />앞칸과 뒷칸의 성적차이가 3보다 작은지 검사하는 프로그램을 작성 해 주세요<br />ex) 예로들어 1 3 5 7 5 6 을 입력 받았다면<br />앞칸과 뒷칸이 3이상 차이나는 곳이 없으므로 "완벽한배치" 라고 출력 하세요<br />ex) 예로들어 2 1 6 4 3 2 를 입력 받았다면<br />1과 6의 차이가 3 이상 차이가 나기때문에 완벽한 배치가 아닙니다<br />이때는 "재배치필요" 라고 출력 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 3 5 7 5 6</td>
+<td>7 4 7 7 7 7</td>
+<td>4 7 7 7 7 7</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>완벽한배치<br /></td>
+<td>재배치 필요</td>
+<td>재배치 필요</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+    int arr[6] = { 0 };
+    for (int i = 0; i &lt; 6; i++)
+        cin &gt;&gt; arr[i];
+
+    for (int i = 0; i &lt; 4; i++)
+    {
+        int diff = arr[i] - arr[i + 1];
+        if (diff &gt;= 3 || diff &lt;= -3)
+        {
+            cout &lt;&lt; &quot;재배치 필요&quot;;
+            return 0;
+        }
+    }
+    cout &lt;&lt; &quot;완벽한 배치&quot;;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<p>두 문장을 입력받으세요 (최대 10글자)<br />두 문장이 거꾸로 된 문장이 맞는지 확인하는 프로그램을 작성 해 주세요<br />ex) 예로들어 "ABCD" "DCBA" 를 입력받았다면<br />ABCD를 거꾸로 하면 DCBA가 맞습니다. 따라서 "거울문장" 이라고 출력 해 주세요<br />ex) 예로들어 "BKRQA" "ABC"를 입력받았다면<br />BKRQA를 거꾸로 하면 AQRKB 이기 때문에 "거울문장아님" 이라고 출력 해 주세요<br />[힌트]<br />변수 t를 하나 더 만들어서 활용하면 됩니다.<br />t = length - 1 부터 시작해서<br />for문 돌때마다 1씩 빼주는 방식을 쓰면 됩니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+<col />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>NCQ<br />QCN</td>
+<td>ABCD<br />DCBA</td>
+<td>BKRQA<br />ABC</td>
+<td>NCQ<br />NCQ</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>거울문장</td>
+<td>거울문장</td>
+<td>거울문장아님</td>
+<td>거울 문장 아님</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int strLen(char* arr)
+{
+    for(int i =0; i&lt; 10; i++)
+        if (arr[i] == &#x27;\0&#x27;)
+            return i;
+}
+
+int main()
+{
+    char A[10], B[10];
+    cin &gt;&gt; A &gt;&gt; B;
+    int a_len = strLen(A);
+
+    if (a_len != strLen(B))
+    {
+        cout &lt;&lt; &quot;거울 문장 아님&quot;;
+        return 0;
+    }
+    else
+    {
+        for (int i = 0; i &lt; a_len; i++)
+        {
+            if (A[i] != B[a_len - i -1])
+            {
+                cout &lt;&lt; &quot;거울 문장 아님&quot;;
+                return 0;
+            }
+        }
+    }
+    cout &lt;&lt; &quot;거울 문장&quot;;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 8번:</h4>
+<p>네 문장을 2차배열에 입력받아주세요 (최대 6글자)<br />그리고 각 문장의 길이를 저장할 4칸짜리 1차원 배열을 만들어주세요<br />문장의 길이를 1차원 배열에 저장한 후 정렬하고 출력하시면 됩니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>ABCD<br />BBQ<br />UIOUIO<br />MINS</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 4 4 6<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int strLen(char* arr)
+{
+    for (int i = 0; i &lt; 6; i++)
+        if (arr[i] == &#x27;\0&#x27;)
+            return i;
+}
+
+// 버블 정렬
+void sort(int* arr)
+{
+    for (int i = 0; i &lt; 4; i++)
+    {
+        for (int j = 0; j &lt; 4 - i - 1; j++)
+        {
+            if (arr[j] &gt; arr[j + 1]) // 오름차순
+            {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main()
+{
+    char arr[4][7];
+    int len_arr[4];
+    for (int i = 0; i &lt; 4; i++)
+    {
+        cin &gt;&gt; arr[i];
+        len_arr[i] = strLen(arr[i]);
+    }
+    
+    sort(len_arr);
+
+    // 출력
+    for (int i = 0; i &lt; 4; i++)
+        cout &lt;&lt; len_arr[i] &lt;&lt; &#x27; &#x27;;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 9번:</h4>
+<p>한 문장을 입력받으세요 (최대 10글자)<br />홀수번째 문자는 대문자 이어야 합니다<br />짝수번째 문자는 소문자 이어야 합니다<br />대소문자가 번갈아가면서 나오는 문장이 맞다면 "개구리문장"<br />그렇지 않다면 "일반문장" 을 출력 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>AgKeOqV<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>개구리문장</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+
+int main()
+{
+    char arr[11];
+    cin &gt;&gt; arr;
+
+    for (int i = 0; i &lt; 11; i++)
+    {
+        if (arr[i] == &#x27;\0&#x27;) break;
+
+        if ((i+1) % 2 == 0 &amp;&amp; (arr[i] &lt; 97 || arr[i] &gt; 97 + 25))
+        {
+            cout &lt;&lt; &quot;일반 문장&quot;;
+            return 0;
+        }
+        else if ((i + 1) % 2 == 1 &amp;&amp; (arr[i] &lt; 65 || arr[i] &gt; 65 + 25))
+        {
+            cout &lt;&lt; &quot;일반 문장&quot;;
+            return 0;
+        }
+    }
+    cout &lt;&lt; &quot;개구리 문장&quot;;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 10번:</h4>
+<p>마을에 아래와 같은 알파벳 성을 가진 사람들이 살고 있습니다<br />(아래 1차원 배열을 하드코딩 해 주세요)<br />A B C Z E T Q<br />그리고 어느날, 범죄자 블랙리스트가 세상에 공개가 되었고<br />그 블랙리스트에 있는 사람이 마을 사람인지아닌지 확인 해 보려고합니다<br />블랙리스트 5명을 입력받아주세요<br />그리고 블랙리스트를 보면서 우리마을에 존재하는 사람인지 확인하는 프로그램을 작성 해 주세요<br />우리마을 사람이라면 "마을사람" 이라고 출력하면 됩니다<br />우리마을 사람이 아니라면 "외부사람" 이라고 출력하면 됩니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>APLQF</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>A=마을사람<br />P=외부사람<br />L=외부사람<br />Q=마을사람<br />F=외부사람</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+
+int main()
+{
+    char arr[8] = { &#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;Z&#x27;,&#x27;E&#x27;, &#x27;T&#x27;, &#x27;Q&#x27; };
+    char wanted[5];
+
+    for (int i = 0; i &lt; 5; i++)
+    {
+        cin &gt;&gt; wanted[i];
+        bool confirm = 0;
+        for (int j = 0; j &lt; 8; j++)
+        {
+            if (arr[j] == wanted[i]) confirm = 1;
+        }
+
+        // 출력
+        cout &lt;&lt; wanted[i] &lt;&lt; &#x27;=&#x27;;
+        if (confirm) cout &lt;&lt; &quot;마을사람&quot; &lt;&lt; &#x27;\n&#x27;;
+        else cout &lt;&lt; &quot;외부사람&quot; &lt;&lt; &#x27;\n&#x27;;
+    }
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 11번:</h4>
+<p>2차배열에 다섯문장을 입력받아주세요 (최대 10글자)<br />이 다섯 문장 중 가장 긴 문장을 출력하시면 됩니다</p>
+<p>> [HINT]<br />문장의 길이를 저장 할 int length[5] 배열을 만들어주세요<br />이 배열에 각 문장의 길이를 저장하고 MAX 값이 있는 index를 구하면<br />가징 긴 문장이 어디에 있는지 찾을 수 있어요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>ABC<br />BBQ<br />KFC<br />SHOWSHOW<br />OPT<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>SHOWSHOW</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int strLen(char* arr)
+{
+    for (int i = 0; i &lt; 10; i++)
+        if (arr[i] == &#x27;\0&#x27;)
+            return i;
+}
+
+int main()
+{
+    char arr[5][10];
+    int length[5];
+    int idx = -1;
+    int max = INT_MIN;
+
+    for (int i = 0; i &lt; 5; i++)
+    {
+        cin &gt;&gt; arr[i];
+        length[i] = strLen(arr[i]);
+        if (length[i] &gt; max)
+        {
+            max = length[i];
+            idx = i;
+        }
+    }
+    
+    cout &lt;&lt; arr[idx];
+    
+    return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="18ffee753fc38302858d81f9f0963de0.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-basic-oop.html">목록으로</a>
+        <a class="back-btn" href="e83fee753fc3831085ab010bb62178e4.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

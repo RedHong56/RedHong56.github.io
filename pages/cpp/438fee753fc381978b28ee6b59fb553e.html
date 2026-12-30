@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고급 LV17 꼬리 재귀 | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">고급 LV17 꼬리 재귀</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">고급 LV17 꼬리 재귀</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">고급 알고리즘</span></div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<p>> 각 문제는 독립적으로 작성합니다. 먼저 요구된 결과가 맞는 재귀 함수를 만들고, 호출 뒤에 일이 남는지<br />살펴보며 꼬리 호출로 바꿀 수 있는 경우를 비교합니다. 15~19번의 순회·백트래킹을 모두 꼬리 재귀로 바꿀<br />필요는 없습니다.<br />필요한 표준 헤더와 std 이름 지정은 직접 준비합니다. 정수 결과는 함수 반환형의 범위를 넘지 않는 입력을<br />사용합니다.</p>
+<h3 id="h-2">초급 문제 (1-7번)</h3>
+<h4 id="h-3">연습 문제 1번: 팩토리얼 (Factorial)</h4>
+<p>문제 설명:<br />팩토리얼은 수학에서 가장 기본적인 개념 중 하나입니다. n!은 1부터 n까지의 모든 자연수를 곱한 값을<br />의미합니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: n! 을 꼬리재귀로 구현하세요
+int FactorialTail(int n, int acc = 1)
+{
+    // TODO: 여기에 구현
+}
+// 테스트: factorial_tail(5) = 120</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">연습 문제 2번: 거듭제곱 (Power)</h4>
+<p>문제 설명:<br />거듭제곱은 같은 수를 여러 번 곱하는 연산입니다. base\^exp는 base를 exp번 곱한다는 의미입니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: base^exp 를 꼬리재귀로 구현하세요
+int PowerTail(int base, int exp, int acc = 1)
+{
+    // TODO: 여기에 구현
+}
+// 테스트: power_tail(2, 10) = 1024</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">연습 문제 3번: 피보나치 수열 (Fibonacci)</h4>
+<p>문제 설명:<br />피보나치 수열은 이탈리아 수학자 피보나치가 토끼 번식 문제를 통해 발견한 수열입니다. 각 수는 앞의 두<br />수를 더한 값입니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: n번째 피보나치 수를 꼬리재귀로 구현하세요
+int FibonacciTail(int n, int a = 0, int b = 1)
+{
+    // TODO: 여기에 구현
+}
+// 테스트: fibonacci_tail(10) = 55</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">연습 문제 4번: 1부터 N까지의 합 (Sum)</h4>
+<p>문제 설명:<br />연속된 자연수의 합을 구하는 가장 기본적인 문제입니다. 수학자 가우스가 어린 시절 1부터 100까지의<br />합을 빠르게 계산한 유명한 일화가 있습니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 1+2+3+...+n 을 꼬리재귀로 구현하세요
+int SumTail(int n, int acc = 0)
+{
+    // TODO: 여기에 구현
+}
+// 테스트: sum_tail(100) = 5050</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">연습 문제 5번: 최대공약수 (GCD - Greatest Common Divisor)</h4>
+<p>문제 설명:<br />최대공약수는 두 수의 공통된 약수 중 가장 큰 수입니다. 유클리드 호제법은 기원전 300년경 그리스 수학자<br />유클리드가 개발한 효율적인 알고리즘입니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 유클리드 호제법을 꼬리재귀로 구현하세요
+int GcdTail(int a, int b)
+{
+    // TODO: 여기에 구현
+}
+// 테스트: gcd_tail(48, 18) = 6</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">연습 문제 6번: 배열의 합 (Array Sum)</h4>
+<p>문제 설명:<br />배열에 저장된 모든 원소의 합을 구하는 기본적인 문제입니다. 데이터 분석의 가장 기초가 되는<br />연산입니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 배열의 모든 원소 합을 꼬리재귀로 구현하세요
+int ArraySumTail(vector&lt;int&gt; &amp;arr, int index = 0, int acc = 0)
+{
+    // TODO: 여기에 구현
+}
+// 테스트: {1,2,3,4,5} → 15</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">연습 문제 7번: 배열의 최댓값 (Array Maximum)</h4>
+<p>문제 설명:<br />배열에서 가장 큰 값을 찾는 문제입니다. 정렬하지 않고 한 번의 순회로 최댓값을 찾는 효율적인<br />방법입니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 배열에서 최댓값을 꼬리재귀로 찾으세요
+int ArrayMaxTail(vector&lt;int&gt; &amp;arr, int index = 0, int maxVal = INT_MIN)
+{
+    // TODO: 여기에 구현
+}
+// 테스트: {3,1,4,1,5,9,2} → 9</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h3 id="h-3">중급 문제 (8-14번)</h3>
+<h4 id="h-4">연습 문제 8번: 문자열 뒤집기 (String Reverse)</h4>
+<p>문제 설명:<br />문자열의 문자 순서를 거꾸로 뒤집는 문제입니다. 입력 문자의 순서를 반대로 만든 결과를 반환하세요.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 문자열을 꼬리재귀로 뒤집으세요
+string ReverseTail(string str, int start = 0, int end = -1)
+{
+    if (end == -1)
+    {
+        end = str.length() - 1; // 초기화
+    }
+    // TODO: 여기에 구현
+}
+// 테스트: &quot;hello&quot; → &quot;olleh&quot;</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-4">연습 문제 9번: 팰린드롬 검사 (Palindrome Check)</h4>
+<p>문제 설명:<br />팰린드롬(회문)은 앞에서 읽으나 뒤에서 읽으나 같은 문자열입니다. 대칭적인 구조를 가진 문자열을<br />판별하는 중요한 알고리즘입니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 문자열이 팰린드롬인지 꼬리재귀로 검사하세요
+bool IsPalindromeTail(string str, int start = 0, int end = -1)
+{
+    if (end == -1)
+    {
+        end = str.length() - 1;
+    }
+    // TODO: 여기에 구현
+}
+// 테스트: &quot;racecar&quot; → true, &quot;hello&quot; → false</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-4">연습 문제 10번: 이진수 변환 (Binary Conversion)</h4>
+<p>문제 설명:<br />10진수를 2진수로 변환하는 문제입니다. 컴퓨터는 모든 데이터를 0과 1로만 표현하므로 이진수 변환은<br />컴퓨터 과학의 기초입니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 10진수를 이진수 문자열로 꼬리재귀 변환하세요
+string ToBinaryTail(int n, string result = &quot;&quot;)
+{
+    // TODO: 여기에 구현
+}
+// 테스트: 10 → &quot;1010&quot;</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-4">연습 문제 11번: 배열에서 특정 값 개수 세기 (Count Target)</h4>
+<p>문제 설명:<br />배열에서 특정 값이 몇 번 등장하는지 세는 문제입니다. 데이터 분석과 통계에서 빈도수를 계산하는<br />기본적인 연산입니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 배열에서 target 값의 개수를 꼬리재귀로 세어보세요
+int CountTargetTail(vector&lt;int&gt; &amp;arr, int target, int index = 0, int count = 0)
+{
+    // TODO: 여기에 구현
+}
+// 테스트: {1,2,3,2,2,4}, target=2 → 3</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-4">연습 문제 12번: 연결리스트 뒤집기 (Reverse Linked List)</h4>
+<p>문제 설명:<br />연결리스트의 링크 방향을 뒤집는 문제입니다. 원래 노드들을 반대 순서로 연결하고 새 첫 노드를<br />반환하세요.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 연결리스트를 꼬리재귀로 뒤집으세요
+struct ListNode
+{
+    int val;
+    ListNode* next;
+    ListNode(int x)
+        : val(x)
+        , next(nullptr)
+    {
+    }
+};
+ListNode* ReverseListTail(ListNode* head, ListNode* prev = nullptr)
+{
+    // TODO: 여기에 구현
+}
+// 테스트: 1→2→3 을 3→2→1 로</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-4">연습 문제 13번: 이진 탐색 (Binary Search)</h4>
+<p>문제 설명:<br />정렬된 배열에서 특정 값을 효율적으로 찾는 알고리즘입니다. 중간값과 비교하여 탐색 범위를 절반씩<br />줄여나가는 분할정복 알고리즘입니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 정렬된 배열에서 target을 꼬리재귀로 찾으세요
+int BinarySearchTail(vector&lt;int&gt; &amp;arr, int target, int left = 0, int right = -1)
+{
+    if (right == -1)
+    {
+        right = arr.size() - 1;
+    }
+    // TODO: 여기에 구현
+}
+// 테스트: {1,3,5,7,9}, target=5 → index 2</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-4">연습 문제 14번: 퀵소트 분할 (QuickSort Partition)</h4>
+<p>문제 설명:<br />퀵소트 알고리즘의 핵심인 분할(Partition) 과정입니다. 피벗(기준값)을 선택하고, 피벗보다 작은 값들은<br />왼쪽에, 큰 값들은 오른쪽에 배치합니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 퀵소트의 분할을 꼬리재귀로 구현하세요
+int PartitionTail(vector&lt;int&gt; &amp;arr, int low, int high, int i = -1, int j = -1)
+{
+    if (i == -1)
+    {
+        i = low - 1; // 초기화
+    }
+    if (j == -1)
+    {
+        j = low; // 초기화
+    }
+    // TODO: 여기에 구현 (pivot = arr[high])
+}
+// 테스트: 분할 후 피벗의 최종 위치 반환</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h3 id="h-4">고급 문제 (15-20번)</h3>
+<h4 id="h-5">연습 문제 15번: 이진트리 중위순회 (Binary Tree Inorder)</h4>
+<p>문제 설명:<br />이진트리를 특정 순서로 방문하는 순회 알고리즘입니다. 중위순회는 왼쪽 서브트리 → 루트 → 오른쪽<br />서브트리 순서로 방문합니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 이진트리를 꼬리재귀로 중위순회하세요 (스택 시뮬레이션)
+struct TreeNode
+{
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+    TreeNode(int x)
+        : val(x)
+        , left(nullptr)
+        , right(nullptr)
+    {
+    }
+};
+void InorderTail(TreeNode* root, vector&lt;int&gt;&amp; result, stack&lt;TreeNode*&gt;&amp; stk)
+{
+    // TODO: 여기에 구현
+}</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-5">연습 문제 16번: 이진트리 높이 (Binary Tree Height)</h4>
+<p>문제 설명:<br />이 문제에서 높이는 루트부터 가장 깊은 리프까지 경로에 포함된 노드 수입니다. 빈 트리는 0, 루트만<br />있으면 1이며 간선 수로 세는 정의와 구별합니다.<br />15번의 TreeNode 정의를 이 문제에서도 사용합니다. 빈 트리는 높이 0, 단일 노드는 높이 1입니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 이진트리의 높이를 꼬리재귀로 구하세요
+int TreeHeightTail(TreeNode* root)
+{
+    // TODO: 여기에 구현
+    // 힌트: 서브트리들의 최대 높이를 비교
+}</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-5">연습 문제 17번: 미로 탈출 (Maze DFS)</h4>
+<p>문제 설명:<br />미로에서 시작점부터 목표점까지의 경로가 존재하는지 깊이우선탐색(DFS)으로 확인하는 문제입니다.<br />백트래킹을 사용하여 막다른 길에서 되돌아옵니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 미로에서 출구까지의 경로를 꼬리재귀로 찾으세요
+bool MazeDfsTail(vector&lt;vector&lt;int&gt;&gt; &amp;maze, int x, int y, int targetX, int targetY,
+                 vector&lt;vector&lt;bool&gt;&gt; &amp;visited)
+{
+    // TODO: 여기에 구현
+    // 0=길, 1=벽, 시작점에서 목표점까지 경로 존재 여부
+}</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-5">연습 문제 18번: 조합 생성 (Combinations nCr)</h4>
+<p>문제 설명:<br />주어진 원소에서 r개를 순서 없이 선택한 각 조합을 result에 저장하세요. 같은 원소 위치를 두 번 선택하지<br />않으며 경우의 수만 세는 문제가 아닙니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: n개 중 r개를 선택하는 모든 조합을 꼬리재귀로 생성하세요
+void CombinationsTail(vector&lt;int&gt; &amp;nums, int r, vector&lt;int&gt; &amp;current, vector&lt;vector&lt;int&gt;&gt;
+&amp;result,
+                      int start = 0)
+{
+    // TODO: 여기에 구현
+}
+// 테스트: {1,2,3,4}에서 2개 선택 → {{1,2},{1,3},{1,4},{2,3},{2,4},{3,4}}</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-5">연습 문제 19번: 하노이의 탑 (Tower of Hanoi)</h4>
+<p>문제 설명:<br />세 개의 기둥과 크기가 다른 n개의 원판을 이용한 고전적인 퍼즐입니다. 큰 원판이 작은 원판 위에 올 수<br />없다는 규칙 하에 모든 원판을 다른 기둥으로 옮기는 문제입니다.<br />규칙:<br />1. 한 번에 한 개의 원판만 이동 가능<br />2. 큰 원판이 작은 원판 위에 올 수 없음<br />3. 보조 기둥 사용 가능</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 하노이의 탑을 꼬리재귀로 해결하세요
+void HanoiTail(int n, char from, char to, char aux, vector&lt;string&gt; &amp;moves)
+{
+    // TODO: 여기에 구현
+}
+// 테스트: 3개 원판을 A에서 C로 이동 (B를 보조로 사용)</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-5">연습 문제 20번: 메르센 소수 검사 (Mersenne Prime)</h4>
+<p>문제 설명:<br />메르센 소수는 2ᵖ - 1 형태의 소수입니다. 이 연습의 지수 p는 2~20입니다. p 자체가 소수인지와 2ᵖ-1이<br />소수인지는 구별하여 판단합니다.</p>
+<pre class="code-block"><code class="lang-c++">// 문제: 2^p - 1 형태의 메르센 소수를 꼬리재귀로 검사하세요
+bool IsMersennePrimeTail(int p, long long divisor = 3, long long mersenne = -1)
+{
+    if (mersenne == -1)
+    {
+        mersenne = (1LL &lt;&lt; p) - 1; // 2^p - 1
+    }
+    // TODO: 여기에 구현
+}
+// 테스트: p=5일 때 31은 소수인가? (2^5-1 = 31)</code></pre>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h2 id="h-5">레벨 테스트</h2>
+<h4 id="h-6">테스트 1 : 누적 합</h4>
+<hr />
+<p>단계별 작업자가 지금까지의 합계와 남은 작업을 다음 작업자에게 넘깁니다. 마지막 작업자는 완성된 합계를 바로 돌려주는 구조로 만드세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>1~n 합을 누적 인자로 전달하는 꼬리 재귀로 구하세요. n은 0~100입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 정수 n입니다.</p>
+<ul><li>출력</li></ul>
+<p>1부터 n까지의 합을 출력합니다. n이 0이면 0을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>15</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />시작 합 0 → 5 → 9 → 12 → 14 → 15</p>
+<p>1부터 5까지 모두 반영하면 15입니다. 누적 합계가 다음 호출로 제대로 전달되는지 확인합니다.<br /><b>실행에서 확인할 장면</b> 남은 n과 누적값을 동시에 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=0을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-6">테스트 2 : 누적 팩토리얼</h4>
+<hr />
+<p>연속된 정수를 곱하는 계산을 작은 단계로 나눕니다. 지금까지의 곱을 다음 호출에 넘기며, 곱할 수가 없으면 누적 결과가 답입니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0~12의 n!을 누적 인자로 구하세요. 0!=1입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 정수 n입니다.</p>
+<ul><li>출력</li></ul>
+<p>1부터 n까지 곱한 값을 출력합니다. n이 0이면 1을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>120</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />초기 곱 1 → 5 → 20 → 60 → 120 → 120</p>
+<p>5!은 5×4×3×2×1인 120입니다. 곱셈의 초기 누적값은 합계 계산의 0과 역할이 다릅니다.<br /><b>실행에서 확인할 장면</b> 누적값 초기값과 종료 반환값을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=0과 1을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-6">테스트 3 : 정수 거듭제곱</h4>
+<hr />
+<p>같은 수를 지정 횟수만큼 곱해 값을 만듭니다. 남은 곱셈 횟수와 지금까지의 결과를 함께 이어서 처리하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>base 0~5, exp 0~8의 거듭제곱을 꼬리 재귀로 구하세요. 이 문제에서 0\^0은 1입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 밑 base와 지수 exp입니다.</p>
+<ul><li>출력</li></ul>
+<p>밑을 지수만큼 곱한 정수를 출력합니다. 지수가 0이면 1을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3 4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>81</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />처음 1에 3을 네 번 곱하면 3 → 9 → 27 → 81</p>
+<p>3을 네 번 곱하면 81입니다. 지수 0에서는 곱하는 작업이 없고 이 문제의 약속에 따라 1을 반환합니다.<br /><b>실행에서 확인할 장면</b> 남은 지수와 곱 누적값을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> exp=0과 base=0을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-6">테스트 4 : 유클리드 재귀</h4>
+<hr />
+<p>두 수를 더 작은 나머지 관계로 바꾸며 최대공약수를 찾습니다. 각 요청은 다음 요청의 결과를 그대로 자신의 결과로 돌려줍니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0~10000의 두 수 최대공약수를 재귀로 구하세요. 둘 다 0은 아닙니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 정수 a와 b입니다.</p>
+<ul><li>출력</li></ul>
+<p>두 수의 최대공약수를 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>84 30</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>6</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />84와 30 → 30과 24 → 24와 6 → 6과 0</p>
+<p>84와 30의 최대공약수는 6입니다. 나머지가 0이 되는 종료 상태를 실제 값으로 확인하세요.<br /><b>실행에서 확인할 장면</b> 다음 인자가 b와 a%b인지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> b=0을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-6">테스트 5 : 배열 누적 합</h4>
+<hr />
+<p>배열의 앞에서부터 한 기록씩 처리하며 합계를 전달합니다. 현재 위치가 끝에 도달하면 누적 합계가 최종 결과입니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>길이 0~20의 배열을 인덱스와 합 누적 인자로 처리하세요.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 개수 N(0 이상 20 이하), 다음 줄에 정수 N개를 순서대로 줍니다. N이 0이면 값이 들어갈 줄은 생략합니다.</p>
+<ul><li>출력</li></ul>
+<p>마지막 호출까지 더한 합을 출력합니다. 빈 배열은 0입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3<br />2 -1 5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>6</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />첫 수 2 → −1까지 합 1 → 5까지 합 6</p>
+<p>2,-1,5를 모두 반영하면 6입니다. 다음 위치로 넘어갈 때 지금까지의 합계를 잃지 않습니다.<br /><b>실행에서 확인할 장면</b> 현재 인덱스와 누적합의 의미를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 빈 배열을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-6">테스트 6 : 최대값 누적</h4>
+<hr />
+<p>배열을 읽으며 지금까지 본 최고 기록을 다음 호출에 넘깁니다. 실제 자료가 모두 음수인 경우도 정확히 처리해야 합니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>비어 있지 않은 배열의 최댓값을 누적 인자로 구하세요.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 개수 N(1 이상 20 이하), 다음 줄에 정수 N개를 순서대로 줍니다.</p>
+<ul><li>출력</li></ul>
+<p>실제 원소 중 가장 큰 값을 출력합니다. 모두 음수여도 원소 중에서 고릅니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3<br />-8 -2 -5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>-2</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />−8로 시작 → −2가 더 큼 → −5를 읽어도 가장 큰 수는 −2</p>
+<p>-8,-2,-5 중 최고 기록은 -2입니다. 입력에 없는 0을 초기 최고 기록으로 고정하면 틀립니다.<br /><b>실행에서 확인할 장면</b> 최대 초기값에 첫 실제 원소를 쓰는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 원소 하나를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-6">테스트 7 : 자리 뒤집기</h4>
+<hr />
+<p>정수의 뒤쪽 자리부터 읽어 새 정수의 뒤에 붙입니다. 누적 결과와 남은 원래 숫자를 다음 호출로 넘기세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0~999999의 정수를 누적 인자로 뒤집어 반환하세요. 선행 0은 사라집니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 음수가 아닌 정수입니다.</p>
+<ul><li>출력</li></ul>
+<p>숫자 순서를 뒤집은 정수를 출력합니다. 0이면 0을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>1200</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>21</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />일의 자리부터 0, 0, 2, 1 → 앞의 두 0은 수의 크기에 영향 없음</p>
+<p>1200을 뒤집으면 0021 모양이지만 정수 값은 21입니다. 정수 21을 출력하므로 맨 앞에 0이 붙지 않습니다.<br /><b>실행에서 확인할 장면</b> 현재 마지막 자리와 누적 결과를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0과 1001을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-6">테스트 8 : 일치 개수 누적</h4>
+<hr />
+<p>특정 값의 등장 횟수를 재귀 호출 사이에 전달합니다. 아직 읽지 않은 위치와 지금까지 센 개수를 함께 관리하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>배열에서 target 빈도를 인덱스·개수 인자로 누적하여 구하세요.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 개수 N(0 이상 20 이하), 다음 줄에 정수 N개를 순서대로 줍니다. N이 0이면 값이 들어갈 줄은 생략합니다. 마지막 줄에는 기준이 되는 정수 target을 줍니다.</p>
+<ul><li>출력</li></ul>
+<p>목표와 일치한 칸 수를 출력합니다. 없으면 0을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>4<br />2 1 2 2<br />2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />첫 2에서 1회 → 1에서 그대로 → 마지막 두 칸을 거쳐 3회</p>
+<p>2는 첫째, 셋째, 넷째 위치에 있어 세 번입니다. 매 호출에서 개수를 다시 0으로 시작하지 않습니다.<br /><b>실행에서 확인할 장면</b> 다음 호출 전에 증가된 개수가 전달되는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> target이 없는 배열을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-6">테스트 9 : 피보나치 두 상태</h4>
+<hr />
+<p>피보나치 계산에 필요한 앞의 두 값을 다음 단계로 넘깁니다. 같은 작은 항을 여러 번 새로 계산하지 않는 흐름을 만드세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>F0=0,F1=1의 Fn을 이전 두 값을 인자로 전달하는 재귀로 구하세요. n은 0~30입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 구할 항의 번호 n입니다.</p>
+<ul><li>출력</li></ul>
+<p>0번째를 0, 첫째를 1로 할 때 직전 두 항을 더해 얻는 n번째 값을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>8</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>21</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />0번부터 0, 1, 1, 2, 3, 5, 8, 13, 21</p>
+<p>F0=0,F1=1에서 시작하면 F8은 21입니다. 두 상태를 갱신할 때 한 값을 먼저 잃지 않도록 주의합니다.<br /><b>실행에서 확인할 장면</b> 두 상태를 순서대로 덮어 써 같은 값이 되지 않는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=0과 1을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-6">테스트 10 : 두 구현 실행 비교</h4>
+<hr />
+<p>같은 합계 요구를 일반 재귀와 누적 상태 전달 방식으로 각각 구현합니다. 결과뿐 아니라 호출이 돌아온 뒤 남아 있는 작업도 비교하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>일반 재귀 Sum과 누적 인자 재귀 SumTail로 1~n 합을 구해 둘을 출력하세요. 호출 스택에서 복귀 후 남은 계산의 차이를 기록합니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 두 함수에 공통으로 넘길 n(0 이상 100 이하)입니다.</p>
+<ul><li>출력</li></ul>
+<p>Sum과 SumTail의 결과만 차례로 출력합니다. 호출 기록은 화면 출력에서 제외합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>10 10</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />복귀하며 더할 때는 1+2+3+4 / 내려가며 더할 때는 4+3+2+1</p>
+<p>두 방식 모두 1+2+3+4인 10을 반환합니다. 출력이 같더라도 호출 스택에서 계산을 마치는 시점은 다를 수 있습니다.<br /><b>실행에서 확인할 장면</b> 일반 재귀의 반환 뒤 덧셈과 꼬리 재귀의 마지막 호출을 비교하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=0과 10을 실행하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="438fee753fc38173b700fd75ea0e75b0.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="438fee753fc381e2bfcfdb8019928ff0.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

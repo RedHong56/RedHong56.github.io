@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고급 LV04 최소·최대 힙과 이진 탐색 (힙 직접 구현) | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">고급 LV04 최소·최대 힙과 이진 탐색 (힙 직접 구현)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">고급 LV04 최소·최대 힙과 이진 탐색 (힙 직접 구현)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">고급 알고리즘</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-11-29</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">연습문제 4</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>정렬 되어있는 데이터를 검색할 때, for문으로 찾는 것보다 Binary Search로 더 빨리 원하는 값을 찾을 수 있습<br />니다.<br />(주의: Binary Search와 Binary Search Tree를 헷갈리지마세요!)</p>
+<p>위 배열을 하드코딩 해 주세요.<br />숫자 하나를 입력받고, 배열 안에 존재하는 숫자인지 아닌지 찾는 프로그램을 작성 해 주세요.<br />존재한다면 O, 존재하지 않으면 X를 출력하면 됩니다.<br />(재귀호출을 이용해서 코딩을 해 주세요.)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>20</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>O</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int arr[10] = { 4,4,5,7,8,10,20,22,23,24 };
+
+bool BS(int target, int begin, int end)
+{
+
+    int mid = (begin + end) / 2;
+
+    if (arr[mid] == target)
+        return true;
+
+    if (begin &gt;= end) return false;
+
+    else if (arr[mid] &lt; target)
+        return BS(target, mid + 1, end);
+    else
+        return BS(target, begin, mid -1);
+}
+
+int main()
+{
+    int t;
+    cin &gt;&gt; t;
+    if (BS(t, 0, 9))
+        cout &lt;&lt; &#x27;O&#x27;;
+    else
+        cout &lt;&lt; &#x27;X&#x27;;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>검색은 양끝을 포함하는 구간에서 가운데 인덱스를 내림하여 선택합니다. 한 번의 가운데 제목 비교를 1초로<br />세며, 주어진 시간과 정확히 같게 찾아도 pass입니다.<br />북카페를 개업한 사장님은, 보유한 책 들을 미리 사전순으로 정렬 해 두고<br />Binary Search로 손님이 원하는 책을 빠르게 찾아 대여 해 주려고 합니다.</p>
+<p>N개의 책 이름을 입력 받고, 아래 그림처럼 사전순 오름차순으로 정렬해 주세요. 비교는 ASCII 영문자의 대소문자를 구별하는 사전순이며 대문자가 소문자보다 앞섭니다.</p>
+<p>//오름차순 정렬 결과<br />//Ai Alien Moon Opening Power Rabbit<br /><br />사장님은 하나의 책 제목이 손님이 원하는 책 제목과 비교하는데 1 초가 걸립니다.<br />M명의 단골 고객이 원하는 책 제목과, 고객님이 준 시간(S) 안에 책을 찾아야 합니다.</p>
+<p>단골 고객님이 준 시간 안에 책을 찾아줄 수 있으면 "pass",<br />책이 없거나, 손님이 준 시간안에 책을 찾아줄 수 없다면 "fail" 를 출력하세요.</p>
+<ol><li>ex) 단골 고객이 사장님께 2 초 시간을 준다면, 사장님은 책을 2 번까지 탐색할 수 있습니다.<br />[입력]<br />책의 수 N와 N개의 책 제목들을 입력 받습니다. (1 <= N <= 100,000)<br />그리고 단골 고객의 수 M 을 입력 받습니다. (1 <= M <= 1,000)<br />그 다음줄 부터 M명의 고객들이 찾는 책 제목, 허용되는 검색 시간 S 를 입력 받아 주세요.<br />[출력]<br />M명의 고객들에 대해서<br />허용된 시간 안에 책을 찾아줄 수 있는지 pass 또는 fail을 각각 출력하면 됩니다.</li></ol>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="270.3298645019531" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>6<br />Rabbit Moon Opening Alien Power Ai<br />3<br />Opening 5<br />Alien 2<br />Ai 2<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>pass<br />pass<br />fail</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+bool Search(string target, int limit, int times, vector&lt;string&gt; shelf, int start, int end)
+{
+    if (times &gt; limit) return false;
+
+    int mid = (start + end) / 2;
+    string book = shelf[mid];
+
+    if (book == target) return true;
+
+    for (int i = 0; i &lt; book.length(); i++)
+    {
+        if (book[i] == target[i]) continue;
+
+        if (book[i] &gt; target[i])
+        {
+            return Search(target, limit, times + 1, shelf, start, mid -1 );
+        }
+        else
+        {
+            return Search(target, limit, times + 1, shelf, mid + 1, end);
+        }
+    }
+
+
+}
+
+int main()
+{
+    int n;
+    cin &gt;&gt; n;
+
+    vector&lt;string&gt; arr(n);
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; arr[i];
+
+    sort(arr.begin(), arr.end(),
+        [](string a, string b)
+        {
+            for (int i = 0; i &lt; b.length(); i++)
+            {
+                char aChar = a[i];
+                char bChar = b[i];
+                if (aChar == bChar) continue;
+
+                return aChar &lt; bChar;
+            }
+            return a.length() &lt; b.length();
+        });
+
+    int people;
+    cin &gt;&gt; people;
+    for (int i = 0; i &lt; people; i++)
+    {
+        string book;
+        int limit;
+        cin &gt;&gt; book &gt;&gt; limit;
+
+        if (Search(book, limit, 1, arr,0, n))
+            cout &lt;&lt; &quot;pass&quot; &lt;&lt; endl;
+        else
+            cout &lt;&lt; &quot;fail&quot; &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번:</h4>
+<p>저장장치에 있는 데이터를 클라우드에 백업하려고 합니다.<br />데이터의 범위를 알아야 전송이 가능하기 때문에, 저장장치내에 어디까지 데이터가 적혀있는지 알아내야 합니다.<br />아래 그림처럼 N x N 의 데이터 저장장치가 있습니다.<br />데이터는 # 으로 표시되며, (0, 0) 에서 부터 차례로 쌓입니다.</p>
+<p>데이터 백업을 위해, 저장장치내에 데이터가 어디까지 쓰여있는지 확인해주세요.<br />입력을 모두 읽은 뒤의 탐색을 O(log N)에 처리해야 하며, 마지막 # 데이터의 좌표를 출력하면 됩니다.</p>
+<blockquote class="notion-quote"><p>[입력]<br />저장장치의 가로, 세로 N 이 입력 됩니다. (3 <= N <= 1,000)<br />그리고 데이터 # 가 적혀 있는 저장장치 내의 정보가 입력 됩니다</p>
+<p>[출력]<br />마지막 데이터가 적혀 있는 위치를 y x 좌표로 출력 해주세요.</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>8<br /># # # # # # # #<br /># # # # # # # #<br /># # # # # # # #<br /># # # # # # # #<br /># # # # # # # #<br /># # # 0 0 0 0 0<br />0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 0 0<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>5 2</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main()
+{
+    int n;
+    cin &gt;&gt; n;
+
+    vector&lt;char&gt; arr(n * n);
+
+    int lastIdx;
+    for (int i = 0; i &lt; n * n; i++)
+    {
+        cin &gt;&gt; arr[i];
+        if (arr[i] == &#x27;#&#x27;)
+            lastIdx = i;
+    }
+
+    int y = lastIdx / n;
+    int x = lastIdx % n;
+    cout &lt;&lt; y &lt;&lt; &#x27; &#x27; &lt;&lt; x;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번:</h4>
+<p>약국에는 새로운 기계를 들여 놨습니다.<br />이 기계는 반창고 스캐너라고 불리는 기계로, 환자가 자신의 상처를 스캔하면<br />자동으로 상처 크기만큼 반창고를 잘라 공급해주는 스캐너 자판기입니다.</p>
+<p>위 그림처럼 스캐너에 상처를 스캔하면, 상처의 크기를 측정합니다.<br />빠른 속도로 각 행마다 상처의 길이를 측정하여 반창고를 잘라 제공합니다.<br />많은 환자를 받기 위해 O(log N) 으로 연산을 처리하여 상처 길이를 측정해야 합니다.<br />(상처는 항상 mid 중간값이 포함 됩니다.)</p>
+<blockquote class="notion-quote"><p>[입력]<br />총 다섯 줄의 상태가 입력됩니다.<br />(3 <= 한 문자열의 길이 <= 1,000)<br />상처가 아닌 부분은 "_" 로 표시되고, 상처는 "*" 로 입력 됩니다.<br />[출력]<br />각 행마다 상처의 길이를 출력해주세요.</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>______*______<br />_____***_____<br />__**********__<br />____****______<br />____******____<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1<br />3<br />10<br />4<br />6<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+string arr[5];
+int result[5];
+
+int bs(int idx, int begin, int end)
+{
+    if (begin &gt; end) return 0;
+
+    int mid = (begin + end) / 2;
+    bool t = arr[idx][mid] == &#x27;*&#x27; ? 1 : 0;
+
+    return t + bs(idx, begin, mid - 1) + bs(idx, mid + 1, end);
+}
+
+int main()
+{
+    for (int i = 0; i &lt; 5; i++)
+    {
+        cin &gt;&gt; arr[i];
+        result[i] = bs(i, 0, arr[i].length());
+    }
+
+    for (int i = 0; i &lt; 5; i++)
+        cout &lt;&lt; result[i] &lt;&lt; endl;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번:</h4>
+<p>게임 프로그래머인 최 프로님은 3D 좌표를 계산할 때, 루트 값을 구해야하는 경우가 많습니다.<br />따라서 루트를 빠르게 계산하는 프로그램을 만들기로 했습니다.</p>
+<p>입력 받은 값을 Binary Search 를 이용하여 루트 값의 정수부를 구해주세요.<br />만약 16 입력시 출력결과는 4 입니다.<br />만약 17 입력시 root 값은 <a href="http://4.xxx/" target="_blank" rel="noopener">4.xxx</a> 이므로, 출력결과는 4 입니다.<br />만약 25 입력시 root 값은 5 입니다.<br />만약 35 입력시 root 값은 <a href="http://5.xxx/" target="_blank" rel="noopener">5.xxx</a> 이므로, 출력결과는 5 입니다</p>
+<blockquote class="notion-quote"><p>[입력]<br />숫자 값을 하나 입력 받습니다.<br />[출력]<br />입력 받은 값의 루트 값을 정수 부분만 출력 해주세요.</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>17<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int n;
+int bs(int begin, int end)
+{
+    if (begin &gt; end) return end;
+    int mid = (begin + end) / 2;
+
+    if (mid * mid &gt; n)
+        return bs(begin, mid-1);
+    else
+        return bs(mid + 1, end);
+}
+
+int main()
+{
+    cin &gt;&gt; n;
+
+    cout &lt;&lt; bs(0, n);
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번:</h4>
+<p>주유를 할 때, 기름이 어느정도 찼는지 알려주는 프로그램을 작성하려고 합니다.<br />for문으로 짜기에는 인식속도가 너무 느리기에 Binary Search를 이용하려고 합니다.</p>
+<p>기름의 상태를 문자열로 입력받아주세요. (총 10글자)<br />Binary Search를 이용하여 10칸 중 총 몇 % 기름이 채워졌는지 출력 해 주세요.<br />(최소 한 칸은 항상 차 있습니다)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>######____</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>60%</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main()
+{
+    string oil;
+    cin &gt;&gt; oil;
+    int end = oil.length() - 1;
+    int begin = 0;
+    while (begin &lt;= end)
+    {
+        int mid = (begin + end) / 2;
+        if (oil[mid] == &#x27;_&#x27;)
+        {
+            end = mid - 1;
+        }
+        else
+        {
+            begin = mid + 1;
+        }
+    }
+    cout &lt;&lt; (end + 1) * 10 &lt;&lt; &#x27;%&#x27;;
+    return 0;
+
+}</code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<p>「Heap은 Data를 이진트리 형태로 저장해두고, 우선순위가 높은 값을 빠르게 찾아주는 자료구조 입니다. 」<br />띄어쓰기를 제외하고 대소문자, 특수문자가 섞인 한 문장을 입력받아주세요.<br />Max Heap에 문자열을 구성하는 알파벳들을 넣어두고, 아스키코드 순서대로 내림 차순으로 정렬하여 출력 해<br />주세요.<br />(최대 50글자)</p>
+<blockquote class="notion-quote"><p>[STL : Max Heap]</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;queue&gt;
+priority_queue&lt;int&gt; t;
+//priority_queue&lt;int, vector&lt;int&gt;, less&lt;int&gt;&gt; t;
+을 간략하게 표현한 것이다.</code></pre>
+<p>[STL : Min Heap]</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;queue&gt;
+priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; t;</code></pre>
+<p>[STL : 다중 조건 우선순위 큐]</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;queue&gt;
+int main()
+{
+//std::priority_queue&lt;int&gt; default 값은 내림차순
+//std::priority_queue&lt;int, std::vector&lt;int&gt;, std::less&lt;int&gt;&gt; t;
+std::priority_queue&lt;int, std::vector&lt;int&gt;, std::greater&lt;int&gt;&gt; pq;
+pq.push(10);
+pq.push(30);
+pq.push(20);
+pq.push(10);
+pq.push(50);
+pq.push(15);
+return 0;
+}</code></pre></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="237.32408142089844" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>DoYouWannaBuildASnowMan?</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>wuuooonnnnlidaaaYWSMDBA?</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+char tree[50] = { &#x27;\0&#x27; };
+int treeSize = 0;
+
+void push(char data)
+{
+    if (treeSize &gt;= 49)
+    {
+        cout &lt;&lt; &quot;Tree is full&quot; &lt;&lt; endl;
+        return;
+    }
+    treeSize++;
+    tree[treeSize] = data;
+    int tIdx = treeSize;
+    while (tIdx &gt; 1)
+    {
+        int parentIdx = tIdx / 2;
+        if (tree[parentIdx] &gt;= tree[tIdx])
+            break;
+
+        swap(tree[parentIdx], tree[tIdx]);
+        tIdx = parentIdx;
+    }
+}
+char pop()
+{
+    char result = tree[1];
+   
+    tree[1] = tree[treeSize];
+    tree[treeSize--] = 0;
+
+    int tIdx = 1;
+    while (tIdx &lt;= treeSize)
+    {
+        int leftIdx = tIdx * 2 + 1;
+        int rightIdx = tIdx * 2;
+        int largeIdx = tIdx;
+
+        if (tree[largeIdx] &lt; tree[leftIdx])
+            largeIdx = leftIdx;
+
+        if (tree[largeIdx] &lt; tree[rightIdx])
+            largeIdx = rightIdx;
+
+        if (largeIdx == tIdx) break;
+
+        swap(tree[largeIdx], tree[tIdx]);
+
+        tIdx = largeIdx;
+    }
+    return result;
+}
+
+int main()
+{
+    string str;
+    cin &gt;&gt; str;
+
+    for (int i = 0; i &lt; str.length(); i++)
+    {
+        push(str[i]);
+    }
+
+    for (int i = 0; i &lt; str.length(); i++)
+        cout &lt;&lt; pop();
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 8번:</h4>
+<p>첫 불의 위치는 0이고 모든 0에 도달할 수 있는 입력입니다. 시작 칸이 타는 시각을 0초로 셉니다.<br />n개 도시의 여행경로 그래프(인접행렬)를 입력받아주세요.<br />이 중에 값 비싼 항로 Top 3개만 판매를 하려고 합니다.</p>
+<p>간선의 길이와 정보들을 모두 Heap에 넣어두고 (구조체 Heap)<br />가장 비싼 간선 3개를 뽑아 출력 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>4<br />0 0 30 20<br />10 0 5 40<br />10 0 0 5<br />0 50 0 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>D-B 50<br />B-D 40<br />A-C 30<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Data
+{
+    int from;
+    int to;
+};
+
+vector &lt;vector&lt;int&gt; &gt;arr;
+Data heap[100];
+int heapSize = 0;
+
+void push(int from, int to)
+{
+    if (heapSize &gt;= 98) return;
+
+    heap[++heapSize].from = from;
+    heap[heapSize].to = to;
+
+    int tIdx = heapSize;
+    while (tIdx &gt; 1)
+    {
+        int parentIdx = tIdx / 2;
+
+        if (arr[heap[parentIdx].from][heap[parentIdx].to] &gt;= arr[heap[tIdx].from][heap[tIdx].to])
+        {
+            break;
+        }
+
+        swap(heap[parentIdx], heap[tIdx]);
+        tIdx = parentIdx;
+    }
+
+}
+
+Data pop()
+{
+    Data result = heap[1];
+    heap[1] = heap[heapSize--];
+    
+    int tIdx = 1;
+    while (tIdx &lt;= heapSize)
+    {
+        int left = tIdx * 2;
+        int right = tIdx * 2 + 1;
+        int large = tIdx;
+
+        if (arr[heap[left].from][heap[left].to] &gt; arr[heap[large].from][heap[large].to])
+            large = left;
+
+        if (arr[heap[right].from][heap[right].to] &gt; arr[heap[large].from][heap[large].to])
+            large = right;
+
+        if (large == tIdx) break;
+
+        swap(heap[large], heap[tIdx]);
+
+        tIdx = large;
+    }
+    return result;
+}
+
+int main()
+{
+    int n;
+    cin &gt;&gt; n;
+    arr = vector&lt;vector&lt;int&gt;&gt;(n, vector&lt;int&gt;(n));
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; n; j++)
+        {
+            cin &gt;&gt; arr[i][j];
+            if(arr[i][j])
+                push(i, j);
+        }
+
+    for (int i = 0; i &lt; 3; i++)
+    {
+        Data t = pop();
+        cout &lt;&lt; (char)(t.from + &#x27;A&#x27;) &lt;&lt; &#x27;-&#x27; &lt;&lt; (char)(t.to + &#x27;A&#x27;) &lt;&lt; arr[t.from][t.to] &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 9번:</h4>
+<p>도깨비의 보자기에는 n개 황금이 들어있습니다.<br />이 보자기는 한번 꺼낼 때 가장 가벼운 물건만 꺼내지는 마법의 보자기 입니다.<br />보자기에 있는 황금을 꺼내면 보자기의 무게는 점점 가벼워집니다</p>
+<p>도깨비에게 들키지 않도록, 황금을 2개씩 꺼낼 때 마다 무거운 짱돌 1개를 넣어두려고 합니다.<br />황금의 개수 n과<br />보자기에 들어있는 황금의 무게들을 입력 받습니다.<br />보자기에서 2 개의 내용물을 꺼냅니다.<br />그리고 마지막으로 꺼낸 황금의 2 배 무게를 가진 짱돌 1개 넣습니다.<br />꺼내어진 돌이 황금이 아닐 때까지 위 동작을 반복 합니다.<br />도깨비보자기에서 꺼내어진 황금의 개수를 출력 해 주세요.</p>
+<p>> [예시]<br />보자기에 1 3 3 4 9 무게의 황금이 보자기에 들어 있습니다.<br />1회 시도 : 보자기에서 1, 3 무게의 황금을 뺀 후, 3 x 2 = <6> 무게의 짱돌을 넣는다. -----> 3, 4, <6>, 9<br />2회 시도 : 보자기에서 3, 4 무게의 황금을 뺀 후, 4 x 2 = <8> 무게의 짱돌을 넣는다. -----> <6>, <8>, 9<br />3회 시도 : 보자기에서 꺼낸 돌이 짱돌 <6> 이기에 동작을 그만 둔다.<br />총 4개의 황금을 얻을 수 있기에, 출력결과는 4 입니다.</p>
+<blockquote class="notion-quote"><p>[세부사항]</p>
+<ol><li>황금과 짱돌이 같은 무게일때는, 황금이 먼저 나와야 합니다.</li><li>꺼낸 돌이 짱돌일 경우, 즉시 꺼내는 작업을 중단합니다.</li></ol></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>5<br />1 3 3 4 9</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct thing
+{
+    int weight;
+    bool isGold;
+};
+
+thing heap[50];
+int heapSize = 0;
+
+void pushOrder(int idx)
+{
+    if (idx &lt;= 1) return;
+    int parent = idx / 2;
+
+    if (heap[parent].weight &lt; heap[idx].weight) return;
+
+    if (heap[parent].weight == heap[idx].weight)
+    {
+        bool pG = heap[parent].isGold;
+        bool cG = heap[idx].isGold;
+        if (pG)
+            return;
+        else
+            swap(heap[parent], heap[idx]);
+    }
+    else
+    {
+        swap(heap[parent], heap[idx]);
+    }
+    pushOrder(parent);
+}
+
+void push(int w, bool g)
+{
+    heapSize++;
+    heap[heapSize].weight = w;
+    heap[heapSize].isGold = g;
+
+    pushOrder(heapSize);
+}
+
+void popOrder(int idx)
+{
+    if (idx &gt; heapSize) return;
+
+    int left = idx * 2;
+    int right = idx * 2 + 1;
+    int small = idx;
+
+    if (heap[left].weight &lt; heap[small].weight &amp;&amp; heap[left].weight != 0)
+        small = left;
+    if (heap[right].weight &lt; heap[small].weight &amp;&amp; heap[right].weight != 0)
+        small = right;
+
+    if (small == idx) return;
+
+    swap(heap[small], heap[idx]);
+
+    popOrder(small);
+}
+
+thing pop()
+{
+    thing result = heap[1];
+    heap[1] = heap[heapSize];
+    heap[heapSize--].weight = 0;
+
+    popOrder(1);
+    return result;
+}
+
+int main()
+{
+    int n;
+    cin &gt;&gt; n;
+    // 최소합
+    for (int i =1; i &lt;= n; i++)
+    {
+        cin &gt;&gt; heap[i].weight;
+        heap[i].isGold = true;
+    }
+
+    heapSize = n;
+    int cnt = 0;
+    while (heapSize &gt; 0)
+    {
+        thing a = pop();
+        if (!a.isGold) break;
+        cnt++;
+        thing b = pop();
+        if (!b.isGold) break;
+        push(b.weight * 2, false);
+        cnt++;
+    }
+    cout &lt;&lt; cnt;
+    return 0;
+}</code></pre>
+<h2 id="h-2">복습 문제</h2>
+<h4 id="h-3">복습 문제 1번:</h4>
+<p>아래 이진트리를 1차원 배열에 하드코딩 해 주세요<br />DFS를 돌리면서 탐색 순서대로 노드의 값을 출력하고자 합니다.<br />출력하는 타이밍은 아래와 같습니다.<br />왼쪽으로 진입했다가 돌아온 뒤 (왼쪽으로 재귀),<br />오른쪽으로 진입했다가 돌아왔을 때 (오른쪽으로 재귀) 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 6 2 4 8 7 5 3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int tree[16] = { 0,3,2,5,1,6,0,7,0,0,0,0,0,0, 4, 8 };
+void dfs(int idx)
+{
+    if (idx &gt; 15 || tree[idx] == 0) return;
+    dfs(idx * 2);
+    dfs(idx * 2 + 1);
+    cout &lt;&lt; tree[idx] &lt;&lt; &#x27; &#x27;;
+}
+
+int main()
+{
+    dfs(1);
+    return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 2번:</h4>
+<p>5개국 여행 계획을 세워주는 여행사에서 경로추천을 해주려합니다.<br />DFS를 활용하여 시작점부터 도착지점까지의 최소 비용과 경로를 출력해주세요.<br />아래 그래프를 인접행렬로 하드코딩해주세요.</p>
+<p>> [입력]<br />시작점고 도착지점을 입력 받으세요.<br />[출력]<br />최소 비용과 경로를 출력해주세요.<br />갈 수 있는 길이 없다면 "impossible" 을 출력 하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>G B</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>6:GTHB</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+char node[5] = { &#x27;B&#x27;, &#x27;G&#x27;, &#x27;H&#x27;, &#x27;K&#x27;, &#x27;T&#x27; };
+int matrix[5][5] =
+{
+    0, 0, 0, 10, 0,
+    0, 0, 6, 2, 3,
+    1, 0, 0, 0, 0,
+    8, 0, 0, 0, 0,
+    4, 0, 2, 0, 0
+};
+bool check[5];
+char path[6] = { &#x27;\0&#x27; };
+char result[6] = {&#x27;\0&#x27;};
+char endNode;
+int minCost = INT_MAX;
+
+void dfs(int start, int cost,int depth)
+{
+    if (depth &gt; 4) return;
+    if (check[start]) return;
+
+    if (node[start] == endNode &amp;&amp; cost &lt; minCost)
+    {
+        minCost = cost;
+        /*cout &lt;&lt; cost &lt;&lt; &#x27;:&#x27; &lt;&lt; path &lt;&lt; endNode;*/
+        strcpy_s(result, path);
+        return;
+    }
+
+    check[start] = true;
+    path[depth] = node[start];
+    for (int i = 0; i &lt; 5; i++)
+    {
+        if (matrix[start][i] == 0) continue;
+
+        dfs(i, cost + matrix[start][i], depth + 1);
+    }
+    check[start] = false;
+    path[depth] = &#x27;\0&#x27;;
+}
+
+int main()
+{
+    char start;
+    cin &gt;&gt; start &gt;&gt; endNode;
+
+    int stIdx;
+
+    for (int i = 0; i &lt; 5; i++)
+    {
+        if (start == node[i])
+            stIdx = i;
+    }
+    
+    dfs(stIdx, 0, 0);
+
+    cout &lt;&lt; minCost &lt;&lt; &#x27;:&#x27; &lt;&lt; result &lt;&lt; endNode;
+
+    return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 3번:</h4>
+<p>입력받은 숫자 갯수로 10을 만들 수 있는 조합의 수를 출력하세요.<br />사용 되는 숫자의 범위는 1 ~ 9 입니다.</p>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>만일 입력 받은 N = 3 이라면, 3개의 숫자를 더하여 10이 되는 숫자 경우는 총 36개입니다. 순서가 다르면 서로 다른 경우로 셉니다.<br />1 + 1 + 8 = 10<br />1 + 2 + 7 = 10<br />1 + 3 + 6 = 10<br />.<br />.<br />.<br />7 + 2 + 1 = 10<br />8 + 1 + 1 = 10</p></div></div>
+<blockquote class="notion-quote"><p>[입력]<br />1 ~ 9 의 숫자 중, 사용될 숫자의 개수 N을 입력 하세요.<br />[출력]<br />N 숫자의 개수를 조합하여 10이 되는 경우의 수의 총합을 출력하세요</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>36</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int n;
+int cnt = 0;
+vector&lt;int&gt; path;
+void dfs(int level, int sum)
+{
+    if (level &gt; n) return;
+
+    if (sum == 10 &amp;&amp; level == n)
+    {
+        cnt++;
+        for (int i = 0; i &lt; n + 1; i++)
+            if(path[i])
+                cout &lt;&lt; path[i] &lt;&lt; &#x27;+&#x27;;
+        cout &lt;&lt; endl;
+        return;
+    }
+    for (int i = 1; i &lt; 10; i++)
+    {
+        path[level] = i;
+        dfs(level + 1, sum + i);
+        path[level] = 0;
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; n;
+    path = vector&lt;int&gt;(n+1);
+    dfs(0, 0);
+    cout &lt;&lt; cnt;
+    return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 4번:</h4>
+<p>수족관에 일렬로 장어들이 지나가고 있습니다.<br />무료 시식권이 생겨 이 중 한마리를 시식하려고 할 때, 가장 긴 장어를 찾아 출력 해 주세요.</p>
+<blockquote class="notion-quote"><p>[입력]<br />최대길이 100인 문장이 입력 됩니다.<br />장어는 ~ 로 표시되고, 나머지 물체들은 #으로 표시 됩니다.<br />[출력]<br />가장 긴 장어를 출력 해주세요.</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>#~~~~~~#~~~~#</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>~~~~~~</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main()
+{
+    string str;
+    cin &gt;&gt; str;
+    int max = INT_MIN;
+
+    int len = 0;
+    for (int i = 0; i &lt; str.length(); i++)
+    {
+        if (str[i] == &#x27;#&#x27;)
+        {
+            if (max &lt; len &amp;&amp; len != 0)
+                max = len;
+            len = 0;
+        }
+        
+        if (str[i] == &#x27;~&#x27;)
+            len++;
+    }
+
+    for (int i = 0; i &lt; max; i++)
+        cout &lt;&lt; &#x27;~&#x27;;
+    return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 5번:</h4>
+<p>문자 메세지에 다이어트에 도움이 안 되는 단어가 있으면, 모두 3개의 #으로 (###) 모자이크 처리하려고 합니다.<br />성공적인 다이어트를 위해, 문자메세지 필터기능을 완성시켜주세요.<br />모자이크 처리 할 5개의 위험 단어들은 다음과 같습니다.<br />대소문자 구분 없이 위험 단어가 있으면 모자이크 처리 해 주세요.</p>
+<blockquote class="notion-quote"><p>[입력]<br />문장의 길이가 최대 50 글자인 한 문장을 입력 받습니다.<br />[출력]<br />모자이크해야할 단어를 길이에 상관없이 "###" 로 바꿔 문장을 출력해주세요.</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="305.32408142089844" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>HeyBread!DoYouWannaBuildAChicken<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>Hey###!DoYouWannaBuildA###<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+string filter[5] =
+{
+    &quot;chicken&quot;,
+    &quot;pizza&quot;,
+    &quot;jockbal&quot;,
+    &quot;bread&quot;,
+    &quot;samhap&quot;
+};
+
+int main()
+{
+    string str;
+    cin &gt;&gt; str;
+    for (int i = 0; i &lt; 5; i++)
+    {
+        string word = filter[i];
+        int idx = 0;
+        
+        for (int i = 0; i &lt; str.length(); i++)
+        {
+
+            if (str[i] == toupper(word[idx]) || str[i] == tolower(word[idx]))
+            {
+                idx++;
+            }
+            else
+                idx = 0;
+
+            if (word.length() == idx)
+            {
+                string preSub = str.substr(0, i - idx + 1);
+                string postSub = str.substr(i+1);
+
+                str = preSub + &quot;###&quot; + postSub;
+
+                idx = 0;
+            }
+        }
+    }
+    cout &lt;&lt; str;
+    return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 6번:</h4>
+<p>숫자카드 4개를 입력 받고 숫자 카드를 재귀호출을 이용하여 조합해주세요.<br />조합한 숫자가 3000이 넘는 경우가 총 몇개인지 출력 해주세요.</p>
+<p>> [입력]<br />숫자 4개를 입력 하세요.<br />[출력]<br />경우의 수의 총합을 출력하세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>2 5 1 6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>12</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int cards[4];
+int path[4] = { 0 };
+bool check[4];
+int cnt = 0;
+
+void dfs(int level)
+{
+    if (level &gt; 3) return;
+    if (level == 3 &amp;&amp; path[0] &gt;= 3)
+        cnt++;
+
+    for (int i = 0; i &lt; 4; i++)
+    {
+        if (check[i]) continue;
+
+        path[level] = cards[i];
+        check[i] = true;
+        dfs(level + 1);
+        path[level] = 0;
+        check[i] = false;
+    }
+}
+
+int main()
+{
+    for (int i = 0; i &lt; 4; i++)
+        cin &gt;&gt; cards[i];
+
+    dfs(0);
+
+    cout &lt;&lt; cnt;
+
+    return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 7번:</h4>
+<p>2차원 배열 인형뽑기 기계에는 인형들이 불규칙하게 배치되어 있습니다.<br />그리고 인형에는 각각의 알파벳이 부여되어 있습니다.<br />인형 뽑기 집게의 좌표와 모양을 입력 받아 인형을 뽑았을때의 문자를 출력해주세요.</p>
+<p>[Type 1 집게 모양]<br />위, 가운데, 왼쪽, 오른쪽, 아래 순서대로 인형의 알파벳이 출력됩니다.</p>
+<p>[Type 2 집게 모양]<br />왼쪽 위, 가운데, 오른쪽 위, 오른쪽 아래, 왼쪽 아래 순서대로 인형의 알파벳이 출력됩니다.</p>
+<p>> [입력]<br />인형뽑기 기계의 가로, 세로 N이 입력 됩니다. (3 <= N <= 1,000)<br />그리고 집게 명령 개수 K 가 입력됩니다.<br />인형이 들어있는 인형 뽑기 기계 내의 정보가 입력 됩니다.<br />그 다음 줄 부터 K 개수의 집게 좌표 Y X 와 집게 형태 M 를 입력 받아 주세요.<br />[출력]<br />입력 받은 집게 내림 명령 만큼의 문장을 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>5 2<br />A E K X K<br />Z O Q K P<br />C F W L X<br />C E I H B<br />N E M I O<br />1 1 1<br />3 1 2<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>EOZQF<br />CEWMN</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int machine[2][5][2] =
+{
+    {
+        { -1,0 },
+        { 0,0 },
+        { 0,-1 },
+        { 0,1 },
+        { 1,0 }
+    },
+    {
+        { -1, -1 },
+        { 0,0 },
+        { -1,1 },
+        { 1, 1 },
+        { 1,-1 }
+    }
+};
+
+int main()
+{
+    int n, cmd;
+    cin &gt;&gt; n &gt;&gt; cmd;
+    vector&lt;vector&lt;char&gt;&gt; arr(n, vector&lt;char&gt;(n));
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; n; j++)
+            cin &gt;&gt; arr[i][j];
+
+    for (int i = 0; i &lt; cmd; i++)
+    {
+        int y, x, type;
+        cin &gt;&gt; y &gt;&gt; x &gt;&gt; type;
+        for (int j = 0; j &lt; 5; j++)
+        {
+            int dy = y + machine[type - 1][j][0];
+            int dx = x + machine[type - 1][j][1];
+            if (0 &gt; dy || dy &gt;= n || dx &lt; 0 || dx &gt;= n) continue;
+
+            cout &lt;&lt; arr[dy][dx];
+        }
+        cout &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 8번:</h4>
+<p>2차원 배열의 그릴에 불을 놓을 수 있는 공간은 0, 불을 놓을 수 없는 공간은 1로 입력됩니다.<br />고기를 맛있게 굽기위해 불을 처음 놓을 좌표를 입력 받으세요.<br />불이 상, 하, 좌, 우로 한 칸씩 늘어날때마다 1초가 경과합니다.<br />불이 모든 자리에 붙었을때의 시간을 출력하세요.</p>
+<p>2차원 배열에서 (0, 4)에 불을 놓는다면 2차원 배열안의 모든 0에 불이 퍼질때 까지 걸리는 시간은 8초입니다</p>
+<blockquote class="notion-quote"><p>[입력]<br />그릴의 행 수 N과 열 수 M을 순서대로 입력받습니다. (3 <= N, M < 1,000)<br />그릴의 정보가 입력 됩니다.<br />그리고 불이 처음 놓일 좌표 Y X 가 입력됩니다.<br />[출력]<br />모든 '0' 자리에 불이 번지는데 걸리는 시간을 출력하세요.</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>5 5<br />1 0 0 0 0<br />1 0 1 0 1<br />0 0 1 0 0<br />0 0 0 0 1<br />0 1 0 0 0<br />0 4<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>8</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int dir[4][2]
+{
+    1,0,
+    0,1,
+    -1, 0,
+    0, -1
+};
+
+int n, m;
+int maxTime = INT_MIN;
+vector&lt;vector&lt;int&gt;&gt; arr;
+vector&lt;vector&lt;int&gt;&gt; result;
+void dfs(int y, int x, int time)
+{
+    if (y &lt; 0 || y &gt;= n || x &lt; 0 || x &gt;= m) return;
+    if (result[y][x] &gt; time)
+    {
+        result[y][x] = time;    
+    }
+    else
+        return;
+    
+    if (arr[y][x]) return;
+
+
+
+    for (int i = 0; i &lt; 4; i++)
+    {
+        int dy = y + dir[i][0];
+        int dx = x + dir[i][1];
+        dfs(dy, dx, time + 1);
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; n &gt;&gt; m;
+    arr = vector&lt;vector&lt;int&gt;&gt;(n, vector&lt;int&gt;(m));
+    result = vector&lt;vector&lt;int&gt;&gt;(n, vector&lt;int&gt;(m, INT_MAX));
+
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; m; j++)
+            cin &gt;&gt; arr[i][j];
+    int y, x;
+    cin &gt;&gt; y &gt;&gt; x;
+    dfs(y, x, 0);
+
+    for (int i = 0; i &lt; n; i++)
+    {
+        for (int j = 0; j &lt; m; j++)
+        {
+            if (maxTime &lt; result[i][j])
+                maxTime = result[i][j];
+        }
+    }
+
+    cout &lt;&lt; maxTime;
+    return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 9번:</h4>
+<p>수압이 좋지 않은 집을 수리하기 위해, 배관을 선택해 주세요.</p>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>전체 배관의 맵은 2차원 배열로 주어지고 각 행에서 0이 아닌 칸을 한 개씩 열어야 합니다.<br />총 수압은 각 행의 칸을 선택했을때, 선택한 칸들의 곱입니다.</p>
+<p>옆 그림처럼, 첫 번째 줄의 6, 두 번째 줄의 4, 세 번째 줄의 4, 네 번째 줄의 9 를 선택한다면<br />총 수압의 값은 864 로 수압의 값이 가장 큰 상태가 됩니다. 또한 최대 값이 중복될 수 있습니다.<br />모든 경우의 수에서 가장 큰 값을 출력해주세요.</p></div></div>
+<p>> [입력]<br />배관 사이즈의 세로, 가로 N이 하나 입력됩니다. (3 <= N <= 8)<br />배관 사이즈의 정보가 음수와 양수로 입력 됩니다.<br />[출력]<br />배관을 열어, 선택한 배관들의 곱이 가장 큰 숫자를 출력하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>4<br />3 4 -2 6<br />0 -4 4 1<br />-4 4 0 -2<br />5 1 6 9<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>864</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int n;
+vector&lt;vector&lt;int&gt;&gt; arr;
+int main()
+{
+    cin &gt;&gt; n;
+    arr = vector&lt;vector&lt;int&gt;&gt;(n, vector&lt;int&gt;(n));
+    int maxValue = 1;
+    for (int i = 0; i &lt; n; i++)
+    {
+        for (int j = 0; j &lt; n; j++)
+            cin &gt;&gt; arr[i][j];
+        maxValue *= *max_element(arr[i].begin(), arr[i].end());
+    }
+
+    cout &lt;&lt; maxValue;
+
+    return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 10번:</h4>
+<p>다빈치 코드게임을 벤치 마킹하여 다빈치 민코드라는 게임을 만들었습니다.<br />서로 M 개의 카드를 상대방의 카드패에서 뽑고, 카드들의 각각의 값들을 곱한 값으로 승패를 가립니다.<br />이길 확률을 높이려면 상대방이 내 카드에서 M 개를 뽑아 그 숫자들의 곱이 최소값이 되도록 유도해야합니다.</p>
+<p>7개의 카드패가 주어 지고 M이 3이라면 카드패들의 곱이 가장 작은 값이 나와야합니다.</p>
+<p>만일 M 이 3이라면 -2, 6, 7을 뽑도록 유도하여 최소값인 -84 가 나오도록 해야 이길 확률이 높아 집니다.</p>
+<p>> [입력]<br />첫 줄에 카드 개수 N과 선택 개수 M을 함께 입력합니다. (3 <= N <= 12)<br />그 다음줄에, 음수와 양수의 값을 가진 카드들이 입력 됩니다.<br />각 카드는 한 번만 고를 수 있으며 2 <= M < N입니다. 모든 중간 곱과 정답은 64비트 부호 있는 정수 범위 안에 들어옵니다.<br />[출력]<br />M 개를 선택하여 곱한 값이 최소값이 될때의 값을 출력하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>7 3<br />1 5 4 -2 6 7 -1<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>-84</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+vector&lt;int&gt; cards;
+vector&lt;bool&gt; check;
+int minVal = INT_MAX;
+int n, m;
+
+void comb(int level, int val)
+{
+    if (level &gt;= m)
+    {
+        if (val &lt; minVal)
+            minVal = val;
+        return;
+    }
+
+    for (int i = 0; i &lt; n; i++)
+    {
+        if (check[i]) continue;
+        check[i] = true;
+        comb(level + 1, val * cards[i]);
+        check[i] = false;
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; n &gt;&gt; m;
+    cards = vector&lt;int&gt;(n);
+    check = vector&lt;bool&gt;(n);
+    
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; cards[i];
+
+    comb(0, 1);
+
+    cout &lt;&lt; minVal;
+
+    return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="321fee753fc3826a8a8b81cf0ece4dce.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="e13fee753fc383a1bbd581d94f43825f.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

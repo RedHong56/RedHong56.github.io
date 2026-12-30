@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV01 Variables, cout, Debug | C++ 기초 문법 &amp; OOP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-basic-oop.html">C++ 기초 문법 &amp; OOP</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV01 Variables, cout, Debug</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-basic-oop.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV01 Variables, cout, Debug</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 문법</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-07-12</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>1</span></li></ul>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+
+{
+
+		cout &lt;&lt; &quot;HELLO WORLD&quot;;
+
+		return 0;
+
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>2</span></li></ul>
+<pre class="code-block"><code class="lang-c++">/* 출력 예시*/
+//@@@@
+//main()
+//std::cout &lt;&lt; @@@@;
+#include &lt;iostream&gt;
+
+int main()
+
+{
+	std::cout &lt;&lt; &quot;@@@@\n&quot; &lt;&lt; &quot;main()\n&quot; &lt;&lt; &quot;std::cout &lt;&lt; @@@@&quot;;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>3</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 출력예시:
+// 123###456
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	std::cout &lt;&lt; &quot;123###456&quot;;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>4</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 출력 예시:
+//CODING
+//##   ##
+//std::cout&quot;CODING&quot;;
+//std::cout &lt;&lt; std::endl;
+//std::cout &lt;&lt; &quot;##   ##&quot;;
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	std::cout &lt;&lt; &quot;CODING&quot;;
+	std::cout &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;##&quot; &lt;&lt; &quot;   &quot; &lt;&lt; &quot;##&quot;;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>5</span></li></ul>
+<pre class="code-block"><code class="lang-c++">//출력 예시:
+//5 4 3 2 1 GO!
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	std::cout &lt;&lt; &quot;5 4 3 2 1 GO!&quot;;
+
+	return 0;
+}</code></pre>
+<hr />
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>6</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 변수를 만들고 변수에 값 5 넣기 그리고 변수 출력
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a = 5;
+
+	std::cout &lt;&lt; a;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>7</span></li></ul>
+<details class="notion-toggle"><summary>출력 이슈 utf- 8 = .editorconfig 또는 Force UTF-8 확장 프로그램 으로 해결</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c++">t?먯꽌 1??利앷?=5 6 7
+t?먯꽌 2??媛먯냼=5 3 1</code></pre></div></details>
+<pre class="code-block"><code class="lang-c++">// 변수 t를 만들고 변숫 값 5 넣기
+// 그 후
+// 출력 예시:
+// t에서 1씩 증가=5 6 7
+// t에서 2씩 감소=5 3 1
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int t = 5;
+
+	std::cout &lt;&lt; &quot;t에서 1씩 증가=&quot;;
+	for (int i = 0; i &lt; 3; i++) {
+		std::cout &lt;&lt; t + i &lt;&lt; &quot; &quot;;
+	}
+	std::cout &lt;&lt; std::endl;
+
+	std::cout &lt;&lt; &quot;t에서 2씩 감소=&quot;;
+	for (int i = 0; i &lt; 3; i++) {
+		std::cout &lt;&lt; t - i*2 &lt;&lt; &quot; &quot;;
+	}
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>8</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 변수 3개 만들고 출력문과 같이 변수 값을 채울 것
+// 출력 예시:
+//a, b, c 값은 각각 a는 5, b는 -1, c는 2 입니다
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a = 5, b = -1, c = 2;
+
+	std::cout &lt;&lt; &quot;a, b, c 값은 각각 a는 &quot; &lt;&lt; a &lt;&lt; &quot;, b는 &quot; &lt;&lt; b &lt;&lt; &quot;, c는 &quot; &lt;&lt; c &lt;&lt; &quot; 입니다&quot;;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>9</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 변수 a, b 각각 7 2 넣고 합 차
+// 출력 예시:
+// a+b=9
+// a-b=5
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a = 7, b = 2;
+
+	std::cout &lt;&lt; &quot;a+b=&quot; &lt;&lt; a + b &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;a-b=&quot; &lt;&lt; a - b &lt;&lt; std::endl;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>10</span></li></ul>
+<pre class="code-block"><code class="lang-c++">//k,g = 8, 4
+// 출력 예시:
+// 8*4=32
+// 8/4=2
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int k = 8, g = 4;
+
+	std::cout &lt;&lt; k &lt;&lt; &quot;*&quot; &lt;&lt; g &lt;&lt; &quot;=&quot; &lt;&lt; k * g &lt;&lt; std::endl;
+	std::cout &lt;&lt; k &lt;&lt; &quot;/&quot; &lt;&lt; g &lt;&lt; &quot;=&quot; &lt;&lt; k / g &lt;&lt; std::endl;
+
+	return 0;
+
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>11</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// a,b,c,d = 3,5,3,4 ((a+b)*c)/d  결과 출력
+// 출력 결과:
+// 6
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a = 3, b = 5, c = 3, d = 4;
+
+	std::cout &lt;&lt; ((a + b) * c) / d;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>12</span></li></ul>
+<details class="notion-toggle"><summary>첫 결과 = 262144 나온 이유 (디버깅 완)</summary><div class="toggle-body"><p>answer = 8 ; 선언 함으로써 8의 1승인 상태이기에 반복문 4번 해야 정상적인 값이 나온다<br />하지만 처음에 조건식을 <code>i < 5</code> 하였기에 5번 반복했기에 오버 플로우 발생</p></div></details>
+<pre class="code-block"><code class="lang-c++">// a = 8, a^^5 승 값 출력
+// 출력 결과:
+// 32768
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a = 8;
+	int answer = a;
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		answer *= a;
+	}
+
+	std::cout &lt;&lt; answer;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>13</span></li></ul>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+		int a;
+		a = 8;
+
+		cout &lt;&lt; a;
+		a = a + 1;
+
+		a++;
+		a = 3;
+		a = a + 1;
+		a++;
+
+		cout &lt;&lt; &quot;a값은 : &quot; &lt;&lt; a &lt;&lt; endl;
+		a = a + 1;
+		a++;
+		cout &lt;&lt; &quot;마지막 a값은 : &quot; &lt;&lt; a &lt;&lt; endl;
+		return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>14</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 변수 a = 8
+// a++와 a+1을 적절하게 사용하여 a =12 만들기
+// 출력 예시:
+// 12
+#include &lt;iostream&gt;
+
+int main() {
+	int a = 8;
+	a++;
+	a++;
+	a += 1;
+	a += 1;
+
+	std::cout &lt;&lt; a;
+
+	return 0;
+}</code></pre>
+<h2 id="h-2">복습 문제</h2>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>1</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 출력 예시
+// 1234
+//  567
+//   89
+//    0
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	std::cout &lt;&lt; 1234 &lt;&lt; &quot;\n &quot; &lt;&lt; 567 &lt;&lt; &quot;\n  &quot; &lt;&lt; 89 &lt;&lt; &quot;\n   &quot; &lt;&lt; 0;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>2</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 출력 예시
+// 158% 입니다
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	std::cout &lt;&lt; &quot;158% 입니다&quot;;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>3</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// q = 1, w = 3, e = 3
+// 출력 예시
+// #q=1,1,1
+// #w=2,2,2
+// #e=3,3,3
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int q = 1, w = 2, e = 3;
+
+	std::cout &lt;&lt; &quot;#q=&quot; &lt;&lt; q &lt;&lt; &quot;,&quot; &lt;&lt; q &lt;&lt; &quot;,&quot; &lt;&lt; q &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;#w=&quot; &lt;&lt; w &lt;&lt; &quot;,&quot; &lt;&lt; w &lt;&lt; &quot;,&quot; &lt;&lt; w &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;#e=&quot; &lt;&lt; e &lt;&lt; &quot;,&quot; &lt;&lt; e &lt;&lt; &quot;,&quot; &lt;&lt; e &lt;&lt; std::endl;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>4</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// a = 10
+// 출력 예시
+// a의 값은 10입니다
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a = 10;
+
+	std::cout &lt;&lt; &quot;a의 값은 &quot; &lt;&lt; a &lt;&lt; &quot;입니다&quot;;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>5</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// bbq = 5
+// 출력 예시
+// bbq의 값은 5입니다
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int bbq = 5;
+
+	std::cout &lt;&lt; &quot;bbq의 값은 &quot; &lt;&lt; bbq &lt;&lt; &quot;입니다&quot;;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>6</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// a=40, b= 60, c=10, g= a+c, h= b-c / g와 h 각각 출력
+//출력예시
+//50
+//50
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a = 40, b = 60, c = 10;
+
+	int g = a + c;
+	int h = b - c;
+
+	std::cout &lt;&lt; g &lt;&lt; &quot;\n&quot; &lt;&lt; h;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>7</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 변수 a,b = 10,3 
+// 출력 예시
+// 10 * 3 = 30
+// 10 / 3 = 3
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a = 10, b = 3;
+
+	std::cout &lt;&lt; a &lt;&lt; &quot; * &quot; &lt;&lt; b &lt;&lt; &quot; = &quot; &lt;&lt; a * b &lt;&lt; &quot;\n&quot; &lt;&lt;
+		a &lt;&lt; &quot; / &quot; &lt;&lt; b &lt;&lt; &quot; = &quot; &lt;&lt; a / b;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>8</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// a, b, c, d = 3,2,6,2
+//출력 예시 (a+b)*(c/d)
+// 15
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a = 3, b = 2, c = 6, d = 2;
+	
+	std::cout &lt;&lt; (a + b) * (c / d);
+	
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>9</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// a,b,c,d = 3,3,8,3
+// 출력 예시 (a*b)+(c*d)
+// 3
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a = 3, b = 3, c = 8, d = 3;
+
+	std::cout &lt;&lt; (a * b) + (c * d);
+
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="../cpp-basic-oop.html">← C++ 기초 문법 &amp; OOP 목록</a>
+        <a class="back-btn" href="../cpp-basic-oop.html">목록으로</a>
+        <a class="back-btn" href="ddefee753fc383dea1550199dadc611f.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

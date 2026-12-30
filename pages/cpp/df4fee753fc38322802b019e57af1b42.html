@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV05 char, Functions, Local/Global | C++ 기초 문법 &amp; OOP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-basic-oop.html">C++ 기초 문법 &amp; OOP</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV05 char, Functions, Local/Global</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-basic-oop.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV05 char, Functions, Local/Global</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 문법</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-07-12</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">복습문제 14 배열 명시적 초기화</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>문자 1개를 입력 받으세요<br />그리고 입력받은 문자를 3회 출력하세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>a</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>aaa</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	char c;
+	std::cin &gt;&gt; c;
+	std::cout &lt;&lt; c &lt;&lt; c &lt;&lt; c;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>정수 4개를 저장할 수 있는 배열을 만들고,<br />cin으로 숫자 4개를 배열에 입력 받아주세요.<br />그리고 for문을 돌려 전체 합을 구해서 출력 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 1 1 2</td>
+<td>1 2 3 4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>5</td>
+<td>10</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int arr[4];
+	int sum = 0;
+	for (int i = 0; i &lt; 4; i++) {
+		std::cin &gt;&gt; arr[i];
+		sum += arr[i];
+	}
+	std::cout &lt;&lt; sum;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번:</h4>
+<p>3칸짜리 문자 배열을 만들고, 각 칸에 문자 'm' 'i', 'n'를 하드코딩 해 주세요.<br />m i n<br />그리고 숫자 하나를 입력받고, 그 index에 해당하는 글자를 출력 해 주세요.</p>
+<p>> [TIP]<br />문자를 하드코딩하는 방법1<br />char arr[3];<br />arr[0] = 'm';<br />arr[1] = 'i';<br />arr[2] = 'n';<br />문자를 하드코딩 하는 방법2<br />char arr[3] = \{'m', 'i', 'n'\};</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>i</td>
+<td>m</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	char arr[3] = { &#x27;m&#x27;, &#x27;i&#x27;, &#x27;n&#x27; };
+	int a;
+	std::cin &gt;&gt; a;
+	if (a &lt; 0 || a &gt; 2) return 0;
+	std::cout &lt;&lt; arr[a];
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번:</h4>
+<p>일단 함수 2개를 만들어주세요.<br />KFC( ) : "KFC입니다" 출력하는 함수<br />MC( ) : "MC입니다" 출력하는 함수<br />그리고 숫자 하나를 입력받아주세요.<br />입력받은 숫자가 1이라면 KFC 함수를 호출하고<br />입력받은 숫자가 2라면 MC 함수를 호출 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>KFC입니다</td>
+<td>MC입니다</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+void KFC()
+{
+	std::cout &lt;&lt; &quot;KFC입니다&quot;;
+}
+
+void MC()
+{
+	std::cout &lt;&lt; &quot;MC입니다&quot;;
+}
+
+int main()
+{
+	int a;
+	std::cin &gt;&gt; a;
+	if (a == 1) {
+		KFC();
+	}
+	else if (a == 2) {
+		MC();
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번:</h4>
+<p>LOT이라는 함수를 만들어주세요<br />LOT( ) : 1~5까지 출력하는 함수<br />숫자를 하나 입력받고, 그 숫자 횟수만큼 LOT 함수를 호출 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>12345<br />12345</td>
+<td>12345<br />12345<br />12345</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+void LOT()
+{
+	std::cout &lt;&lt; 12345 &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main()
+{
+	int a;
+	std::cin &gt;&gt; a;
+	for (int i = 0; i &lt; a; i++) {
+		LOT();
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번:</h4>
+<p>KFC, MC함수를 정의하세요<br />KFC함수 : "#"을 10회 출력<br />MC함수 : "@"을 10회 출력<br />main함수에서 두 함수를 각각 한번씩 호출하세요</p>
+<blockquote class="notion-quote"><p>[TIP] 다음 두 용어를 익인 후, 아래 문제를 풀어주세요<br />함수를 호출(Call)하다 - 만들어져 있는 함수를 부르는 것을 의미<br />ex) KFC(); // main함수에서 KFC함수를 호출한다.<br />함수를 정의하다 - 함수를 만드는 것을 뜻함<br />ex) void KFC() \{ ... \} // KFC함수를 정의하다</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>##########<br />@@@@@@@@@@<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+void KFC() 
+{
+	std::cout &lt;&lt; &quot;##########&quot; &lt;&lt; &#x27;\n&#x27;;
+}
+void MC()
+{
+	std::cout &lt;&lt; &quot;@@@@@@@@@@&quot; &lt;&lt; &#x27;\n&#x27;;
+}
+int main()
+{
+	KFC();
+	MC();
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<p>6칸짜리 arr배열을 만들어주세요.<br />arr[0]에서 arr[2]까지 숫자를 입력 받아 배열에 값을 채워주세요.<br />그 다음 숫자 1개를 더 입력 받고, arr[3]에서 arr[5]까지 입력받은 값부터<br />1씩 증가한 값으로 채워주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 2 5 4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 2 5 4 5 6</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int arr[6];
+	for (int i = 0; i &lt; 6; i++) {
+		if (i &lt;= 3) {
+			std::cin &gt;&gt; arr[i];
+		}
+		else {
+			arr[i] = arr[3] + i - 3;
+		}
+		// 출력
+		std::cout &lt;&lt; arr[i] &lt;&lt; &#x27;\n&#x27;;
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 8번:</h4>
+<p>먼저 두 함수를 정의 해 주세요.<br />KFC함수 : 숫자 1개를 입력받는 함수<br />BBQ함수 : 입력받은 숫자가 5보다 크면 "만세", 그렇지않으면 "다시" 를 출력하는 함수<br />main함수에서 KFC함수와 BBQ함수를 각각 호출 하는 프로그램을 작성 해 주세요.</p>
+<p>> TIP : 전역변수를 사용하세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>만세</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int a; // 전역 변수
+
+int KFC()
+{
+	std::cin &gt;&gt; a;
+	return a;
+}
+
+void BBQ()
+{
+	if (a &gt; 5) {
+		std::cout &lt;&lt; &quot;만세&quot;;
+	}
+	else {
+		std::cout &lt;&lt; &quot;다시&quot;;
+	}
+}
+
+int main()
+{
+	KFC();
+	BBQ();
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 9번:</h4>
+<p>아래의 전역 배열을 하드코딩 해 주세요<br />\{A, B, C\}<br />KFC함수 에서는 for 문을 돌려 전역배열에 있는 문자를 출력합니다.<br />main함수에서 숫자하나를 입력받고, 입력받은 숫자 횟수만큼 KFC함수를 호출해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>ABC<br />ABC<br />ABC</td>
+<td>ABC<br />ABC</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+char arr[3] = {&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;}; // 전역 배열
+
+void KFC()
+{
+	for (int i = 0; i &lt; 3; i++) {
+		std::cout &lt;&lt; arr[i];
+	}
+	std::cout &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main()
+{
+	int a;
+	std::cin &gt;&gt; a;
+	for (int i = 0; i &lt; a; i++) {
+		KFC();
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 10번:</h4>
+<p>먼저 두 함수를 정의 해 주세요.<br />input함수 : 숫자 4개를 배열에 입력받아주세요 (전역배열 사용)<br />output함수 : For문을 돌려 숫자 4개를 거꾸로 출력 해 주세요.<br />main함수에서는 input함수와 output함수를 각각 한번씩 호출 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 2 3 4</td>
+<td>2 5 8 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4321</td>
+<td>0852</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int arr[4]; // 전역 배열
+
+void input()
+{
+	for (int i = 0; i &lt; 4; i++) {
+		std::cin &gt;&gt; arr[i];
+	}
+}
+
+void output()
+{
+	for (int i = 3; i &gt;= 0; i--) {
+		std::cout &lt;&lt; arr[i];
+	}
+}
+
+int main()
+{
+	input();
+	output();
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 11번:</h4>
+<p>main함수에서 숫자 1개를 입력받으세요<br />그리고 입력받은 숫자에서 부터 1씩 증가시킨 숫자 6개를 배열에 채워주세요<br />만약 3을 입력받았으면 배열에 이렇게 채우시면 됩니다.<br />3 4 5 6 7 8<br />그리고 PrintAll( ) 함수를 호출하여<br />배열에 있는 값들을 모두 출력 해 주세요.<br />(PrintAll이라는 함수를 정의 해 주셔야 합니다)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3<br />4<br />5<br />6<br />7<br />8</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+void PrintAll(int* Arr)
+{
+	for (int i = 0; i &lt; 6; i++) {
+		std::cout &lt;&lt; Arr[i] &lt;&lt; &#x27;\n&#x27;;
+	}
+}
+
+int main()
+{
+	int a;
+	std::cin &gt;&gt; a;
+	int arr[6];
+
+	for (int i = 0; i &lt; 6; i++) {
+		arr[i] = a + i;
+	}
+	PrintAll(arr);
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 12번:</h4>
+<p>함수 2개를 정의 해 주세요.<br />QTR함수 : "QTR100%" 출력<br />BBQ함수 : "BBQ100%" 출력<br />3칸짜리 배열을 만들고, 숫자 3개를 입력 받아 배열에 값을 채워주세요.<br />그리고 for문을 돌려 전체 sum을 구해주세요.<br />sum이 10보다 같거나 크면 QTR 함수 호출<br />그렇지 않으면 BBQ 함수를 호출 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 2 3</td>
+<td>3 4 5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>BBQ100%</td>
+<td>QTR100%</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+void QTR()
+{
+	std::cout &lt;&lt; &quot;QTR100%&quot;;
+}
+
+void BBQ()
+{
+	std::cout &lt;&lt; &quot;BBQ100%&quot;;
+}
+
+int main()
+{
+	int arr[3];
+	int sum = 0;
+	for (int i = 0; i &lt; 3; i++) {
+		std::cin &gt;&gt; arr[i];
+		sum += arr[i];
+	}
+	if (sum &gt;= 10) {
+		QTR();
+	}
+	else {
+		BBQ();
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 13번:</h4>
+<p>11칸의 긴 배열이 있습니다.<br />아래와 같이 하드코딩 해주세요.<br />\{3,4,1,5,8,1,7,7,3,6,9\}<br />이제 숫자 1개를 입력받고,<br />입력 받은 숫자만큼 배열을 건너띄어 값을 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 1 8 7 3 9</td>
+<td>3 8 3</td>
+</tr>
+</table></div>
+<p>> [Hint] for (x = 0; x<11; x += input)</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main() 
+{
+	int arr[11] = { 3,4,1,5,8,1,7,7,3,6,9 };
+	int step;
+	std::cin &gt;&gt; step;
+
+	for (int i = 0; i &lt; 11; i += step) {
+		std::cout &lt;&lt; arr[i] &lt;&lt; &quot; &quot;;
+	}
+	return 0;
+}</code></pre>
+<h2 id="h-2">복습 문제</h2>
+<h4 id="h-3">복습 문제 1번:</h4>
+<p>ljjcoding 함수를 정의해 주세요.<br />이 함수 안에서 숫자 두개를 입력받고 출력하면 됩니다.<br />main 함수에서는 ljjcoding 함수를 호출 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>(3)(1)</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+void ljjcoding() 
+{
+	int a, b;
+	std::cin &gt;&gt; a &gt;&gt; b;
+	std::cout &lt;&lt; &#x27;(&#x27; &lt;&lt; a &lt;&lt; &#x27;)&#x27; &lt;&lt; &#x27;(&#x27; &lt;&lt; b &lt;&lt; &#x27;)&#x27;;
+}
+int main() 
+{
+	ljjcoding();
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 2번:</h4>
+<p>함수 2개를 정의 해 주세요<br />KFC함수 : "KFC" 출력<br />BBQ함수 : "BBQ" 출력<br />그리고 문자 1개를 입력받아주세요.<br />그 문자가 만약에 'B'라면 KFC함수와 BBQ함수를 모두 호출하고<br />그 문자가 만약에 'b'라면 BBQ함수를 호출 해주세요.<br />그 문자가 만약에 '7'이라면 KFC함수만 호출 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>B</td>
+<td>b</td>
+<td>7</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>KFC<br />BBQ</td>
+<td>BBQ</td>
+<td>KFC</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+void KFC()
+{
+	std::cout &lt;&lt; &quot;KFC&quot; &lt;&lt; &#x27;\n&#x27;;
+}
+
+void BBQ()
+{
+	std::cout &lt;&lt; &quot;BBQ&quot; &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main()
+{
+	char c;
+	std::cin &gt;&gt; c;
+
+	if (c == &#x27;B&#x27;) {
+		KFC();
+		BBQ();
+	}
+	else if (c == &#x27;b&#x27;) {
+		BBQ();
+	}
+	else if (c == &#x27;7&#x27;) {
+		KFC();
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 3번:</h4>
+<p>5칸짜리 배열을 2개 만들어주세요.<br />그리고 숫자 2개를 입력받고, 그 숫자로 배열에 값을 채워주세요.<br />만약 3 5를 입력받았으면, 첫번째 배열은<br />\{3 3 3 3 3\}<br />두번째 배열은<br />\{5 5 5 5 5\}<br />이렇게 채워주시면 됩니다.<br />그리고 PrintAll이라는 함수를 정의하시고, 그 함수를 호출하면<br />두 배열값이 모두 출력되도록 코딩 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>33333<br />55555</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int arr_1[5];
+int arr_2[5];
+
+void PrintAll() 
+{
+	for (int i = 0; i &lt; 5; i++) {
+		std::cout &lt;&lt; arr_1[i];
+	}
+	std::cout &lt;&lt; &#x27;\n&#x27;;
+	for (int i = 0; i &lt; 5; i++) {
+		std::cout &lt;&lt; arr_2[i];
+	}
+}
+
+int main()
+{
+	int a, b;
+	std::cin &gt;&gt; a &gt;&gt; b;
+
+	for (int i = 0; i &lt; 5; i++) {
+		arr_1[i] = a;
+		arr_2[i] = b;
+	}
+	PrintAll();
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 4번:</h4>
+<p>배열 5칸짜리를 만들어주세요.<br />그리고 숫자를 하나 입력받고, 그 숫자부터 1씩 감소하는 값들을 배열에 채워주세요.<br />만약 6를 입력받았다면 이렇게 채우시면 됩니다.<br />6 5 4 3 2<br />그리고 이 배열을 모두 출력하는 KFC 함수를 정의하고<br />KFC함수를 호출 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>65432</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int arr[5];
+
+void KFC()
+{
+	for (int i = 0; i &lt; 5; i++) {
+		std::cout &lt;&lt; arr[i];
+	}
+}
+
+int main()
+{
+	int a;
+	std::cin &gt;&gt; a;
+
+	for (int i = 0; i &lt; 5; i++) {
+		arr[i] = a - i;
+	}
+	KFC();
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 5번:</h4>
+<p>5칸짜리 arr 배열에 아래의 값을 하드코딩 해 주세요<br />\{4,1,2,3,5\}<br />문자 하나를 입력 받고<br />그 문자가 'a' 이거나 'b' 이거나 'c' 라면 -> 3번 index 에서 0번 index 까지 출력<br />그렇지 않으면 -> 4번 index에서 1번 index 까지 출력 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>b</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 2 1 4</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int arr[5] = { 4, 1, 2, 3, 5 };
+
+int main()
+{
+	char c;
+	std::cin &gt;&gt; c;
+
+	if (c == &#x27;a&#x27; || c == &#x27;b&#x27; || c == &#x27;c&#x27;) {
+		for (int i = 3; i &gt;= 0; i--) {
+			std::cout &lt;&lt; arr[i] &lt;&lt; &#x27; &#x27;;
+		}
+	}
+	else {
+		for (int i = 4; i &gt;= 1; i--) {
+			std::cout &lt;&lt; arr[i] &lt;&lt; &#x27; &#x27;;
+		}
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 6번:</h4>
+<p>다음 배열을 하드코딩 하세요.<br />\{3, 5, 1, 2, 4, 6, 7\}<br />숫자 2개를 입력 받습니다.<br />입력한 숫자 범위에 해당하는 인덱스 값을 출력 하는 문제입니다.<br />만약 3, 5를 입력 받으면<br />배열의 3번 index에서 부터 5번 index까지 해당하는 값을 출력 합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2 4 6</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int arr[7] = { 3,5,1,2,4,6,7 };
+
+int main()
+{
+	int a, b;
+	std::cin &gt;&gt; a &gt;&gt; b;
+	if (a &gt; b || a &lt; 0 || a &gt; 6 || b &lt; 0 || b &gt; 6) return 0;
+
+	for (;a &lt;= b; a++) {
+		std::cout &lt;&lt; arr[a] &lt;&lt; &#x27; &#x27;;
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 7번:</h4>
+<p>4칸짜리 data배열이 있습니다.<br />\{10, 9, 8, 7\}<br />숫자 1개를 입력받아주세요.<br />만약 10을 입력 받으면 아래와 같이 배열에 채워집니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>10</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>10 9 8 7</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int data[4];
+	int a;
+	std::cin &gt;&gt; a;
+
+	for (int i = 0; i &lt; 4; i++) {
+		data[i] = a - i;
+		std::cout &lt;&lt; data[i] &lt;&lt; &#x27; &#x27;;
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 8번:</h4>
+<p>6칸짜리 arr배열이 있습니다.<br />a와 b 변수에 숫자 2개를 입력받아주세요<br />a서 부터 증가되는 숫자를 0 ~ 2번 index에 채우고<br />b서 부터 감소되는 숫자를 5 ~ 3번 index에 채워주세요<br />예를 들어<br />1 9가 입력 받았다면<br />1 2 3 7 8 9 가 배열에 채워져야 합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>5 55</td>
+<td>1 9</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>5 6 7 53 54 55</td>
+<td>1 2 3 7 8 9</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int arr[6];
+	int a, b; 
+	std::cin &gt;&gt; a &gt;&gt; b;
+	
+	for (int i = 0; i &lt; 6; i++) {
+		if (i &lt; 3) {
+			arr[i] = a + i;
+		}
+		else {
+			arr[i] = b + i - 5;
+		}
+			
+	}
+	for (int i = 0; i &lt; 6; i++) {
+		std::cout &lt;&lt; arr[i] &lt;&lt; &#x27; &#x27;;
+	}
+	return 0;
+}</code></pre>
+<p><h4><br/>복습 문제 9번:<br/></h4></p>
+<p>숫자 2개를 입력 받아주세요.<br />첫번째로 입력한 숫자는 배열의 0번째에 들어가는 값입니다.<br />두번째로 입력한 숫자는 첫번째로 입력한 숫자에 플러스 되는 값입니다.<br />아래 예시를 보고 배열에 값을 채운 후 출력 해주세요</p>
+<p>ex) 1 2 ⇒ \{1, 3, 5, 7, 9\}</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 3 5 7 9</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int a, d;
+	std::cin &gt;&gt; a &gt;&gt; d;
+
+	int arr[5];
+
+	for (int i = 0; i &lt; 5; i++) {
+		arr[i] = a + i * d;
+		std::cout &lt;&lt; arr[i] &lt;&lt; &#x27; &#x27;;
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 10번:</h4>
+<p>숫자 1개를 입력 받고, 아래 규칙에 따라 배열에 값을 채운 후<br />채운 값을 출력 해 주세요.<br />만약 3을 입력 받으면<br />\{3,6,9,12,15,18\}와 같이 배열에 채워집니다.<br />만약 2를 입력 받으면<br />\{2,4,6,8,10,12\}와 같이 배열에 채워집니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 6 9 12 15 18</td>
+<td>2 4 6 8 10 12</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int a;
+	std::cin &gt;&gt; a;
+
+	int arr[6];
+
+	for (int i = 0; i &lt; 6; i++) {
+		arr[i] = a * (i + 1);
+		std::cout &lt;&lt; arr[i] &lt;&lt; &#x27; &#x27;;
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 11번:</h4>
+<p>6칸짜리 arr배열을 만들어주세요.<br />arr[0]에서 arr[2]까지 숫자를 입력 받아 배열에 값을 채워주세요.<br />그 다음 숫자 1개를 더 입력 받고, arr[3]에서 arr[5]까지 입력받은 값부터<br />1씩 증가한 값으로 채워주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 2 5 4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 2 5 4 5 6</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int arr[6];
+
+	for (int i = 0; i &lt; 6; i++) {
+		if (i &lt; 4) {
+			std::cin &gt;&gt; arr[i];
+		}
+		else {
+			arr[i] = arr[3] + i - 3;
+		}
+		std::cout &lt;&lt; arr[i] &lt;&lt; &#x27; &#x27;;
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 12번:</h4>
+<p>5칸짜리 배열에 값을 입력받아 채우고,<br />전체 배열값을 더한 sum값을 구해 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 4 2 1 6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>14</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int arr[5];
+	int sum = 0;
+	for (int i = 0; i &lt; 5; i++) {
+		std::cin &gt;&gt; arr[i];
+		sum += arr[i];
+	}
+	std::cout &lt;&lt; sum;
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 13번:</h4>
+<p>11칸의 긴 배열이 있습니다.<br />아래와 같이 하드코딩 해주세요.<br />\{3, 4, 1, 5, 8, 1, 7, 7, 3, 6, 9\}<br />입력 받은 숫자만큼 배열을 건너띄어 값을 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 1 8 7 3 9</td>
+<td>3 8 3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int arr[11] = { 3, 4, 1, 5, 8, 1, 7, 7, 3, 6, 9 };
+	int d;
+	std::cin &gt;&gt; d;
+
+	for (int i = 0; i &lt; 11; i += d) {
+		std::cout &lt;&lt; arr[i] &lt;&lt; &#x27; &#x27;;
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 14번:</h4>
+<p>6칸짜리 arr배열을 만들어주세요.<br />int arr[6] = \{0\}; //이 문제에서는 이렇게 모든 칸을 0으로 전체 초기화를 해 주어야 합니다.<br />숫자 2개를 변수 a와 b에다가 입력을 받아주세요<br />이 arr배열에 a ~ b 사이에 숫자를 넣어주세요<br />예로들어 2 5를 입력받았다면  \{2, 3, 4, 5,  -,  - \}<br />그리고 배열에 채운값만 출력해주시면 됩니다.</p>
+<ul><li>변수 t를 활용해주세요</li><li>항상 a보다 b값이 더 큽니다.</li><li>a 와 b 의 간격은 6칸 이내 입니다.</li></ul>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>2 5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2345</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int arr[6] = { 0 }; // 명시적 초기화
+	int a, b;
+	std::cin &gt;&gt; a &gt;&gt; b;
+	if (a &gt; b || b - a &gt; 6) return 0;
+
+	int t = 0;
+	for (; a &lt;= b; a++) {
+		arr[t] = a;
+		std::cout &lt;&lt; arr[t];
+		t += 1;
+	}
+	return 0;
+}</code></pre>
+<ul><li><code>int arr[6] = { 0 };</code>  // 원소 1개가 아닌 전체 원소를 초기화</li></ul>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="67cfee753fc38262a3bd01a15ec9a0ec.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-basic-oop.html">목록으로</a>
+        <a class="back-btn" href="b65fee753fc38264988381dd998a74d0.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

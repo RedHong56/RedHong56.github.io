@@ -1,0 +1,3506 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OOP LV11_2 Inheritance, Virtual Func part.2 | C++ 기초 문법 &amp; OOP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-basic-oop.html">C++ 기초 문법 &amp; OOP</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">OOP LV11_2 Inheritance, Virtual Func part.2</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-basic-oop.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">OOP LV11_2 Inheritance, Virtual Func part.2</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">OOP · 클래스</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-10-04</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">문제 44 다형성·가상함수 테이블 응용</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h1 id="h-1">3단계- 공통 행동과 실제 상태(26~30)</h1>
+<h2 id="h-2">문제 26:</h2>
+<h4 id="h-3">기획의도</h4>
+<p>동물원 직원이 등록된 동물들의 하루 일과를 시작합니다. 기본 일과는 먹이 제공과 울음소리<br />확인이며, 별도의 건강 점검 대상에게는 수면 점검 기록도 남깁니다.</p>
+<h4 id="h-3">기본 기능과 동작 규칙</h4>
+<p>개·고양이·새를 이름과 함께 등록합니다. 하루 일과는 등록 순서대로 진행하며 각 동물은<br />한 번씩 먹이를 먹고 자기 울음소리를 냅니다. 식사 횟수는 날짜가 지나도 누적됩니다.<br />같은 동물을 두 번 등록할 수 없습니다. 동물이 없는 동물원에서 일과를 시작하면 처리할<br />대상 없이 마칩니다.</p>
+<h4 id="h-3">확장 요청</h4>
+<p>이번 건강 점검에서는 개와 고양이의 수면 점검 횟수만 기록합니다. 새도 실제로 잠을 자<br />지만 이번 기록 대상은 아니며 기본 식사 일과에는 정상 참여합니다.<br />새로운 동물이 들어오면 식사·울음소리와 수면 점검 대상 여부를 정할 수 있어야 합니다.</p>
+<h4 id="h-3">사용 흐름 예시</h4>
+<ol><li>첫 일과 후 개·고양이·새의 식사 횟수는 모두 1입니다. 수면 점검 기록은 개 1·고양이 1·새<br />0입니다.</li><li>다음 일과 후 식사는 모두 2, 수면 점검은 개 2·고양이 2·새 0입니다. 중복 등록 요청을<br />거절한 동물이 하루에 두 번 먹지 않습니다.</li></ol>
+<h4 id="h-3">다음 기획 변경</h4>
+<p>기본 일과는 같지만 수면 점검 대상이 추가된 동물을 등록하려고 합니다. 기존 동물의 일과<br />도 그대로 제공하세요.</p>
+<h4 id="h-3">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Dog dog(&quot;D&quot;);
+	Cat cat(&quot;C&quot;);
+	Bird bird(&quot;B&quot;);
+	Animal* animals[] = { &amp;dog, &amp;cat, &amp;bird };
+	Zoo zoo;
+	for (Animal* animal : animals) {
+		const bool added = zoo.Add(animal);
+		assert(added);
+	}
+	const bool duplicate = zoo.Add(&amp;dog);
+	assert(!duplicate);
+	zoo.RunDay();
+	assert(dog.GetMealCount() == 1 &amp;&amp; cat.GetMealCount() ==1);
+	assert(bird.GetMealCount() == 1);
+	assert(zoo.GetSleepRecordCount(&amp;dog) == 1);
+	assert(zoo.GetSleepRecordCount(&amp;cat) == 1);
+	assert(zoo.GetSleepRecordCount(&amp;bird) == 0);
+	zoo.RunDay();
+	assert(dog.GetMealCount() == 2 &amp;&amp; bird.GetMealCount() == 2);
+	assert(zoo.GetSleepRecordCount(&amp;dog) == 2);
+}</code></pre>
+<h4 id="h-3">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class Animal
+{
+public:
+	Animal(char const* c) : mC(c), mMeal(0), mSleep(0) {}
+	Animal() : mC(&quot;\n&quot;), mMeal(-1), mSleep(-1) {}
+	std::string mC;
+	int mMeal;
+	int mSleep;
+	int GetMealCount() { return mMeal; }
+};
+
+class Dog : public Animal
+{
+public:
+	Dog(const char* c) : Animal(c) {}
+};
+class Cat : public Animal
+{
+public:
+	Cat(const char* c) : Animal(c) {}
+};
+class Bird : public Animal
+{
+public:
+	Bird(const char* c) : Animal(c) {}
+};
+
+class Zoo
+{
+public:
+	Zoo() : idx(0) {}
+	Animal* list[5];
+	int idx;
+	bool Add(Animal* a) 
+	{
+		bool exist = 0;
+		for (int i = 0; i &lt; idx; i++)
+			if (list[i] == a) return 0;
+
+		list[idx++] = a;
+		return 1;
+	}
+	
+	void RunDay() 
+	{
+		for (int i = 0; i &lt; idx; i++)
+		{
+			list[i]-&gt;mMeal++;
+			if(list[i]-&gt;mC != &quot;B&quot;)
+				list[i]-&gt;mSleep++;
+		}
+	}
+	int GetSleepRecordCount(Animal* a) { return a-&gt;mSleep; }
+};
+
+int main() {
+	Dog dog(&quot;D&quot;);
+	Cat cat(&quot;C&quot;);
+	Bird bird(&quot;B&quot;);
+	Animal* animals[] = { &amp;dog, &amp;cat, &amp;bird };
+	Zoo zoo;
+
+	for (Animal* animal : animals) {
+		const bool added = zoo.Add(animal);
+		assert(added);
+	}
+	const bool duplicate = zoo.Add(&amp;dog);
+	assert(!duplicate);
+	// 첫 일과
+	zoo.RunDay();
+	assert(dog.GetMealCount() == 1 &amp;&amp; cat.GetMealCount() ==1);
+	assert(bird.GetMealCount() == 1);
+	assert(zoo.GetSleepRecordCount(&amp;dog) == 1);
+	assert(zoo.GetSleepRecordCount(&amp;cat) == 1);
+	assert(zoo.GetSleepRecordCount(&amp;bird) == 0);
+	// 두 번째 일과
+	zoo.RunDay();
+	assert(dog.GetMealCount() == 2 &amp;&amp; bird.GetMealCount() == 2);
+	assert(zoo.GetSleepRecordCount(&amp;dog) == 2);
+}</code></pre>
+<h2 id="h-3">문제 27: 시간이 지나면 다시 쓰는 스킬</h2>
+<h4 id="h-4">기획의도</h4>
+<p>플레이어가 공격·방어·회복 스킬 버튼을 사용합니다. 스킬마다 효과와 재사용 대기 시간이<br />다르며, 사용할 수 없는 버튼을 누른 경우에는 효과나 다음 사용 시점이 바뀌지 않아야 합니<br />다.</p>
+<h4 id="h-4">기본 기능과 동작 규칙</h4>
+<p>공격은 적 체력을 20 줄이고, 방어는 자신의 방어 횟수를 1 늘리며, 회복은 자신의 체력<br />을 15 늘립니다. 체력은 0과 최대 체력 사이를 지킵니다.<br />처음에는 바로 사용할 수 있습니다. 재사용 대기 시간은 공격 5초·방어 3초·회복 4초이<br />며 마지막 성공 사용 시각에 대기 시간을 더한 시각부터 다시 사용 가능합니다. 현재 시<br />각은 앞으로만 진행하는 정수 초로 주어집니다.</p>
+<h4 id="h-4">확장 요청</h4>
+<p>이미 쓰러진 적에게 공격하거나 체력이 가득 찬 상태에서 회복하려 하면 거절합니다. 대<br />기 시간이 지나지 않은 사용도 거절합니다.<br />실패한 시도는 다음 사용 시점을 늦추지 않습니다. 각 스킬의 대기 시간은 독립적이며 다<br />른 스킬을 사용했다고 함께 대기하지 않습니다.</p>
+<h4 id="h-4">사용 흐름 예시</h4>
+<ol><li>0초에 공격하면 적 체력이 50에서 30으로, 방어하면 자신의 방어 횟수가 0에서 1로, 회<br />복하면 자신의 체력이 90에서 100으로 바뀝니다.</li><li>방어는 2초에는 사용할 수 없지만 3초에는 다시 사용할 수 있습니다. 공격은 4초에 거<br />절되며 5초에 성공해 적 체력이 10이 됩니다.</li><li>4초에 회복을 눌러도 체력이 이미 가득 찼으면 거절합니다. 이 실패 때문에 다음 회복 가<br />능 시점을 새로 늦추지 않습니다.</li></ol>
+<h4 id="h-4">다음 기획 변경</h4>
+<p>효과 수치와 대기 시간을 변경하려고 합니다. 같은 종류의 스킬 두 개를 준비해도 각각의 사<br />용 가능 시점을 관리해야 합니다.</p>
+<h4 id="h-4">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Fighter hero(&quot;Hero&quot;, 90, 100); // 이름, 현재 HP, 최대 HP
+	Fighter enemy(&quot;Enemy&quot;, 50, 50);
+	AttackSkill attack(&quot;Fireball&quot;, 5, 20); // 이름, 대기 시간, 피해
+	DefenseSkill defense(&quot;Shield&quot;, 3);
+	HealSkill heal(&quot;Heal&quot;, 4, 15); // 이름, 대기 시간, 회복량
+	Skill* skills[] = { &amp;attack, &amp;defense, &amp;heal };
+	for (Skill* skill : skills) 
+	{
+		const bool ok = skill-&gt;Execute(0, hero, enemy);
+		assert(ok);
+	}
+	assert(enemy.GetHP() == 30 &amp;&amp; hero.GetHP() == 100);
+	assert(hero.GetDefenseCount() == 1);
+	bool ok = defense.Execute(2, hero, enemy);
+	assert(!ok &amp;&amp; hero.GetDefenseCount() == 1);
+	ok = defense.Execute(3, hero, enemy);
+	assert(ok &amp;&amp; hero.GetDefenseCount() == 2);
+	ok = attack.Execute(4, hero, enemy);
+	assert(!ok &amp;&amp; enemy.GetHP() == 30);
+	ok = heal.Execute(4, hero, enemy);
+	assert(!ok &amp;&amp; hero.GetHP() == 100);
+	ok = attack.Execute(5, hero, enemy);
+	assert(ok &amp;&amp; enemy.GetHP() == 10);
+}</code></pre>
+<h4 id="h-4">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+
+class Fighter
+{
+public:
+	std::string  mName;
+	int mHp;
+	int mMaxHp;
+	int mDefenesCnt;
+	Fighter(std::string name, int hp, int maxhp) : mName(name), mHp(hp), mMaxHp(maxhp), mDefenesCnt(0){}
+
+
+	int GetDefenseCount() { return mDefenesCnt; }
+	int GetHP() { return mHp; }
+};
+
+class Skill
+{
+public:
+	std::string mSkillName;
+	int mCool;
+	Skill(std::string skillname, int cool) : mSkillName(skillname), mCool(cool) {}
+	// true = 스킬 사용가능
+	virtual bool Execute(int time, Fighter&amp; me, Fighter&amp; enemy) const = 0;
+};
+class AttackSkill : public Skill
+{
+public:
+	int mDamage;
+	AttackSkill(std::string skillname, int cool, int damage) : Skill(skillname, cool), mDamage(damage) {}
+
+	bool Execute(int time, Fighter&amp; me, Fighter&amp; enemy) const 
+	{
+		if (time % mCool != 0) return 0;
+		enemy.mHp -= 20;
+		return 1;
+	}
+};
+class DefenseSkill : public Skill
+{
+public:
+	DefenseSkill(std::string skillname, int cool) : Skill(skillname, cool){}
+	bool Execute(int time, Fighter&amp; me, Fighter&amp; enemy) const 
+	{
+		if (time % mCool != 0) return 0;
+		me.mDefenesCnt += 1;
+		return 1;
+	}
+};
+class HealSkill : public Skill
+{
+public:
+	int mHeal;
+	HealSkill(std::string skillname, int cool, int heal) : Skill(skillname, cool), mHeal(heal) {}
+	bool Execute(int time, Fighter&amp; me, Fighter&amp; enemy) const 
+	{
+		if (time % mCool != 0) return 0;
+		if (me.mHp == me.mMaxHp) return 0;
+
+		me.mHp += 15;
+		if (me.mHp &gt; me.mMaxHp) me.mHp = me.mMaxHp;
+		return 1;
+	}
+};
+int main() {
+	Fighter hero(&quot;Hero&quot;, 90, 100); // 이름, 현재 HP, 최대 HP
+	Fighter enemy(&quot;Enemy&quot;, 50, 50);
+	AttackSkill attack(&quot;Fireball&quot;, 5, 20); // 이름, 대기 시간, 피해
+	DefenseSkill defense(&quot;Shield&quot;, 3);
+	HealSkill heal(&quot;Heal&quot;, 4, 15); // 이름, 대기 시간, 회복량
+	Skill* skills[] = { &amp;attack, &amp;defense, &amp;heal };
+	for (Skill* skill : skills) 
+	{
+		const bool ok = skill-&gt;Execute(0, hero, enemy);
+		assert(ok);
+	}
+	assert(enemy.GetHP() == 30 &amp;&amp; hero.GetHP() == 100);
+	assert(hero.GetDefenseCount() == 1);
+	bool ok = defense.Execute(2, hero, enemy);
+	assert(!ok &amp;&amp; hero.GetDefenseCount() == 1);
+	ok = defense.Execute(3, hero, enemy);
+	assert(ok &amp;&amp; hero.GetDefenseCount() == 2);
+	ok = attack.Execute(4, hero, enemy);
+	assert(!ok &amp;&amp; enemy.GetHP() == 30);
+	ok = heal.Execute(4, hero, enemy);
+	assert(!ok &amp;&amp; hero.GetHP() == 100);
+	ok = attack.Execute(5, hero, enemy);
+	assert(ok &amp;&amp; enemy.GetHP() == 10);
+}</code></pre>
+<h2 id="h-4">문제 28: 배송 방식을 바꿔 견적 내기</h2>
+<h4 id="h-5">기획의도</h4>
+<p>주문자가 같은 배송 요청에서 배송 방법을 바꾸며 견적을 비교합니다. 선택한 배송 방법만<br />달라지고 주문 거리는 유지됩니다. 견적을 보는 일은 실제 결제가 아닙니다.</p>
+<h4 id="h-5">기본 기능과 동작 규칙</h4>
+<p>거리는 0 이상의 정수 km입니다. 일반 배송은 거리와 관계없이 3000원, 빠른 배송은<br />km당 500원입니다.<br />배송 방법을 선택한 뒤 견적을 확인합니다. 이미 견적을 확인했더라도 방법을 다시 선택<br />해 새 견적을 볼 수 있습니다.</p>
+<h4 id="h-5">확장 요청</h4>
+<p>0km도 유효한 요청입니다. 음수 거리는 받아들이지 않으며 견적을 낼 수 없음을 알려<br />줍니다. 잘못된 거리에는 새 견적을 제공하지 않습니다.</p>
+<h4 id="h-5">사용 흐름 예시</h4>
+<ol><li>10km에서 일반 배송은 3000원, 빠른 배송은 5000원입니다. 다시 일반 배송을 고르면<br />3000원이 됩니다. 두 견적을 더한 요금을 안내하지 않습니다.</li><li>0km는 일반 배송 3000원·빠른 배송 0원입니다. 음수 거리는 새 견적을 제공하지 않습<br />니다.</li></ol>
+<h4 id="h-5">다음 기획 변경</h4>
+<p>기본 2000원에 km당 300원을 더하는 당일 배송을 추가하려고 합니다. 같은 선택·견적 화<br />면에서 비교할 수 있게 하세요.</p>
+<h4 id="h-5">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	StandardDelivery standard;
+	ExpressDelivery express;
+	Delivery* choices[] = { &amp;standard, &amp;express, &amp;standard
+	};
+	DeliveryCalculator calculator(&amp;standard);
+	for (Delivery* choice : choices) {
+		calculator.Use(choice);
+		int fee = -1;
+		const bool ok = calculator.Quote(10, fee);
+		assert(ok);
+		std::cout &lt;&lt; fee &lt;&lt; &#x27;\n&#x27;; // 3000, 5000, 3000
+	}
+	calculator.Use(&amp;express);
+	int fee = -1;
+	bool ok = calculator.Quote(0, fee);
+	assert(ok &amp;&amp; fee == 0);
+	fee = -1;
+	ok = calculator.Quote(-1, fee);
+	assert(!ok &amp;&amp; fee == -1);
+}</code></pre>
+<h4 id="h-5">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class Delivery
+{
+public:
+	int mCost;
+	Delivery(int c) : mCost(c) {}
+};
+
+class StandardDelivery : public Delivery
+{
+public:
+	StandardDelivery() : Delivery(3000) {}
+
+};
+class ExpressDelivery : public Delivery
+{
+public:
+	ExpressDelivery() : Delivery(500) {}
+
+};
+
+class DeliveryCalculator
+{
+public:
+	Delivery* mStandard;
+	Delivery* mChoice;
+	DeliveryCalculator(Delivery* d) : mStandard(d), mChoice(NULL) {}
+
+	bool Quote(int dist, int&amp; fee) 
+	{
+		if (dist &lt; 0) return 0;
+		if (mChoice == mStandard)
+		{
+			fee = 3000;
+			return 1;
+		}
+		fee = dist * mChoice-&gt;mCost;
+		return 1;
+
+	}
+	void Use(Delivery* d) { mChoice = d; }
+
+
+};
+int main() {
+	StandardDelivery standard;
+	ExpressDelivery express;
+	Delivery* choices[] = { &amp;standard, &amp;express, &amp;standard
+	};
+	DeliveryCalculator calculator(&amp;standard);
+	for (Delivery* choice : choices) {
+		calculator.Use(choice);
+		int fee = -1;
+		const bool ok = calculator.Quote(10, fee);
+		assert(ok);
+		std::cout &lt;&lt; fee &lt;&lt; &#x27;\n&#x27;; // 3000, 5000, 3000
+	}
+	calculator.Use(&amp;express);
+	int fee = -1;
+	bool ok = calculator.Quote(0, fee);
+	assert(ok &amp;&amp; fee == 0);
+	fee = -1;
+	ok = calculator.Quote(-1, fee);
+	assert(!ok &amp;&amp; fee == -1);
+}</code></pre>
+<h2 id="h-5">문제 29: 서로 다른 입력으로 인증하기</h2>
+<h4 id="h-6">기획의도</h4>
+<p>로그인 화면에서 비밀번호 또는 모의 지문 확인을 선택합니다. 두 방식은 입력하는 정보가<br />다르지만 사용자는 입력을 준비한 후 같은 로그인 버튼으로 성공 여부를 확인합니다.</p>
+<h4 id="h-6">기본 기능과 동작 규칙</h4>
+<p>연습용 등록 사용자는 user123입니다. 비밀번호는 pass456, 지문 센서가 전달한 등록<br />번호는 42입니다. 실제 계정이나 생체 정보는 사용하지 않습니다.<br />비밀번호 방식은 문자열, 지문 방식은 정수 번호를 사용합니다. 입력을 준비했다는 사실<br />만으로 로그인 성공이 되지는 않습니다.</p>
+<h4 id="h-6">확장 요청</h4>
+<p>등록 사용자와 해당 방식의 입력이 모두 일치해야 로그인됩니다. 없는 사용자나 잘못된<br />입력은 거절합니다.<br />새 입력으로 시도할 때는 새 입력을 확인해야 합니다. 앞선 로그인 성공을 이후 잘못된<br />입력의 성공으로 재사용하면 안 됩니다.</p>
+<h4 id="h-6">사용 흐름 예시</h4>
+<ol><li>user123과 pass456을 입력하거나 user123과 지문 번호 42를 입력하면 로그인됩니<br />다.</li><li>같은 사용자에게 wrong 또는 지문 번호 41을 입력하면 로그인되지 않습니다. 등록되지<br />않은 사용자는 올바른 비밀번호나 번호를 입력해도 거절됩니다.</li></ol>
+<h4 id="h-6">다음 기획 변경</h4>
+<p>등록된 6자리 코드 123456으로 확인하는 방식을 추가하려고 합니다. 기존 로그인 화면에서<br />방식 선택 후 사용할 수 있게 하세요.</p>
+<h4 id="h-6">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	PasswordAuth password(&quot;user123&quot;, &quot;pass456&quot;);
+	FingerprintAuth fingerprint(&quot;user123&quot;, 42);
+	Authenticator* methods[] = { &amp;password, &amp;fingerprint };
+	password.Prepare(&quot;user123&quot;, &quot;pass456&quot;);
+	fingerprint.Prepare(&quot;user123&quot;, 42);
+	for (Authenticator* method : methods) {
+		const bool ok = method-&gt;Authenticate();
+		assert(ok);
+	}
+	password.Prepare(&quot;user123&quot;, &quot;wrong&quot;);
+	fingerprint.Prepare(&quot;user123&quot;, 41);
+	for (Authenticator* method : methods) {
+		const bool ok = method-&gt;Authenticate();
+		assert(!ok);
+	}
+	password.Prepare(&quot;unknown&quot;, &quot;pass456&quot;);
+	fingerprint.Prepare(&quot;unknown&quot;, 42);
+	for (Authenticator* method : methods) {
+		const bool ok = method-&gt;Authenticate();
+		assert(!ok);
+	}
+	// Prepare의 두 번째 인자: 비밀번호는 문자열, 지문 ID는 정수
+}</code></pre>
+<h4 id="h-6">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Authenticator
+{
+public:
+	std::string mID;
+	bool mPass;
+	Authenticator(std::string id) : mID(id), mPass(0) {}
+
+	bool Authenticate() { return mPass; }
+};
+class PasswordAuth : public Authenticator
+{
+public:
+	std::string mPW;
+	PasswordAuth(std::string id, std::string pw) : Authenticator(id), mPW(pw) {}
+
+	void Prepare(std::string id, std::string pw)
+	{
+		if (mID == id &amp;&amp; mPW == pw) mPass = 1;
+		else mPass = 0;
+	}
+};
+class FingerprintAuth : public Authenticator
+{
+public:
+	int mFinger;
+	FingerprintAuth(std::string id, int finger) : Authenticator(id), mFinger(finger) {}
+
+	void Prepare(std::string id, int finger) 
+	{
+		if (mID == id &amp;&amp; mFinger == finger) mPass = 1;
+		else mPass = 0;
+	}
+};
+int main() {
+	PasswordAuth password(&quot;user123&quot;, &quot;pass456&quot;);
+	FingerprintAuth fingerprint(&quot;user123&quot;, 42);
+	Authenticator* methods[] = { &amp;password, &amp;fingerprint };
+	password.Prepare(&quot;user123&quot;, &quot;pass456&quot;);
+	fingerprint.Prepare(&quot;user123&quot;, 42);
+	for (Authenticator* method : methods) {
+		const bool ok = method-&gt;Authenticate();
+		assert(ok);
+	}
+	password.Prepare(&quot;user123&quot;, &quot;wrong&quot;);
+	fingerprint.Prepare(&quot;user123&quot;, 41);
+	for (Authenticator* method : methods) {
+		const bool ok = method-&gt;Authenticate();
+		assert(!ok);
+	}
+	password.Prepare(&quot;unknown&quot;, &quot;pass456&quot;);
+	fingerprint.Prepare(&quot;unknown&quot;, 42);
+	for (Authenticator* method : methods) {
+		const bool ok = method-&gt;Authenticate();
+		assert(!ok);
+	}
+	// Prepare의 두 번째 인자: 비밀번호는 문자열, 지문 ID는 정수
+}</code></pre>
+<h2 id="h-6">문제 30: 문자열 필터 조합</h2>
+<h4 id="h-7">기획의도</h4>
+<p>문자열 편집 화면에서 원하는 변환 기능을 선택합니다. 한 기능만 적용하거나 여러 기능을<br />선택 순서대로 적용한 결과를 볼 수 있습니다. 원문은 별도로 보존합니다.</p>
+<h4 id="h-7">기본 기능과 동작 규칙</h4>
+<p>영문 ASCII 문자열의 대문자 변환·소문자 변환·글자 순서 뒤집기를 제공합니다. 대소문<br />자 변환에서 공백·숫자·기호는 그대로 둡니다.<br />단독 변환은 원문을 기준으로 결과를 보여 줍니다. 원문 자체를 바꾸지 않으며 빈 원문에<br />는 빈 결과를 보여 줍니다.</p>
+<h4 id="h-7">확장 요청</h4>
+<p>여러 변환을 선택하면 앞 변환의 결과에 다음 변환을 적용합니다. 선택한 변환이 없으면<br />원문과 같은 결과입니다.<br />선택 목록을 비우고 새로운 순서를 선택할 수 있습니다. 목록을 비워도 원문은 남아 있습<br />니다.</p>
+<h4 id="h-7">사용 흐름 예시</h4>
+<ol><li>Hello!의 단독 결과는 대문자 HELLO!, 소문자 hello!, 뒤집기 !olleH입니다. 원문은<br />Hello!로 유지됩니다.</li><li>Ab에 대문자 다음 소문자를 적용하면 ab, 소문자 다음 대문자를 적용하면 AB입니다.<br />선택 순서가 결과에 반영됩니다.</li></ol>
+<h4 id="h-7">다음 기획 변경</h4>
+<p>일반 공백 문자만 제거하는 변환을 추가하려고 합니다. 다른 변환들과 함께 선택하고 적용할<br />수 있게 하세요.</p>
+<h4 id="h-7">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	UpperCaseFilter upper;
+	LowerCaseFilter lower;
+	ReverseFilter reverse;
+	const Filter* filters[] = { &amp;upper, &amp;lower, &amp;reverse };
+	const std::string original = &quot;Hello!&quot;;
+	for (const Filter* filter : filters) {
+		std::cout &lt;&lt; filter-&gt;Apply(original) &lt;&lt; &#x27;\n&#x27;;
+		assert(filter-&gt;Apply(&quot;&quot;).empty());
+	}
+	assert(original == &quot;Hello!&quot;);
+	assert(reverse.Apply(reverse.Apply(original)) == original);
+	TextPipeline pipeline;
+	assert(pipeline.Apply(&quot;Ab&quot;) == &quot;Ab&quot;);
+	bool ok = pipeline.Add(&amp;upper);
+	assert(ok);
+	ok = pipeline.Add(&amp;lower);
+	assert(ok);
+	assert(pipeline.Apply(&quot;Ab&quot;) == &quot;ab&quot;);
+	pipeline.Clear();
+	ok = pipeline.Add(&amp;lower);
+	assert(ok);
+	ok = pipeline.Add(&amp;upper);
+	assert(ok);
+	assert(pipeline.Apply(&quot;Ab&quot;) == &quot;AB&quot;);
+}</code></pre>
+<h4 id="h-7">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Filter
+{
+public:
+	virtual std::string Apply(const std::string&amp; str) const= 0;
+};
+
+class UpperCaseFilter : public Filter
+{
+public:
+	std::string Apply(const std::string &amp; str) const
+	{
+		std::string sample = &quot;&quot;;
+		int len = str.length();
+		for (int i = 0; i &lt; len; i++)
+		{
+			char c = str[i];
+			if (c &gt;= &#x27;A&#x27; &amp;&amp; c &lt;= &#x27;Z&#x27;) sample += c;
+			else if (c &gt;= &#x27;a&#x27; &amp;&amp; c &lt;= &#x27;z&#x27;) sample += (c - (&#x27;a&#x27; - &#x27;A&#x27;));
+			else sample += c;
+		}
+		return sample;
+	}
+};
+
+class LowerCaseFilter :public Filter
+{
+public:
+	std::string Apply(const std::string &amp; str) const
+	{
+		std::string sample = &quot;&quot;;
+		int len = str.length();
+		for (int i = 0; i &lt; len; i++)
+		{
+			char c = str[i];
+			if (c &gt;= &#x27;A&#x27; &amp;&amp; c &lt;= &#x27;Z&#x27;) sample += (c + (&#x27;a&#x27; - &#x27;A&#x27;));
+			else if (c &gt;= &#x27;a&#x27; &amp;&amp; c &lt;= &#x27;z&#x27;) sample += c;
+			else sample += c;
+		}
+		return sample;
+	}
+};
+
+class ReverseFilter : public Filter
+{
+public:
+	std::string Apply(const std::string &amp; str) const
+	{
+		std::string sample = &quot;&quot;;
+		int len = str.length();
+		for (int i = len-1; i &gt;= 0; i--)
+		{
+			char c = str[i];
+			sample += c;
+		}
+		return sample;
+	}
+};
+
+class TextPipeline
+{
+public:
+	std::string mText = &quot;&quot;;
+	Filter* mFilter = NULL;
+
+	bool Add(Filter* f) 
+	{
+		mFilter = f;
+		return true;
+	}
+	void Clear()
+	{
+		mText = &quot;&quot;;
+		mFilter = NULL;
+	}
+	std::string Apply(std::string text) 
+	{
+		if(mFilter == NULL) return text;
+		mText = mFilter-&gt;Apply(text);
+		return mText;
+	}
+};
+
+int main() {
+	UpperCaseFilter upper;
+	LowerCaseFilter lower;
+	ReverseFilter reverse;
+	const Filter* filters[] = { &amp;upper, &amp;lower, &amp;reverse };
+	const std::string original = &quot;Hello!&quot;;
+	for (const Filter* filter : filters) {
+		std::cout &lt;&lt; filter-&gt;Apply(original) &lt;&lt; &#x27;\n&#x27;;
+		assert(filter-&gt;Apply(&quot;&quot;).empty());
+	}
+	assert(original == &quot;Hello!&quot;);
+	assert(reverse.Apply(reverse.Apply(original)) == original);
+	TextPipeline pipeline;
+	assert(pipeline.Apply(&quot;Ab&quot;) == &quot;Ab&quot;);
+	bool ok = pipeline.Add(&amp;upper);
+	assert(ok);
+	ok = pipeline.Add(&amp;lower);
+	assert(ok);
+	assert(pipeline.Apply(&quot;Ab&quot;) == &quot;ab&quot;);
+	pipeline.Clear();
+	ok = pipeline.Add(&amp;lower);
+	assert(ok);
+	ok = pipeline.Add(&amp;upper);
+	assert(ok);
+	assert(pipeline.Apply(&quot;Ab&quot;) == &quot;AB&quot;);
+}</code></pre>
+<h1 id="h-7">4단계- 여러 객체의 협력과 변경(31~40)</h1>
+<h2 id="h-8">문제 31:</h2>
+<h4 id="h-9">기획의도</h4>
+<p>게임에서 한 전투원이 다른 전투원을 공격하고, 대상은 실제로 피해를 받습니다. 방어 준비<br />는 다음 유효한 공격 한 번에만 효과가 있으며 잘못된 공격 시도로 소모되지 않습니다.</p>
+<h4 id="h-9">기본 기능과 동작 규칙</h4>
+<p>전사는 체력 100·공격력 30, 마법사는 80·50, 궁수는 90·25입니다. 공격받은 대상의<br />체력이 피해만큼 줄며 0 아래로 내려가지 않습니다.<br />쓰러진 공격자, 이미 쓰러진 대상, 자기 자신을 대상으로 한 공격은 거절합니다. 공격자<br />는 상대 체력을 줄이며 자신의 체력을 깎지 않습니다.</p>
+<h4 id="h-9">확장 요청</h4>
+<p>방어를 준비하면 다음 유효 피격의 피해를 전사 10·마법사 5·궁수 8 줄입니다. 피해는<br />최소 0입니다. 방어를 다시 준비해도 겹쳐 쌓이지 않습니다.<br />방어는 정상 피격 후 해제됩니다. 거절된 공격은 체력과 방어 준비를 그대로 유지합니다.</p>
+<h4 id="h-9">사용 흐름 예시</h4>
+<ol><li>전사가 방어를 두 번 준비하고 자기 자신을 공격하려 하면 거절되며 체력 100과 방어 준<br />비가 남습니다.</li><li>이어 공격력 50인 마법사에게 공격받으면 피해 40으로 체력 60이 됩니다. 두 번째 공<br />격은 방어가 끝났으므로 체력 10, 세 번째는 0입니다.</li><li>쓰러진 전사는 마법사를 공격할 수 없습니다. 이미 쓰러진 전사에 대한 추가 공격도 거절<br />됩니다.</li></ol>
+<h4 id="h-9">다음 기획 변경</h4>
+<p>새 직업의 체력·공격력·방어 감소량을 정하려고 합니다. 기존 전투원들과 같은 공격·방어 기<br />능으로 전투할 수 있게 하세요.</p>
+<h4 id="h-9">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Warrior warrior(100, 30);
+	Mage mage(80, 50);
+	Archer archer(90, 25);
+	Combatant* units[] = { &amp;warrior, &amp;mage, &amp;archer };
+	for (const Combatant* unit : units) {
+		std::cout &lt;&lt; unit-&gt;GetHP() &lt;&lt; &#x27;\n&#x27;; // 100, 80, 90
+	}
+	warrior.Defend();
+	warrior.Defend(); // 중첩하지 않음
+	bool ok = warrior.Attack(warrior);
+	assert(!ok); // 실패한 공격으로 방어를 소모하지 않음
+	ok = mage.Attack(warrior);
+	assert(ok &amp;&amp; warrior.GetHP() == 60);
+	ok = mage.Attack(warrior);
+	assert(ok &amp;&amp; warrior.GetHP() == 10);
+	ok = mage.Attack(warrior);
+	assert(ok &amp;&amp; warrior.GetHP() == 0);
+	ok = warrior.Attack(mage);
+	assert(!ok &amp;&amp; mage.GetHP() == 80);
+	ok = mage.Attack(warrior);
+	assert(!ok &amp;&amp; warrior.GetHP() == 0);
+}</code></pre>
+<h4 id="h-9">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Combatant
+{
+public:
+	int mHP;
+	int mATK;
+	bool mExistDefen = 0;
+	int mDefen = 0;
+	Combatant(int hp, int atk, int defen) : mHP(hp), mATK(atk), mDefen(defen){}
+
+	int GetHP() const { return mHP; }
+	void Defend() { this-&gt;mExistDefen = 1; }
+	bool Attack(Combatant&amp; target) const
+	{
+		if (this == &amp;target) return 0;
+		if (this-&gt;GetHP() == 0) return 0;
+		if (target.GetHP() == 0) return 0;
+
+		int hp =target.mHP -= this-&gt;mATK;
+		if (target.mExistDefen)
+		{
+			target.mExistDefen = 0;
+			hp += target.mDefen;
+		}
+		if (hp &lt; 0) hp = 0;
+		target.mHP = hp;
+
+		return 1;
+	}
+};
+
+class Warrior:public Combatant
+{
+public:
+	Warrior(int hp, int atk) : Combatant(hp, atk, 10) {}
+};
+
+class Mage :public Combatant
+{
+public:
+	Mage(int hp, int atk) : Combatant(hp, atk, 5) {}
+};
+
+class Archer :public Combatant
+{
+public:
+	Archer(int hp, int atk) : Combatant(hp, atk, 8) {}
+};
+
+int main() {
+	Warrior warrior(100, 30);
+	Mage mage(80, 50);
+	Archer archer(90, 25);
+	Combatant* units[] = { &amp;warrior, &amp;mage, &amp;archer };
+	for (const Combatant* unit : units) {
+		std::cout &lt;&lt; unit-&gt;GetHP() &lt;&lt; &#x27;\n&#x27;; // 100, 80, 90
+	}
+	warrior.Defend();
+	warrior.Defend(); // 중첩하지 않음
+	bool ok = warrior.Attack(warrior);
+	assert(!ok); // 실패한 공격으로 방어를 소모하지 않음
+	ok = mage.Attack(warrior);
+	assert(ok &amp;&amp; warrior.GetHP() == 60);
+	ok = mage.Attack(warrior);
+	assert(ok &amp;&amp; warrior.GetHP() == 10);
+	ok = mage.Attack(warrior);
+	assert(ok &amp;&amp; warrior.GetHP() == 0);
+	ok = warrior.Attack(mage);
+	assert(!ok &amp;&amp; mage.GetHP() == 80);
+	ok = mage.Attack(warrior);
+	assert(!ok &amp;&amp; warrior.GetHP() == 0);
+}</code></pre>
+<h2 id="h-9">문제 32: 접었다 펼 수 있는 메뉴</h2>
+<h4 id="h-10">기획의도</h4>
+<p>설정 화면의 메뉴 기획입니다. 메뉴에는 바로 선택하는 항목과 여러 항목을 묶는 그룹이 있<br />으며, 그룹 안에 다른 그룹이 들어갈 수 있습니다.</p>
+<h4 id="h-10">기본 기능과 동작 규칙</h4>
+<p>메뉴는 등록된 순서대로 이름을 보여 줍니다. 안쪽에 들어갈수록 공백 두 칸씩 더 들여써<br />상하 관계를 표현합니다. 그룹은 처음에 펼쳐진 상태입니다.<br />사용자가 그룹을 접으면 그룹 이름은 남고 그 아래 모든 항목이 숨습니다. 다시 펼치면<br />기존 이름과 순서로 돌아옵니다. 빈 그룹도 자기 이름은 표시합니다.</p>
+<h4 id="h-10">확장 요청</h4>
+<p>일반 메뉴 항목에는 하위 항목을 넣을 수 없습니다. 같은 항목의 중복 등록이나 자신을<br />자기 하위 메뉴로 넣는 요청은 받아들이지 않습니다.<br />메뉴의 접기·펼치기는 내용 삭제가 아닙니다. 다른 그룹이나 형제 메뉴의 표시 상태까지<br />함께 바꾸지 않습니다.</p>
+<h4 id="h-10">사용 흐름 예시</h4>
+<ol><li>Root 안에 Play와 Settings, Settings 안에 Sound가 있으면 Root 아래<br />Play·Settings, 그 아래 Sound를 들여써 보여 줍니다.</li><li>Settings를 접으면 Root·Play·Settings는 남고 Sound만 숨습니다. 다시 펼치면<br />Sound가 이전 위치에 나타납니다.</li></ol>
+<h4 id="h-10">서비스 흐름</h4>
+<h4 id="h-10">다음 기획 변경</h4>
+<p>같은 기능을 조직도에 적용하거나 모든 그룹을 한 번에 접는 기능을 추가하려고 합니다. 새<br />로운 화면 요구를 반영하세요.</p>
+<h4 id="h-10">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	MenuItem play(&quot;Play&quot;), sound(&quot;Sound&quot;);
+	MenuGroup root(&quot;Root&quot;), settings(&quot;Settings&quot;), empty(&quot;Empty&quot;);
+	bool ok = root.Add(&amp;play);
+	assert(ok);
+	ok = root.Add(&amp;settings);
+	assert(ok);
+	ok = settings.Add(&amp;sound);
+	assert(ok);
+	const MenuNode * menu = &amp;root;
+	menu-&gt;Display(0); // Root, Play, Settings, Sound 순서와들여쓰기
+	settings.SetExpanded(false);
+	menu-&gt;Display(0); // Sound만 숨김
+	settings.SetExpanded(true);
+	menu-&gt;Display(0); // Sound가 다시 보임
+	empty.Display(0); // Empty만 출력
+	ok = root.Add(&amp;play);
+	assert(!ok); // 같은 객체 중복
+	ok = root.Add(&amp;root);
+	assert(!ok); // 자기 자신
+}</code></pre>
+<h4 id="h-10">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class MenuNode
+{
+public:
+	MenuNode(std::string name, bool group) : mName(name), mG(group) {}
+	std::string mName;
+	bool mExpand = 1;
+	MenuNode* List[10];
+	bool mG;
+	int mIdx = 0;
+	void Display(int tab) const
+	{
+		std::cout &lt;&lt; this-&gt;mName &lt;&lt; &#x27;\n&#x27;;
+		for (int i = 0; i &lt; mIdx; i++)
+		{
+			for (int t = 0; t &lt;= tab; t++) std::cout &lt;&lt; &quot;   &quot;;
+
+			if (List[i]-&gt;mG) List[i]-&gt;Display(tab + 1);
+			else std::cout &lt;&lt; List[i]-&gt;mName &lt;&lt; &#x27;\n&#x27;;
+		}
+	}
+};
+
+class MenuGroup : public MenuNode
+{
+public:
+	MenuGroup(std::string name) : MenuNode(name, 1) {}
+	bool Add(MenuNode* node)
+	{
+		for(int i = 0; i&lt;mIdx; i++)
+			if (List[i] == node) return 0;
+
+		if (this == node) return 0;
+
+		List[mIdx++] = node;
+		return 1;
+	}
+	void SetExpanded(bool toggle) { mExpand = toggle; }
+};
+class MenuItem : public MenuNode
+{
+public:
+	MenuItem(std::string name) : MenuNode(name, 0) {}
+};
+int main() {
+	MenuItem play(&quot;Play&quot;), sound(&quot;Sound&quot;);
+	MenuGroup root(&quot;Root&quot;), settings(&quot;Settings&quot;), empty(&quot;Empty&quot;);
+	bool ok = root.Add(&amp;play);
+	assert(ok);
+	ok = root.Add(&amp;settings);
+	assert(ok);
+	ok = settings.Add(&amp;sound);
+	assert(ok);
+	const MenuNode * menu = &amp;root;
+	menu-&gt;Display(0); // Root, Play, Settings, Sound 순서와들여쓰기
+	settings.SetExpanded(false);
+	menu-&gt;Display(0); // Sound만 숨김
+	settings.SetExpanded(true);
+	menu-&gt;Display(0); // Sound가 다시 보임
+	empty.Display(0); // Empty만 출력
+	ok = root.Add(&amp;play);
+	assert(!ok); // 같은 객체 중복
+	ok = root.Add(&amp;root);
+	assert(!ok); // 자기 자신
+}</code></pre>
+<h2 id="h-10">문제 33: 폴더 전체 크기 계산</h2>
+<h4 id="h-11">기획의도</h4>
+<p>가상의 파일 목록에서 폴더별 전체 크기를 확인합니다. 폴더에 하위 폴더가 여러 층 있어도<br />그 안에 포함된 파일 크기를 모두 합산합니다. 실제 디스크를 읽는 기능은 아닙니다.</p>
+<h4 id="h-11">기본 기능과 동작 규칙</h4>
+<p>파일에는 이름과 0 이상의 크기가 있습니다. 단위는 byte이며 폴더 자체가 차지하는 크<br />기는 이번 기획에서 0입니다. 빈 폴더의 크기도 0입니다.<br />폴더의 전체 크기는 안에 포함된 모든 하위 파일 크기의 합입니다. 같은 파일을 한 곳의<br />소속으로만 두며 폴더가 자기 상위 폴더를 다시 포함하는 구성은 사용하지 않습니다.</p>
+<h4 id="h-11">확장 요청</h4>
+<p>파일 크기를 변경하면 해당 파일이 들어 있는 모든 상위 폴더의 다음 크기 조회에 반영되<br />어야 합니다.<br />폴더에서 파일을 제외하면 그 폴더 합계에서는 빠집니다. 제외한 파일 자체를 없애는 기<br />능은 아니므로 파일의 정보는 계속 확인할 수 있습니다.</p>
+<h4 id="h-11">사용 흐름 예시</h4>
+<ol><li>Root에 a 100byte와 Sub가 있고 Sub에 b 200byte·c 300byte가 있으면 Sub는<br />500byte, Root는 600byte입니다.</li><li>b를 250byte로 바꾸면 Sub는 550byte·Root는 650byte입니다. 이후 Sub에서 c를<br />제외하면 Sub는 250byte·Root는 350byte이며 c의 크기는 여전히 300byte입니다.</li></ol>
+<h4 id="h-11">서비스 흐름</h4>
+<h4 id="h-11">다음 기획 변경</h4>
+<p>음수 크기 변경도 거절하도록 기획을 추가하려 합니다. 선택 확장으로 잘못된 순환 폴더 구<br />성도 받아들이지 않게 하세요.</p>
+<h4 id="h-11">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	File a(&quot;a.txt&quot;, 100), b(&quot;b.txt&quot;, 200), c(&quot;c.txt&quot;, 300);
+	Folder root(&quot;Root&quot;), sub(&quot;Sub&quot;), empty(&quot;Empty&quot;);
+	bool ok = sub.Add(&amp;b);
+	assert(ok);
+	ok = sub.Add(&amp;c);
+	assert(ok);
+	ok = root.Add(&amp;a);
+	assert(ok);
+	ok = root.Add(&amp;sub);
+	assert(ok);
+	const FileSystemNode* nodes[] = { &amp;root, &amp;sub, &amp;empty
+	};
+	for (const FileSystemNode* node : nodes) {
+		std::cout &lt;&lt; node-&gt;GetSize() &lt;&lt; &#x27;\n&#x27;; // 600, 500, 0
+	}
+	ok = b.SetSize(250);
+	assert(ok&amp;&amp; root.GetSize() == 650);
+	ok = sub.Remove(&amp;c);
+	assert(ok&amp;&amp; root.GetSize() == 350 &amp;&amp; sub.GetSize() ==
+		250);
+	ok = sub.Remove(&amp;c);
+	assert(!ok &amp;&amp; root.GetSize() == 350);
+	assert(c.GetSize() == 300); // 연결 해제 후에도 객체는 살아 있음
+}</code></pre>
+<h4 id="h-11">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class FileSystemNode
+{
+public:
+	int mSize; // -1 == folder file
+	std::string mName;
+	FileSystemNode* Dir[10];
+	int mIdx = 0;
+	FileSystemNode(std::string name, int s) : mName(name), mSize(s){}
+
+	int GetSize() const
+	{
+		int size = 0;
+		if (mSize != -1) return mSize;
+
+		for (int i = 0; i &lt; mIdx; i++)
+		{
+			if (Dir[i]-&gt;mSize == -1) size+= Dir[i]-&gt;GetSize();
+			else size += Dir[i]-&gt;mSize;
+
+		}
+		return size;
+	}
+};
+
+class Folder : public FileSystemNode
+{
+public:
+	Folder(std::string name) : FileSystemNode(name, -1) {}
+	bool Add(FileSystemNode* f) 
+	{
+		Dir[mIdx++] = f;
+		return 1;
+	}
+
+	bool Remove(FileSystemNode* f)
+	{
+		for (int i = 0; i &lt; mIdx; i++)
+		{
+			if (Dir[i] == f)
+			{
+				for (int j = i; j &lt; mIdx - 1; j++)
+				{
+					Dir[j] = Dir[j + 1];
+				}
+				Dir[mIdx --] = NULL;
+				return true;
+			}
+		}
+		return false;
+	}
+};
+
+class File : public FileSystemNode
+{
+public:
+	File(std::string name, int s) : FileSystemNode(name, s) {}
+	bool SetSize(int size) 
+	{
+		mSize = size;
+		return 1;
+	}
+};
+
+
+int main() {
+	File a(&quot;a.txt&quot;, 100), b(&quot;b.txt&quot;, 200), c(&quot;c.txt&quot;, 300);
+	Folder root(&quot;Root&quot;), sub(&quot;Sub&quot;), empty(&quot;Empty&quot;);
+	bool ok = sub.Add(&amp;b);
+	assert(ok);
+	ok = sub.Add(&amp;c);
+	assert(ok);
+	ok = root.Add(&amp;a);
+	assert(ok);
+	ok = root.Add(&amp;sub);
+	assert(ok);
+	const FileSystemNode* nodes[] = { &amp;root, &amp;sub, &amp;empty
+	};
+	for (const FileSystemNode* node : nodes) {
+		std::cout &lt;&lt; node-&gt;GetSize() &lt;&lt; &#x27;\n&#x27;; // 600, 500, 0
+	}
+	ok = b.SetSize(250);
+	assert(ok&amp;&amp; root.GetSize() == 650);
+	ok = sub.Remove(&amp;c);
+	assert(ok&amp;&amp; root.GetSize() == 350 &amp;&amp; sub.GetSize() ==
+		250);
+	ok = sub.Remove(&amp;c);
+	assert(!ok &amp;&amp; root.GetSize() == 350);
+	assert(c.GetSize() == 300); // 연결 해제 후에도 객체는 살아 있음
+}</code></pre>
+<h2 id="h-11">문제 34: 정렬 방법 바꾸기</h2>
+<h4 id="h-12">기획의도</h4>
+<p>정수 목록을 정렬하는 도구입니다. 사용자는 정렬 방법을 고르고 정렬 결과를 확인합니다.<br />방법이 달라도 같은 입력에서는 같은 오름차순 결과가 나와야 합니다.</p>
+<h4 id="h-12">기본 기능과 동작 규칙</h4>
+<p>기본 선택지는 버블 정렬과 삽입 정렬입니다. 음수와 같은 값이 여러 번 등장하는 목록도<br />지원합니다. 작은 값부터 큰 값 순서로 실제 목록을 재배치합니다.<br />정렬 전후에 원소의 개수와 각각의 값은 보존됩니다. 아무 원소가 없는 목록과 원소가 하<br />나인 목록도 정상 처리합니다.</p>
+<h4 id="h-12">확장 요청</h4>
+<p>실행 중 정렬 방법을 바꿀 수 있습니다. 비교 화면에서는 각 방법에 동일한 정렬 전 원본<br />을 사용해 결과를 비교합니다.<br />이번 기본 기능은 오름차순 정렬입니다. 퀵 정렬은 선택 확장으로 둡니다.</p>
+<h4 id="h-12">사용 흐름 예시</h4>
+<ol><li>5, 1, 4, 1, -2를 어느 기본 방법으로 정렬해도 -2, 1, 1, 4, 5입니다. 값 1 두 개가 그대로<br />남습니다.</li><li>이미 정렬된 목록은 같은 순서를 유지합니다. 빈 목록과 7 하나만 있는 목록도 오류 없이<br />처리되며 원소가 새로 생기지 않습니다.</li></ol>
+<h4 id="h-12">다음 기획 변경</h4>
+<p>사용자가 내림차순도 선택하려고 합니다. 정렬 방법 선택과 함께 새 기능을 제공하세요.</p>
+<h4 id="h-12">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+
+int main() {
+	BubbleSort bubble;
+	InsertionSort insertion;
+	SortMethod* methods[] = { &amp;bubble, &amp;insertion };
+	Sorter sorter(&amp;bubble);
+	const int original[] = { 5, 1, 4, 1, -2 };
+	const int expected[] = { -2, 1, 1, 4, 5 };
+	for (SortMethod* method : methods) {
+		int values[5];
+		for (int i = 0; i &lt; 5; ++i) values[i] = original[i];
+		sorter.Use(method);
+		bool ok = sorter.Sort(values, 5);
+		assert(ok);
+		for (int i = 0; i &lt; 5; ++i) assert(values[i] == expected[i]);
+		ok = sorter.Sort(nullptr, 0); // 빈 배열은 정상 처리
+		assert(ok);
+		int single[] = { 7 };
+		ok = sorter.Sort(single, 1);
+		assert(ok &amp;&amp; single[0] == 7);
+	}
+}</code></pre>
+<h4 id="h-12">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+
+class SortMethod
+{
+public:
+	SortMethod() {}
+	virtual bool Sort(int* arr, int len) = 0;
+};
+
+class BubbleSort : public SortMethod
+{
+public:
+	BubbleSort() {}
+	bool Sort(int* arr, int len)
+	{
+		for (int i = 0; i &lt; len -1; i++)
+		{
+			for (int j = 0; j &lt; len -1 -i; j++)
+			{
+				if (arr[j] &gt; arr[j + 1])
+				{
+					int t = arr[j];
+					arr[j] = arr[j + 1];
+					arr[j + 1] = t;
+				}
+			}
+		}
+		return 1;
+	}
+};
+
+class InsertionSort : public SortMethod
+{
+public:
+	InsertionSort() {}
+
+	bool Sort(int* arr, int len)
+	{
+		for (int i = 1; i &lt; len; i++)
+		{
+			int val = arr[i];
+			int j = i - 1;
+			while (j &gt;= 0 &amp;&amp; arr[j] &gt; val)
+			{
+				arr[j + 1] = arr[j];
+				j--;
+			}
+			arr[j + 1] = val;
+		}
+		return 1;
+	}
+};
+
+class Sorter
+{
+public:
+	SortMethod* mSort;
+	Sorter(SortMethod* sort) :mSort(sort) {}
+	Sorter() : mSort() {}
+
+	void Use(SortMethod* sort)
+	{
+		mSort = sort;
+	}
+	bool Sort(int* arr, int len)
+	{
+		return mSort-&gt;Sort(arr, len);
+	}
+
+};
+int main() {
+	BubbleSort bubble;
+	InsertionSort insertion;
+	SortMethod* methods[] = { &amp;bubble, &amp;insertion };
+	Sorter sorter(&amp;bubble);
+	const int original[] = { 5, 1, 4, 1, -2 };
+	const int expected[] = { -2, 1, 1, 4, 5 };
+	for (SortMethod* method : methods) {
+		int values[5];
+		for (int i = 0; i &lt; 5; ++i) values[i] = original[i];
+		sorter.Use(method);
+		bool ok = sorter.Sort(values, 5);
+		assert(ok);
+		for (int i = 0; i &lt; 5; ++i) assert(values[i] == expected[i]);
+		ok = sorter.Sort(nullptr, 0); // 빈 배열은 정상 처리
+		assert(ok);
+		int single[] = { 7 };
+		ok = sorter.Sort(single, 1);
+		assert(ok &amp;&amp; single[0] == 7);
+	}
+}</code></pre>
+<h2 id="h-12">문제 35: 커피에 옵션 하나 추가하기</h2>
+<h4 id="h-13">기획의도</h4>
+<p>카페에서 같은 기본 커피를 바탕으로 서로 다른 주문을 받습니다. 고객이 고른 옵션은 그 주<br />문에만 적용되며 메뉴의 기본 가격이나 다른 고객의 주문을 바꾸지 않습니다.</p>
+<h4 id="h-13">기본 기능과 동작 규칙</h4>
+<p>기본 커피는 2000원입니다. 우유 옵션은 500원이며 이번 기획에서는 주문당 한 번만<br />추가할 수 있습니다.<br />주문 내용과 현재 총액을 언제든 조회할 수 있습니다. 총액은 기본 음료 가격과 현재 선<br />택한 옵션 가격의 합입니다.</p>
+<h4 id="h-13">확장 요청</h4>
+<p>커피만 있는 주문과 우유를 추가한 주문을 동시에 관리합니다. 한 주문에 우유를 추가했<br />다고 다른 주문에도 우유나 추가 요금이 생기면 안 됩니다.<br />우유를 다시 추가하려는 요청은 거절하고 기존 주문을 유지합니다. 주문 조회를 반복해<br />도 옵션 비용이 다시 청구되지 않습니다.</p>
+<h4 id="h-13">사용 흐름 예시</h4>
+<ol><li>일반 주문은 Coffee·2000원, 우유 주문은 Coffee + Milk·2500원입니다. 우유 주문을<br />변경한 뒤에도 일반 주문은 2000원입니다.</li><li>우유 주문에 다시 우유를 추가하려 하면 거절되며 2500원으로 유지됩니다. 주문 내용<br />을 여러 번 조회해도 같습니다.</li></ol>
+<h4 id="h-13">다음 기획 변경</h4>
+<p>기본 가격 1500원인 차를 추가하려고 합니다. 차 주문에도 같은 우유 옵션 규칙을 적용하세<br />요.</p>
+<h4 id="h-13">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Coffee coffee(2000);
+	DrinkOrder plain(&amp;coffee), withMilk(&amp;coffee);
+	const bool ok = withMilk.AddMilk();
+	assert(ok);
+	const DrinkOrder* orders[] = { &amp;plain, &amp;withMilk };
+	for (const DrinkOrder* order : orders) {
+		std::cout &lt;&lt; order-&gt;Description() &lt;&lt; &quot; / &quot; &lt;&lt; order-&gt;Cost() &lt;&lt; &#x27;\n&#x27;;
+	}
+	assert(plain.Description() == &quot;Coffee&quot; &amp;&amp; plain.Cost()== 2000);
+	assert(withMilk.Description() == &quot;Coffee + Milk&quot;);
+	assert(withMilk.Cost() == 2500 &amp;&amp; withMilk.Cost() == 2500);
+	const bool duplicate = withMilk.AddMilk();
+	assert(!duplicate &amp;&amp; withMilk.Cost() == 2500);
+	assert(plain.Cost() == 2000);
+}</code></pre>
+<h4 id="h-13">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class Coffee
+{
+public:
+	int mCost;
+	Coffee(int cost) : mCost(cost) {}
+};
+
+class DrinkOrder 
+{
+public:
+	Coffee* mBase;
+	DrinkOrder(Coffee* base) {mBase = base;}
+	mutable bool mMilk = 0;
+	bool AddMilk() const
+	{
+		if (mMilk) return 0;
+		mMilk = 1;
+		return 1;
+	}
+	int Cost() const { return mBase-&gt;mCost + (mMilk? 500: 0); }
+	std::string Description() const
+	{
+		if (mMilk) return &quot;Coffee + Milk&quot;;
+		else return &quot;Coffee&quot;;
+	}
+};
+
+int main() {
+	Coffee coffee(2000);
+	DrinkOrder plain(&amp;coffee), withMilk(&amp;coffee);
+	const bool ok = withMilk.AddMilk();
+	assert(ok);
+	const DrinkOrder* orders[] = { &amp;plain, &amp;withMilk };
+	for (const DrinkOrder* order : orders) {
+		std::cout &lt;&lt; order-&gt;Description() &lt;&lt; &quot; / &quot; &lt;&lt; order-&gt;Cost() &lt;&lt; &#x27;\n&#x27;;
+	}
+	assert(plain.Description() == &quot;Coffee&quot; &amp;&amp; plain.Cost()== 2000);
+	assert(withMilk.Description() == &quot;Coffee + Milk&quot;);
+	assert(withMilk.Cost() == 2500 &amp;&amp; withMilk.Cost() == 2500);
+	const bool duplicate = withMilk.AddMilk();
+	assert(!duplicate &amp;&amp; withMilk.Cost() == 2500);
+	assert(plain.Cost() == 2000);
+}</code></pre>
+<h2 id="h-13">문제 36: 기록 위치를 바꿀 수 있는 로그</h2>
+<h4 id="h-14">기획의도</h4>
+<p>작업 중 생기는 메시지를 기록하는 프로그램입니다. 운영자는 메시지를 바로 콘솔에서 확인<br />하거나 임시 기록장에 보관하는 방법을 선택할 수 있습니다.</p>
+<h4 id="h-14">기본 기능과 동작 규칙</h4>
+<p>콘솔 방식은 새 메시지를 바로 보여 줍니다. 기록장 방식은 메시지를 들어온 순서대로 최<br />대 8건 보관합니다.</p>
+<p>빈 메시지도 한 건의 기록으로 취급합니다. 기록장이 가득 차면 새 기록을 거절하며 기존<br />8건은 그대로 유지합니다.</p>
+<h4 id="h-14">확장 요청</h4>
+<p>작업이 진행되는 중에도 기록 위치를 바꿀 수 있습니다. 변경 후 메시지만 새 위치로 보<br />내며 이전 기록을 자동으로 옮기거나 삭제하지 않습니다.<br />작업 화면에서는 기록 요청이 성공했는지 알 수 있어야 합니다. 이번에는 파일 저장이나<br />네트워크 전송을 하지 않습니다.</p>
+<h4 id="h-14">사용 흐름 예시</h4>
+<ol><li>콘솔에 A를 기록한 뒤 기록장으로 바꾸어 B·C를 남기고 다시 콘솔로 바꾸어 D를 기록<br />하면 콘솔에는 A·D, 기록장에는 B·C가 있습니다.</li><li>기록장에 8건이 들어간 뒤 추가 기록은 거절됩니다. 앞선 기록의 순서와 내용이 보존됩<br />니다.</li></ol>
+<h4 id="h-14">다음 기획 변경</h4>
+<p>항상 기록을 거절하는 모의 기록 위치를 추가하려고 합니다. 작업 화면에서 기록 실패를 확<br />인할 수 있게 하세요.</p>
+<h4 id="h-14">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	ConsoleLogger console;
+	MemoryLogger memory;
+	LogWriter writer(&amp;console);
+	bool ok = writer.Log(&quot;A&quot;); // 콘솔에 A
+	assert(ok);
+	writer.Use(&amp;memory);
+	ok = writer.Log(&quot;B&quot;);
+	assert(ok);
+	ok = writer.Log(&quot;C&quot;);
+	assert(ok &amp;&amp; memory.Count() == 2);
+	assert(memory.At(0) == &quot;B&quot; &amp;&amp; memory.At(1) == &quot;C&quot;);
+	writer.Use(&amp;console);
+	ok = writer.Log(&quot;D&quot;);
+	assert(ok &amp;&amp; memory.Count() == 2);
+	writer.Use(&amp;memory);
+	for (int i = 0; i &lt; 6; ++i) {
+		ok = writer.Log(&quot;&quot;); // 빈 문자열도 한 건
+		assert(ok);
+	}
+	ok = writer.Log(&quot;overflow&quot;);
+	assert(!ok &amp;&amp; memory.Count() == 8 &amp;&amp; memory.At(0) ==&quot;B&quot;);
+}</code></pre>
+<h4 id="h-14">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+
+class Logger
+{
+public:
+	int mCnt = -1;
+	std::string mMemory[10];
+	Logger(bool ismemory) : mCnt(ismemory) {}
+	int Count() { return mCnt; }
+	std::string At(int idx) { return mMemory[idx]; }
+};
+
+class ConsoleLogger : public Logger
+{
+public:
+	ConsoleLogger() : Logger(-1) {}
+};
+class MemoryLogger : public Logger
+{
+public:
+	MemoryLogger() : Logger(0) {}
+};
+class LogWriter
+{
+public:
+	Logger* mLogger;
+	LogWriter(Logger* logger) : mLogger(logger) {}
+
+	bool Log(std::string log)
+	{
+		if (log.length() &gt; 2) return 0;
+
+		if (mLogger-&gt;mCnt != -1) mLogger-&gt;mMemory[mLogger-&gt;mCnt++] = log;
+		else std::cout &lt;&lt; log;
+		return 1;
+	}
+	void Use(Logger* logger) { mLogger = logger; }
+};
+int main() {
+	ConsoleLogger console;
+	MemoryLogger memory;
+	LogWriter writer(&amp;console);
+	bool ok = writer.Log(&quot;A&quot;); // 콘솔에 A
+	assert(ok);
+	writer.Use(&amp;memory);
+	ok = writer.Log(&quot;B&quot;);
+	assert(ok);
+	ok = writer.Log(&quot;C&quot;);
+	assert(ok &amp;&amp; memory.Count() == 2);
+	assert(memory.At(0) == &quot;B&quot; &amp;&amp; memory.At(1) == &quot;C&quot;);
+	writer.Use(&amp;console);
+	ok = writer.Log(&quot;D&quot;);
+	assert(ok &amp;&amp; memory.Count() == 2);
+	writer.Use(&amp;memory);
+	for (int i = 0; i &lt; 6; ++i) {
+		ok = writer.Log(&quot;&quot;); // 빈 문자열도 한 건
+		assert(ok);
+	}
+	ok = writer.Log(&quot;overflow&quot;);
+	assert(!ok &amp;&amp; memory.Count() == 8 &amp;&amp; memory.At(0) ==&quot;B&quot;);
+}</code></pre>
+<h2 id="h-14">문제 37: 재생 기기의 상태 변화</h2>
+<h4 id="h-15">기획의도</h4>
+<p>음악 재생기의 상태와 현재 재생 위치를 관리합니다. 일시정지는 듣던 위치를 남기고 정지는<br />다음 재생이 처음부터 시작되도록 합니다.</p>
+<h4 id="h-15">기본 기능과 동작 규칙</h4>
+<p>상태는 대기·재생·일시정지이며 처음에는 대기·0초입니다. 재생 시작은 대기 또는 일시<br />정지에서, 일시정지는 재생 중에만, 정지는 재생 또는 일시정지에서만 가능합니다.<br />재생 중에는 시간이 1초 진행될 때 위치가 1초 늘어납니다. 대기·일시정지에서는 시간이<br />진행되어도 재생 위치를 유지합니다.</p>
+<h4 id="h-15">확장 요청</h4>
+<p>일시정지는 위치를 보존하고 정지는 위치를 0으로 되돌립니다. 상태와 위치 조회만으로<br />음악이 진행되지는 않습니다.<br />현재 상태에서 할 수 없는 명령이나 알 수 없는 명령은 받아들이지 않고 상태와 위치를<br />유지합니다</p>
+<h4 id="h-15">사용 흐름 예시</h4>
+<ol><li>재생을 시작해 2초 진행한 뒤 일시정지하면 2초에 머뭅니다. 일시정지 중 1초가 지나도<br />위치는 2초입니다.</li><li>다시 재생해 1초가 진행되면 3초이며 정지하면 대기·0초가 됩니다. 대기 중 일시정지 요<br />청은 거절됩니다.</li><li>이미 재생 중에 재생 시작을 다시 요청해도 새로 시작하지 않습니다. 현재 재생 위치를<br />그대로 유지합니다.</li></ol>
+<h4 id="h-15">서비스 흐름</h4>
+<h4 id="h-15">다음 기획 변경</h4>
+<p>반복 재생이나 새로운 상태를 추가하려고 합니다. 어느 상태에서 어떤 요청을 허용할지 먼저<br />기획한 뒤 반영하세요.</p>
+<h4 id="h-15">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	MusicPlayer player;
+	assert(player.StateName() == &quot;idle&quot; &amp;&amp; player.Position() == 0);
+	bool changed = player.Send(&quot;play&quot;);
+	assert(changed);
+	player.Tick();
+	player.Tick();
+	assert(player.StateName() == &quot;playing&quot; &amp;&amp; player.Position() == 2);
+	changed = player.Send(&quot;pause&quot;);
+	assert(changed);
+	player.Tick();
+	assert(player.StateName() == &quot;paused&quot; &amp;&amp; player.Position() == 2);
+	changed = player.Send(&quot;play&quot;);
+	assert(changed);
+	player.Tick();
+	assert(player.Position() == 3);
+	changed = player.Send(&quot;stop&quot;);
+	assert(changed &amp;&amp; player.Position() == 0);
+	changed = player.Send(&quot;pause&quot;);
+	assert(!changed &amp;&amp; player.StateName() == &quot;idle&quot;);
+	changed = player.Send(&quot;unknown&quot;);
+	assert(!changed &amp;&amp; player.Position() == 0);
+}</code></pre>
+<h4 id="h-15">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class MusicPlayer
+{
+public:
+	std::string mStatus = &quot;idle&quot;;
+	int mTime = 0;
+	bool Send(std::string message) 
+	{
+		if (message == &quot;play&quot;) { mStatus = &quot;playing&quot;; }
+		else if (message == &quot;pause&quot;) 
+		{ 
+			if (mTime == 0)
+			{
+				mStatus = &quot;idle&quot;;
+				return 0;
+			}
+			mStatus = &quot;paused&quot;;
+			return 1;
+		}
+		else if (message == &quot;stop&quot;) 
+		{ 
+			mStatus = &quot;idle&quot;; 
+			mTime = 0;
+		}
+		else return 0;
+
+		return 1;
+	}
+
+	void Tick() { if(mStatus == &quot;playing&quot;)mTime++; }
+	int Position() { return mTime; }
+	std::string StateName() { return mStatus; }
+};
+int main() {
+	MusicPlayer player;
+	assert(player.StateName() == &quot;idle&quot; &amp;&amp; player.Position() == 0);
+	bool changed = player.Send(&quot;play&quot;);
+	assert(changed);
+	player.Tick();
+	player.Tick();
+	assert(player.StateName() == &quot;playing&quot; &amp;&amp; player.Position() == 2);
+	changed = player.Send(&quot;pause&quot;);
+	assert(changed);
+	player.Tick();
+	assert(player.StateName() == &quot;paused&quot; &amp;&amp; player.Position() == 2);
+	changed = player.Send(&quot;play&quot;);
+	assert(changed);
+	player.Tick();
+	assert(player.Position() == 3);
+	changed = player.Send(&quot;stop&quot;);
+	assert(changed &amp;&amp; player.Position() == 0);
+	changed = player.Send(&quot;pause&quot;);
+	assert(!changed &amp;&amp; player.StateName() == &quot;idle&quot;);
+	changed = player.Send(&quot;unknown&quot;);
+	assert(!changed &amp;&amp; player.Position() == 0);
+}</code></pre>
+<h2 id="h-15">문제 38: 이동과 공격 되돌리기</h2>
+<h4 id="h-16">기획의도</h4>
+<p>게임에서 방금 수행한 이동이나 공격을 취소합니다. 사용자는 마지막 행동부터 한 번씩 되돌<br />릴 수 있으며, 취소 후에는 그 행동을 하기 전의 위치와 체력이 정확히 돌아와야 합니다.</p>
+<h4 id="h-16">기본 기능과 동작 규칙</h4>
+<p>플레이어는 x좌표 9, 적은 체력 10에서 시작합니다. 플레이어 위치는 0부터 10까지이며<br />범위를 넘는 이동은 끝 지점에 멈춥니다.</p>
+<p>공격은 적 체력을 피해량만큼 줄이되 0에서 멈춥니다. 0 이하 피해, 이미 쓰러진 적 공<br />격, 위치 변화가 없는 이동은 받아들이지 않습니다.</p>
+<h4 id="h-16">확장 요청</h4>
+<p>완료된 행동을 최대 8건 취소할 수 있습니다. 같은 종류의 행동을 여러 번 했더라도 각각<br />한 번씩 취소할 수 있어야 합니다.<br />변화 없는 요청은 취소 대상이 아닙니다. 취소할 행동이 없으면 거절합니다. 8건이 가득<br />차면 새 행동 자체를 거절하며 이번에는 취소한 행동의 재실행은 제공하지 않습니다.</p>
+<h4 id="h-16">사용 흐름 예시</h4>
+<ol><li>9에서 오른쪽으로 3 이동하면 경계인 10에 멈춥니다. 이 이동을 취소하면 이동 전 위치<br />인 9로 돌아옵니다.</li><li>체력 10인 적을 피해 30으로 공격하면 0이 됩니다. 이동 다음에 이 공격을 했다면 첫 취<br />소는 적 체력 10 복원, 다음 취소는 플레이어 위치 9 복원입니다.</li><li>현재 위치 10에서 더 오른쪽으로 이동하려 하면 변화가 없으므로 거절합니다. 이후 취소<br />를 눌렀을 때는 그보다 앞선 완료 행동이 취소됩니다.</li></ol>
+<h4 id="h-16">서비스 흐름</h4>
+<h4 id="h-16">다음 기획 변경</h4>
+<p>같은 이동을 두 번 완료하고 각각 취소하는 사용 흐름을 추가하려고 합니다. 취소 가능 건수<br />가 가득 찬 상황도 처리하세요.</p>
+<h4 id="h-16">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">int main() {
+	Player player(9);
+	Enemy enemy(10);
+	MoveAction move(player, 3);
+	AttackAction attack(enemy, 30);
+	Action* actions[] = { &amp;move, &amp;attack };
+	ActionHistory mHistory;
+	for (Action* action : actions) {
+		const bool ok = mHistory.Execute(*action);
+		assert(ok);
+	}
+	assert(player.GetX() == 10 &amp;&amp; enemy.GetHP() == 0);
+	assert(mHistory.Count() == 2);
+	bool ok = mHistory.Undo();
+	assert(ok &amp;&amp; enemy.GetHP() == 10 &amp;&amp; player.GetX() == 10);
+	ok = mHistory.Undo();
+	assert(ok &amp;&amp; player.GetX() == 9 &amp;&amp; mHistory.Count() ==0);
+	ok = mHistory.Undo();
+	assert(!ok);
+	ok = mHistory.Execute(move); // 9 -&gt; 10
+	assert(ok);
+	ok = mHistory.Execute(move); // 이미 끝이므로 변화 없음
+	assert(!ok &amp;&amp; mHistory.Count() == 1);
+}</code></pre>
+<h4 id="h-16">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class ICharacter
+{
+public:
+	int mVal;
+	ICharacter(int v) : mVal(v) {}
+};
+class Player : public ICharacter
+{
+public: 
+	Player(int x) : ICharacter(x) {}
+	int GetX() { return mVal; }
+};
+class Enemy : public ICharacter
+{
+public:
+	Enemy(int hp) : ICharacter(hp) {}
+	int GetHP() { return mVal; }
+};
+class Action
+{
+public:
+	ICharacter&amp; mTarget;
+	int mHisVal = 0;
+	int mActionVal = 0;
+	Action(ICharacter&amp; c, int v) : mTarget(c) ,mActionVal(v){}
+	bool Excute(ICharacter&amp; c, int v)
+	{
+
+		mHisVal = c.mVal;
+		c.mVal += v;
+		if (c.mVal &lt; 0) c.mVal = 0;
+		if (c.mVal &gt; 10) c.mVal = 10;
+
+		if (mHisVal == c.mVal) return 0;
+		return 1;
+	}
+};
+class MoveAction : public Action
+{
+public:
+	MoveAction(ICharacter&amp; c, int v) : Action(c, v) {}
+};
+class AttackAction : public Action
+{
+public:
+	AttackAction(ICharacter&amp; c, int v) : Action(c, -v) {}
+};
+class ActionHistory
+{
+public:
+	Action* mHistory[10];
+	int mCnt = 0;
+
+	bool Execute(Action* action)
+	{
+		if (!action-&gt;Excute(action-&gt;mTarget, action-&gt;mActionVal)) return 0;
+		mHistory[mCnt++] = action;
+		return 1;
+	}	
+
+	bool Execute(Action&amp; action)
+	{
+		if(!action.Excute(action.mTarget, action.mActionVal)) return 0;
+		mHistory[mCnt++] = &amp;action;
+		return 1;
+	}
+	bool Undo()
+	{
+		if (mCnt &lt;= 0) return 0;
+
+		Action* a = mHistory[--mCnt];
+		a-&gt;mTarget.mVal = a-&gt;mHisVal;
+		return 1;
+	}
+	int Count() { return mCnt; }
+
+};
+int main() {
+	Player player(9);
+	Enemy enemy(10);
+	MoveAction move(player, 3);
+	AttackAction attack(enemy, 30);
+	Action* actions[] = { &amp;move, &amp;attack };
+	ActionHistory mHistory;
+	for (Action* action : actions) {
+		const bool ok = mHistory.Execute(*action);
+		assert(ok);
+	}
+	assert(player.GetX() == 10 &amp;&amp; enemy.GetHP() == 0);
+	assert(mHistory.Count() == 2);
+	bool ok = mHistory.Undo();
+	assert(ok &amp;&amp; enemy.GetHP() == 10 &amp;&amp; player.GetX() == 10);
+	ok = mHistory.Undo();
+	assert(ok &amp;&amp; player.GetX() == 9 &amp;&amp; mHistory.Count() ==0);
+	ok = mHistory.Undo();
+	assert(!ok);
+	ok = mHistory.Execute(move); // 9 -&gt; 10
+	assert(ok);
+	ok = mHistory.Execute(move); // 이미 끝이므로 변화 없음
+	assert(!ok &amp;&amp; mHistory.Count() == 1);
+}</code></pre>
+<h2 id="h-16">문제 39: 컴퓨터를 단계별로 조립하기</h2>
+<h4 id="h-17">기획의도</h4>
+<p>컴퓨터 주문을 받아 부품을 차례로 선택하고 완성품을 전달하는 조립 화면입니다. 현재 조립<br />중인 주문과 이미 완성해 전달한 컴퓨터는 구별되어야 합니다.</p>
+<h4 id="h-17">기본 기능과 동작 규칙</h4>
+<p>CPU → 메모리 → 저장장치 순서로 선택한 뒤 완성합니다. CPU 이름은 비어 있지 않<br />아야 하고 메모리·저장 용량은 양수 GB입니다.</p>
+<p>사무용 기본 구성은 OfficeCPU·16GB·512GB, 게임용은 GameCPU·32GB·1024GB<br />입니다. 부품이 빠졌거나 순서가 틀리면 해당 요청을 거절하고 현재 조립 단계와 선택 내<br />용을 유지합니다.</p>
+<h4 id="h-17">확장 요청</h4>
+<p>새 조립을 시작하면 이전 조립 중 선택을 초기화합니다. 완성한 컴퓨터는 이후 새 조립을<br />시작하거나 다른 부품을 선택해도 바뀌지 않습니다.<br />잘못된 선택을 거절한 뒤 같은 단계에서 올바른 선택을 다시 할 수 있어야 합니다.</p>
+<h4 id="h-17">사용 흐름 예시</h4>
+<ol><li>사무용 부품을 순서대로 선택하고 완성하면 사무용 컴퓨터를 받습니다. 이어 새 게임용<br />조립을 시작해도 사무용 결과는 남습니다.</li><li>새 조립에서 저장장치부터 선택하거나 CPU만 선택한 뒤 완성하려 하면 거절됩니다. 이<br />후 필요한 부품을 순서대로 선택하면 정상 완성할 수 있습니다.</li><li>게임용 조립을 완료하면 사무용은 OfficeCPU·16·512, 게임용은 GameCPU·32·1024<br />인 서로 다른 완성 결과가 남습니다.</li></ol>
+<h4 id="h-17">서비스 흐름</h4>
+<h4 id="h-17">다음 기획 변경</h4>
+<p>기본 구성 대신 고객이 부품을 직접 고르는 맞춤 조립을 추가하려고 합니다. 같은 선택 순서<br />와 완성 조건을 적용하세요.</p>
+<h4 id="h-17">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">int main() {
+	ComputerAssembly assembly;
+	Computer office, gaming;
+	assembly.Begin();
+	bool ok = assembly.SelectCPU(&quot;OfficeCPU&quot;);
+	assert(ok);
+	ok = assembly.SelectMemory(16);
+	assert(ok);
+	ok = assembly.SelectStorage(512);
+	assert(ok);
+	ok = assembly.Finish(office);
+	assert(ok);
+	assembly.Begin();
+	ok = assembly.SelectStorage(1024); // 순서가 틀림
+	assert(!ok);
+	ok = assembly.SelectCPU(&quot;GameCPU&quot;);
+	assert(ok);
+	ok = assembly.Finish(gaming); // 미완성
+	assert(!ok);
+	ok = assembly.SelectMemory(32);
+	assert(ok);
+	ok = assembly.SelectStorage(1024);
+	assert(ok);
+	ok = assembly.Finish(gaming);
+	assert(ok);
+	assert(office.CPU() == &quot;OfficeCPU&quot;);
+	assert(office.MemoryGB() == 16 &amp;&amp; office.StorageGB() ==512);
+	assert(gaming.CPU() == &quot;GameCPU&quot;);
+	assert(gaming.MemoryGB() == 32 &amp;&amp; gaming.StorageGB() ==1024);
+}</code></pre>
+<h4 id="h-17">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class Computer
+{
+public:
+	bool OK = 0;
+	std::string mCPU = &quot;&quot;;
+	int mMemory = 0;
+	int mStorage = 0;
+	void Complete(std::string cpu, int memory, int storage)
+	{
+		OK = 1;
+		mCPU = cpu;
+		mMemory = memory;
+		mStorage = storage;
+	}
+	std::string CPU() { return mCPU; }
+	int MemoryGB() { return mMemory; }
+	int StorageGB() { return mStorage; }
+};
+class ComputerAssembly
+{
+public:
+	std::string mCPU = &quot;&quot;;
+	int mMemory = 0;
+	int mStorage = 0;
+	bool SelectCPU(std::string cpu) 
+	{
+		mCPU = cpu;
+		return 1;
+	}
+	bool SelectMemory(int memory) 
+	{
+		if (mCPU == &quot;&quot; &amp;&amp; mMemory != 0) return 0;
+		mMemory = memory;
+		return 1;
+	}
+	bool SelectStorage(int storage) 
+	{
+		if (mCPU == &quot;&quot;) return 0;
+		mStorage = storage;
+		return 1;
+	}
+	void Begin()
+	{
+		mCPU = &quot;&quot;;
+		mMemory = 0;
+		mStorage = 0;
+	}
+	bool Finish(Computer&amp; pc)
+	{
+		if (mCPU != &quot;&quot; &amp;&amp; mMemory != 0 &amp;&amp; mStorage != 0)
+		{
+			pc.Complete(mCPU, mMemory, mStorage);
+			return 1;
+		}
+		return 0;
+	}
+};
+int main() {
+	ComputerAssembly assembly;
+	Computer office, gaming;
+	assembly.Begin();
+	bool ok = assembly.SelectCPU(&quot;OfficeCPU&quot;);
+	assert(ok);
+	ok = assembly.SelectMemory(16);
+	assert(ok);
+	ok = assembly.SelectStorage(512);
+	assert(ok);
+	ok = assembly.Finish(office);
+	assert(ok);
+	assembly.Begin();
+	ok = assembly.SelectStorage(1024); // 순서가 틀림
+	assert(!ok);
+	ok = assembly.SelectCPU(&quot;GameCPU&quot;);
+	assert(ok);
+	ok = assembly.Finish(gaming); // 미완성
+	assert(!ok);
+	ok = assembly.SelectMemory(32);
+	assert(ok);
+	ok = assembly.SelectStorage(1024);
+	assert(ok);
+	ok = assembly.Finish(gaming);
+	assert(ok);
+	assert(office.CPU() == &quot;OfficeCPU&quot;);
+	assert(office.MemoryGB() == 16 &amp;&amp; office.StorageGB() ==512);
+	assert(gaming.CPU() == &quot;GameCPU&quot;);
+	assert(gaming.MemoryGB() == 32 &amp;&amp; gaming.StorageGB() ==1024);
+}</code></pre>
+<h2 id="h-17">문제 40: 정해진 순서로 처리하는 작업</h2>
+<h4 id="h-18">기획의도</h4>
+<p>문자열을 받아 가공 결과를 저장하는 작업 화면입니다. 작업 종류가 달라도 입력 확인, 가공,<br />저장의 순서는 같습니다. 유효하지 않은 입력으로 이전 저장 결과를 덮어쓰면 안 됩니다.</p>
+<h4 id="h-18">기본 기능과 동작 규칙</h4>
+<p>처리 순서는 입력 검사 → 변환 → 저장입니다. 두 기본 작업은 영문 ASCII 대문자 변환<br />과 앞에 LOG:를 붙이는 작업입니다. 둘 다 빈 입력은 거절합니다.<br />각 작업은 마지막으로 성공한 결과를 보관합니다. 사용자는 한 번의 실행 요청으로 전체<br />작업을 진행하고 처리 순서 안내도 볼 수 있습니다.</p>
+<h4 id="h-18">확장 요청</h4>
+<p>검사에서 거절되면 변환과 저장을 진행하지 않습니다. 이전에 성공해 저장한 결과는 그<br />대로 남습니다.<br />새 작업 종류가 추가되어도 사용자는 같은 실행 기능을 이용합니다. 실제 파일 저장 없이<br />메모리에 결과를 보관합니다.</p>
+<h4 id="h-18">사용 흐름 예시</h4>
+<ol><li>Hi를 대문자 작업에 보내면 HI가, 접두어 작업에 보내면 LOG:Hi가 저장됩니다. 처리 안<br />내는 검사·변환·저장 순서입니다.</li><li>이어서 빈 입력을 보내면 검사에서 거절됩니다. HI와 LOG:Hi라는 이전 성공 결과는 각<br />각 그대로 유지되며 변환·저장 안내도 새로 나오지 않습니다.</li></ol>
+<h4 id="h-18">다음 기획 변경</h4>
+<p>글자 순서를 뒤집는 작업을 추가하려고 합니다. 동일한 처리 순서와 실행 화면에서 이용할<br />수 있게 하세요.</p>
+<h4 id="h-18">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	UppercaseJob upper;
+	PrefixJob prefix(&quot;LOG:&quot;);
+	TextJob* jobs[] = { &amp;upper, &amp;prefix };
+	for (TextJob* job : jobs) {
+		bool ok = job-&gt;Run(&quot;Hi&quot;);
+		assert(ok &amp;&amp; job-&gt;Trace() == &quot;check,convert,save&quot;);
+		const std::string saved = job-&gt;LastSaved();
+		ok = job-&gt;Run(&quot;&quot;);
+		assert(!ok &amp;&amp; job-&gt;Trace() == &quot;check&quot;);
+		assert(job-&gt;LastSaved() == saved);
+	}
+	assert(upper.LastSaved() == &quot;HI&quot;);
+	assert(prefix.LastSaved() == &quot;LOG:Hi&quot;);
+}</code></pre>
+<h4 id="h-18">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class TextJob
+{
+public:
+	std::string mConvert = &quot;&quot;;
+	std::string mMessage = &quot;&quot;;
+	virtual bool Run(std::string text) = 0;
+	std::string Trace() { return mMessage; }
+	std::string LastSaved() { return mConvert; }
+};
+class UppercaseJob : public TextJob
+{
+public:
+	bool Run(std::string text)
+	{
+		mMessage = &quot;&quot;;
+		mMessage += &quot;check&quot;;
+		if (text == &quot;&quot;) return 0;
+
+		mMessage += &quot;,convert&quot;;
+		for (int i = 0; i &lt; text.length(); i++)
+		{
+			if (text[i] &gt;= &#x27;a&#x27; &amp;&amp; text[i] &lt;= &#x27;z&#x27;) mConvert += (text[i] - 32);
+			else mConvert += text[i];
+		}
+		mMessage += &quot;,save&quot;;
+		return 1;
+	}
+};
+class PrefixJob : public TextJob
+{
+public:
+	std::string mPre;
+	PrefixJob(std::string pre) : mPre(pre) {}
+	bool Run(std::string text)
+	{
+		mMessage = &quot;&quot;;
+		mMessage += &quot;check&quot;;
+		if (text == &quot;&quot;) return 0;
+
+		mMessage += &quot;,convert&quot;;
+		mConvert += mPre + text;
+		mMessage += &quot;,save&quot;;
+		return 1;
+	}
+};
+
+int main() {
+	UppercaseJob upper;
+	PrefixJob prefix(&quot;LOG:&quot;);
+	TextJob* jobs[] = { &amp;upper, &amp;prefix };
+	for (TextJob* job : jobs) {
+		bool ok = job-&gt;Run(&quot;Hi&quot;);
+		assert(ok &amp;&amp; job-&gt;Trace() == &quot;check,convert,save&quot;);
+		const std::string saved = job-&gt;LastSaved();
+		ok = job-&gt;Run(&quot;&quot;);
+		assert(!ok &amp;&amp; job-&gt;Trace() == &quot;check&quot;);
+		assert(job-&gt;LastSaved() == saved);
+	}
+	assert(upper.LastSaved() == &quot;HI&quot;);
+	assert(prefix.LastSaved() == &quot;LOG:Hi&quot;);
+}</code></pre>
+<h1 id="h-18">5단계- 조합·기록·연결·통합 (41~50)</h1>
+<h2 id="h-19">문제 41: 여러 옵션을 조합하는 음료 주문</h2>
+<h4 id="h-20">기획의도</h4>
+<p>카페 주문 화면을 확장합니다. 고객은 여러 옵션을 고르고 같은 옵션을 여러 번 선택할 수도<br />있습니다. 주문 내용에는 선택 순서가 나타나야 합니다.</p>
+<h4 id="h-20">기본 기능과 동작 규칙</h4>
+<p>기본 음료는 커피 2000원·차 1500원입니다. 옵션은 우유 500원·설탕 300원·휘핑<br />600원이며 주문당 최대 8개를 선택합니다.<br />같은 옵션도 여러 번 추가할 수 있습니다. 총액은 기본 가격과 선택한 모든 옵션 가격의<br />합이며 설명은 선택 순서대로 보여 줍니다.</p>
+<h4 id="h-20">확장 요청</h4>
+<p>고객이 선택 목록의 특정 번째 옵션 하나를 제거할 수 있습니다. 번호는 1부터 시작하며<br />같은 종류가 여러 개여도 지정한 한 개만 제거합니다.<br />없는 번호의 제거와 8개를 넘는 추가는 거절하고 주문을 유지합니다. 한 주문의 추가·제<br />거가 다른 주문에 영향을 주지 않습니다.</p>
+<h4 id="h-20">사용 흐름 예시</h4>
+<ol><li>커피에 우유 다음 휘핑을 고르면 Coffee + Milk + Whip·3100원입니다. 여기서 두 번<br />째 옵션을 제거하면 우유만 남아 2500원입니다.</li><li>우유를 두 번 선택했을 때 한 개를 제거하면 우유 한 개가 남습니다. 옵션 순서만 바꾸면<br />총액은 같아도 설명 순서는 달라집니다.</li></ol>
+<h4 id="h-20">다음 기획 변경</h4>
+<p>새 옵션이나 새 음료를 추가하려고 합니다. 기존 주문의 선택 순서·제거·독립성 규칙을 유지<br />하세요.</p>
+<h4 id="h-20">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">int main() {
+	Coffee coffee(2000);
+	Tea tea(1500);
+	Milk milk(500);
+	Sugar sugar(300);
+	Whip whip(600);
+	DrinkOrder first(&amp;coffee), second(&amp;tea);
+	const DrinkOption* options[] = { &amp;milk, &amp;sugar, &amp;whip
+	};
+	for (const DrinkOption* option : options) {
+		const bool ok = first.AddOption(option);
+		assert(ok);
+	}
+	assert(first.Cost() == 3400);
+	assert(first.Description() == &quot;Coffee + Milk + Sugar + Whip&quot;);
+	bool ok = first.RemoveOption(2); // 1부터 세는 선택 순서
+	assert(ok &amp;&amp; first.Cost() == 3100);
+	assert(first.Description() == &quot;Coffee + Milk + Whip&quot;);
+	ok = second.AddOption(&amp;milk);
+	assert(ok);
+	ok = second.AddOption(&amp;milk); // 이 문제에서는 중복선택 허용
+	assert(ok &amp;&amp; second.Cost() == 2500);
+	assert(first.Cost() == 3100); // 다른 주문과 독립
+	ok = first.RemoveOption(9);
+	assert(!ok &amp;&amp; first.Cost() == 3100);
+}</code></pre>
+<h4 id="h-20">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class DrinkOption 
+{
+public:
+	int mCost;
+	std::string mDesc = &quot;&quot;;
+	DrinkOption(int cost, std::string desc) : mCost(cost) ,mDesc(desc) {}
+};
+class Milk : public DrinkOption
+{
+public:
+	Milk(int cost) : DrinkOption(cost, &quot;Milk&quot;) {}
+};
+class Sugar : public DrinkOption
+{
+public:
+	Sugar(int cost) : DrinkOption(cost, &quot;Sugar&quot;) {}
+};
+class Whip : public DrinkOption 
+{
+public:
+	Whip(int cost) : DrinkOption(cost, &quot;Whip&quot;) {}
+};
+
+class Beverage
+{
+public:
+	int mCost;
+	std::string mDesc = &quot;&quot;;
+	Beverage(int cost, std::string desc) : mCost(cost), mDesc(desc) {}
+};
+class Coffee : public Beverage
+{
+public:
+	Coffee(int cost) : Beverage(cost, &quot;Coffee&quot;) {}
+};
+class Tea : public Beverage
+{
+public:
+	Tea(int cost) : Beverage(cost, &quot;Tea&quot;) {}
+};
+class DrinkOrder 
+{
+public:
+	const DrinkOption* mOption[10];
+	int mIdx = 0;
+	Beverage* mB;
+	DrinkOrder(Beverage* b) : mB(b) {}
+
+	bool AddOption(const DrinkOption* option)
+	{
+		mOption[mIdx++] = option;
+		return 1;
+	}
+
+	int Cost()
+	{
+		int result = 0;
+		for (int i = 0; i &lt; mIdx; i++)
+			result += mOption[i]-&gt;mCost;
+		return result += mB-&gt;mCost;
+	}
+	std::string Description()
+	{
+		std::string result = &quot;&quot;;
+		result += mB-&gt;mDesc;
+		for (int i = 0; i &lt; mIdx; i++)
+			result += &quot; + &quot; + mOption[i]-&gt;mDesc;
+		return result;
+	}
+	bool RemoveOption(int idx)
+	{
+		idx--;
+		if (idx &gt;= mIdx) return 0;
+
+		for (int i = idx + 1; i &lt; mIdx; i++)
+			mOption[i - 1] = mOption[i];
+
+		mIdx--;
+		return 1;
+	}
+};
+
+int main() {
+	Coffee coffee(2000);
+	Tea tea(1500);
+	Milk milk(500);
+	Sugar sugar(300);
+	Whip whip(600);
+	DrinkOrder first(&amp;coffee), second(&amp;tea);
+	const DrinkOption* options[] = { &amp;milk, &amp;sugar, &amp;whip
+	};
+	for (const DrinkOption* option : options) {
+		const bool ok = first.AddOption(option);
+		assert(ok);
+	}
+	assert(first.Cost() == 3400);
+	assert(first.Description() == &quot;Coffee + Milk + Sugar + Whip&quot;);
+	bool ok = first.RemoveOption(2); // 1부터 세는 선택 순서
+	assert(ok &amp;&amp; first.Cost() == 3100);
+	assert(first.Description() == &quot;Coffee + Milk + Whip&quot;);
+	ok = second.AddOption(&amp;milk);
+	assert(ok);
+	ok = second.AddOption(&amp;milk); // 이 문제에서는 중복선택 허용
+	assert(ok &amp;&amp; second.Cost() == 2500);
+	assert(first.Cost() == 3100); // 다른 주문과 독립
+	ok = first.RemoveOption(9);
+	assert(!ok &amp;&amp; first.Cost() == 3100);
+}</code></pre>
+<h2 id="h-20">문제 42:  제품을 빌려 주고 돌려받기</h2>
+<h4 id="h-21">기획의도</h4>
+<p>공구 대여점에서 드릴과 톱을 빌려 주고 반납받습니다. 같은 제품은 동시에 여러 사람에게<br />대여할 수 없으며, 반납 후에는 사용 이력을 유지한 채 다시 대여합니다.</p>
+<h4 id="h-21">기본 기능과 동작 규칙</h4>
+<p>드릴과 톱을 각각 두 개씩 준비합니다. 제품마다 고유 번호와 사용 횟수가 있으며 처음<br />사용 횟수는 0입니다. 드릴 사용은 drilling, 톱은 sawing으로 안내하고 사용 횟수를 1<br />늘립니다.<br />요청한 종류 중 대여 가능한 가장 작은 번호를 빌려 줍니다. 없는 종류나 품절이면 대여<br />하지 않습니다.</p>
+<h4 id="h-21">확장 요청</h4>
+<p>대여 중인 제품은 반납 전까지 다른 요청에 다시 내주지 않습니다. 반납했다고 새 제품으<br />로 교체하거나 사용 횟수를 초기화하지 않습니다.<br />다른 대여점의 제품과 이미 반납한 제품의 중복 반납은 거절합니다. 반납이 거절된 경우<br />기존 대여 현황을 유지합니다.</p>
+<h4 id="h-21">사용 흐름 예시</h4>
+<ol><li>드릴 1·2가 있을 때 첫 대여는 1, 다음은 2이며 세 번째 드릴 요청은 품절입니다.</li><li>드릴 1을 한 번 사용하고 반납한 뒤 다시 빌리면 번호 1·사용 횟수 1인 같은 제품을 받습<br />니다.</li><li>반납한 제품을 다시 반납하거나 다른 대여점에 반납하려 하면 거절됩니다. 아직 대여 중<br />인 다른 제품의 상태가 바뀌지 않습니다.</li></ol>
+<h4 id="h-21">다음 기획 변경</h4>
+<p>새 공구 종류를 추가하려고 합니다. 같은 대여·사용·반납 서비스에서 이용할 수 있게 하세요.</p>
+<h4 id="h-21">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Drill drill1(1), drill2(2);
+	Saw saw1(3), saw2(4);
+	Product* stock[] = { &amp;drill1, &amp;drill2, &amp;saw1, &amp;saw2 };
+	ToolDesk desk;
+	for (Product* product : stock) {
+		const bool ok = desk.Register(product);
+		assert(ok);
+	}
+	Product* first = desk.Borrow(&quot;drill&quot;);
+	Product* second = desk.Borrow(&quot;drill&quot;);
+	assert(first == &amp;drill1 &amp;&amp; second == &amp;drill2);
+	Product* third = desk.Borrow(&quot;drill&quot;);
+	assert(third == nullptr);
+	first-&gt;Use();
+	assert(first-&gt;UseCount() == 1 &amp;&amp; second-&gt;UseCount() ==0);
+	bool ok = desk.Return(first);
+	assert(ok);
+	first = nullptr; // 반납한 쪽은 이전 대여 포인터를 더 쓰지않음
+	Product* again = desk.Borrow(&quot;drill&quot;);
+	assert(again == &amp;drill1 &amp;&amp; again-&gt;UseCount() == 1);
+	ok = desk.Return(again);
+	assert(ok);
+	again = nullptr;
+	ok = desk.Return(&amp;drill1); // 이미 반납된 제품
+	assert(!ok);
+	ToolDesk other;
+	ok = other.Return(&amp;drill2); // 다른 제공자의 제품
+	assert(!ok);
+}</code></pre>
+<h4 id="h-21">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class Product
+{
+public:
+	int mProdNum;
+	int mFreq = -1;
+	std::string mToolName;
+	Product(int pn, std::string name) :mProdNum(pn), mToolName(name), mFreq(0) {}
+	void Use() { mFreq++; }
+	int UseCount() { return mFreq; }
+};
+class Drill : public Product
+{
+public:
+	Drill(int pn) : Product(pn, &quot;drill&quot;) {}
+};
+class Saw : public Product
+{
+public:
+	Saw(int pn) : Product(pn, &quot;saw&quot;) {}
+};
+class ToolDesk
+{
+public:
+	Product* List[10];
+	bool Check[10] = { false };
+	int Freq[10] = {-1};
+	bool Register(Product* prod)
+	{
+		int i = prod-&gt;mProdNum;
+		List[i] = prod;
+		Check[i] = 1;
+		return true;
+	}
+
+	Product* Borrow(std::string tool)
+	{
+		Product* prod = nullptr;
+
+		for (int i = 0; i &lt; 10; i++)
+		{
+			if (!Check[i]) continue;
+
+			if (List[i]-&gt;mToolName == tool)
+			{
+				prod = List[i];
+				Check[i] = 0;
+				break;
+			}
+		}
+		return prod;
+	}
+	bool Return(Product* tool)
+	{
+		bool ListExist = 0;
+		for (int i = 0; i &lt; 10; i++)
+			if (List[i] == tool) ListExist = 1;
+
+		if (!ListExist) return 0;
+
+		int i = tool-&gt;mProdNum;
+	
+		if (Check[i]) return 0;
+		Check[i] = 1;
+		return 1;
+	}
+};
+int main() {
+	Drill drill1(1), drill2(2);
+	Saw saw1(3), saw2(4);
+	Product* stock[] = { &amp;drill1, &amp;drill2, &amp;saw1, &amp;saw2 };
+	ToolDesk desk;
+	for (Product* product : stock) {
+		const bool ok = desk.Register(product);
+		assert(ok);
+	}
+	Product* first = desk.Borrow(&quot;drill&quot;);
+	Product* second = desk.Borrow(&quot;drill&quot;);
+	assert(first == &amp;drill1 &amp;&amp; second == &amp;drill2);
+	Product* third = desk.Borrow(&quot;drill&quot;);
+	assert(third == nullptr);
+	first-&gt;Use();
+	assert(first-&gt;UseCount() == 1 &amp;&amp; second-&gt;UseCount() == 0);
+	bool ok = desk.Return(first);
+	assert(ok);
+	first = nullptr; // 반납한 쪽은 이전 대여 포인터를 더 쓰지않음
+	Product* again = desk.Borrow(&quot;drill&quot;);
+	assert(again == &amp;drill1 &amp;&amp; again-&gt;UseCount() == 1);
+	ok = desk.Return(again);
+	assert(ok);
+	again = nullptr;
+	ok = desk.Return(&amp;drill1); // 이미 반납된 제품
+	assert(!ok);
+	ToolDesk other;
+	ok = other.Return(&amp;drill2); // 다른 제공자의 제품
+	assert(!ok);
+}</code></pre>
+<h2 id="h-21">문제 43: 뉴스 구독과 해지</h2>
+<h4 id="h-22">기획의도</h4>
+<p>뉴스 발행자가 구독자에게 새 소식을 전달합니다. 같은 뉴스를 받더라도 구독 목적에 따라<br />화면에 표시하거나 수신 횟수를 집계할 수 있습니다.</p>
+<h4 id="h-22">기본 기능과 동작 규칙</h4>
+<p>새 뉴스는 등록된 순서대로 각 구독자에게 한 번씩 전달합니다. 화면 구독은 내용을 보여<br />주고 집계 구독은 받은 건수와 마지막 뉴스를 보관합니다.<br />빈 뉴스도 한 건입니다. 구독자는 최대 8명이며 같은 구독자의 중복 등록과 등록되지 않<br />은 구독자의 해지는 거절합니다.</p>
+<h4 id="h-22">확장 요청</h4>
+<p>구독과 해지를 제공합니다. 해지된 구독자는 다음 뉴스부터 받지 않으며 아직 구독 중인<br />사람의 수신에는 영향을 주지 않습니다.<br />이번 기획에서는 뉴스를 전달하는 도중 구독을 변경하지 않습니다. 변경은 한 번의 뉴스<br />전달이 끝난 후 요청합니다.</p>
+<h4 id="h-22">사용 흐름 예시</h4>
+<ol><li>화면 구독 A와 집계 구독 B에게 news1을 발행하면 두 구독자가 각각 한 번 받으며 B의<br />건수는 1·마지막 뉴스는 news1입니다.</li><li>A를 해지하고 news2를 발행하면 B만 받습니다. B의 건수는 2·마지막 뉴스는 news2<br />이며 A에게는 news2가 표시되지 않습니다.</li></ol>
+<h4 id="h-22">다음 기획 변경</h4>
+<p>뉴스를 받으면 새로운 반응을 하는 구독 방식을 추가하려고 합니다. 기존 뉴스 발행 기능에<br />서도 전달할 수 있게 하세요.</p>
+<h4 id="h-22">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	ScreenSubscriber screen(&quot;A&quot;);
+	CountingSubscriber counter(&quot;B&quot;);
+	NewsPublisher news;
+	bool ok = news.Subscribe(&amp;screen);
+	assert(ok);
+	ok = news.Subscribe(&amp;counter);
+	assert(ok);
+	ok = news.Subscribe(&amp;counter);
+	assert(!ok);
+	news.Publish(&quot;news1&quot;);
+	assert(counter.Count() == 1 &amp;&amp; counter.LastNews() == &quot;news1&quot;);
+	ok = news.Unsubscribe(&amp;screen);
+	assert(ok);
+	news.Publish(&quot;news2&quot;); // 화면 A는 더 이상 출력하지 않음
+	assert(counter.Count() == 2 &amp;&amp; counter.LastNews() == &quot;news2&quot;);
+	ok = news.Unsubscribe(&amp;counter);
+	assert(ok);
+	news.Publish(&quot;news3&quot;); // 구독자가 없어도 정상
+	assert(counter.Count() == 2);
+	ok = news.Unsubscribe(&amp;counter);
+	assert(!ok);
+}</code></pre>
+<h4 id="h-22">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class Subscriber
+{
+public:
+	int mRecive = -1;
+	std::string mLast;
+	std::string mName;
+	Subscriber(std::string name) :mName(name), mRecive(0) {}
+
+	int Count() { return mRecive; }
+	std::string LastNews() { return mLast; }
+};
+
+class ScreenSubscriber: public Subscriber
+{
+public:
+	ScreenSubscriber(std::string name) : Subscriber(name) {}
+};
+class CountingSubscriber : public Subscriber
+{
+public:
+	CountingSubscriber(std::string name) : Subscriber(name) {}
+};
+class NewsPublisher
+{
+public:
+	Subscriber* List[8] = {nullptr};
+	NewsPublisher() {}
+	int mIdx = 0;
+
+	bool Subscribe(Subscriber* subc)
+	{
+		for (int i = 0; i &lt; mIdx; i++)
+			if (List[i] == subc) return 0;
+
+		List[mIdx++] = subc;
+		return 1;
+	}
+	bool Unsubscribe(Subscriber* subc)
+	{
+		for (int i = 0; i &lt; mIdx; i++)
+		{
+			if (List[i] == subc)
+			{
+				for (int j = i + 1; j &lt; mIdx; j++)
+				{
+					List[j-1] = List[j];
+				}
+				List[mIdx--] = nullptr;
+				return 1;
+			}
+		}
+		return false;
+
+	}
+	void Publish(std::string news)
+	{
+		for (int i = 0; i &lt; mIdx; i++)
+		{
+			List[i]-&gt;mLast = news;
+			List[i]-&gt;mRecive++;
+		}
+	}
+
+};
+
+int main() {
+	ScreenSubscriber screen(&quot;A&quot;);
+	CountingSubscriber counter(&quot;B&quot;);
+	NewsPublisher news;
+	bool ok = news.Subscribe(&amp;screen);
+	assert(ok);
+	ok = news.Subscribe(&amp;counter);
+	assert(ok);
+	ok = news.Subscribe(&amp;counter);
+	assert(!ok);
+	news.Publish(&quot;news1&quot;);
+	assert(counter.Count() == 1 &amp;&amp; counter.LastNews() == &quot;news1&quot;);
+	ok = news.Unsubscribe(&amp;screen);
+	assert(ok);
+	news.Publish(&quot;news2&quot;); // 화면 A는 더 이상 출력하지 않음
+	assert(counter.Count() == 2 &amp;&amp; counter.LastNews() == &quot;news2&quot;);
+	ok = news.Unsubscribe(&amp;counter);
+	assert(ok);
+	news.Publish(&quot;news3&quot;); // 구독자가 없어도 정상
+	assert(counter.Count() == 2);
+	ok = news.Unsubscribe(&amp;counter);
+	assert(!ok);
+}</code></pre>
+<h2 id="h-22">문제 44:  게임 이벤트와 알림 중 구독 변경 (⭐)</h2>
+<h4 id="h-23">기획의도</h4>
+<p>게임에서 동전 획득과 게임 종료를 알립니다. 각 수신자는 관심 있는 사건만 받아 화면·입력·<br />음악에 반영합니다. 사건을 받는 도중에도 다음 사건을 위한 구독을 바꿀 수 있습니다.</p>
+<h4 id="h-23">기본 기능과 동작 규칙</h4>
+<p>처음에는 입력 가능·화면 Play·음악 Play·점수 0입니다. 동전 획득 알림은 UI에 해당 점<br />수를 더합니다. 게임 종료 알림은 입력 불가·게임 오버 화면·게임 오버 음악으로 바꿉니<br />다.<br />구독은 수신자와 사건 종류의 조합입니다. 한 수신자가 다른 사건 두 종류를 구독하는 것<br />은 허용하지만 같은 조합을 두 번 등록할 수는 없습니다. 최대 8조합입니다.</p>
+<h4 id="h-23">확장 요청</h4>
+<p>한 사건을 전달하기 시작한 시점에 구독 중이던 대상은 그 사건을 한 번씩 받습니다. 전<br />달 중 발생한 구독·해지는 다음 사건부터 적용합니다.<br />변경 요청은 접수 순서대로 처리하며 변경 후에도 중복과 정원 규칙을 지킵니다. 이번에<br />는 사건 수신 중 새 사건을 발행하거나 수신자를 없애는 경우는 다루지 않습니다.</p>
+<h4 id="h-23">사용 흐름 예시</h4>
+<ol><li>동전 점수 5를 알리면 UI 점수만 5가 됩니다. 이어 게임 종료를 알리면 입력·화면·음악은<br />종료 상태로 바뀌고 점수 5는 유지됩니다.</li><li>별도 알림 상황에서 A·B가 구독 중일 때 A가 첫 사건을 받고 B 해지·C 등록을 요청해도<br />첫 사건은 A와 B가 받고 C는 받지 않습니다.</li><li>두 번째 사건은 A와 C가 받습니다. 두 사건을 합친 수신 횟수는 A 2·B 1·C 1입니다.</li></ol>
+<h4 id="h-23">서비스 흐름</h4>
+<h4 id="h-23">다음 기획 변경</h4>
+<p>획득 점수를 별도로 보관하는 구독을 추가하려고 합니다. 다른 수신자의 기존 반응을 유지하<br />며 새 반응을 제공하세요.</p>
+<h4 id="h-23">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+int main() {
+	GameEvents events;
+	Player player;
+	GameUI ui;
+	GameSound sound;
+	bool ok = events.Subscribe(EventType::GameOver, &amp;player);
+	assert(ok);
+	ok = events.Subscribe(EventType::GameOver, &amp;ui);
+	assert(ok);
+	ok = events.Subscribe(EventType::GameOver, &amp;sound);
+	assert(ok);
+	ok = events.Subscribe(EventType::Coin, &amp;ui);
+	assert(ok);
+	events.Publish(EventType::Coin, 5);
+	assert(ui.Score() == 5 &amp;&amp; player.InputEnabled());
+	events.Publish(EventType::GameOver, 0);
+	assert(!player.InputEnabled() &amp;&amp; ui.Screen() == &quot;GameOver&quot;);
+	assert(sound.Track() == &quot;GameOver&quot; &amp;&amp; ui.Score() == 5);
+	GameEvents test;
+	CountingListener b(&quot;B&quot;), c(&quot;C&quot;);
+	ChangeOnceListener a(&quot;A&quot;, test, EventType::Test, &amp;b, &amp;c);
+	// a는 첫 수신 때만 같은 이벤트의 b 구독 해지와 c 등록을 요청
+	ok = test.Subscribe(EventType::Test, &amp;a);
+	assert(ok);
+	ok = test.Subscribe(EventType::Test, &amp;b);
+	assert(ok);
+	test.Publish(EventType::Test, 0);
+	assert(a.Count() == 1 &amp;&amp; b.Count() == 1 &amp;&amp; c.Count() ==0);
+	test.Publish(EventType::Test, 0);
+	assert(a.Count() == 2 &amp;&amp; b.Count() == 1 &amp;&amp; c.Count() ==1);
+}</code></pre>
+<h4 id="h-23">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+enum class EventType { GameOver, Coin, Test };
+class InGame
+{ 
+public:
+	int mScore= 0;
+	bool mInput = 0;
+	char mUI;
+	EventType e;
+	std::string mState = &quot;&quot;;
+	InGame(char c) : mUI(c) {}
+};
+class Listener 
+{
+public:
+	Listener(std::string name,Listener* source, Listener* target) : 
+		mName(name), mSource(source), mTarget(target) { }
+	std::string mName = &quot;&quot;;
+	Listener* mSource = nullptr;
+	Listener* mTarget = nullptr;
+	int mCnt = 0;
+	int Count() { return mCnt; }
+};
+class GameEvents
+{
+public:
+	InGame* GList[8];
+	int GIdx = 0;
+	Listener* LList[8];
+	int LIdx = 0;
+	int LLIdx = 0;
+	bool Subscribe(EventType event, InGame* s) 
+	{
+		for (int i = 0; i &lt; GIdx; i++)
+			if (GList[i] == s &amp;&amp; GList[i]-&gt;e == event) return 0;
+
+		GList[GIdx++] = s;
+		return 1;
+	}
+	bool Subscribe(EventType event, Listener* l)
+	{
+		for (int i = 0; i &lt; LIdx; i++)
+			if (LList[i] == l) return 0;
+
+		LList[LIdx++] = l;
+		LLIdx = LIdx;
+		return 1;
+	}
+	void Publish(EventType event, int c)
+	{
+		if (event == EventType::Test)
+		{
+			Listener* L = LList[--LLIdx];
+			if (L-&gt;mTarget == nullptr)
+			{
+				for (int i = 0; i &lt; LIdx; i++)
+					LList[i]-&gt;mCnt++;
+			}
+			else
+			{
+				for (int i = 0; i &lt; LIdx; i++)
+				{
+					if (L-&gt;mSource == LList[i]) L-&gt;mTarget-&gt;mCnt++;
+					else LList[i]-&gt;mCnt++;
+				}
+			}
+		}
+		else
+		{
+			for (int i = 0; i &lt; GIdx; i++)
+			{
+				InGame* g = GList[i];
+				if (event == EventType::Coin)
+				{
+					g-&gt;mState = &quot;Coin&quot;;
+					g-&gt;mScore = c;
+					g-&gt;mInput = 1;
+				}
+				else if (event == EventType::GameOver)
+				{
+					g-&gt;mState = &quot;GameOver&quot;;
+					//g-&gt;mScore = c;
+					g-&gt;mInput = 0;
+				}
+			}
+		}
+	}
+};
+
+class Player : public InGame
+{
+public:
+	Player() : InGame(&#x27;P&#x27;) {}
+	bool InputEnabled() { return mInput; }
+};
+class GameUI : public InGame
+{ 
+public:
+	GameUI() : InGame(&#x27;U&#x27;) {}
+
+	int Score() { return mScore; }
+	std::string Screen() { return mState; }
+};
+class GameSound : public InGame
+{ 
+public:
+	GameSound() : InGame(&#x27;S&#x27;) {}
+	std::string Track() { return mState; }
+};
+
+class CountingListener : public Listener
+{ 
+public:
+	CountingListener(std::string name) : Listener(name, nullptr, nullptr) {}
+};
+class ChangeOnceListener : public Listener
+{
+public:
+	ChangeOnceListener(std::string name, GameEvents&amp; ge, EventType e, Listener* source, Listener* target) : 
+		Listener(name, source, target) {}
+};
+
+int main() {
+	GameEvents events;
+	Player player;
+	GameUI ui;
+	GameSound sound;
+	bool ok = events.Subscribe(EventType::GameOver, &amp;player);
+	assert(ok);
+	ok = events.Subscribe(EventType::GameOver, &amp;ui);
+	assert(ok);
+	ok = events.Subscribe(EventType::GameOver, &amp;sound);
+	assert(ok);
+	ok = events.Subscribe(EventType::Coin, &amp;ui);
+	assert(ok);
+	events.Publish(EventType::Coin, 5);
+	assert(ui.Score() == 5 &amp;&amp; player.InputEnabled());
+	events.Publish(EventType::GameOver, 0);
+	assert(!player.InputEnabled() &amp;&amp; ui.Screen() == &quot;GameOver&quot;);
+	assert(sound.Track() == &quot;GameOver&quot; &amp;&amp; ui.Score() == 5);
+	GameEvents test;
+	CountingListener b(&quot;B&quot;), c(&quot;C&quot;);
+	ChangeOnceListener a(&quot;A&quot;, test, EventType::Test, &amp;b, &amp;c);
+	// a는 첫 수신 때만 같은 이벤트의 b 구독 해지와 c 등록을 요청
+	ok = test.Subscribe(EventType::Test, &amp;a);
+	assert(ok);
+	ok = test.Subscribe(EventType::Test, &amp;b);
+	assert(ok);
+	test.Publish(EventType::Test, 0);
+	assert(a.Count() == 1 &amp;&amp; b.Count() == 1 &amp;&amp; c.Count() == 0);
+	test.Publish(EventType::Test, 0);
+	assert(a.Count() == 2 &amp;&amp; b.Count() == 1 &amp;&amp; c.Count() == 1);
+}</code></pre>
+<details class="notion-toggle"><summary>AI 옵저버 ⭐</summary><div class="toggle-body"><pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;cassert&gt;
+
+enum class EventType { GameOver, Coin, Test };
+
+// 1. 공통 리스너 인터페이스
+class IListener {
+public:
+    virtual ~IListener() = default;
+    virtual void OnEvent(EventType type, int value) = 0;
+};
+
+// 2. 이벤트 버스 클래스
+class GameEvents {
+private:
+    struct Subscription {
+        EventType type;
+        IListener* listener;
+    };
+
+    enum class ActionType { Subscribe, Unsubscribe };
+    struct PendingAction {
+        ActionType action;
+        EventType type;
+        IListener* listener;
+    };
+
+    std::vector&lt;Subscription&gt; mSubscriptions;
+    std::vector&lt;PendingAction&gt; mPendingActions;
+    bool mIsPublishing = false;
+
+    void ApplyPendingActions() {
+        for (const auto&amp; pending : mPendingActions) {
+            if (pending.action == ActionType::Subscribe) {
+                // 중복 체크 및 정원(8개) 제한
+                if (mSubscriptions.size() &lt; 8 &amp;&amp; !IsSubscribed(pending.type, pending.listener)) {
+                    mSubscriptions.push_back({pending.type, pending.listener});
+                }
+            } else if (pending.action == ActionType::Unsubscribe) {
+                mSubscriptions.erase(
+                    std::remove_if(mSubscriptions.begin(), mSubscriptions.end(),
+                        [&amp;](const Subscription&amp; sub) {
+                            return sub.type == pending.type &amp;&amp; sub.listener == pending.listener;
+                        }),
+                    mSubscriptions.end()
+                );
+            }
+        }
+        mPendingActions.clear();
+    }
+
+public:
+    bool IsSubscribed(EventType type, IListener* listener) const {
+        for (const auto&amp; sub : mSubscriptions) {
+            if (sub.type == type &amp;&amp; sub.listener == listener) return true;
+        }
+        return false;
+    }
+
+    bool Subscribe(EventType type, IListener* listener) {
+        if (mIsPublishing) {
+            mPendingActions.push_back({ActionType::Subscribe, type, listener});
+            return true;
+        }
+        if (mSubscriptions.size() &gt;= 8 || IsSubscribed(type, listener)) return false;
+        mSubscriptions.push_back({type, listener});
+        return true;
+    }
+
+    bool Unsubscribe(EventType type, IListener* listener) {
+        if (mIsPublishing) {
+            mPendingActions.push_back({ActionType::Unsubscribe, type, listener});
+            return true;
+        }
+        auto it = std::find_if(mSubscriptions.begin(), mSubscriptions.end(),
+            [&amp;](const Subscription&amp; sub) { return sub.type == type &amp;&amp; sub.listener == listener; });
+        if (it != mSubscriptions.end()) {
+            mSubscriptions.erase(it);
+            return true;
+        }
+        return false;
+    }
+
+    void Publish(EventType type, int value = 0) {
+        mIsPublishing = true;
+        
+        // 스냅샷을 만들어 현재 시점 구독자에게만 순차 전달
+        auto snapshot = mSubscriptions;
+        for (const auto&amp; sub : snapshot) {
+            if (sub.type == type) {
+                sub.listener-&gt;OnEvent(type, value);
+            }
+        }
+
+        mIsPublishing = false;
+        ApplyPendingActions(); // 지연된 변경 사항 적용
+    }
+};
+
+// 3. 게임 엔티티 클래스들
+class Player : public IListener {
+public:
+    bool mInput = true;
+    void OnEvent(EventType type, int value) override {
+        if (type == EventType::GameOver) mInput = false;
+    }
+    bool InputEnabled() const { return mInput; }
+};
+
+class GameUI : public IListener {
+public:
+    int mScore = 0;
+    std::string mScreen = &quot;Play&quot;;
+    void OnEvent(EventType type, int value) override {
+        if (type == EventType::Coin) mScore += value;
+        else if (type == EventType::GameOver) mScreen = &quot;GameOver&quot;;
+    }
+    int Score() const { return mScore; }
+    std::string Screen() const { return mScreen; }
+};
+
+class GameSound : public IListener {
+public:
+    std::string mTrack = &quot;Play&quot;;
+    void OnEvent(EventType type, int value) override {
+        if (type == EventType::GameOver) mTrack = &quot;GameOver&quot;;
+    }
+    std::string Track() const { return mTrack; }
+};
+
+// 4. 테스트용 카운팅 리스너들
+class CountingListener : public IListener {
+protected:
+    int mCount = 0;
+public:
+    void OnEvent(EventType type, int value) override { mCount++; }
+    int Count() const { return mCount; }
+};
+
+class ChangeOnceListener : public CountingListener {
+private:
+    GameEvents&amp; mEvents;
+    IListener* mToRemove;
+    IListener* mToAdd;
+    bool mTriggered = false;
+
+public:
+    ChangeOnceListener(GameEvents&amp; ge, IListener* toRemove, IListener* toAdd)
+        : mEvents(ge), mToRemove(toRemove), mToAdd(toAdd) {}
+
+    void OnEvent(EventType type, int value) override {
+        CountingListener::OnEvent(type, value);
+        if (!mTriggered) {
+            mTriggered = true;
+            mEvents.Unsubscribe(type, mToRemove);
+            mEvents.Subscribe(type, mToAdd);
+        }
+    }
+};
+
+int main() {
+    GameEvents events;
+    Player player;
+    GameUI ui;
+    GameSound sound;
+
+    events.Subscribe(EventType::GameOver, &amp;player);
+    events.Subscribe(EventType::GameOver, &amp;ui);
+    events.Subscribe(EventType::GameOver, &amp;sound);
+    events.Subscribe(EventType::Coin, &amp;ui);
+
+    events.Publish(EventType::Coin, 5);
+    assert(ui.Score() == 5 &amp;&amp; player.InputEnabled());
+
+    events.Publish(EventType::GameOver, 0);
+    assert(!player.InputEnabled() &amp;&amp; ui.Screen() == &quot;GameOver&quot;);
+    assert(sound.Track() == &quot;GameOver&quot; &amp;&amp; ui.Score() == 5);
+
+    // 지연 변경 테스트
+    GameEvents test;
+    CountingListener b, c;
+    ChangeOnceListener a(test, &amp;b, &amp;c);
+
+    test.Subscribe(EventType::Test, &amp;a);
+    test.Subscribe(EventType::Test, &amp;b);
+
+    test.Publish(EventType::Test);
+    assert(a.Count() == 1 &amp;&amp; b.Count() == 1 &amp;&amp; c.Count() == 0);
+
+    test.Publish(EventType::Test);
+    assert(a.Count() == 2 &amp;&amp; b.Count() == 1 &amp;&amp; c.Count() == 1);
+}</code></pre></div></details>
+<h2 id="h-23">문제 45: 처리할 수 있는 담당자 찾기</h2>
+<h4 id="h-24">기획의도</h4>
+<p>문의 접수 서비스에서 정해진 담당 순서대로 처리할 수 있는 사람을 찾습니다. 한 문의는 처<br />음 처리 가능한 담당자 한 명에게만 맡기며 모든 담당자가 중복 처리하지 않습니다.</p>
+<h4 id="h-24">기본 기능과 동작 규칙</h4>
+<p>문의 난이도는 1 이상의 정수입니다. 1차 상담원은 난이도 1까지, 2차 상담원은 2까지,<br />관리자는 3까지 처리합니다.<br />등록된 담당 순서대로 확인합니다. 처리 가능한 담당자를 찾으면 그 담당자의 처리 결과<br />를 안내하고 이후 담당자에게는 넘기지 않습니다.</p>
+<h4 id="h-24">확장 요청</h4>
+<p>담당 순서를 바꾸거나 일부 담당자를 제외할 수 있습니다. 끝까지 가능한 사람이 없거나<br />담당자가 없으면 미처리로 안내합니다.<br />0 이하 난이도는 잘못된 접수로 거절합니다. 미처리와 잘못된 요청을 정상 처리로 표시<br />하지 않습니다.</p>
+<h4 id="h-24">사용 흐름 예시</h4>
+<ol><li>1차·2차·관리자 순서에서 난이도 1은 1차, 2는 2차, 3은 관리자가 처리합니다. 난이도 4<br />는 미처리입니다.</li><li>관리자를 맨 앞에 배치하면 난이도 1도 관리자가 먼저 처리합니다. 담당 순서를 바꾼 결<br />과가 실제 처리자에 반영됩니다.</li></ol>
+<h4 id="h-24">다음 기획 변경</h4>
+<p>난이도 4까지 처리하는 담당자를 추가하려고 합니다. 기존 문의 접수 기능에서 처리자를 찾<br />을 수 있게 하세요.</p>
+<h4 id="h-24">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+int main() {
+	SupportAgent first(&quot;L1&quot;, 1), second(&quot;L2&quot;, 2), manager(&quot;Manager&quot;, 3);
+	SupportAgent* order[] = { &amp;first, &amp;second, &amp;manager };
+	HelpDesk desk;
+	for (SupportAgent* agent : order) {
+		const bool ok = desk.Add(agent);
+		assert(ok);
+	}
+	for (int level = 1; level &lt;= 4; ++level) {
+		std::string handledBy;
+		const bool ok = desk.Handle(level, handledBy);
+		std::cout &lt;&lt; ok &lt;&lt; &quot; / &quot; &lt;&lt; handledBy &lt;&lt; &#x27;\n&#x27;;
+		// 1: L1, 2: L2, 3: Manager, 4: 실패와 빈 문자열
+	}
+	desk.Clear();
+	bool ok = desk.Add(&amp;manager);
+	assert(ok);
+	ok = desk.Add(&amp;first);
+	assert(ok);
+	std::string handledBy;
+	ok = desk.Handle(1, handledBy);
+	assert(ok &amp;&amp; handledBy == &quot;Manager&quot;);
+	handledBy.clear();
+	ok = desk.Handle(0, handledBy);
+	assert(!ok &amp;&amp; handledBy.empty());
+}</code></pre>
+<h4 id="h-24">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class SupportAgent 
+{
+public:
+	std::string mEmpoloyee;
+	int mLevel;
+	SupportAgent(std::string empoloy, int level) : mEmpoloyee(empoloy), mLevel(level) {}
+};
+class HelpDesk
+{
+public:
+	HelpDesk() {}
+	SupportAgent* mDesk[5];
+	int mIdx = 0;
+	bool Add(SupportAgent* agent) 
+	{
+		mDesk[mIdx++] = agent;
+		return 1;
+	}
+	bool Handle(int level, std::string &amp;by) 
+	{
+		std::string mResult = &quot;&quot;;
+		if (level &lt;= 0 || level &gt;= 4)
+		{
+			return 0;
+		}
+
+		for (int i = 0; i &lt; mIdx; i++)
+		{
+			if (mDesk[i]-&gt;mLevel &gt;= level)
+			{
+				mResult += mDesk[i]-&gt;mEmpoloyee;
+				break;
+			}
+		}
+		by = mResult;
+		return 1;
+	}
+	void Clear() 
+	{ 
+		for (int i = 0; i &lt; mIdx; i++) mDesk[i] = nullptr;
+		mIdx = 0;
+	}
+};
+
+int main() {
+	SupportAgent first(&quot;L1&quot;, 1), second(&quot;L2&quot;, 2), manager(&quot;Manager&quot;, 3); // 담당자, 문제 난이도
+	SupportAgent* order[] = { &amp;first, &amp;second, &amp;manager };
+	HelpDesk desk;
+	for (SupportAgent* agent : order) {
+		const bool ok = desk.Add(agent);
+		assert(ok);
+	}
+	for (int level = 1; level &lt;= 4; ++level) {
+		std::string handledBy;
+		const bool ok = desk.Handle(level, handledBy);
+		std::cout &lt;&lt; ok &lt;&lt; &quot; / &quot; &lt;&lt; handledBy &lt;&lt; &#x27;\n&#x27;;
+		// 1: L1, 2: L2, 3: Manager, 4: 실패와 빈 문자열
+	}
+	desk.Clear();
+	bool ok = desk.Add(&amp;manager);
+	assert(ok);
+	ok = desk.Add(&amp;first);
+	assert(ok);
+	std::string handledBy;
+	ok = desk.Handle(1, handledBy);
+	assert(ok &amp;&amp; handledBy == &quot;Manager&quot;);
+	handledBy.clear();
+	ok = desk.Handle(0, handledBy);
+	assert(!ok &amp;&amp; handledBy.empty());
+}</code></pre>
+<h2 id="h-24">문제 46: 자료를 읽기 전에 권한 확인</h2>
+<h4 id="h-25">기획의도</h4>
+<p>보고서 화면에서 현재 사용자 권한에 따라 자료 열람을 허용합니다. 화면에서 열람을 눌렀다<br />는 사실과 실제 자료가 읽혔다는 사실을 구별해야 합니다.</p>
+<h4 id="h-25">기본 기능과 동작 규칙</h4>
+<p>사용자 역할은 guest와 member이며 member만 열람할 수 있습니다. 허용된 읽기는<br />내용을 보여 주고 실제 읽기 횟수를 1 늘립니다.<br />거절된 읽기는 보고서 내용을 보여 주지 않으며 실제 읽기 횟수도 늘리지 않습니다. 보고<br />서는 메모리에 있고 실제 파일이나 계정 서비스는 사용하지 않습니다.</p>
+<h4 id="h-25">확장 요청</h4>
+<p>권한은 읽기를 요청할 때마다 현재 역할을 기준으로 확인합니다. 성공·거절 기록을 순서<br />대로 남기며 이번 기획에는 이전 내용을 재사용하는 캐시가 없습니다.<br />권한이 바뀌어도 사용자에게는 같은 열람 기능을 제공합니다. 이전에 허용되었더라도<br />현재 guest이면 거절해야 합니다.</p>
+<h4 id="h-25">사용 흐름 예시</h4>
+<ol><li>guest의 첫 요청은 거절되어 읽기 횟수 0입니다. member로 바꿔 요청하면 내용이 보<br />이고 횟수 1이 됩니다.</li><li>다시 guest로 바꿔 요청하면 거절되며 내용과 실제 읽기 횟수가 새로 추가되지 않습니<br />다. 결과 기록은 거절·허용·거절 순서입니다.</li></ol>
+<h4 id="h-25">다음 기획 변경</h4>
+<p>새로운 보고서를 추가하려고 합니다. 같은 열람 화면과 권한 규칙을 적용하고 거절된 화면에<br />는 내용이 남지 않게 하세요.</p>
+<h4 id="h-25">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+
+int main() {
+	ReportSource source(&quot;sales report&quot;);
+	GuardedReport guarded(source);
+	ReportReader* reader = &amp;guarded;
+	User user(&quot;guest&quot;);
+	std::string content;
+	bool ok = reader-&gt;Read(user, content);
+	assert(!ok &amp;&amp; content.empty() &amp;&amp; source.ReadCount() == 0);
+	user.SetRole(&quot;member&quot;);
+	ok = reader-&gt;Read(user, content);
+	assert(ok &amp;&amp; content == &quot;sales report&quot; &amp;&amp; source.ReadCount() == 1);
+	user.SetRole(&quot;guest&quot;);
+	content.clear();
+	ok = reader-&gt;Read(user, content);
+	assert(!ok &amp;&amp; content.empty() &amp;&amp; source.ReadCount() == 1);
+	assert(guarded.LogCount() == 3);
+	assert(guarded.LogAt(0) == &quot;denied&quot;);
+	assert(guarded.LogAt(1) == &quot;allowed&quot;);
+	assert(guarded.LogAt(2) == &quot;denied&quot;);
+}</code></pre>
+<h4 id="h-25">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+
+class User
+{
+public:
+	std::string mRole;
+	User(std::string role) : mRole(role) {}
+
+	void SetRole(std::string role) { mRole = role; }
+};
+
+class ReportSource
+{
+public:
+	std::string mFile;
+	int mCnt = 0;
+
+	ReportSource(std::string f) : mFile(f) {}
+	int ReadCount() { return mCnt; }
+};
+
+class ReportReader 
+{
+public:
+	ReportSource&amp; mRS;
+	ReportReader(ReportSource&amp; resource) : mRS(resource) {}
+	std::string mLog[5] = { &quot;&quot; };
+	int mLogCnt = 0;
+
+	bool Read(User&amp; user, std::string&amp; ReturnFile)
+	{
+		if (user.mRole == &quot;member&quot;)
+		{
+			ReturnFile = mRS.mFile;
+			mRS.mCnt++;
+			mLog[mLogCnt++] = &quot;allowed&quot;;
+			return 1;
+		}
+
+		ReturnFile = &quot;&quot;;
+		mLog[mLogCnt++] = &quot;denied&quot;;
+		return 0;
+	}
+};
+class  GuardedReport : public ReportReader
+{
+public:
+	GuardedReport(ReportSource&amp; resource) : ReportReader(resource) {}
+
+	std::string LogAt(int i) { return mLog[i]; }
+	int LogCount() { return mLogCnt; }
+};
+
+int main() {
+	ReportSource source(&quot;sales report&quot;);
+	GuardedReport guarded(source);
+	ReportReader* reader = &amp;guarded;
+	User user(&quot;guest&quot;);
+	std::string content;
+	bool ok = reader-&gt;Read(user, content);
+	assert(!ok &amp;&amp; content.empty() &amp;&amp; source.ReadCount() == 0);
+	user.SetRole(&quot;member&quot;);
+	ok = reader-&gt;Read(user, content);
+	assert(ok &amp;&amp; content == &quot;sales report&quot; &amp;&amp; source.ReadCount() == 1);
+	user.SetRole(&quot;guest&quot;);
+	content.clear();
+	ok = reader-&gt;Read(user, content);
+	assert(!ok &amp;&amp; content.empty() &amp;&amp; source.ReadCount() == 1);
+	assert(guarded.LogCount() == 3);
+	assert(guarded.LogAt(0) == &quot;denied&quot;);
+	assert(guarded.LogAt(1) == &quot;allowed&quot;);
+	assert(guarded.LogAt(2) == &quot;denied&quot;);
+}</code></pre>
+<h2 id="h-25">문제 47: 수정할 수 없는 오디오 코드 연결</h2>
+<h4 id="h-26">기획의도</h4>
+<p>새 오디오 화면을 기존 스피커에 연결합니다. 화면의 음량 눈금과 기존 장비의 눈금이 다르<br />므로 사용자가 선택한 값을 장비 기준에 맞게 전달해야 합니다.</p>
+<h4 id="h-26">기본 기능과 동작 규칙</h4>
+<p>화면은 메시지와 정수 음량 0부터 100을 받습니다. 기존 장비는 0부터 10을 사용하며<br />제공된 기존 장비 코드는 수정할 수 없습니다.<br />화면 음량을 10으로 나눈 정수 몫을 장비에 전달합니다. 예를 들어 70과 79는 모두 장비<br />음량 7입니다.</p>
+<h4 id="h-26">확장 요청</h4>
+<p>0부터 100 사이의 유효한 요청은 장비에 정확히 한 번 전달합니다. 빈 메시지도 허용합<br />니다.<br />범위 밖 음량은 거절하며 장비를 동작시키지 않습니다. 거절된 요청 때문에 장비의 마지<br />막 메시지나 음량이 바뀌면 안 됩니다.</p>
+<h4 id="h-26">사용 흐름 예시</h4>
+<ol><li>Hi·70, Hi·79를 순서대로 요청하면 장비는 두 번 동작하고 두 요청 모두 음량 7입니다.</li><li>빈 메시지·0은 정상 전달되며 Hi·100은 장비 음량 10입니다. 이후 -1과 101을 요청하면<br />거절되고 장비 동작 횟수와 마지막 정상 입력은 유지됩니다.</li></ol>
+<h4 id="h-26">다음 기획 변경</h4>
+<p>다른 모의 오디오 장비를 연결하려고 합니다. 사용자는 같은 메시지·0부터 100 음량 화면을<br />계속 이용해야 합니다.</p>
+<h4 id="h-26">연동 대상의 기존 코드 · 이 코드는 수정하지 않습니다</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;string&gt;
+// 제공 코드: 아래 클래스는 수정하지 않습니다.
+class LegacySpeaker {
+public:
+	void Speak(const char* text, int volume10) {
+		lastText_ = text;
+		lastVolume_ = volume10;
+		++calls_;
+	}
+	const std::string&amp; LastText() const {
+		return lastText_;
+	}
+	int LastVolume() const { return lastVolume_; }
+	int CallCount() const { return calls_; }
+private:
+	std::string lastText_;
+	int lastVolume_ = 0;
+	int calls_ = 0;
+};</code></pre>
+<h4 id="h-26">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	LegacySpeaker legacy; // 위에 제공된 기존 클래스는 그대로사용
+	LegacyAudioBridge bridge(legacy);
+	AudioOutput* output = &amp;bridge;
+	bool ok = output-&gt;Play(&quot;Hi&quot;, 70);
+	assert(ok &amp;&amp; legacy.LastText() == &quot;Hi&quot;);
+	assert(legacy.LastVolume() == 7 &amp;&amp; legacy.CallCount() == 1);
+	ok = output-&gt;Play(&quot;Hi&quot;, 79);
+	assert(ok &amp;&amp; legacy.LastVolume() == 7);
+	ok = output-&gt;Play(&quot;&quot;, 0);
+	assert(ok &amp;&amp; legacy.LastText().empty() &amp;&amp; legacy.LastVolume() == 0);
+	ok = output-&gt;Play(&quot;Hi&quot;, 100);
+	assert(ok &amp;&amp; legacy.LastVolume() == 10);
+	const int calls = legacy.CallCount();
+	ok = output-&gt;Play(&quot;Hi&quot;, -1);
+	assert(!ok &amp;&amp; legacy.CallCount() == calls);
+	ok = output-&gt;Play(&quot;Hi&quot;, 101);
+	assert(!ok &amp;&amp; legacy.CallCount() == calls);
+}</code></pre>
+<h4 id="h-26">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 제공 코드: 아래 클래스는 수정하지 않습니다.
+class LegacySpeaker {
+public:
+	void Speak(const char* text, int volume10) {
+		lastText_ = text;
+		lastVolume_ = volume10;
+		++calls_;
+	}
+	const std::string&amp; LastText() const {
+		return lastText_;
+	}
+	int LastVolume() const { return lastVolume_; }
+	int CallCount() const { return calls_; }
+private:
+	std::string lastText_;
+	int lastVolume_ = 0;
+	int calls_ = 0;
+};
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class AudioOutput
+{
+public:
+	LegacySpeaker&amp; mLegacy;
+
+	AudioOutput(LegacySpeaker&amp; legacy) : mLegacy(legacy) {}
+	bool Play(const char* text, int volume) 
+	{
+		if (volume &lt; 0 || volume&gt;100) return 0;
+		mLegacy.Speak(text, volume / 10);
+		return 1;
+	}
+};
+
+class LegacyAudioBridge : public AudioOutput
+{
+public:
+	LegacyAudioBridge(LegacySpeaker&amp; legacy) : AudioOutput(legacy) {}
+};
+
+
+int main() {
+	LegacySpeaker legacy; // 위에 제공된 기존 클래스는 그대로사용
+	LegacyAudioBridge bridge(legacy);
+	AudioOutput* output = &amp;bridge;
+	bool ok = output-&gt;Play(&quot;Hi&quot;, 70);
+	assert(ok &amp;&amp; legacy.LastText() == &quot;Hi&quot;);
+	assert(legacy.LastVolume() == 7 &amp;&amp; legacy.CallCount() == 1);
+	ok = output-&gt;Play(&quot;Hi&quot;, 79);
+	assert(ok &amp;&amp; legacy.LastVolume() == 7);
+	ok = output-&gt;Play(&quot;&quot;, 0);
+	assert(ok &amp;&amp; legacy.LastText().empty() &amp;&amp; legacy.LastVolume() == 0);
+	ok = output-&gt;Play(&quot;Hi&quot;, 100);
+	assert(ok &amp;&amp; legacy.LastVolume() == 10);
+	const int calls = legacy.CallCount();
+	ok = output-&gt;Play(&quot;Hi&quot;, -1);
+	assert(!ok &amp;&amp; legacy.CallCount() == calls);
+	ok = output-&gt;Play(&quot;Hi&quot;, 101);
+	assert(!ok &amp;&amp; legacy.CallCount() == calls);
+}</code></pre>
+<h2 id="h-26">문제 48: 문서 요소에 새 작업 추가하기</h2>
+<h4 id="h-27">기획의도</h4>
+<p>텍스트와 이미지가 섞인 문서에서 여러 업무를 실행합니다. 기본 업무는 문서 내용 출력이고<br />다음 업무는 통계 확인입니다. 앞으로 같은 문서에 적용할 업무가 더 추가될 예정입니다</p>
+<h4 id="h-27">기본 기능과 동작 규칙</h4>
+<p>문서는 등록 순서가 있는 텍스트와 이미지로 구성됩니다. 텍스트는 ASCII 문자열이며<br />이미지는 파일명·양수 가로·세로를 가집니다.<br />텍스트는 TEXT:내용, 이미지는 IMAGE:파일명(가로x세로)로 한 줄씩 안내합니다. 모든<br />요소를 문서 순서대로 보여 줍니다.</p>
+<h4 id="h-27">확장 요청</h4>
+<p>통계 화면에 텍스트 내용의 문자 수 합계, 이미지 개수, 이미지 면적 합계를 보여 줍니다.<br />출력용 앞말이나 이미지 파일명은 텍스트 문자 수에 포함하지 않습니다.<br />출력과 통계 조회는 문서 내용을 바꾸지 않습니다. 다른 문서를 조회하면 그 문서만의 결<br />과를 보여 주며 빈 문서의 통계는 모두 0입니다.</p>
+<h4 id="h-27">사용 흐름 예시</h4>
+<ol><li>Hi, 가로 4·세로 3인 cat.png, ! 순서로 등록하면 그 순서로 세 줄을 보여 줍니다. 통계<br />는 텍스트 문자 수 3·이미지 1개·면적 12입니다.</li><li>같은 통계를 다시 조회해도 같습니다. 이어 빈 문서의 통계를 보면 세 값 모두 0이며 앞<br />문서의 값이 더해지지 않습니다.</li></ol>
+<h4 id="h-27">다음 기획 변경</h4>
+<p>텍스트 요소의 개수만 세는 새 업무를 추가하려고 합니다. 이후 표 요소도 들어올 수 있으므<br />로 새 업무와 새 문서 요소의 추가를 고려해 보세요.</p>
+<h4 id="h-27">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	TextElement hello(&quot;Hi&quot;), mark(&quot;!&quot;);
+	ImageElement image(&quot;cat.png&quot;, 4, 3);
+	DocumentElement* elements[] = { &amp;hello, &amp;image, &amp;mark};
+	Document document;
+	for (DocumentElement* element : elements) {
+		const bool ok = document.Add(element);
+		assert(ok);
+	}
+	PrintJob print;
+	StatisticsJob statistics;
+	DocumentJob* jobs[] = { &amp;print, &amp;statistics };
+	for (DocumentJob* job : jobs) {
+		document.Run(*job);
+	}
+	assert(statistics.TextCharacters() == 3);
+	assert(statistics.ImageCount() == 1 &amp;&amp; statistics.ImageArea() == 12);
+	document.Run(statistics);
+	assert(statistics.TextCharacters() == 3); // 누적하지않음
+	Document empty;
+	empty.Run(statistics);
+	assert(statistics.TextCharacters() == 0);
+	assert(statistics.ImageCount() == 0 &amp;&amp; statistics.ImageArea() == 0);
+}</code></pre>
+<h4 id="h-27">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+
+class DocumentElement 
+{
+public:
+	std::string mName;
+	int mW;
+	int mH;
+	DocumentElement(std::string name, int w, int h) : mName(name), mW(w), mH(h) {}
+};
+class TextElement : public DocumentElement 
+{
+public:
+	TextElement(std::string name) : DocumentElement(name, 0, 0) {}
+};
+class ImageElement : public DocumentElement 
+{
+public:
+	ImageElement(std::string name, int w, int h) : DocumentElement(name,w,h) {}
+};
+
+class DocumentJob
+{
+public:
+	virtual void Run(DocumentElement&amp; e) = 0;
+	virtual void Init() {};
+};
+
+class Document 
+{
+public:
+	DocumentElement* mDE[5];
+	int EIdx = 0;
+	DocumentJob* mJobHistory[5];
+	int JIdx = 0;
+
+	bool Add(DocumentElement* e) 
+	{
+		mDE[EIdx++] = e;
+		return true;
+	}
+	void Run(DocumentJob&amp; j) 
+	{
+		if (JIdx == 0) j.Init();
+
+		for (int i = 0; i &lt; JIdx; i++)
+			if (mJobHistory[i] == &amp;j) return;
+
+		mJobHistory[JIdx++] = &amp;j;
+
+		for (int i = 0; i &lt; EIdx; i++)
+		{
+			j.Run(*mDE[i]);
+		}
+	}
+};
+
+
+class PrintJob : public DocumentJob 
+{
+public:
+	void Run(DocumentElement&amp; e)
+	{
+
+		if (e.mH == 0)
+			std::cout &lt;&lt; &quot;TEXT: &quot; &lt;&lt; e.mName &lt;&lt; std::endl;
+		else
+			std::cout &lt;&lt; &quot;FILE: &quot; &lt;&lt; e.mName &lt;&lt; &quot;IMGAE SIZE&quot; &lt;&lt; e.mW &lt;&lt; &quot;*&quot; &lt;&lt; e.mH &lt;&lt; std::endl;
+	}
+};
+class StatisticsJob : public DocumentJob 
+{
+public:
+	int mCharCnt = 0;
+	int mImgCnt = 0;
+	int mImgArea = 0;
+
+	void Init()
+	{
+		mCharCnt = 0;
+		mImgCnt = 0;
+		mImgArea = 0;
+	}
+
+	void Run(DocumentElement&amp; e)
+	{
+		if (e.mH == 0)
+		{
+			mCharCnt += e.mName.length();
+		}
+		else
+		{
+			mImgCnt++;
+			mImgArea = e.mH * e.mW;
+		}
+	}
+	int TextCharacters() { return mCharCnt; }
+	int ImageCount() { return  mImgCnt; }
+	int ImageArea() { return mImgArea; }
+	
+};
+
+int main() {
+	TextElement hello(&quot;Hi&quot;), mark(&quot;!&quot;);
+	ImageElement image(&quot;cat.png&quot;, 4, 3);
+	DocumentElement* elements[] = { &amp;hello, &amp;image, &amp;mark};
+	Document document;
+	for (DocumentElement* element : elements) {
+		const bool ok = document.Add(element);
+		assert(ok);
+	}
+	PrintJob print;
+	StatisticsJob statistics;
+	DocumentJob* jobs[] = { &amp;print, &amp;statistics };
+	for (DocumentJob* job : jobs) {
+		document.Run(*job);
+	}
+	assert(statistics.TextCharacters() == 3);
+	assert(statistics.ImageCount() == 1 &amp;&amp; statistics.ImageArea() == 12);
+	document.Run(statistics);
+	assert(statistics.TextCharacters() == 3); // 누적하지않음
+	Document empty;
+	empty.Run(statistics);
+	assert(statistics.TextCharacters() == 0);
+	assert(statistics.ImageCount() == 0 &amp;&amp; statistics.ImageArea() == 0);
+}</code></pre>
+<h2 id="h-27">문제 49: 문서 상태 저장과 복원</h2>
+<h4 id="h-28">기획의도</h4>
+<p>문서 편집기에서 문구와 커서 위치를 한 번에 바꾸고 이전 상태로 돌아갑니다. 사용자는 취<br />소할 때 텍스트뿐 아니라 당시의 커서 위치도 되돌려 받습니다</p>
+<h4 id="h-28">기본 기능과 동작 규칙</h4>
+<p>처음 문서는 빈 텍스트·커서 위치 0입니다. 텍스트는 ASCII이며 커서는 0부터 문자열<br />길이까지입니다. 위치 0은 첫 글자 앞, 길이와 같은 위치는 마지막 글자 뒤입니다.<br />새 텍스트와 커서를 하나의 편집 요청으로 적용합니다. 새 커서가 새 텍스트 범위 밖이면<br />전체 편집을 거절하고 이전 텍스트·커서를 유지합니다.</p>
+<h4 id="h-28">확장 요청</h4>
+<p>성공한 편집을 최대 8건, 마지막 편집부터 취소할 수 있습니다. 현재 텍스트와 커서가 모<br />두 같은 요청은 변화가 없으므로 취소 건수를 늘리지 않습니다.<br />잘못된 편집도 취소 건수를 늘리지 않습니다. 8건이 가득 차면 새 편집을 거절합니다. 취<br />소할 편집이 없으면 거절하며 이번에는 재실행 기능은 없습니다.</p>
+<h4 id="h-28">사용 흐름 예시</h4>
+<ol><li>빈 문서에서 A·커서 1, AB·2, ABC·3으로 편집하면 취소 가능한 편집은 3건입니다.</li><li>이어서 A·커서 2로 바꾸려 하면 거절되고 ABC·3이 남습니다. 취소 세 번은 AB·2, A·1,<br />빈 텍스트·0 순으로 돌아갑니다.</li><li>모두 취소한 뒤 새 편집을 하면 그 새 편집을 취소할 수 있습니다. 같은 빈 텍스트·0을 다<br />시 적용하는 요청은 취소할 새 편집이 아닙니다.</li></ol>
+<h4 id="h-28">다음 기획 변경</h4>
+<p>취소한 뒤 다른 문구를 새로 편집하는 흐름을 추가하려고 합니다. 가장 최근의 완료된 편집<br />전 상태로 돌아가야 합니다.</p>
+<h4 id="h-28">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+
+int main() {
+	DocumentEditor editor;
+	bool ok = editor.Edit(&quot;A&quot;, 1);
+	assert(ok);
+	ok = editor.Edit(&quot;AB&quot;, 2);
+	assert(ok);
+	ok = editor.Edit(&quot;ABC&quot;, 3);
+	assert(ok &amp;&amp; editor.HistoryCount() == 3);
+	ok = editor.Edit(&quot;A&quot;, 2); // 잘못된 커서
+	assert(!ok &amp;&amp; editor.Text() == &quot;ABC&quot; &amp;&amp; editor.HistoryCount() == 3);
+	ok = editor.Undo();
+	assert(ok &amp;&amp; editor.Text() == &quot;AB&quot; &amp;&amp; editor.Cursor() == 2);
+	ok = editor.Undo();
+	assert(ok &amp;&amp; editor.Text() == &quot;A&quot; &amp;&amp; editor.Cursor() ==1);
+	ok = editor.Undo();
+	assert(ok &amp;&amp; editor.Text().empty() &amp;&amp; editor.Cursor() == 0);
+	ok = editor.Undo();
+	assert(!ok &amp;&amp; editor.HistoryCount() == 0);
+	ok = editor.Edit(&quot;&quot;, 0); // 동일 상태는 변화 없음
+	assert(!ok &amp;&amp; editor.HistoryCount() == 0);
+}</code></pre>
+<h4 id="h-28">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class DocumentEditor 
+{
+public:
+	int mCnt = 0;
+	std::string mText[5] = { &quot;&quot; };
+
+	bool Edit(std::string text, int i) 
+	{
+		if (i - 1 != mCnt) return false;
+
+		mText[mCnt++] = text;
+		return true;
+	}
+	int HistoryCount() { return mCnt; }
+	std::string Text() 
+	{ 
+		if(mCnt == 0) return mText[mCnt];
+		return mText[mCnt - 1]; 
+	}
+	bool Undo()
+	{
+		if (mCnt == 0) return false;
+
+		if (mCnt &gt; 0) mCnt--;
+		mText[mCnt] = &quot;&quot;;
+		return true;
+	}
+	int Cursor() { return mCnt; }
+};	
+int main() {
+	DocumentEditor editor;
+	bool ok = editor.Edit(&quot;A&quot;, 1);
+	assert(ok);
+	ok = editor.Edit(&quot;AB&quot;, 2);
+	assert(ok);
+	ok = editor.Edit(&quot;ABC&quot;, 3);
+	assert(ok &amp;&amp; editor.HistoryCount() == 3);
+	ok = editor.Edit(&quot;A&quot;, 2); // 잘못된 커서
+	assert(!ok &amp;&amp; editor.Text() == &quot;ABC&quot; &amp;&amp; editor.HistoryCount() == 3);
+	ok = editor.Undo();
+	assert(ok &amp;&amp; editor.Text() == &quot;AB&quot; &amp;&amp; editor.Cursor() == 2);
+	ok = editor.Undo();
+	assert(ok &amp;&amp; editor.Text() == &quot;A&quot; &amp;&amp; editor.Cursor() ==1);
+	ok = editor.Undo();
+	assert(ok &amp;&amp; editor.Text().empty() &amp;&amp; editor.Cursor() == 0);
+	ok = editor.Undo();
+	assert(!ok &amp;&amp; editor.HistoryCount() == 0);
+	ok = editor.Edit(&quot;&quot;, 0); // 동일 상태는 변화 없음
+	assert(!ok &amp;&amp; editor.HistoryCount() == 0);
+}</code></pre>
+<h2 id="h-28">문제 50: 작은 게임의 한 프레임 완성하기</h2>
+<h4 id="h-29">기획의도</h4>
+<p>플레이어가 동전을 얻고 짧은 이펙트가 사라지는 작은 게임입니다. 한 장면에서 이동과 수집<br />결과가 화면에 바로 반영되어야 하며, 이미 끝난 요소가 다음 장면에 다시 나타나면 안 됩니<br />다.</p>
+<h4 id="h-29">기본 기능과 동작 규칙</h4>
+<p>플레이어는 x좌표 0·점수 0, 동전은 위치 1·점수 10, 이펙트는 남은 수명 2장면으로 시<br />작합니다. 오른쪽 입력은 위치를 1 늘리고 입력 없음은 위치를 유지합니다.<br />장면은 입력 반영 → 참여 요소 전체 진행 → 동전 수집 판단 → 화면 표시 → 종료한 요<br />소 정리 순서입니다. 동전은 스스로 움직이지 않고 이펙트는 장면 진행마다 수명이 1 줄<br />어듭니다.</p>
+<h4 id="h-29">확장 요청</h4>
+<p>플레이어가 활성 동전과 같은 위치이면 점수 10을 얻고 동전은 수집 완료됩니다. 같은<br />동전을 다시 얻을 수 없습니다. 이펙트 수명이 0이면 종료됩니다.<br />수집된 동전과 종료된 이펙트는 그 장면 화면부터 보이지 않습니다. 장면이 끝난 후 다음<br />장면의 참여 목록에서도 제외합니다.</p>
+<h4 id="h-29">사용 흐름 예시</h4>
+<ol><li>첫 오른쪽 장면에서 플레이어는 위치 1·점수 10, 이펙트는 남은 수명 1입니다. 화면에는<br />플레이어와 이펙트만 보이고 동전은 이미 사라집니다.</li><li>다음 입력 없음 장면에서 플레이어 위치 1·점수 10을 유지합니다. 이펙트도 종료되어 화<br />면과 참여 목록에는 플레이어만 남습니다. 그다음 장면에서도 점수는 10입니다.</li></ol>
+<h4 id="h-29">서비스 흐름</h4>
+<h4 id="h-29">다음 기획 변경</h4>
+<p>같은 위치에 동전 두 개를 놓으려 합니다. 첫 수집 장면에 두 개를 모두 얻어 점수 20이 되어<br />야 합니다. 이후 배경처럼 수집되지 않는 요소도 추가하세요.</p>
+<h4 id="h-29">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Player player(&quot;Hero&quot;, 0);
+	Coin coin(&quot;Coin&quot;, 1, 10); // 이름, x좌표, 점수
+	Effect effect(&quot;Spark&quot;, 2); // 이름, 남은 프레임
+	GameObject* objects[] = { &amp;player, &amp;coin, &amp;effect };
+	GameWorld world(player);
+	for (GameObject* object : objects) {
+		const bool ok = world.Add(object);
+		assert(ok);
+	}
+	world.Frame(&quot;right&quot;);
+	assert(player.GetX() == 1 &amp;&amp; player.Score() == 10);
+	assert(!coin.IsActive() &amp;&amp; effect.IsActive());
+	assert(effect.RemainingFrames() == 1 &amp;&amp; world.Count() == 2);
+	// 표시: 플레이어, 이펙트. 동전은 같은 프레임부터 미표시.
+	world.Frame(&quot;none&quot;);
+	assert(player.Score() == 10 &amp;&amp; !effect.IsActive());
+	assert(effect.RemainingFrames() == 0 &amp;&amp; world.Count() == 1);
+	world.Frame(&quot;none&quot;);
+	assert(world.Count() == 1 &amp;&amp; player.Score() == 10);
+	// world에서 제거돼도 지역 변수 coin, effect의 수명은 유지됨
+}</code></pre>
+<h4 id="h-29">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class Player ;
+class GameObject 
+{
+public:
+	std::string mName;
+	bool mActive = 1;
+	GameObject(std::string name) : mName(name) {}
+	virtual void Frame(Player&amp; p, std::string move) {}
+	bool IsActive() { return mActive; }
+};
+class Player : public GameObject
+{
+public:
+	int mX;
+	int mScore;
+	Player(std::string name, int pos) : GameObject(name), mX(pos), mScore(0) {}
+
+	void Frame(Player&amp; p, std::string move)
+	{
+		if (move == &quot;right&quot;) mX++;
+		else if (move == &quot;left&quot;) mX--;
+	}
+	int Score() { return mScore; }
+	int GetX() { return mX; }
+};
+class Coin : public GameObject 
+{
+public:
+	int mX;
+	int mScore;
+
+	Coin(std::string name, int pos, int score) : GameObject(name), mX(pos), mScore(score) {}
+
+	void Frame(Player&amp; p, std::string move)
+	{
+		if (!mActive) return;
+
+		if (p.GetX() == mX)
+		{
+			mActive = false;
+			p.mScore += mScore;
+		}
+	}
+};
+class Effect : public GameObject 
+{
+public:
+	int mScene;
+	Effect(std::string name, int s) : GameObject(name), mScene(s) {}
+
+	int RemainingFrames() { return mScene; }
+	void Frame(Player&amp; p, std::string move)
+	{
+		if (!mActive) return;
+
+		mScene--;
+		if (mScene == 0) mActive = false;
+	}
+};
+
+class GameWorld 
+{
+public:
+	Player* mP;
+	GameWorld(Player&amp; p) : mP(&amp;p) {}
+	GameObject*  mObject[10];
+	int OIdx = 0; // wold cnt
+	int mFrame = 0;
+
+	bool Add(GameObject* obj) 
+	{
+		mObject[OIdx++] = obj;
+		return true;
+	}
+	int Count() { return OIdx; }
+
+	void Frame(std::string s)
+	{
+		mFrame++;
+		for (int i = 0; i &lt; OIdx; i++)
+		{
+			if (mObject[i]-&gt;IsActive())
+			{
+				mObject[i]-&gt;Frame(*mP, s);
+			}
+		}
+		
+		int newIdx = 0;
+		for (int i = 0; i &lt; OIdx; i++)
+		{
+			if (mObject[i]-&gt;IsActive())
+			{
+				mObject[newIdx++] = mObject[i];
+			}
+		}
+
+		for (int i = newIdx; i &lt; OIdx; i++)
+		{
+			mObject[i] = nullptr;
+		}
+		OIdx = newIdx;
+	}
+
+};
+int main() {
+	Player player(&quot;Hero&quot;, 0);
+	Coin coin(&quot;Coin&quot;, 1, 10); // 이름, x좌표, 점수
+	Effect effect(&quot;Spark&quot;, 2); // 이름, 남은 프레임
+	GameObject* objects[] = { &amp;player, &amp;coin, &amp;effect };
+	GameWorld world(player);
+	for (GameObject* object : objects) {
+		const bool ok = world.Add(object);
+		assert(ok);
+	}
+	world.Frame(&quot;right&quot;);
+	assert(player.GetX() == 1 &amp;&amp; player.Score() == 10);
+	assert(!coin.IsActive() &amp;&amp; effect.IsActive());
+	assert(effect.RemainingFrames() == 1 &amp;&amp; world.Count() == 2);
+	// 표시: 플레이어, 이펙트. 동전은 같은 프레임부터 미표시.
+	world.Frame(&quot;none&quot;);
+	assert(player.Score() == 10 &amp;&amp; !effect.IsActive());
+	assert(effect.RemainingFrames() == 0 &amp;&amp; world.Count() == 1);
+	world.Frame(&quot;none&quot;);
+	assert(world.Count() == 1 &amp;&amp; player.Score() == 10);
+	// world에서 제거돼도 지역 변수 coin, effect의 수명은 유지됨
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="056fee753fc382178f6c0133af98cb62.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-basic-oop.html">목록으로</a>
+        <a class="back-btn" href="../cpp-basic-oop.html">C++ 기초 문법 &amp; OOP 목록 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

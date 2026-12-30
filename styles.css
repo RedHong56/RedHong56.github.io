@@ -587,6 +587,35 @@ a:hover { text-decoration-color: var(--text-strong); }
 
 .inline-db-box { margin: 20px 0; }
 .inline-db-title { font-size: 1.02rem; font-weight: 700; color: var(--text-strong); margin-bottom: 8px; }
+.db-row-link {
+  color: var(--text-strong);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+.db-row-link:hover { text-decoration-color: var(--text-strong); }
+
+/* Notion Toggle (<details>) */
+.notion-toggle {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg-subtle);
+}
+.notion-toggle > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-strong);
+  list-style: disclosure-closed;
+}
+.notion-toggle[open] > summary { list-style: disclosure-open; margin-bottom: 8px; }
+.notion-toggle .toggle-body { padding-left: 14px; }
+
+.todo-list { list-style: none; padding-left: 4px !important; }
+.todo-item { display: flex; align-items: baseline; gap: 8px; }
+.todo-box { font-family: var(--font-mono); font-size: 0.85em; color: var(--text-muted); }
 
 /* Subpage Link Block */
 .subpage-link {

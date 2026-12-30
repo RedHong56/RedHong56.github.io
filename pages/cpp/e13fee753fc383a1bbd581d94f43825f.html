@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고급 LV05 DFS 길찾기·순열·조합 | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">고급 LV05 DFS 길찾기·순열·조합</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">고급 LV05 DFS 길찾기·순열·조합</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">고급 알고리즘</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-12-13</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">연습문제 5, 연습문제 10</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>문자가 적혀 있는 세 장의 카드를 입력 받습니다.<br />이 세 장의 카드를 이용하여 만들수 있는 순열을 출력 해 주세요.</p>
+<p>같은 알파벳 카드는 등장하지 않습니다.<br />재귀호출을 사용하여 구현 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>A B C</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>ABC<br />ACB<br />BAC<br />BCA<br />CAB<br />CBA</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+char path[4];
+bool check[3];
+char cards[3];
+
+void dfs(int level)
+{
+    if (level &gt;= 3)
+    {
+        cout &lt;&lt; path &lt;&lt; endl;
+        return;
+    }
+
+
+    for (int i = 0; i &lt; 3; i++)
+    {
+        if (check[i]) continue;
+
+        check[i] = true;
+        path[level] = cards[i];
+        dfs(level + 1);
+        path[level] = &#x27;\0&#x27;;
+        check[i] = false;
+    }
+}
+
+int main()
+{
+    for (int i = 0; i &lt; 3; i++)
+        cin &gt;&gt; cards[i];
+
+    dfs(0);
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>숫자 n을 입력 받으세요.<br />0~9 사이의 숫자 n개를 사용해서 모두 더했을때<br />7이 나오는 경우가 총 몇가지인지 출력하세요.</p>
+<blockquote class="notion-quote"><p>[세부조건]</p>
+<ol><li>2 <= n <= 6</li><li>brute force로 풀어주세요.</li></ol></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="270.3298645019531" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>36</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int n;
+int cnt = 0;
+
+void dfs(int sum, int level)
+{
+    if (level == n) 
+    {
+        if (sum == 7)
+        {
+            cnt++;
+        }
+            return;
+    }
+
+    for (int i = 0; i &lt; 10; i++)
+    {
+        dfs(sum + i, level+1);
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; n;
+    dfs(0, 0);
+
+    cout &lt;&lt; cnt;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번:</h4>
+<p>고르는 순서는 구분하지 않고 재료 종류별 개수만 구분합니다. 같은 종류는 여러 번 사용할 수 있으며 입력된<br />종류의 순서로 나열합니다.<br />남자친구과 피크닉을 위해 김밥을 만들고자 합니다.</p>
+<p>n개의 재료를 문자열로 입력 받아주세요.<br />(입력받는 재료의 종류는 모두 다릅니다.)<br />n개의 재료 중 3개를 선택해야 합니다.<br />같은 재료 넣어도 될 때, 총 가능한 모든 조합(경우의수)을 모두 출력 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>ABCD<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>AAA<br />AAB<br />AAC<br />AAD<br />ABB<br />ABC<br />ABD<br />ACC<br />ACD<br />ADD<br />BBB<br />BBC<br />BBD<br />BCC<br />BCD<br />BDD<br />CCC<br />CCD<br />CDD<br />DDD</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+string str;
+char path[3];
+
+void dfs(int level)
+{
+    if (level &gt;= 3)
+    {
+        cout &lt;&lt; path &lt;&lt; endl;
+        return;
+    }
+
+    for (int i = 0; i &lt; str.length(); i++)
+    {
+        path[level] = str[i];
+        dfs(level + 1);
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; str;
+
+    dfs(0);
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번:</h4>
+<p>동물병원 선생님은 동물들에게 밥을 주려고 합니다.<br />여섯 마리의 동물이 밥을 먹기 위해 줄을 섭니다.<br />강아지 뽀삐는 a등, 또는 b등이 되는 것을 싫어 합니다.<br />뽀삐가 a등 또는 b등을 할 경우를 제외하고, 동물들이 줄을 설 수 있는 경우가 총 몇개인지<br />Backtracking 으로 Counting 해주세요.</p>
+<blockquote class="notion-quote"><p>[입력]<br />뽀삐가 피하고자 하는 등수 a, b가 입력 됩니다.<br /><br />[출력]<br />뽀삐가 a, b 등수가 되는 경우를 제외한 나머지의 경우의 수를 출력해주세요.</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="270.3298645019531" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>480</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int a, b;
+int cnt = 0;
+bool check[7];
+
+void dfs(int level)
+{
+    if (level &gt; 6)
+    {
+        cnt++;
+        return;
+    }
+
+    for (int i = 1; i &lt;= 6; i++)
+    {
+        if (check[i]) continue;
+        if (i == 1 &amp;&amp; level == a || i == 1 &amp;&amp; level == b ) continue;
+        check[i] = true;
+        dfs(level + 1);
+        check[i] = false;
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; a &gt;&gt; b;
+
+    dfs(1);
+    cout &lt;&lt; cnt;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번: 조합 + 순열</h4>
+<p>입력의 숫자 종류는 반복해서 사용할 수 있습니다. <br />같은 네 자리 수가 여러 방식으로 만들어져도 한 번만 셉니다.<br />숫자 카드 6개를 입력 받으세요. [숫자 범위 : 1 ~ 9]<br />이 중 네 장을 뽑아 만들 수 있는 숫자를 만들려합니다.<br />만들 수 있는 네 자리 숫자의 총 개수를 출력하세요.<br />그리고 만들어지는 숫자 중 짝수 개수와 홀수 개수를 재귀호출을 이용하여 각각 구하세요</p>
+<blockquote class="notion-quote"><p>[숫자 조건]<br />0은 들어갈 수 없습니다.<br />숫자 중복을 허용합니다. (ex. 1134)<br />똑같은 숫자를 세면 안됩니다.<br /><br />[입력]<br />숫자 6 개를 입력하세요.<br /><br />[출력]<br />만들 수 있는 숫자의 총 개수, 만들어지는 숫자들 중에서 짝수 개수와 홀수 개수를 출력하세요.</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>235761</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1296 432 864</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int cnt = 0;
+int odd = 0;
+int even = 0;
+
+string n;
+// 6장 중 4개를 뽑고 그걸 순열 처리 갯수 세기
+void perm(int level, string num, bool check[4], string val)
+{
+    if (level &gt; 3)
+    {
+        cnt++;
+        if (val[3] % 2 == 1)
+            odd++;
+        else
+            even++;
+
+        return;
+    }
+
+    for (int i = 0; i &lt; 4; i++)
+    {
+        perm(level + 1, num, check, val + num[i]);
+    }
+}
+
+void comb(int level, int idx, string num)
+{
+    if (idx &gt; 6)
+        return;
+
+    if (level == 4)
+    {
+        bool check[4] = { false };
+         perm(0, num, check , &quot;&quot;);
+         return;
+    }
+
+    comb(level + 1, idx + 1, num + n[idx]);
+    comb(level, idx + 1, num);
+}
+
+
+int main()
+{
+    cin &gt;&gt; n;
+    comb(0, 0, &quot;&quot;);
+
+    cout &lt;&lt; cnt &lt;&lt; &#x27; &#x27; &lt;&lt; even &lt;&lt; &#x27; &#x27; &lt;&lt; odd;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번:</h4>
+<p>아래 단어들을 적절히 사용해서, 문장을 구성해 주세요.<br />사용할 수 있는 단어들은 다음과 같습니다.<br />위 단어들을 최소로 사용하여 입력받은 문장을 만드려고 합니다.<br />단어를 중복사용할 수 있습니다.</p>
+<p>> [입력]<br />문장을 입력 해주세요. (최대 30글자)<br /><br />[출력]<br />문장을 만들 수 있는 단어의 사용 최소 개수를 출력하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="270.3298645019531" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>CBSSES</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+string words[5] = { &quot;BTS&quot;, &quot;SBS&quot;, &quot;BS&quot;, &quot;CBS&quot;, &quot;SES&quot; };
+string input;
+int wordNum = INT_MAX;
+void dfs(string word, int level)
+{
+    if (word == input)
+    {
+        if (level &lt; wordNum)
+            wordNum = level;
+        return;
+    }
+
+    if (word.length() &gt;= input.length())
+        return;
+
+    for (int i = 0; i &lt; 5; i++)
+    {
+        dfs(word + words[i], level + 1);
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; input;
+
+    dfs(&quot;&quot;, 0);
+
+    if(wordNum != INT_MAX)
+        cout &lt;&lt; wordNum;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<p>5개의 항에 숫자를 채우려고 합니다.</p>
+<p>숫자 5개를 입력받고, 최고의 위치를 선정 해 주세요. (-10 <= 숫자 <= 10)</p>
+<p>만들어질 수 있는 최댓값과 최솟값을 Backtracking을 이용하여 구해주세요.<br />(연산자 우선순위를 지켜주세요, 곱셈은 뺄셈보다 우선합니다.)<br />만약 1 2 3 4 5를 입력받았다면<br />최댓값 = (5 x 4) - (2 x 1) + 3 = 21<br />최솟값 = (3 x 1) - (5 x 4) + 2 = -15</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 2 3 4 5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>21<br />-15</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int maxValue = INT_MIN;
+int minValue = INT_MAX;
+
+int arr[5];
+bool check[5];
+int path[5];
+void dfs(int level)
+{
+    if (level &gt; 4)
+    {
+        int val = path[0] * path[1] - path[2] * path[3] + path[4];
+        if (maxValue &lt; val)
+            maxValue = val;
+
+        if (minValue &gt; val)
+            minValue = val;
+        return;
+    }
+
+    for (int i = 0; i &lt; 5; i++)
+    {
+        if (check[i]) continue;
+
+        check[i] = true;
+        path[level] = arr[i];
+        dfs(level + 1);
+        check[i] = false;
+    }
+
+}
+
+
+
+int main()
+{
+    for (int i = 0; i &lt; 5; i++)
+        cin &gt;&gt; arr[i];
+
+    dfs(0);
+    cout &lt;&lt; maxValue &lt;&lt; endl;
+    cout &lt;&lt; minValue &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 8번:</h4>
+<p>세 종류의 동전이 있습니다</p>
+<p>교환할 지폐의 금액을 입력 받아주세요<br />위 동전으로 최소 몇 개의 동전을 거슬러 줄 수 있는지,<br />최소 수량을 구해 출력하세요.<br />예로들어 80원을 거슬러 주기 위해서는 40원짜리 동전 2개로 거슬러 줄 수 있습니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="270.3298645019531" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>80</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int minVal = INT_MAX;
+int n;
+int coins[3] = { 10, 40, 60 };
+
+void dfs(int level, int cost)
+{
+    if (cost == n &amp;&amp; level &lt; minVal)
+    {
+        minVal = level;
+    }
+
+    if (cost &gt;= n)
+        return;
+
+    for (int i = 0; i &lt; 3; i++)
+    {
+        dfs(level + 1, cost + coins[i]);
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; n;
+    dfs(0, 0);
+
+    cout &lt;&lt; minVal;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 9번:</h4>
+<p>아래 배열은 각 글자별로 얻을 수 있는 점수들입니다.<br />이제 한 문자열을 입력 받습니다. 이 중에서 n개의 글자를 선택하여 제거 해 주세요.<br />남아있는 글자들의 점수들을 모두 구했을 때, 반드시 합이 홀수가 되어야 합니다.<br />n개의 글자를 제거하고, 남은 글자들의 점수를 전부 더했을 때 최대값이 될 수 있는 값을 출력 해 주세요.</p>
+<pre class="code-block"><code class="lang-c++">a 15
+b 20
+c 45
+d 22
+e 55
+f 16
+g 45</code></pre>
+<p>아래와 같이 입력받았고</p>
+<pre class="code-block"><code class="lang-c++">abcae
+2</code></pre>
+<p>만약 a, b를 제거했다면 남은 글자는 cae 이며 총 합은 c(45) + a(15) + e(55) = 115 입니다.<br />만약 b, c를 제거했다면 남은 글자는 aae 이며 총 합은 a(15) + a(15) + e(55) = 85 입니다.<br />만약 a, a를 제거했다면 남은 그자는 bce 이며 총 합은 b(20) + c(45) + e(55) = 120인데 짝수이기 때문에 이 선<br />택은 무효입니다.<br />여기서 최대로 얻을 수 있는 점수는 115점 이므로 정답은 115 입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>abcae<br />2<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>115<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+#include &lt;unordered_map&gt;
+using namespace std;
+
+unordered_map&lt;char, int&gt; score;
+
+string str;
+int n;
+int maxVal = INT_MIN;
+vector&lt;bool&gt; check;
+vector&lt;char&gt; path;
+
+void dfs(int level, int sum)
+{
+    if (level &gt;= str.length() - n)
+    {
+        //even &amp;&amp; max
+        if (sum % 2 &amp;&amp; sum &gt; maxVal)
+            maxVal = sum;
+
+        return;
+    }
+
+    for (int i = 0; i &lt; str.length(); i++)
+    {
+        if (check[i]) continue;
+        check[i] = true;
+        path[level] = str[i];
+        dfs(level + 1, sum + score[str[i]]);
+        path[level] = &#x27;\0&#x27;;
+        check[i] = false;
+    }
+}
+
+int main()
+{
+    score[&#x27;a&#x27;] = 15;
+    score[&#x27;b&#x27;] = 20;
+    score[&#x27;c&#x27;] = 45;
+    score[&#x27;d&#x27;] = 22;
+    score[&#x27;e&#x27;] = 55;
+    score[&#x27;f&#x27;] = 16;
+    score[&#x27;g&#x27;] = 45;
+
+    cin &gt;&gt; str &gt;&gt; n;
+    check = vector&lt;bool&gt;(str.length(), false);
+    path = vector&lt;char&gt;(str.length(), &#x27;\0&#x27;);
+
+    dfs(0, 0);
+
+    cout &lt;&lt; maxVal;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 10번:</h4>
+<p>술주정뱅이는 목적지까지 걸어가는데 비틀비틀 움직입니다.</p>
+<p>세방향으로 움직일 수 있습니다.<br />술주정뱅이가 만약 B에서 출발한다면<br />첫걸음에 갈 수 있는 곳은 (0,1), (1,1), (2,1) 입니다.<br />만약 (0,1)에 도착한다면 (2,0) 또는 (2,1)로 움직일 수 있습니다.</p>
+<p>이렇게 술주정뱅이가 비틀비틀 움직일때<br />목적지에 도착할 수 있는 경우의 수가 총 몇 가지 존재하는지 출력하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="270.3298645019531" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>A</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>120</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+#include &lt;unordered_map&gt;
+using namespace std;
+
+int cnt = 0;
+char path[7];
+void dfs(int level, char c)
+{
+    if (level &gt; 6)
+    {
+        cnt++;
+        //cout &lt;&lt; path &lt;&lt; endl;
+        return;
+    }
+
+    path[level] = c;
+
+    if (c == &#x27;A&#x27; || c == &#x27;C&#x27;)
+    {
+        dfs(level + 1, c);
+        dfs(level + 1, &#x27;B&#x27;);
+    }
+    else if (c == &#x27;B&#x27;)
+    {
+        dfs(level + 1, &#x27;A&#x27;);
+        dfs(level + 1, &#x27;B&#x27;);
+        dfs(level + 1, &#x27;C&#x27;);
+    }
+}
+
+int main()
+{
+    char c;
+    cin &gt;&gt; c;
+
+    dfs(0, c);
+
+    cout &lt;&lt; cnt;
+    return 0;
+}</code></pre>
+<h2 id="h-2">레벨 테스트</h2>
+<h4 id="h-3">테스트 1 : 순열 출력</h4>
+<p>세 명 중 첫 발표자와 둘째 발표자를 정합니다. 두 자리는 역할이 다르므로 같은 두 명이라도 순서가 바뀌면 다른 계획입니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>주어진 글자에서 서로 다른 두 글자를 뽑아 두 자리를 채웁니다. 어떤 글자를 먼저 쓰느냐에 따라 서로 다른<br />결과가 됩니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 서로 다른 대문자 3개를 붙인 단어입니다.</p>
+<ul><li>출력</li></ul>
+<p>순서를 구별한 두 글자 결과를 사전순으로 한 줄씩 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>ABC</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>AB<br />AC<br />BA<br />BC<br />CA<br />CB</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정><br /></b>첫 글자가 A이면 AB와 AC → B나 C로 시작할 때도 두 개씩</p>
+<p>AB와 BA를 각각 출력합니다. 같은 사람을 두 번 선택한 AA 같은 계획은 허용하지 않습니다.<br />실행에서 확인할 장면 사용 표시와 경로 길이를 확인하세요.<br />조건을 바꾸어 다시 실행하기 세 문자를 모두 선택하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+
+using namespace std;
+string str;
+char path[3];
+vector&lt;bool&gt; check;
+
+void dfs(int level)
+{
+    if (level &gt; 1)
+    {
+        cout &lt;&lt; path &lt;&lt; endl;
+        return;
+    }
+
+    for (int i = 0; i &lt; str.length(); i++)
+    {
+        if (check[i]) continue;
+        check[i] = true;
+        path[level] = str[i];
+        dfs(level + 1);
+        path[level] = &#x27;\0&#x27;;
+        check[i] = false;
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; str;
+    check = vector&lt;bool&gt;(str.length(), false);
+
+    dfs(0);
+
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 2 : 조합 출력</h4>
+<hr />
+<p>네 명 중 함께 참가할 두 명의 팀을 고릅니다. 팀 안에는 앞자리나 뒷자리 역할이 없어 구성원만 같으면 같은 팀입니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>네 글자 중 서로 다른 두 글자를 한 쌍으로 고릅니다. 두 글자를 고른 순서가 달라도 같은 쌍입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 서로 다른 대문자 4개를 붙인 단어입니다.</p>
+<ul><li>출력</li></ul>
+<p>각 쌍의 작은 문자부터 붙여 사전순으로 한 줄씩 출력합니다. 뒤집은 쌍은 다시 쓰지 않습니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>ABCD</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>AB<br />AC<br />AD<br />BC<br />BD<br />CD</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />A로 시작하는 세 쌍, B로 시작하는 두 쌍, C로 시작하는 한 쌍</p>
+<p>AB와 BA는 같은 팀이므로 AB만 표시합니다. 각 팀과 전체 팀 목록 모두 정해진 순서로 정리합니다.<br /><b>실행에서 확인할 장면</b> 다음 선택 시작 위치가 이전보다 큰지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 한 개 또는 전부 선택하는 경우를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+
+using namespace std;
+string str;
+char path[3];
+
+void dfs(int level, int idx)
+{
+    if (idx &gt; str.length())
+        return;
+
+    if (level == 2)
+    {
+        cout &lt;&lt; path &lt;&lt; endl;
+        return;
+    }
+
+
+    path[level] = str[idx];
+    dfs(level + 1, idx + 1);
+    path[level] = &#x27;\0&#x27;;
+    dfs(level, idx + 1);
+}
+
+int main()
+{
+    cin &gt;&gt; str;
+
+    dfs(0, 0);
+
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 3 : 중복 조합</h4>
+<hr />
+<p>세 종류의 상품에서 두 개를 골라 묶음 상품을 만듭니다. 같은 종류 두 개는 허용하지만 포장 순서만 다른 것은 같은 묶음입니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>세 글자 중 두 글자를 고릅니다. 같은 글자를 두 번 써도 되지만 순서만 바뀐 두 쌍은 한 번으로 셉니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 서로 다른 대문자 3개를 붙인 단어입니다.</p>
+<ul><li>출력</li></ul>
+<p>같은 글자 두 개도 허용합니다. 각 쌍은 작은 글자부터 붙이고 전체는 사전순으로 한 줄씩 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>ABC</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>AA<br />AB<br />AC<br />BB<br />BC<br />CC</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />A로 시작하면 AA, AB, AC → 이어 BB, BC와 CC</p>
+<p>AA도 유효하고 AB와 BA는 같은 묶음입니다. 종류별 선택 수가 같은 결과를 한 번만 표시합니다.<br /><b>실행에서 확인할 장면</b> 같은 후보를 다시 고르는 것은 허용하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 한 종류만 있는 경우를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+string str;
+char path[3];
+void dfs(int level, int idx)
+{
+    if (idx &gt;= str.length())
+        return;
+
+    if (level == 2)
+    {
+        cout &lt;&lt; path &lt;&lt; endl;
+        return;
+    }
+    path[level] = str[idx];
+    dfs(level + 1, idx);
+    path[level] = &#x27;\0&#x27;;
+    dfs(level, idx + 1);
+}
+
+int main()
+{
+    cin &gt;&gt; str;
+
+    dfs(0, 0);
+
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 4 : 목표 합 수열</h4>
+<hr />
+<p>세 번의 신호에 0부터 3까지의 숫자를 보낼 수 있습니다. 신호 순서는 구별하며 세 숫자의 합이 목표와 같은 기록 수를 구하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0부터 3까지의 숫자를 반복해서 쓸 수 있습니다. 세 자리의 합이 목표와 같은 수열만 셉니다. 자리 순서가 바뀌면 다른 수열입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 목표 합(0 이상 9 이하)입니다.</p>
+<ul><li>출력</li></ul>
+<p>앞자리가 0이어도 포함해 세 자리의 합이 목표가 되는 순서 수를 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>12</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />첫 수가 0이면 세 가지, 1이면 네 가지, 2이면 세 가지, 3이면 두 가지</p>
+<p>각 자리는 독립적으로 같은 숫자를 다시 쓸 수 있습니다. 합이 4인 세 자리 수열은 총 12개입니다.<br /><b>실행에서 확인할 장면</b> 0도 유효한 선택인지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 목표 합 0이면 1인지 확인하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int n;
+int cnt = 0;
+void dfs(int level, int sum)
+{
+    if (sum == n)
+    {
+        cnt++;
+        return;
+    }
+    if (sum &gt; n || level &gt;= 3)
+        return;
+
+    for (int i = 0; i &lt;= 3; i++)
+    {
+        dfs(level + 1, sum + i);
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; n;
+    dfs(0, 0);
+
+    cout &lt;&lt; cnt;
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 5 : 합 맞는 조합</h4>
+<hr />
+<p>다섯 점수 카드 중 세 장을 골라 목표 합을 만듭니다. 카드 나열 순서는 중요하지 않으므로 같은 세 장의 순서만 바꾼 결과는 합칩니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>다섯 수 중 서로 다른 세 수를 고릅니다. 세 수의 합이 목표와 같은 조합을 모두 찾으세요. 고른 순서는 구별하지 않습니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 서로 다른 정수 5개와 목표 합입니다.</p>
+<ul><li>출력</li></ul>
+<p>오름차순으로 배열한 세 수를 사전순으로 한 줄씩, 없으면 EMPTY를 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>1 2 3 4 5 9</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 3 5<br />2 3 4</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />1과 3과 5, 또는 2와 3과 4 → 둘 다 합 9</p>
+<p>1,3,5와 2,3,4 두 조합의 합이 9입니다. 각 조합은 작은 값부터 표시합니다.<br /><b>실행에서 확인할 장면</b> 동일 조합이 다른 순서로 중복되지 않는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 불가능한 목표 합으로 실행하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int cards[5];
+int path[3];
+int n;
+
+//combination
+void dfs(int level, int sum, int idx)
+{
+    if (idx &gt; 5) return;
+    if (level &gt; 3) return;
+
+    if (sum == n &amp;&amp; level == 3)
+    {
+        for (int i = 0; i &lt; 3; i++)
+            cout &lt;&lt; path[i] &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; endl;
+        return;
+    }
+
+    path[level] = cards[idx];
+    dfs(level + 1, sum + cards[idx], idx + 1);
+
+    path[level] = 0;
+    dfs(level, sum, idx + 1);
+}
+
+int main()
+{
+    for (int i = 0; i &lt; 5; i++)
+        cin &gt;&gt; cards[i];
+    cin &gt;&gt; n;
+    dfs(0, 0, 0);
+
+    return 0;
+}</code></pre>
+<ul><li><code>if (idx > 5) return;</code> : str의 길이가 idx를 벗어나는 5를 사용하는 이유 마지막 카드를 사용한다고 했을때 종단점에는 idx + 1 이 넘어간다</li></ul>
+<h4 id="h-3">테스트 6 : 단순 경로 개수</h4>
+<hr />
+<p>연결된 시설을 여행하면서 같은 시설에 두 번 들르지 않는 경로를 셉니다. 서로 다른 경로는 각자 독립적으로 방문 상태를 갖습니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>무방향 그래프에서 한 경로 안의 노드 재방문 없이 start→end 경로 수를 구하세요.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄은 노드 수 N과 연결 수 M입니다. 번호는 0부터 N−1까지입니다. 다음 M줄에는 번호 두 개씩을 입력합니다. 두 번호는 양쪽으로 오갈 수 있는 연결입니다. 이어지는 줄의 입력은 출발점과 도착점입니다.</p>
+<ul><li>출력</li></ul>
+<p>한 경로에서 같은 노드를 두 번 밟지 않는 경로 수를 출력합니다. 없으면 0을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>4 5<br />0 1<br />0 2<br />1 2<br />1 3<br />2 3<br />0 3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />1과 2 중 하나만 지나는 길 두 가지 → 두 곳을 모두 지나는 길 두 가지</p>
+<p>0-1-3, 0-2-3뿐 아니라 1과 2를 함께 거치는 두 경로도 있습니다. 합계는 네 경로입니다.<br /><b>실행에서 확인할 장면</b> 경로를 끝낸 뒤 방문 표시가 복구되는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 직행 간선 0-3을 추가하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int nodeNum, linkNum;
+vector&lt;vector &lt;int&gt;&gt; gragh;
+int cnt = 0;
+int startNode, endNode;
+
+
+void dfs(vector&lt;bool&gt; visited, int node)
+{
+    if (node == endNode)
+        cnt++;
+    
+    visited[node] = true;
+
+    for (int i = 0; i &lt; nodeNum; i++)
+    {
+        if (!gragh[node][i]) continue;
+        if (visited[i]) continue;
+        
+        dfs(visited, i);
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; nodeNum &gt;&gt; linkNum;
+    gragh = vector&lt;vector&lt;int&gt;&gt;(nodeNum, vector&lt;int&gt;(nodeNum, 0));
+    for (int i = 0; i &lt; linkNum; i++)
+    {
+        int a, b;
+        cin &gt;&gt; a &gt;&gt; b;
+        gragh[a][b] = 1;
+        gragh[b][a] = 1;
+    }
+    cin &gt;&gt; startNode &gt;&gt; endNode;
+
+    vector&lt;bool&gt; visit(nodeNum, false);
+
+    dfs(visit, startNode);
+
+    cout &lt;&lt; cnt;
+
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 7 : 필수 문자 조합</h4>
+<hr />
+<p>세 명의 참가팀을 고르되 필수 담당자 C를 반드시 포함합니다. 팀원 순서는 구별하지 않으며 같은 사람을 중복 선택하지 않습니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>A, B, C, D 중 서로 다른 세 글자를 골라 지정한 글자를 포함하는 조합만 남깁니다. 고른 순서는 따지지 않습니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 반드시 포함할 대문자 한 개(A부터 D 중 하나)입니다.</p>
+<ul><li>출력</li></ul>
+<p>각 조합의 세 문자를 오름차순으로 붙여 사전순으로 한 줄씩 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>C</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>ABC<br />ACD<br />BCD</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />전체 네 조합 중 ABD만 C가 없음</p>
+<p>ABC,ACD,BCD는 C를 포함합니다. ABD는 인원 수가 맞아도 필수 담당자가 없어 제외합니다.<br /><b>실행에서 확인할 장면</b> 필수 문자가 실제 경로 안에 있는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 선택 수 1로 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+char c;
+string str = &quot;ABCD&quot;;
+bool check[128];
+char path[4];
+void dfs(int level, int idx)
+{
+    if (idx &gt; 4) 
+        return;
+
+    if (level == 3 &amp;&amp; check[c])
+    {
+        cout &lt;&lt; path &lt;&lt; endl;
+        return;
+    }
+    char d = str[idx];
+    path[level] = d;
+    check[d] = true;
+    dfs(level + 1, idx + 1);
+
+    path[level] = &#x27;\0&#x27;;
+    check[d] = false;
+    dfs(level, idx + 1);
+}
+
+int main()
+{
+    cin &gt;&gt; c;
+
+    dfs(0, 0);
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 8 : 인접 금지 순열</h4>
+<hr />
+<p>작업 번호 네 개를 순서대로 배치하되 1번과 2번 작업은 붙여 놓을 수 없습니다. 양쪽 어느 순서로 붙어도 금지입니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>1부터 4까지 네 수를 한 번씩 배열합니다. 지정된 두 수가 바로 이웃하는 배치는 제외합니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 1부터 4까지의 정수 중 서로 이웃할 수 없는 서로 다른 두 수입니다.</p>
+<ul><li>출력</li></ul>
+<p>입력한 두 수가 어느 순서로도 이웃하지 않는 순열의 개수를 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>1 2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>12</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />전체 24가지 → 1과 2가 붙는 12가지 제외</p>
+<p>12뿐 아니라 21이 이웃한 배치도 제외합니다. 나머지 모든 번호를 한 번씩 쓴 유효 배치는 12개입니다.<br /><b>실행에서 확인할 장면</b> 금지 쌍의 두 방향을 모두 검사하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 금지 조건을 해제하면 24인지 확인하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int a, b;
+int cnt = 0;
+bool check[5];
+
+void dfs(int level, int pre)
+{
+    if (level &gt; 3)
+    {
+        cnt++;
+        return;
+    }
+
+    for (int i = 1; i &lt;= 4; i++)
+    {
+        if (check[i]) continue;
+        if (pre == a &amp;&amp; i == b || pre == b &amp;&amp; i == a) continue;
+        check[i] = true;
+        dfs(level + 1, i);
+        check[i] = false;
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; a &gt;&gt; b;
+    dfs(0, 0);
+    cout &lt;&lt; cnt;
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 9 : 같은 값 카드</h4>
+<hr />
+<p>같은 값이 적힌 카드 두 장이 섞여 있습니다. 모든 카드를 사용하되 카드의 물리적 구별이 아닌 보이는 숫자 수열만 서로 다른 결과로 셉니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>세 장의 카드를 모두 사용합니다. 같은 숫자가 적힌 카드도 별개의 카드이지만 완성된 숫자 순서가 같으면 한 번만 씁니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 카드 세 장에 적힌 정수입니다.</p>
+<ul><li>출력</li></ul>
+<p>서로 다른 결과를 한 줄에 세 수씩 사전순으로 출력합니다. 같은 값의 카드 위치만 바뀐 경우는 한 번만 씁니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>1 1 2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 1 2<br />1 2 1<br />2 1 1</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />2가 마지막, 가운데, 처음인 세 경우 → 1끼리 바꿔도 같은 기록</p>
+<p>두 1 카드의 자리를 맞바꿔도 같은 수열입니다. 서로 다른 결과는 112,121,211 세 개뿐입니다.<br /><b>실행에서 확인할 장면</b> 위치는 달라도 결과값이 같은 중복을 구별하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 모든 카드 값이 같은 경우를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+vector&lt;int&gt; cards(3);
+int path[3];
+bool check[3];
+void dfs(int level, int idx)
+{
+    if (level &gt; 2)
+    {
+        for (int i = 0; i &lt; 3; i++)
+            cout &lt;&lt; path[i] &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; endl;
+        return;
+    }
+
+    idx %= 3;
+    path[level] = cards[idx];
+    dfs(level + 1, idx + 1);
+}
+
+int main()
+{
+    for (int i = 0; i &lt; 3; i++)
+        cin &gt;&gt; cards[i];
+
+    sort(cards.begin(), cards.end());
+
+    dfs(0, 0);
+    dfs(0, 1);
+    dfs(0, 2);
+
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 10 : 팀 구성 최적합</h4>
+<hr />
+<p>두 사람의 점수 합이 한도를 넘지 않으면서 최대가 되는 팀을 고릅니다. 한 사람을 두 번 뽑거나 한 명만 뽑는 것은 허용하지 않습니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>점수 [2,4,6,9]에서 서로 다른 2명을 순서 없이 골라 합이 limit 이하인 최대 합을 출력하세요. 없으면 -1입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 허용되는 최대 점수 합 limit입니다.</p>
+<ul><li>출력</li></ul>
+<p>한도를 넘지 않는 두 사람 점수 합 중 최댓값, 없으면 -1을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>11</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>11</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />2+9는 11로 한도에 맞음 → 4+9와 6+9는 한도 초과</p>
+<p>점수 2와 9를 고르면 합계 11로 한도에 맞습니다. 4와 9의 13은 더 커도 한도를 넘어 제외합니다.<br /><b>실행에서 확인할 장면</b> 초과한 조합과 현재 최댓값을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> limit=5와 6을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int scores[4] = { 2,4,6,9 };
+int maxVal = INT_MIN;
+int limit;
+
+void dfs(int sum, int idx, int level)
+{
+    if (level &gt; 1)
+    {
+        if (sum &lt;= limit &amp;&amp; maxVal &lt; sum)
+            maxVal = sum;
+        return;
+    }
+    if (idx &gt; 3)
+    {
+        return;
+    }
+
+    dfs(sum + scores[idx], idx + 1, level + 1);
+    dfs(sum, idx + 1, level);
+}
+
+int main()
+{
+    cin &gt;&gt; limit;
+
+    dfs(0,0,0);
+
+    if (maxVal == INT_MIN)
+    {
+        cout &lt;&lt; -1;
+        return 0;
+    }
+
+    cout &lt;&lt; maxVal;
+
+    return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="4b0fee753fc3824e942a01b9734b2ade.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="438fee753fc3814aa4bad28fe6534bf6.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

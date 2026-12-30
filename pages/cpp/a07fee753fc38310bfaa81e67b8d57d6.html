@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV07 Recursion Traversal Order | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV07 Recursion Traversal Order</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV07 Recursion Traversal Order</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 알고리즘</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-09-20</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번: 재귀함수 경로 추적 [그림 그리기]</h4>
+<p>Level2에 도달했을 때마다, path를 모두 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>AA<br />AB<br />AC<br />BA<br />BB<br />BC<br />CA<br />CB<br />CC<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+char path[10] = {};
+
+void f(int level)
+{
+	if (level &gt;= 2)
+	{
+		cout &lt;&lt; path &lt;&lt; &#x27;\n&#x27;;
+		return;
+	}
+
+	for (int i = &#x27;A&#x27;; i &lt;= &#x27;C&#x27;; i++)
+	{
+		path[level] = i;
+		f(level + 1);
+		path[level] = &#x27;\0&#x27;;
+	}
+}
+
+int main()
+{
+	f(0);
+	return 0;	
+}</code></pre>
+<h4 id="h-2">연습 문제 2번: 같은 문장 찾기</h4>
+<p>> <cstring> strcmp를 사용해서 문제를 풀어주세요.</p>
+<p>세문장을 입력 받으세요. (최대글자는 10글자)<br />세문장이 모두 같으면 "WOW"<br />두문장이 같으면 "GOOD"<br />모두 다르면 "BAD" 를 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>abcd<br />abcd<br />abcd</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>WOW<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[3][10] = {};
+	// input
+	for (int i = 0; i &lt; 3; i++)
+		cin &gt;&gt; arr[i];
+
+	// cmp
+	bool a_b = strcmp(arr[0], arr[1]);
+	bool a_c = strcmp(arr[0], arr[2]);
+
+	int result = a_b + a_c;
+
+	if (result == 0)
+		cout &lt;&lt; &quot;WOW&quot;;
+	else if (result == 1)
+		cout &lt;&lt; &quot;GOOD&quot;;
+	else
+		cout &lt;&lt; &quot;BAD&quot;;
+		
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번: 경로 이름은 BGTK [그림 그리기]</h4>
+<p>다음과 같은 구조로 Level을 입력받고<br />입력받은 Level에 도달했을 때<br />path를 출력 해주세요.<br />(2 <= LEVEL <= 4)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>BB<br />BG<br />BT<br />BK<br />GB<br />GG<br />GT<br />GK<br />TB<br />TG<br />TT<br />TK<br />KB<br />KG<br />KT<br />KK<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int dest = 0;
+char path[20] = {};
+char node[4] = { &#x27;B&#x27;, &#x27;G&#x27;, &#x27;T&#x27;, &#x27;K&#x27; };
+
+void f(int level)
+{
+	if (level == dest)
+	{
+		cout &lt;&lt; path &lt;&lt; &#x27;\n&#x27;;
+		return;
+	}
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		path[level] = node[i];
+		f(level + 1);
+		path[level] = &#x27;\0&#x27;;
+	}
+}
+
+int main()
+{
+	cin &gt;&gt; dest;
+	f(0);
+}</code></pre>
+<h4 id="h-2">연습 문제 4번: Up & Down</h4>
+<p>up 또는 down 문장을 5개 입력 받으세요.<br />주인공이 1층에 서있는데<br />up이 입력으로 들어오면 2층으로 가고 (up 입력시 한층 올라감)<br />down이 들어오면 B1층으로 갑니다. (down 입력시 한층 내려감)<br />up/down 을 5회 입력 받았을 때 주인공의 위치를 출력 하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>up<br />down<br />down<br />down<br />down</td>
+<td>up<br />up<br />up<br />up<br />up</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>B3</td>
+<td>F6</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int floor = 1;
+	char cmd[5][5] = {};
+
+	for (int i = 0; i &lt; 5; i++)
+	{
+		cin &gt;&gt; cmd[i];
+
+		if (!strcmp(cmd[i], &quot;up&quot;))
+			floor += 1;
+		else
+			floor -= 1;
+	}
+
+	if (floor &gt; 0)
+		cout &lt;&lt; &quot;F&quot; &lt;&lt; floor;
+	else
+		cout &lt;&lt; &quot;B&quot; &lt;&lt; abs(floor-1);
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번: 청소당번 [그림 그리기]</h4>
+<p>1 ~ n 명의 친구가 4일치 청소당번 순서를 정하려고 합니다.<br />첫번째 친구가 4일치 모두 청소할 수도 있고, 다양한 경우가 발생합니다.<br />ex) n = 3명일때 가능한 청소스케쥴<br />1111 / 1112 / 1113 / 1121 / 1122 / ... / 3332 / 3333<br />n명에 대해, 4일 동안의 청소스케줄을 모두 출력하는 프로그램을 작성해주세<br />요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1111<br />1112<br />1121<br />1122<br />1211<br />1212<br />1221<br />1222<br />2111<br />2112<br />2121<br />2122<br />2211<br />2212<br />2221<br />2222</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+char order[5] = {};
+int n;
+
+void p(int day)
+{
+	if (day == 4)
+	{
+		cout &lt;&lt; order &lt;&lt; &#x27;\n&#x27;;
+		return;
+	}
+
+	for (int i = 0; i &lt; n; i++)
+	{
+		order[day] = i + &#x27;1&#x27;;
+		p(day + 1);
+		order[day] = &#x27;\0&#x27;;
+	}
+}
+
+int main()
+{
+	cin &gt;&gt; n;
+	p(0);
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번: 가장 긴문장, 짧은 문장은 어디에</h4>
+<p>string 1차원 배열에 네문장을 입력 받으세요.<br />가장 긴 문장과 가장 짧은 문장이 몇번째 index에 있는 문장인지 index를 출<br />력 해주세요</p>
+<blockquote class="notion-quote"><p>[hint]<br />문장의 길이를 구하는 방법<br />string a = "mincoding";<br />int len = a.length();</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>apple<br />microsoft<br />google<br />xiaomi</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>긴문장:1<br />짧은문장:0<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	string a[4];
+	for (int i = 0; i &lt; 4; i++)
+		cin &gt;&gt; a[i];
+
+	int min = 0;
+	int max = 0;
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		int len = a[i].length();
+
+		if (a[min].length() &gt; len)
+			min = i;
+
+		if (a[max].length() &lt; len)
+			max = i;
+	}
+	cout &lt;&lt; &quot;긴문장:&quot; &lt;&lt; max &lt;&lt; &#x27;\n&#x27;
+		&lt;&lt; &quot;짧은문자:&quot; &lt;&lt; min;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 7번: 몇번째 행운 [그림 그리기]</h4>
+<p>위와 같은 트리모양으로 재귀호출 프로그램을 만드려 합니다.<br />Level 3에 도착했을때 입력 받은 PATH가 몇번째로 만들어지는지 출력 해주<br />세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>AAD</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4번째</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+char path[4] = {};
+char arr[4] = {};
+int cnt = 0;
+
+void f(int level)
+{
+	if (level == 3)
+	{
+		cnt++;
+		if (!strcmp(path, arr))
+			cout &lt;&lt; cnt &lt;&lt; &quot;번쨰&quot;;
+		return;
+	}
+	for (int i = &#x27;A&#x27;; i &lt;= &#x27;D&#x27;; i++)
+	{
+		path[level] = i;
+		f(level + 1);
+		path[level] = &#x27;\0&#x27;;
+	}
+}
+
+int main()
+{
+	cin &gt;&gt; arr;
+	f(0);
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 8번: 배열에서 MAX MIN 찾기</h4>
+<p>아래와 같이 3차 배열을 하드코딩 해 주세요<br />2 4        2 3       7 3<br />1 5         3 6       1 5<br />[0]          [1]        [2]<br />숫자 한개를 입력 받고, 입력받은 배열 위치의 MAX와 MIN값을 출력 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>MAX=6<br />MIN=2</td>
+<td>MAX=5<br />MIN=1</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int arr[3][2][2] =
+{
+	{
+		{2, 4},
+		{1, 5}
+	}
+	,
+	{
+		{2, 3},
+		{3, 6}
+	}
+	,
+	{
+		{7, 3},
+		{1, 5}
+	}
+};
+
+int main()
+{
+	int idx;
+	cin &gt;&gt; idx;
+
+	int max = INT_MIN;
+	int min = INT_MAX;
+
+	for (int i = 0; i &lt; 2; i++)
+	{
+		for (int j = 0; j &lt; 2; j++)
+		{
+			int num = arr[idx][i][j];
+
+			if (min &gt; num)
+				min = num;
+
+			if (max &lt; num)
+				max = num;
+		}
+	}
+
+	cout &lt;&lt; &quot;MAX=&quot; &lt;&lt; max &lt;&lt; &#x27;\n&#x27; &lt;&lt;
+		&quot;MIN=&quot; &lt;&lt; min;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 9번: 암호 해독하기</h4>
+<p>암호표에 암호문들이 있습니다.<br /><br /><암호표><br />Jason<br />Dr.tom<br />EXEXI<br />GK12P<br />POW<br /><br />암호문을 입력 받아주세요.<br />암호가 맞으면 "암호해제" 라고 출력,<br />암호가 틀리면 "암호틀림" 라고 출력 해주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>abc</td>
+<td>Jason</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>암호틀림</td>
+<td>암호해제</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	string input;
+	cin &gt;&gt; input;
+
+	string PW[5] =
+	{
+		&quot;Jason&quot;,
+		&quot;Dr.tom&quot;,
+		&quot;EXEXI&quot;,
+		&quot;GK12P&quot;,
+		&quot;POW&quot;
+	};
+
+	for (auto c : PW)
+	{
+		if (c == input)
+		{
+			cout &lt;&lt; &quot;암호해제&quot;;
+			return 0;
+		}
+	}
+	cout &lt;&lt; &quot;암호틀림&quot;;
+
+	return 0;
+}</code></pre>
+<h2 id="h-2">복습 문제</h2>
+<h4 id="h-3">복습 문제 1번: 3차배열과 문자의 발견여부</h4>
+<p>ATB      AAA<br />CCB     BBC<br /> [0]          [1]<br />위 3차배열을 하드코딩 해주세요<br />그리고 문자 1개를 입력 받아주세요<br />3차배열에 입력받은 문자가 존재하면 "발견", 없다면 "미발견"이라고 출력<br />해주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>T</td>
+<td>K</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>발견<br /></td>
+<td>미발견</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[2][2][4] =
+	{
+		{
+			{&quot;ATB&quot;},
+			{&quot;CCB&quot;},
+		},
+		{
+			{&quot;AAA&quot;},
+			{&quot;BBC&quot;},
+		}
+	};
+
+	char a;
+	cin &gt;&gt; a;
+	for (int i = 0; i &lt; 2; i++)
+	{
+		for (int j = 0; j &lt; 2; j++)
+		{
+			for (int k = 0; k &lt; 3; k++)
+			{
+				if (arr[i][j][k] == a)
+				{
+					cout &lt;&lt; &quot;발견&quot;;
+					return 0;
+				}
+			}
+		}
+	}
+	cout &lt;&lt; &quot;미발견&quot;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 2번: 바람둥이 [그림 그리기]</h4>
+<p>나에게 호감을 갖고 있는 n명의 친구들이 있습니다.<br />이 중 누구와 데이트할지 ox로 데이트 조합을 출력해보려고 합니다.<br />n을 입력받고 그에 따른 데이트 조합을 모두 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>xx<br />xo<br />ox<br />oo</td>
+<td>xxx<br />xxo<br />xox<br />xoo<br />oxx<br />oxo<br />oox<br />ooo</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int n;
+char result[10] = {};
+
+void f(int level)
+{
+	if (level == n)
+	{
+		cout &lt;&lt; result &lt;&lt; &#x27;\n&#x27;;
+		return;
+	}
+	for (int i = 0; i &lt; 2; i++)
+	{
+		result[level] = i ? &#x27;o&#x27; : &#x27;x&#x27;;
+		f(level + 1);
+		result[level] = &#x27;\0&#x27;;
+	}
+
+}
+
+int main()
+{
+	cin &gt;&gt; n;
+	f(0);
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 3번: 문자를 채우다</h4>
+<p>3 x 3 x 3 으로 구성되어 있는 3차 배열을 선언 해 주세요<br />그리고 문자 하나를 입력 받습니다<br />아래 예시와 같이 입력 받은 문자부터 순차적으로 값을 채워주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>A</td>
+<td>B</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>AAA<br />AAA<br />AAA<br />BBB<br />BBB<br />BBB<br />CCC<br />CCC<br />CCC<br /></td>
+<td>BBB<br />BBB<br />BBB<br />CCC<br />CCC<br />CCC<br />DDD<br />DDD<br />DDD</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char c;
+	char arr[3][3][3];
+	cin &gt;&gt; c;
+
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; 3; j++)
+		{
+			for (int k = 0; k &lt; 3; k++)
+			{
+				arr[i][j][k] = c + i;
+				cout &lt;&lt; arr[i][j][k];
+			}
+			cout &lt;&lt; &#x27;\n&#x27;;
+		}
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 4번: 한줄a 한줄b</h4>
+<p>숫자 2개를 변수 a, b에 입력 받습니다<br />아래의 규칙에 따라 값을 3차원 배열([3][2][3])에 채워주세요<br />만약 a에 1, b에 3을 입력 받았다면, 아래와 같이 채우고 출력하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 1 1<br />3 3 3<br />1 1 1<br />3 3 3<br />1 1 1<br />3 3 3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int a, b;
+	cin &gt;&gt; a &gt;&gt; b;
+
+	int arr[3][2][3] = {};
+
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; 2; j++)
+		{
+			for (int k = 0; k &lt; 3; k++)
+			{
+				if (j) arr[i][j][k] = b;
+				else arr[i][j][k] = a;
+
+				cout &lt;&lt; arr[i][j][k] &lt;&lt; &#x27; &#x27;;
+			}
+			cout &lt;&lt; &#x27;\n&#x27;;
+		}
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 5번:</h4>
+<p><MAP><br /><br />문자 2개를 입력 받으세요.<br />MAP 배열에서 찾을 값을 이용해 price 배열의 값을 찾아야 합니다.<br />예를들어, 만약 "B3"을 입력 받았다면 MAP 배열에서 3을 찾을 수 있고<br />price배열의 3번에 해당하는 문자 G를 출력 하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>B 3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>G</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int map[3][6] =
+	{
+		3, 5, 4, 2, 2, 3,
+		1, 3 ,3, 3, 4, 2,
+		5, 4, 4, 2, 3, 5
+	};
+
+	char price[6] = &quot;TPGKC&quot;;
+
+	char c;
+	int b;
+	cin &gt;&gt; c &gt;&gt; b;
+	int a = c - &#x27;A&#x27;;
+
+	cout &lt;&lt; price[map[a][b] -1];
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 6번: 문장 정렬</h4>
+<p>길이가 다른 네 문장을 입력 받으세요. (최대글자는 10글자)<br />가장 짧은 문장부터 긴 문장까지 오름차순 정렬해서 출력 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>kfcmclo<br />zzzzz<br />abc<br />mincoding</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>abc<br />zzzzz<br />kfcmclo<br />mincoding<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[4][10] = {};
+	for (int i = 0; i &lt; 4; i++)
+		cin &gt;&gt; arr[i];
+
+	//sort
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = i + 1; j &lt; 4; j++)
+		{
+			if (strlen(arr[i]) &gt; strlen(arr[j]))
+			{
+				char temp[10] = {};
+				strcpy_s(temp, arr[i]);
+				strcpy_s(arr[i], arr[j]);
+				strcpy_s(arr[j], temp);
+			}
+		}
+	}
+
+	//print
+	for (int i = 0; i &lt; 4; i++)
+		cout &lt;&lt; arr[i] &lt;&lt; &#x27;\n&#x27;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 7번: 이니셜 뽑기</h4>
+<p>3차배열에 다음 값을 하드코딩 해주세요.(ABCD)</p>
+<p>그리고 숫자 1개를 입력 받으세요.<br />숫자에 해당하는 배열값을 출력 해주세요.<br />예로들어 0을 입력했다면</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>#<br /># #<br />###<br /># #<br /># #<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[4][5][4] =
+	{
+		{
+			{&quot; # &quot;},
+			{&quot;# #&quot;},
+			{&quot;###&quot;},
+			{&quot;# #&quot;},
+			{&quot;# #&quot;}
+		},
+		{
+			{&quot;###&quot;},
+			{&quot;# #&quot;},
+			{&quot;###&quot;},
+			{&quot;# #&quot;},
+			{&quot;###&quot;}
+		},
+		{
+			{&quot;###&quot;},
+			{&quot;# #&quot;},
+			{&quot;#  &quot;},
+			{&quot;# #&quot;},
+			{&quot;###&quot;}
+		},
+		{
+			{&quot;## &quot;},
+			{&quot;# #&quot;},
+			{&quot;# #&quot;},
+			{&quot;# #&quot;},
+			{&quot;## &quot;}
+		}
+	};
+	int a;
+	cin &gt;&gt; a;
+	for (int i = 0; i &lt; 5; i++)
+	{
+		cout &lt;&lt; arr[a][i] &lt;&lt; &#x27;\n&#x27;;
+	}
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="7dbfee753fc383f5be2201580286e49d.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="902fee753fc38345b219018612ec9aef.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

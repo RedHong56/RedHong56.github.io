@@ -10,7 +10,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <header class="topbar">
@@ -34,7 +34,6 @@
       </div>
       <p class="page-subtitle">홍순규 | 게임 프로그래머</p>
 
-      <!-- Exact Notion 2-Column Profile -->
       <div class="profile-grid">
         <aside class="profile-left">
           <div class="profile-photo">
@@ -76,7 +75,7 @@
               <img class="edu-logo" src="assets/img/logo_jungle.png" alt="크래프톤 정글 로고" />
             </div>
             <div class="edu-right">
-              <div><strong>수료</strong> | <span class="edu-school">크래프톤 정글 11기</span></div>
+              <div><strong>수료</strong> | <a class="edu-school" href="pages/krafton-jungle.html">🏕️ 크래프톤 정글 11기 ↗</a></div>
             </div>
           </div>
 
@@ -93,7 +92,7 @@
 
           <h2 class="sec-h">License</h2>
           <ul class="simple-ul">
-            <li>정보 처리 기사</li>
+            <li><a href="pages/license-eip.html">🪪 <strong>정보 처리 기사</strong> (필기 80점 · 실기 92점 합격 기록 보기)</a></li>
             <li>Pro tools 110 License - Sound Edit/Mix</li>
           </ul>
 
@@ -106,7 +105,6 @@
         </div>
       </div>
 
-      <!-- Portfolio Database -->
       <section id="portfolio">
         <div class="db-header">
           <h2 class="db-h1">Portfolio</h2>
@@ -219,7 +217,6 @@
         render();
       });
 
-      // Theme
       function applyTheme(t) {
         document.documentElement.setAttribute("data-theme", t);
         themeBtn.textContent = t === "dark" ? "Light" : "Dark";

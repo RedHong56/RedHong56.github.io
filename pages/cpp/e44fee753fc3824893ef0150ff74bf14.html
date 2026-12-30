@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV03 Direct Addressing Table, Hash Table, 패턴 찾기 | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV03 Direct Addressing Table, Hash Table, 패턴 찾기</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV03 Direct Addressing Table, Hash Table, 패턴 찾기</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">자료구조 직접구현</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-09-06</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">복습문제 12 연산자 오버로딩 활용</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <p>칸에 알파벳들이 채워져 있습니다.<br />이 알파벳들을 정렬해서 한줄로 출력 해주세요.<br />(DirectAddressTable를 사용해서 풀어주세요)</p>
+<h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>cardList 배열에 여러종류의 카드가 있습니다.<br />아래와 같이 카드를 입력받아주세요 (한 문장을 입력받아주세요, 최대 15글<br />자)<br />DAT(Direct Address Table)을 이용하여 총 몇 종류의 카드가 있는지<br />count 해서 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>ABCDACABCDE<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>5개</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char cardList[16];
+	cin &gt;&gt; cardList;
+
+	int DAT[256] = {};
+
+	for (int i = 0; i &lt; 15; i++)
+	{
+		if (cardList[i] == &#x27;\0&#x27;) break;
+		DAT[cardList[i]]++;
+	}
+
+	int cnt = 0;
+	for (int i = 0; i &lt; 256; i++)
+	{
+		if (DAT[i]) cnt++;
+	}
+
+	cout &lt;&lt; cnt &lt;&lt; &quot;개&quot;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>1~65535 번의 ID를 가진 사람들이 있습니다.<br />출입기록이 있을 때 가장 성실하게 출근한 사람이 누군지 알려주는 프로그램<br />을 작성 해주세요.<br />출입기록:<br />65000 35 42 70<br />70 35 6500 1300<br />65000 30000 38 42<br />(Direct Address Table을 사용해서 풀어주세요, 입력값은 없습니다)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>65000</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int record[3][4] =
+	{
+		65000, 35, 42, 70,
+		70, 35, 65000, 1300,
+		65000, 30000, 38, 42
+	};
+
+	int DAT[65536] = {};
+
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; 4; j++)
+		{
+			DAT[record[i][j]]++ ;
+		}
+	}
+
+	int maxIdx = 0;
+	for (int i = 1; i &lt;= 65535; i++)
+	{
+		if (DAT[maxIdx] &lt; DAT[i])
+		{
+			maxIdx = i;
+		}
+	}
+	cout &lt;&lt; maxIdx;
+	return 0;
+}</code></pre>
+<ul><li>배열이 너무 커져버리면 스택 사이즈 고려해야한다</li></ul>
+<h4 id="h-2">연습 문제 3번:</h4>
+<p>9개 숫자를 입력받고, 3x3 배열에 채워주세요.<br />1~9까지 숫자 중 어떤 숫자들이 없는지를 찾아서 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 5 5<br />1 4 9<br />2 2 1<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>6 7 8</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int arr[3][3];
+	int DAT[10] = {};
+	for (int i = 0; i &lt; 3; i++)
+		for (int j = 0; j &lt; 3; j++)
+		{
+			cin &gt;&gt; arr[i][j];
+			DAT[arr[i][j]]++;
+		}
+
+	for (int i = 1; i &lt; 10; i++)
+	{
+		if (!DAT[i]) cout &lt;&lt; i &lt;&lt; &quot; &quot;;
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번:</h4>
+<p>8글자를 입력 받아주세요.<br />가장 많이 나온 알파벳을 찾는 함수를 만들어 주세요.<br />해당 반환값을 받아 출력해주세요.<br />(1등은 한명만 존재합니다.)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>BQTABAAA<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>A</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[9];
+	cin &gt;&gt; arr;
+	int DAT[26] = {};
+
+	for (int i = 0; i &lt; 9; i++)
+	{
+		int idx = arr[i] - &#x27;A&#x27;;
+		DAT[idx]++;
+	}
+
+	int maxIdx = 0;
+	for (int i = 0; i &lt; 26; i++)
+	{
+		if (DAT[maxIdx] &lt; DAT[i])
+		{
+			maxIdx = i;
+		}
+	}
+	cout &lt;&lt; (char)(maxIdx + &#x27;A&#x27;);
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번:</h4>
+<p>3x3 town배열을 하드코딩 해주세요.<br />CDA<br />BMZ<br />QPO<br />블랙리스트 네명을 입력 받고,<br />마을에 블랙리스트에 해당하는 사람이 몇 명 있는지 출력하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>BTCK</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2명</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char town[3][4] =
+	{
+		{&quot;CDA&quot;},
+		{&quot;BMZ&quot;},
+		{&quot;QPO&quot;}
+	};
+	int check[256] = {};
+	char black[5];
+	cin &gt;&gt; black;
+
+	for (int i = 0; i &lt; 3; i++)
+		for (int j = 0; j &lt; 3; j++)
+			check[town[i][j]]++;
+
+	int cnt = 0;
+	for (int i = 0; i &lt; 5; i++)
+	{
+		char c = black[i];
+
+		if (check[c]) cnt++;
+	}
+
+	cout &lt;&lt; cnt &lt;&lt; &quot;명&quot;;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번:</h4>
+<p>칸에 알파벳들이 채워져 있습니다.<br />	"ABC",<br />	"AGH",<br />	"HIJ",<br />	"KAB",<br />	"ABC"<br />이 알파벳들을 정렬해서 한줄로 출력 해주세요.<br />(DirectAddressTable를 사용해서 풀어주세요)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>AAAABBBCCGHHIJK</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[5][4] =
+	{
+		&quot;ABC&quot;,
+		&quot;AGH&quot;,
+		&quot;HIJ&quot;,
+		&quot;KAB&quot;,
+		&quot;ABC&quot;
+	};
+	int DAT[256] = {};
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		for (int j = 0; j &lt; 4; j++)
+		{
+			DAT[arr[i][j]]++;
+		}
+	}
+
+	for (int i = &#x27;A&#x27;; i &lt;= &#x27;Z&#x27;; i++)
+	{
+		if (DAT[i])
+		{
+			for (int j = 0; j &lt; DAT[i]; j++)
+				cout &lt;&lt; (char)i;
+		}
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<p>기차(train)에 탄 사람들 중에 우리팀이 있는지 찾으려 합니다.<br />Train : 3 7 6 4 2 9 1 7<br />우리팀(team)을 입력 받고<br />우리팀이 기차에서 몇번부터~몇번째 칸에 탑승하고 있는지 출력 하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>7 6 4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1번~3번 칸</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int train[8] = { 3, 7, 6, 4, 2, 9, 1, 7 };
+int team[3] = {};
+
+bool IsExist(int idx)
+{
+	for (int i = 0; i &lt; 3; i++)
+	{
+		if (team[i] != train[idx + i]) return 0;
+	}
+	return 1;
+}
+
+int main()
+{
+	for (int i = 0; i &lt; 3; i++) cin &gt;&gt; team[i];
+
+	for (int i = 0; i &lt;= 4; i++)
+	{
+		if (IsExist(i))
+		{
+			cout &lt;&lt; i &lt;&lt; &quot;번~&quot; &lt;&lt; i + 2 &lt;&lt; &quot;번 칸&quot;;
+			break;
+		}
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 8번:</h4>
+<p>아래는 아파트를 배열으로 나타낸 사진 입니다.<br />맨 아래는 1층 (15 2 6)<br />맨 꼭대기층은 5층 (15 18 17) 입니다.<br />이 배열을 하드코딩 해 주세요.<br />15, 18, 17<br />4, 6, 9<br />10, 1, 3<br />7, 8, 9<br />15, 2, 6<br />숫자 3개를 family 배열에 입력 받으세요.<br />이 family가 몇층에 사는지 isPattern 함수를 이용해서 문제를 풀어 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>7 8 9</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2층</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int apt[5][3] =
+{
+	15, 2, 6,
+	7, 8, 9,
+	10, 1, 3,
+	4, 6, 9,
+	15, 18, 17
+};
+int family[3] = {};
+
+bool isPattern(int floor)
+{
+	for (int x = 0; x &lt; 3; x++)
+	{
+		if (family[x] != apt[floor][x])
+		{
+			return 0;
+		}
+	}
+	return 1;
+}
+
+
+int main()
+{
+	for (int i = 0; i &lt; 3; i++) cin &gt;&gt; family[i];
+
+	for (int floor = 0; floor &lt; 5; floor++)
+	{
+		if (isPattern(floor))
+		{
+			cout &lt;&lt; floor + 1 &lt;&lt; &quot;층&quot;;
+			break;
+		}
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 9번:</h4>
+<p>1, 3, 3, 5, 1,<br />	3, 6, 2, 4, 2,<br />	1, 9, 2, 6, 5<br />위 배열을 하드코딩 하세요.<br />그리고 숫자 1개를 변수 n에다가 입력 받으세요.<br />위 배열에는 똑같은 숫자가 여러개가 존재합니다.<br />예로들어 숫자 1은 3개 존재하고,<br />숫자6은 2개 존재합니다.<br />n개 존재하는 숫자를 출력하는 프로그램을 작성 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 2 3</td>
+<td>5 6</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int arr[3][5] =
+	{
+		1, 3, 3, 5, 1,
+		3, 6, 2, 4, 2,
+		1, 9, 2, 6, 5
+	};
+	int a;
+	cin &gt;&gt; a;
+	int ADT[10] = {};
+
+	for (int i = 0; i &lt; 3; i++)
+		for (int j = 0; j &lt; 5; j++)
+			ADT[arr[i][j]]++;
+
+	for (int i = 0; i &lt; 10; i++)
+	{
+		if (ADT[i] == a) cout &lt;&lt; i &lt;&lt; &#x27; &#x27;;
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 10번:</h4>
+<p>Person 클래스를 설계하라. Perseon 클래스는 이름, 주소, 전화 번호를 멤<br />버 변수로 가진다.<br />하나이 상의 생성자를 정의하고 각 멤버 변수에 대하여 Get와 Set 함수를 작성하라.</p>
+<pre class="code-block"><code class="lang-c++">이름을 입력하세요 :김철수
+주소를 입력하세요 :서울시
+연락처를 입력하세요 : 010-1101-2202
+ID를 입력하세요 :110
+마일리지를 입력하세요 :1500
+-----고객정보-----
+이름: 김철수
+주소: 서울시
+연락처: 010-1101-2202
+고객ID: 110
+마일리지: 1500</code></pre>
+<p>그리고 위와 같이 객체를 하나 생성한후 이름, 주소, 연락처, ID, 마일리지를 입력받고<br />출력하는 프로그램을 만들어라.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+class Person
+{
+public:
+	Person()
+	{
+		mName[0] = &#x27;\0&#x27;;
+		mAdd[0] = &#x27;\0&#x27;;
+		mNum[0] = &#x27;\0&#x27;;
+		mId = 0;
+		mMile = 0;
+	}
+	void SetName()
+	{
+		cout &lt;&lt; &quot;이름을 입력하세요 :&quot;;
+		cin &gt;&gt; mName;
+	}
+	void GetName()
+	{
+		cout &lt;&lt; &quot;이름: &quot; &lt;&lt; mName &lt;&lt; endl;
+	}
+	void SetAdd()
+	{
+		cout &lt;&lt; &quot;주소를 입력하세요 :&quot;;
+		cin &gt;&gt; mAdd;
+	}
+	void GetAdd()
+	{
+		cout &lt;&lt; &quot;주소: &quot; &lt;&lt; mAdd &lt;&lt; endl;
+	}
+	void SetNum()
+	{
+		cout &lt;&lt; &quot;연락처를 입력하세요 :&quot;;
+		cin &gt;&gt; mNum;
+	}
+	void GetNum()
+	{
+		cout &lt;&lt; &quot;연락처: &quot; &lt;&lt; mNum &lt;&lt; endl;
+	}
+	void SetId()
+	{
+		cout &lt;&lt; &quot;ID를 입력하세요 :&quot;;
+		cin &gt;&gt; mId;
+	}
+	void GetId()
+	{
+		cout &lt;&lt; &quot;고객ID: &quot; &lt;&lt; mId &lt;&lt; endl;
+	}
+	void SetMile()
+	{
+		cout &lt;&lt; &quot;마일리지를 입력하세요 :&quot;;
+		cin &gt;&gt; mMile;
+	}
+	void GetMile()
+	{
+		cout &lt;&lt; &quot;마일리지: &quot; &lt;&lt; mMile &lt;&lt; endl;
+	}
+	void SetClinet()
+	{
+		SetName();
+		SetAdd();
+		SetNum();
+		SetId();
+		SetMile();
+	}
+	void GetClient()
+	{
+		cout &lt;&lt; &quot;-----고객정보-----&quot; &lt;&lt; endl;
+		GetName();
+		GetAdd();
+		GetNum();
+		GetId();
+		GetMile();
+	}
+private:
+	char mName[10];
+	char mAdd[10];
+	char mNum[15];
+	int mId;
+	int mMile;
+};
+
+int main()
+{
+	Person P;
+	P.SetClinet();
+	P.GetClient();
+	return 0;
+}</code></pre>
+<h2 id="h-2">복습 문제</h2>
+<h4 id="h-3">복습 문제 1번:</h4>
+<p>G K G<br />-  -  -<br />문자 3개를 배열의 빈 칸에다가 입력 받고, 빈칸에 채워주세요.<br />총 6개의 문자에서 같은 문자가 3개이상(>=3) 존재 하는지 검사하는 소스코<br />드를 작성해주세요.<br />존재하면 "있음" 출력<br />존재하지 않으면 "없음" 출력<br />예로들어 A B C를 입력받으면<br />배열에는 G K G A B C 이렇게 6개 문자가 있습니다.<br />여기서 같은문자 3개이상 존재하는 문자는 없으니<br />"없음" 이 답입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>A B C</td>
+<td>G A B</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>없음</td>
+<td>있음</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[2][3] = {&#x27;G&#x27;, &#x27;K&#x27;, &#x27;G&#x27;};
+	for (int i = 0; i &lt; 3; i++) cin &gt;&gt; arr[1][i];
+
+	int DAT[256] = {};
+
+	for (int i = 0; i &lt; 2; i++)
+		for (int j = 0; j &lt; 3; j++)
+			DAT[arr[i][j]]++;
+
+	bool exist = false;
+	for (int i = &#x27;A&#x27;; i &lt;= &#x27;Z&#x27;; i++)
+	{
+		if (DAT[i] &gt;= 3)
+		{
+			exist = true;
+			break;
+		}
+	}
+	if (exist) cout &lt;&lt; &quot;있음&quot;;
+	else cout &lt;&lt; &quot;없음&quot;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 2번:</h4>
+<p>6개 숫자를 입력 받으세요.<br />같은 숫자가 존재하는지 확인하고 출력 해주세요.<br />존재O  =>  "도플갱어 발견" 출력<br />존재X  =>  "미발견" 출력</p>
+<ul><li>충분한 설계를 하신 후 풀어주시면 됩니다</li></ul>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 3 3 5 1 4<br /></td>
+<td>1 2 3 4 5 6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>도플갱어 발견<br /></td>
+<td>미발견</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int arr[6];
+
+	for (int i = 0; i &lt; 6; i++) 
+		cin &gt;&gt; arr[i];
+
+	int DAT[128] = {};
+	bool dop = false;
+	for (int i = 0; i &lt; 6; i++)
+	{
+		if (DAT[arr[i]]) 
+		{
+			dop = true;
+			break;
+		}
+		DAT[arr[i]]++;
+	}
+
+	if (dop) cout &lt;&lt; &quot;도플갱어 발견&quot;;
+	else cout &lt;&lt; &quot;미발견&quot;;
+		
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 3번:</h4>
+<p>한문장을 입력 받으세요.(최대 10글자)<br />그리고 가장 많은 알파벳이 어떤 알파벳인지 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>AKFBBQAAK</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>A</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int DAT[256] = {};
+	char arr[11] = {&#x27;\0&#x27;};
+	cin &gt;&gt; arr;
+
+	int maxChar = 0;
+	for (int i = 0; i &lt; 11; i++)
+	{
+		if (arr[i] == &#x27;\0&#x27;) break;
+		
+		if (DAT[maxChar] &lt; ++DAT[arr[i]])
+		{
+			maxChar = arr[i];
+		}
+	}
+	cout &lt;&lt; (char) maxChar;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 4번:</h4>
+<p>하마는 여러충치를 가지고 있는데, 입을 닫으면 이빨끼리 부딪칩니다.<br />이때 충치끼리 닿으면 하마가 아파합니다.<br />up 2번치아와 down 2번치아는 충치라서 닿으면 하마가 고통을 느낍니다.<br />윗니와 아랫니 상태를 입력받고, 고통을 느끼는 치아의 갯수를 출력 하세요.</p>
+<p>UP      치아: 1 0 1 0 1<br />Down 치아: 0 1 1 0 0</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 0 1 0 1<br />0 1 1 0 0<br /></td>
+<td>1 1 1 1 1<br />1 1 1 1 1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1개</td>
+<td>5개</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+bool checkPain(bool (*arr)[5], int i)
+{
+	if (arr[0][i] &amp;&amp; arr[1][i]) return true;
+
+	return false;
+}
+
+int main()
+{
+	bool tooth[2][5];
+
+	for (int i = 0; i &lt; 2; i++)
+		for (int j = 0; j &lt; 5; j++)
+			cin &gt;&gt; tooth[i][j];
+
+	int cnt = 0;
+	for (int i = 0; i &lt; 5; i++)
+	{
+		if (checkPain(tooth, i))
+			cnt++;
+	}
+
+	cout &lt;&lt; cnt &lt;&lt; &quot;개&quot;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 5번:</h4>
+<p>아래 문장을 하드코딩 해 주세요<br />ATKPTCABC<br />그리고 두 문자를 입력받아주세요<br />첫번째 문자는 왼쪽에서부터 오른쪽으로 검색 해 주세요<br />두번째 문자는 오른쪽에서부터 왼쪽으로 검색 해 주세요<br />검색해서 가장 먼저 발견되는 글자들이 얼마나 떨어져 있는지 출력하세요<br />만약 P와 A를 입력받았다면 정답은 3 입니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>P A</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int dist(char *arr, char a, char b)
+{
+	int aIdx = 0, bIdx = 0;
+	for (int i = 0; i &lt; 11; i++)
+	{
+		if (aIdx &amp;&amp; bIdx) return bIdx - aIdx;
+
+		if (arr[i] == a) aIdx = i;
+
+		if (arr[i] == b) bIdx = i;
+	}
+	return -1;
+}
+
+int main()
+{
+	char arr[10] = {&quot;ATKPTCABC&quot;};
+
+	char left, right;
+	cin &gt;&gt; left &gt;&gt; right;
+
+	cout &lt;&lt; dist(arr, left, right);
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 6번:</h4>
+<p>3, 5, 1,<br />4, 2, 6<br />위에 win 배열에 합격자 명단이 있습니다.<br />people의 번호를 입력 받고,<br />네명의 합격 여부를 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 5 7 0<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1번 합격<br />5번 합격<br />7번 불합격<br />0번 불합격</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int win[2][3] =
+{
+	3, 5, 1,
+	4, 2, 6
+};
+
+int people[4];
+
+bool check(int idx)
+{
+	bool result = false;
+
+	for(int i =0; i&lt;2; i++)
+		for (int j = 0; j &lt; 3; j++)
+		{
+			if (win[i][j] == people[idx])
+			{
+				result = true;
+				break;
+			}
+		}
+
+	return result;
+}
+
+int main()
+{
+	for (int i = 0; i &lt; 4; i++) cin &gt;&gt; people[i];
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		if (check(i)) cout &lt;&lt; people[i] &lt;&lt; &quot;번 합격&quot; &lt;&lt; endl;
+		else cout &lt;&lt; people[i] &lt;&lt; &quot;번 불합격&quot; &lt;&lt; endl;
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 7번:</h4>
+<p>"CODING" 문장을 vect라는 배열에 하드코딩 해 주세요<br />이제 찾을 문자 개수 n과 문자들을 입력 받습니다.<br />입력받은 각 문자가 vect배열에 존재하는지 출력 해 주세요.<br />존재하면 O, 존재하지 않으면 X를 출력 해 주세요.</p>
+<ul><li>DAT(Direct Address Table)을 이용하시면 됩니다</li></ul>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>5<br />A B C D E<br /></td>
+<td>3<br />I N G</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>XXOOX</td>
+<td>OOO</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int DAT[128] = {};
+bool check(char a)
+{
+	if (DAT[a]) return true;
+	return false;
+}
+
+int main()
+{
+	char vect[7] = &quot;CODING&quot;;
+
+	for (int i = 0; i &lt; 7; i++) 
+		DAT[vect[i]]++;
+
+	int len;
+	cin &gt;&gt; len;
+
+	char arr[7] = { &#x27;\0&#x27; };
+	for (int i = 0; i &lt; len; i++)
+	{
+		cin &gt;&gt; arr[i];
+		if (check(arr[i])) cout &lt;&lt; &#x27;O&#x27;;
+		else cout &lt;&lt; &#x27;X&#x27;;
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 8번:</h4>
+<p>세 문장을 입력받고<br />같은글자가 한글자라도 없으면 Perfect<br />아니면 No를 출력 해 주세요. (한문 장안에 중복된 글자 체크)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>ABCDEF<br />GHIJKLMN<br />OPQR</td>
+<td>BBQWORLD<br />ABCWORLD<br />ZYM</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>Perfect</td>
+<td>No</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[3][64];
+	for (int i = 0; i &lt; 3; i++) cin &gt;&gt; arr[i];
+
+	int DAT[128] = {};
+
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; 64; j++)
+		{
+			if (arr[i][j] == &#x27;\0&#x27;) break;
+
+			if (DAT[arr[i][j]])
+			{
+				cout &lt;&lt; &quot;NO&quot;;
+				return 0;
+			}
+			DAT[arr[i][j]]++;
+		}
+	}
+	cout &lt;&lt; &quot;Perfect&quot;;
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 9번:</h4>
+<p>한문장을 입력 받고, 중복 알파벳을 제거한 후 알파벳 순서대로 출력 해주세<br />요.<br />(A~F글자, 최대 10글자, direct address table 자료구조를 이용해주세요)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>ABBACCDEA</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>ABCDE</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[11];
+	cin &gt;&gt; arr;
+
+	int DAT[128] = {};
+
+	for (int i = 0; i &lt; 11; i++)
+	{
+		DAT[arr[i]]++;
+	}
+
+	for (int i = &#x27;A&#x27;; i &lt;= &#x27;Z&#x27;; i++)
+	{
+		if (DAT[i]) cout &lt;&lt; (char)i;
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 10번:</h4>
+<p>한문장을 입력받고, 각 글자마다 수를 출력 해주세요.<br />최대 10글자 까지 입력될 수 있습니다<br />(DirectAddressTable을 이용해주세요)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>BTABATP<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>A:2<br />B:2<br />P:1<br />T:2<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	char arr[11];
+	cin &gt;&gt; arr;
+
+	int DAT[128] = {};
+
+	for (int i = 0; i &lt; 11; i++)
+	{
+		DAT[arr[i]]++;
+	}
+
+	for (int i = &#x27;A&#x27;; i &lt;= &#x27;Z&#x27;; i++)
+	{
+		if (DAT[i])
+		{
+			cout &lt;&lt; (char)i &lt;&lt; &quot;:&quot; &lt;&lt; DAT[i] &lt;&lt; endl;
+		}
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 11번:</h4>
+<p>한 문장을 입력 받으세요.<br />한 문장에서 GHOST 단어가 존재하는지 찾아서 출력 해 주세요.<br />QGHOSTA를 입력 받았다면<br />입력받은 문장안에 GHOST 가 존재 하므로 존재를 출력 해 주세요.<br />ABGOSAT를 입력 받았다면<br />입력받은 문장안에 GHOST가 존재 하지 않으므로 존재하지 않음 을 출력 해<br />주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>QGHOSTA<br /></td>
+<td>QGHOSAA<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>존재</td>
+<td>존재하지 않음</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+char arr[11];
+char ghost[6] = &quot;GHOST&quot;;
+
+bool check(int idx)
+{
+	for (int i = 0; i &lt; 5; i++)
+	{
+		if (ghost[i] != arr[idx + i]) return false;
+	}
+	return true;
+}
+int main()
+{
+	cin &gt;&gt; arr;
+	
+	bool exist = false;
+	for (int i = 0; i &lt; strlen(arr) - 5; i++)
+	{
+		if (exist = check(i))
+			break;
+	}
+
+	if (exist) cout &lt;&lt; &quot;존재&quot;;
+	else cout &lt;&lt; &quot;존재하지 않음&quot;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 12번:</h4>
+<p>시간을 나타내는 Time 클래스를 만들어보자<br />Time 클래에서는 시(int hour_), 분(int minute), 초(int second_)를 나타내는 멤버 변수를 포함하고 있다.<br />다음 main 함수와 실행 결과를 참고하여 두 객체 사이의 + 연산인 가능하도록 만들어 보라.</p>
+<pre class="code-block"><code class="lang-c++">// 예시
+int main()
+{
+	Time time1(4, 50, 40);
+	Time time2(3, 40, 30);
+	Time time3 = time1 + time2;
+
+	time1.Print();
+	time2.Print();
+	time3.Print();
+
+	return 0;
+}</code></pre>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4시/50분/40초<br />3시/40분/30초<br />8시/31분/10초</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+
+class Time
+{
+public:
+	Time(int h, int m, int s)
+	{
+		hour_ = h;
+		minute_ = m;
+		second_ = s;
+	}
+
+	Time operator + (Time t)
+	{
+		int h = hour_ + t.hour_;
+		int m = minute_ + t.minute_;
+		int s = second_ + t.second_;
+		
+		// 시간 재계산
+		int total_second = h * 3600 + m * 60 + s;
+		h = total_second / 3600;
+		total_second %= 3600;
+		m = total_second / 60;
+		s = total_second % 60;
+
+		Time temp(h,m,s);
+		return temp;
+	}
+	void Print()
+	{
+		cout &lt;&lt; hour_ &lt;&lt; &quot;시/&quot; &lt;&lt; minute_ &lt;&lt; &quot;분/&quot; &lt;&lt; second_ &lt;&lt; &quot;초&quot; &lt;&lt; endl;
+	}
+
+private:
+	int hour_;
+	int minute_;
+	int second_;
+};
+
+int main()
+{
+	Time time1(4, 50, 40);
+	Time time2(3, 40, 30);
+	Time time3 = time1 + time2;
+
+	time1.Print();
+	time2.Print();
+	time3.Print();
+
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="../cpp-ds-algo.html">← C++ 자료구조 &amp; 알고리즘 목록</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="534fee753fc383728f7481847799ffaa.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고급 LV09 코딩테스트 준비 (수학) | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">고급 LV09 코딩테스트 준비 (수학)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">고급 LV09 코딩테스트 준비 (수학)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">고급 알고리즘</span></div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번: Fizz Buzz 문제</h4>
+<p><b>문제 설명</b><br />정수 <code>n</code> 이 주어질 때, 다음 규칙에 따라 문자열 배열 <code>answer</code> 를 반환하세요.<br />정수 i=1~n의 결과를 차례로 반환합니다. C++ 결과 배열에서는 i의 결과를 인덱스 i-1에 저장합니다.<br /><code>answer[i] == "FizzBuzz"</code> : <code>i</code> 가 3과 5의 공배수일 경우<br /><code>answer[i] == "Fizz"</code> : <code>i</code> 가 3의 배수일 경우<br /><code>answer[i] == "Buzz"</code> : <code>i</code> 가 5의 배수일 경우<br />위 조건 모두 해당하지 않으면 <code>answer[i] == i</code>  (문자열로 변환)<br /><b>예시</b><br /><b>예제 1</b><br /><b>입력:</b> <code>n = 3</code><br /><b>출력:</b> <code>["1","2","Fizz"]</code><br /><b>예제 2</b><br /><b>입력:</b> <code>n = 5</code><br /><b>출력:</b> <code>["1","2","Fizz","4","Buzz"]</code><br /><b>예제 3</b><br /><b>입력:</b> <code>n = 15</code><br /><b>출력:</b></p>
+<pre class="code-block"><code class="lang-c++">[&quot;1&quot;,&quot;2&quot;,&quot;Fizz&quot;,&quot;4&quot;,&quot;Buzz&quot;,&quot;Fizz&quot;,&quot;7&quot;,&quot;8&quot;,&quot;Fizz&quot;,&quot;Buzz&quot;,&quot;11&quot;,&quot;Fizz&quot;,&quot;13&quot;,&quot;14&quot;,&quot;FizzBuzz&quot;]</code></pre>
+<p><b>제한사항</b><br />1 ≤ n ≤ 10,000</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-2">연습 문제 2번: Count Primes</h4>
+<p><b>문제 설명</b><br />정수 <code>n</code> 이 주어질 때, **n보다 작은 소수(prime number)**의 개수를 반환하세요.<br />소수란? 1보다 큰 자연수 중에서, 1과 자기 자신만으로 나누어지는 수입니다.<br /><b>예시</b><br /><b>예제 1</b><br /><b>입력:</b> <code>n = 10</code><br /><b>출력:</b> <code>4</code><br /><b>설명:</b> 10보다 작은 소수는 <code>2, 3, 5, 7</code>  → 총 4개<br /><b>예제 2</b><br /><b>입력:</b> <code>n = 0</code><br /><b>출력:</b> <code>0</code><br /><b>예제 3</b><br /><b>입력:</b> <code>n = 1</code><br /><b>출력:</b> <code>0</code><br /><b>제한사항</b><br />0 ≤ n ≤ 5,000,000</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-2">연습 문제 3번: Power of Three</h4>
+<p><b>문제 설명</b><br />정수 <code>n</code> 이 주어질 때, <code>n</code> 이 3의 거듭제곱인지 여부를 판단하여 <code>true</code>  또는 <code>false</code> 를 반환하세요.<br />정수 n이 3의 거듭제곱이라는 뜻은,<br />어떤 정수 <code>x</code> 에 대해 <code>n == 3^x</code> 를 만족하는 경우입니다.<br /><b>예시</b><br /><b>예제 1</b><br /><b>입력:</b> <code>n = 27</code><br /><b>출력:</b> <code>true</code><br /><b>설명:</b> 27은 <code>3^3</code> 이므로 3의 거듭제곱입니다.<br /><b>예제 2</b><br /><b>입력:</b> <code>n = 0</code><br /><b>출력:</b> <code>false</code><br /><b>설명:</b> 3의 거듭제곱 중 0이 되는 수는 없습니다.<br /><b>예제 3</b><br /><b>입력:</b> <code>n = -1</code><br /><b>출력:</b> <code>false</code><br /><b>설명:</b> 3의 거듭제곱은 항상 양수이므로, -1은 해당되지 않습니다.<br /><b>제한사항</b><br />-2³¹ ≤ <code>n</code>  ≤ 2³¹ - 1<br /><b>추가 과제 (Follow-up)</b><br />반복문이나 재귀 없이 풀 수 있나요?<br />즉, <code>while</code>  / <code>for</code>  / <code>recursion</code>  없이도 판단할 수 있는 수학적 또는 최적화된 방식으로 풀어보세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-2">연습 문제 4번: Roman to Integer</h4>
+<p><b>문제 설명</b><br />로마 숫자는 다음과 같은 7개의 기호로 구성되어 있습니다:</p>
+<div class="table-wrap"><table class="notion-table"><thead><tr><th>기호</th><th>값</th></tr></thead><tbody><tr><td>I</td><td>1</td></tr><tr><td>V</td><td>5</td></tr><tr><td>X</td><td>10</td></tr><tr><td>L</td><td>50</td></tr><tr><td>C</td><td>100</td></tr><tr><td>D</td><td>500</td></tr><tr><td>M</td><td>1000</td></tr></tbody></table></div>
+<p>로마 숫자는 일반적으로 큰 숫자에서 작은 숫자 순서로 왼쪽에서 오른쪽으로 나열됩니다.<br />하지만 작은 숫자가 큰 숫자 앞에 오는 경우, 해당 값을 감산합니다.<br />예를 들어:<br /><code>IV</code>  → 4 ( <code>5 - 1</code> )<br /><code>IX</code>  → 9 ( <code>10 - 1</code> )<br /><code>XL</code>  → 40 ( <code>50 - 10</code> )<br /><code>XC</code>  → 90 ( <code>100 - 10</code> )<br /><code>CD</code>  → 400 ( <code>500 - 100</code> )<br /><code>CM</code>  → 900 ( <code>1000 - 100</code> )<br /><b>예시</b><br /><b>예제 1</b><br /><b>입력:</b> <code>"III"</code><br /><b>출력:</b> <code>3</code><br /><b>설명:</b> 1 + 1 + 1 = 3<br /><b>예제 2</b><br /><b>입력:</b> <code>"LVIII"</code><br /><b>출력:</b> <code>58</code><br /><b>설명:</b> 50(L) + 5(V) + 3(I+I+I) = 58<br /><b>예제 3</b><br /><b>입력:</b> <code>"MCMXCIV"</code><br /><b>출력:</b> <code>1994</code><br /><b>설명:</b> 1000(M) + 900(CM) + 90(XC) + 4(IV)<br /><b>제약 조건</b><br />입력 문자열 <code>s</code> 의 길이는 1 이상 15 이하입니다.<br /><code>s</code> 는 <code>'I', 'V', 'X', 'L', 'C', 'D', 'M'</code> 만 포함합니다.<br /><code>s</code> 는 항상 유효한 로마 숫자로 주어지며, 범위는 [1, 3999] 입니다.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h2 id="h-2">레벨 테스트</h2>
+<h4 id="h-3">테스트 1 : 두 배수 표시</h4>
+<hr />
+<p>번호를 차례로 부르는 행사에서 두 배수 규칙에 따라 숫자 대신 문자를 외칩니다. 두 규칙을 모두 만족하면 두 문자를 함께 표시합니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>1~n에서 2의 배수는 A,3의 배수는 B,둘 다면 AB,그 외는 숫자를 출력하세요. n≤30입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 마지막 정수 n(1 이상 30 이하)입니다.</p>
+<ul><li>출력</li></ul>
+<p>1부터 n까지 각 수에 해당하는 표시를 한 칸씩 띄워 씁니다. 두 조건을 만족하면 AB 한 개입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 A B A 5 AB</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />2와 4는 A, 3은 B → 6은 두 조건을 함께 만족</p>
+<p>6은 2와 3의 배수여서 AB입니다. 한 조건을 먼저 만족했다고 A나 B 하나만 표시하지 않습니다.<br /><b>실행에서 확인할 장면</b> 공배수 조건을 먼저 처리하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=1과 3을 실행하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 2 : 소수 개수</h4>
+<hr />
+<p>0부터 지정한 경계 바로 앞까지의 번호 중 소수의 수를 셉니다. 소수는 1보다 크고 양의 약수가 두 개인 정수입니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0≤x<n인 소수 개수를 구하세요. n은 0~1000입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 상한 n입니다.</p>
+<ul><li>출력</li></ul>
+<p>n보다 작은 소수의 개수를 출력합니다. 0과 1은 소수가 아닙니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>10</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />10보다 작은 2, 3, 5, 7만 약수가 두 개</p>
+<p>10 미만의 소수는 2,3,5,7 네 개입니다. 0과 1은 소수에 포함하지 않습니다.<br /><b>실행에서 확인할 장면</b> 0과 1이 제외되는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> n=0,1,2,3을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 3 : 소수 판정</h4>
+<hr />
+<p>정수 하나가 소수인지 판정하는 기능을 만듭니다. 합성수인데 작은 몇 개의 약수 검사만으로 통과시키지 않아야 합니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0~10000의 정수 하나가 소수면 YES입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 검사할 정수 하나입니다.</p>
+<ul><li>출력</li></ul>
+<p>약수가 1과 자기 자신뿐인 2 이상의 수이면 YES, 아니면 NO를 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>49</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>NO</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />49는 7×7이므로 1과 자기 자신 이외의 약수가 있음</p>
+<p>49는 7×7이므로 소수가 아닙니다. 제곱근에 해당하는 약수도 검사 범위에 포함해야 합니다.<br /><b>실행에서 확인할 장면</b> 제곱근 경계의 약수를 빠뜨리지 않는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 1,2,97을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 4 : 3의 거듭제곱</h4>
+<hr />
+<p>1에서 시작해 3을 여러 번 곱한 값으로 요청 수를 만들 수 있는지 판단합니다. 한 번도 곱하지 않은 1도 허용합니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>1에서 출발해 3을 곱하는 동작을 몇 번 반복하면 입력한 수가 되는지 조사합니다. 한 번도 곱하지 않는 경우도 허용합니다. 입력은 1부터 100000까지입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 검사할 양의 정수 n입니다.</p>
+<ul><li>출력</li></ul>
+<p>3을 0번 이상 곱한 결과와 같으면 YES, 아니면 NO를 출력합니다. 1도 YES입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>81</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>YES</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />1 → 3 → 9 → 27 → 81</p>
+<p>81은 3을 네 번 곱한 값이므로 YES입니다. 3으로 한 번 나누어진다고 모두 거듭제곱인 것은 아닙니다.<br /><b>실행에서 확인할 장면</b> 마지막 남은 값이 1인지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 1과 45를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 5 : 최대공약수</h4>
+<hr />
+<p>두 길이를 같은 크기의 가장 큰 단위로 정확히 나누려 합니다. 두 수를 모두 나누어떨어지게 하는 최대 단위를 찾아 주세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0~10000 정수 a,b의 최대공약수를 구하세요. 둘 다 0인 경우는 없습니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 정수 a와 b입니다.</p>
+<ul><li>출력</li></ul>
+<p>두 수를 모두 나누는 가장 큰 양의 정수를 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>48 18</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>6</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />48과 18은 둘 다 6으로 나누어지며 6보다 큰 공통 약수는 없음</p>
+<p>48과 18은 모두 6으로 나뉘고 더 큰 공통 단위는 없습니다. 한쪽 수만 나누어지는 단위는 제외합니다.<br /><b>실행에서 확인할 장면</b> 나머지와 다음 단계 두 수를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0 7과 같은 두 수를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 6 : 최소공배수</h4>
+<hr />
+<p>두 장치가 각각 정해진 주기로 작동합니다. 동시에 시작한 뒤 다시 함께 작동하는 가장 이른 양의 시간을 구하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>1~1000 정수 두 개의 최소공배수를 구하세요.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 양의 정수 두 개입니다.</p>
+<ul><li>출력</li></ul>
+<p>두 수의 공통 배수 중 가장 작은 양의 정수를 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>12 18</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>36</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />12, 24, 36과 18, 36이 처음 만나는 수는 36</p>
+<p>12주기와 18주기가 처음 다시 만나는 때는 36입니다. 두 수를 단순히 더한 30은 공통 배수가 아닙니다.<br /><b>실행에서 확인할 장면</b> 공약수로 나눈 값과 곱셈 결과를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 서로소와 같은 수로 실행하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 7 : 약수 목록</h4>
+<hr />
+<p>물품 n개를 똑같은 크기의 묶음으로 나누는 데 가능한 묶음 크기를 모두 찾습니다. 나머지가 남는 크기는 사용할 수 없습니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>1~1000 정수의 양의 약수를 오름차순 출력하세요.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 양의 정수 n입니다.</p>
+<ul><li>출력</li></ul>
+<p>1과 n을 포함한 서로 다른 약수를 작은 순서대로 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>12</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 2 3 4 6 12</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />곱이 12가 되는 짝은 1과 12, 2와 6, 3과 4</p>
+<p>12의 가능한 크기는 1,2,3,4,6,12입니다. 각 크기는 작은 순서로 한 번씩 표시합니다.<br /><b>실행에서 확인할 장면</b> 제곱수의 가운데 약수를 중복 출력하지 않는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 1과 36을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 8 : 팩토리얼 끝 0</h4>
+<hr />
+<p>팩토리얼 결과의 끝에 0이 몇 개 붙는지 보고하려 합니다. 큰 곱셈 결과 전체를 저장하는 대신 끝자리 구조를 생각해 보세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0≤n≤1000에서 n!의 끝에 연속한 0의 수를 구하세요. 팩토리얼 전체를 저장하지 않습니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 정수 n입니다.</p>
+<ul><li>출력</li></ul>
+<p>팩토리얼의 맨 오른쪽부터 이어지는 0의 개수를 출력합니다. 0!은 1이므로 결과는 0입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>25</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>6</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />5, 10, 15, 20에서 5가 하나씩 → 25에서 두 개 추가</p>
+<p>25!의 끝에는 0이 여섯 개 이어집니다. 0의 전체 등장 개수가 아니라 끝에서 연속된 0의 수입니다.<br /><b>실행에서 확인할 장면</b> 5의 배수와 25의 배수 기여를 구별하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0,5,100을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 9 : 로마 숫자 작은 범위</h4>
+<hr />
+<p>오래된 표지판의 로마 숫자를 일반 정수로 읽습니다. 작은 기호가 큰 기호 앞에 오는 일부 표기는 빼는 뜻입니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>I,V,X만으로 된 유효한 로마 숫자(1~39)를 정수로 바꾸세요. IV,IX는 빼는 표기입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 로마 숫자 한 단어입니다.</p>
+<ul><li>출력</li></ul>
+<p>변환한 십진 정수를 출력합니다. I는 1, V는 5, X는 10이고 IV와 IX는 각각 4와 9입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>XXIX</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>29</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />X와 X로 20 → 뒤의 IX가 9를 더함</p>
+<p>XXIX는 10+10+9로 29입니다. 마지막 IX를 1+10으로 더하면 표지의 의미가 달라집니다.<br /><b>실행에서 확인할 장면</b> 현재 문자보다 다음 문자가 큰 경우를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> III,IV,XXXIX를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 10 : 자리수 반복 합</h4>
+<hr />
+<p>번호를 짧은 검사 숫자로 만들기 위해 자릿수 합을 반복합니다. 결과가 한 자리일 때만 계산을 멈춥니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0~999999 정수의 자리수 합을 반복하여 한 자리 수가 될 때까지 계산하세요.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 음수가 아닌 정수 하나입니다.</p>
+<ul><li>출력</li></ul>
+<p>반복을 끝냈을 때 남는 한 자리 숫자를 출력합니다. 처음부터 한 자리면 그대로 씁니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>9875</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />9+8+7+5=29 → 2+9=11 → 1+1=2</p>
+<p>9875는 29, 이어 11, 이어 2가 됩니다. 첫 자릿수 합 29에서 종료하지 않습니다.<br /><b>실행에서 확인할 장면</b> 한 차례 합계와 다음 입력값을 구분하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 0과 이미 한 자리인 수를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="438fee753fc381218cf7e44bf31f2125.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="438fee753fc381a3b924db1317585402.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../styles.css?v=5" />
+  <link rel="stylesheet" href="../styles.css?v=6" />
 </head>
 <body>
   <header class="topbar">
@@ -80,7 +80,8 @@
 <ul><li><b>ComfyUI + Flux.1 Schnell (GGUF) 로컬 파이프라인</b>: 78장 카드 수동 제작 병목을 해결하기 위해 Python 자동화 스크립트(<code>generate_minor.py</code> → <code>apply_frame.py</code>)로 마이너 아르카나 56장을 동일 스타일·프레임으로 일괄 생성.</li><li><b>데이터/로컬라이징</b>: <code>cards_info.json</code>(<code>CS_CardInfoDatabase</code>) 기반 $O(1)$ <code>Dictionary</code> 조회 + 누적 스크롤 UI(<code>Content Size Fitter</code>) + 한/영 로컬라이징(<code>LocalizationManager</code>).</li><li><b>Android 출시 이슈 해결</b>: Windows IPv6 <code>localhost</code> DNS 실패 → <code>127.0.0.1</code> 통일, Google Sign-In 플러그인 <code>Unity.Tasks.dll</code> 충돌 제거, <code>UnityPlayerGameActivity</code> 테마 충돌 수정, ASTC 텍스처 압축 및 Keystore 서명 AAB 빌드·Google Play 배포 완료.</li></ul>
 <hr />
 <h2 id="h-9">4. 인게임 스크린샷</h2>
-<div class="notion-columns" style="--cols:2"><div class="notion-column"></div><div class="notion-column"></div></div>
+<div class="notion-columns" style="--cols:2"><div class="notion-column"><figure class="notion-figure"><img src="../assets/img/starry_1.jpg" alt="" loading="lazy" /></figure></div><div class="notion-column"><figure class="notion-figure"><img src="../assets/img/starry_2.jpg" alt="" loading="lazy" /></figure></div></div>
+<figure class="notion-figure"><img src="../assets/img/starry_3.jpg" alt="" loading="lazy" /></figure>
       </div>
       <div class="page-nav-footer">
         <a class="back-btn" href="../index.html#portfolio">← PORTPOLIO 목록으로 돌아가기</a>
@@ -115,12 +116,10 @@
         location.reload();
       });
 
-      // Mermaid
       if (window.mermaid && document.querySelector(".mermaid")) {
         mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
       }
 
-      // KaTeX auto-render
       window.addEventListener("load", () => {
         if (window.renderMathInElement) {
           renderMathInElement(document.body, {
@@ -134,7 +133,6 @@
         }
       });
 
-      // Lightbox on images
       const lb = document.getElementById("lightbox");
       const lbImg = document.getElementById("lbImg");
       const lbCap = document.getElementById("lbCap");

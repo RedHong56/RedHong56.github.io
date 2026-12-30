@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고급 LV11 비트연산자와 BFS 조합 | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">고급 LV11 비트연산자와 BFS 조합</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">고급 LV11 비트연산자와 BFS 조합</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">고급 알고리즘</span></div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>시골집에 벌들이 너무 많이 증식하여 골치를 앓고 있습니다.<br />벌들을 죽여도 소용이 없어 이장님은 여왕벌의 알집을 찾아 없애려고 합니다.<br />입력으로 4 x 9 벌집이 입력 됩니다. 벌집안의 숫자는 벌들의 신호 입니다.<br />어느 숫자가 알집을 나타내는 지는 이장님은 알 수 없지만,<br />같은 숫자가 가장 많이 붙어 있는 지역이 알집인 것을 알아 내셨습니다.<br />[ 알집은 상, 하, 좌, 우로만 붙어 있습니다. ]</p>
+<p><b>[입력]</b><br />4 X 9 맵이 입력 됩니다.<br /><b>[출력]</b><br />연속으로 붙어있는 숫자가 가장 많을때, 개수와 집의 값을 곱한 값을 출력하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0 1 2 1 4 8 3 1 3<br />2 3 2 3 4 2 3 1 3<br />2 2 2 3 4 3 4 3 3<br />0 2 1 3 4 2 1 3 2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>14</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>현재 채널에서 목표 채널로 이동할 수 있는 최소 버튼 클릭 회수를 출력해주세요.</p>
+<p>리모콘에는 채널을 변경할 수 있는 4개의 버튼이 있습니다.</p>
+<p>목표채널로 이동하기 위해서 최소 몇 번의 버튼을 눌러야 하는지 알려주는 프로그램을 BFS를 이용하여 작성<br />해 주세요.<br /><b>[입력]</b><br />현재 채널과 목표 채널을 입력해주세요.<br /><b>[출력]</b><br />현재 채널에서 목표 채널까지 이동하는데 누르는 버튼의 최소 횟수를 출력해주세요.<br /><b>[예시]</b><br />현재 3번 채널이고, 9번 채널로 이동하기 위해서는<br />버튼을 순서대로 [+1], [x2], [+1] 3번 누르면, 최소의 클릭 횟수로 목표 채널로 이동할 수 있습니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3<br />9</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-2">연습 문제 3번:</h4>
+<p>주어지는 지도에 몇개의 섬이 존재하는지 찾아내야 합니다.<br />지도는 5 x 8 크기로 주어지며, 하나의 섬은 상, 하, 좌, 우로 이어져있습니다.<br />예를들어, 아래 지도와 같은 경우 이어져 있는 섬의 개수는 총 3개 입니다.</p>
+<p><b>[입력]</b><br />5 x 8 크기의 지도 정보가 입력 됩니다.<br />섬은 1, 바다는 0 으로 입력 됩니다.<br /><b>[출력]</b><br />이어져 있는 각 섬의 총 개수를 출력 하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0 0 0 0 0 0 0 0<br />0 1 0 1 0 1 1 1<br />0 1 1 1 0 0 1 1<br />0 0 0 0 0 1 0 0<br />0 1 1 1 1 1 0 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-2">연습 문제 4번:</h4>
+<p>해물새우파전의 맛은 타이거 새우와 오징어의 배치가 큰 역할을 합니다.</p>
+<p><b>[제공에 필요한 규칙]</b><br />1. 타이거 새우의 위치는 각각 상, 하, 좌, 우 기준으로 세 칸 이상 떨어져 있어야 합니다.<br />2. 오징어의 위치는 각각 상, 하, 좌, 우 기준으로 네 칸 이상 떨어져 있어야 합니다.<br />위의 규칙을 해물 파전마다 확인하고,<br />완성된 해물 파전을 확인하여 손님에게 나갈 수 있는지 출력해주세요.<br /><b>[입력]</b><br />해물 새우 파전의 정보가 입력 됩니다.<br />1 은 새우를 의미하고, 2 는 오징어를 의미합니다.<br /><b>[출력]</b><br />손님에게 제공할 수 있으면 "pass", 할 수 없다면 "fail" 을 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0001200<br />0200000<br />0010012<br />0000000<br />1001000<br />0200010<br />0010200</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>pass</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-2">연습 문제 5번:</h4>
+<p>빙하 왕국의 엘사와 안나가 빙하 평원에서 길을 잃었습니다.<br />빙하를 피해 엘사와 안나가 가장 빠르게 만날 수 있는 이동시간을 계산해주세요.<br />엘사와 안나는 1초 마다 네 방향으로 각각 상, 하, 좌, 우로 움직일 수 있습니다.<br />또한, 엘사와 안나는 제자리에 멈춰있는 것도 가능합니다.<br />빙하 평원에서 빙하가 있는 위치로는 안나와 엘사가 이동할 수 없습니다.<br />빙하의 위치는 아래 그림과 같습니다.</p>
+<p><b>[입력]</b><br />엘사의 위치 y, x 가 입력 된 후에, 안나의 위치 y, x 가 입력 됩니다.<br /><b>[출력]</b><br />두 사람이 같은 위치에서 만나게 될 때, 가장 최소 이동시간을 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0 0<br />4 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>5</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-2">연습 문제 6번:</h4>
+<p>천지창조는 신이 인간을 흙으로 만들고 생명을 불어 넣는 것을 표현한 그림입니다.<br />아래 그림에서 이 두사람은 각각 오른쪽 위 와 왼쪽 아래 모서리에 배치되어 있습니다.</p>
+<p>아래는 8 x 9 Size의 pixel로 표현 한 예제입니다.</p>
+<p><b>[입력]</b><br />8 x 9 크기의 그림 정보를 입력 해주세요.<br /><b>[출력]</b><br />두 사람을 연결하기 위한 최소 거리를 출력해주세요.<br /><b>상, 하, 좌, 우 방향으로만 연결될 수 있습니다.</b></p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>______###<br />______###<br />______###<br />_____####<br />____##___<br />#________<br />##_______<br />###______</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<p>5칸의 입구와 2개의 미닫이 문 (A, B)가 있습니다.<br />손님이 입장하는 번호 칸에 미닫이 문이 없어야 입장이 가능합니다.</p>
+<p>예로들면 현재 미닫이문은 1번과 3번에 위치하기 때문에, 손님들은 지금 1번과 3번으로 입장할 수 없습니다.<br />미닫이 문A를 왼쪽 or 오른쪽으로 밀면, 손님은 1번으로 입장이 가능합니다.<br />예약고객들이 입장하는 순서는 정해져있습니다.<br />빠른 고객입장을 위해, 최소 횟수로 미닫이 문 A, B를 밀어야합니다.<br /><b>[문을 이동하는 방법]</b><br />미닫이문의 초기 상태가 0 1 1 0 0 이고<br />고객이 1 2 0 순서대로 입장한다면 아래와 같이 미닫이문을 이동시킬 수 있습니다.</p>
+<p>여기서 고객이 1번으로 들어 온다고 한다면 1번 칸에 있는 A문을 치워줘야 합니다.<br />(총 1회 문 이동)</p>
+<p>만약 고객이 2번으로 들어 온다고 한다면 B문을 왼쪽 or 오른쪽으로 옮길 수 있습니다.<br />왼쪽으로 옮깁니다.<br />(총 2회 문 이동)</p>
+<p>만약 고객이 0번으로 들어 온다면 A와 B를 각각 한 칸씩 밀어줘야 합니다.<br />(총 4회 문 이동)</p>
+<p>이 예제에서는 총 4회 문을 이동 시켰습니다. 이 값은 최소 문 이동횟수는 아닙니다.<br />참고로, 위 예제에서 최소 이동횟수는 3회입니다.<br /><b>[입력]</b><br />미닫이 문의 위치를 입력 받으세요.<br /><b>[출력]</b><br />미닫이 문을 이동해야하는 최소 횟수를 출력 해주세요.<br /><b>[예제]</b><br />손님 입장 순서 (하드코딩) : 0 1 0 1 0 1 2 3 2 3 2 3<br /><b>문의 위치 입력 : 0 1 1 0 0</b><br />0 1 1 0 0 (시작) : 0 번째 손님 입장 완료<br />0 1 0 1 0 (총 1회 이동)<br />0 0 1 1 0 (총 2회 이동) : 1 ~ 5 번째 손님 입장 완료<br />0 0 1 0 1 (총 3회 이동)<br />0 1 0 0 1 (총 4회 이동) : 6 ~ 11 번째 손님 입장 완료<br /><b>정답 : 4회</b></p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0 1 1 0 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4<br />문제 설계 참고<br />#include <iostream><br />#include <queue><br />#include <unordered_map><br />using namespace std;<br />// 문을 이동시키는 4가지 방향(또는 이동하지 않음)을 정의합니다.<br />enum Direction<br />\{<br />NONE,<br />A_LEFT,<br />A_RIGHT,<br />B_LEFT,<br />B_RIGHT<br />\};<br />// BFS 탐색 시 큐에 저장될 각 상태(노드)를 나타내는 구조체입니다.<br />struct Node<br />\{<br />int a_pos;           // 현재 A문의 위치 (0 ~ 4)<br />int b_pos;           // 현재 B문의 위치 (0 ~ 4)<br />int customer_idx;    // 지금까지 입장을 완료한 손님의 인덱스<br />int count;           // 문을 조작한 총 누적 횟수<br />Direction path[256]; // (선택 사항) 어떻게 이동해왔는지 경로를 추적하기 위한 배열<br />\};<br />// 특정 방향으로 움직일 때 A문과 B문의 위치 변화량을 담는 구조체입니다.<br />struct DoorMove<br />\{<br />int da; // A문의 변화량<br />int db; // B문의 변화량<br />\};<br />int main()<br />\{<br />// 예약 고객이 입장해야 하는 문의 위치 순서입니다.<br />int seq[] = \{ 0, 1, 0, 1, 0, 1, 2, 3, 2, 3, 2, 3 \};<br />int totalCustomers = 12;<br />int doors[5];<br />int startA = -1, startB = -1;<br />// 초기 5칸의 상태를 입력받아 A문과 B문의 시작 위치를 찾습니다.<br />for (int i = 0; i < 5; i++)<br />\{<br />cin >> doors[i];<br />if (doors[i] == 1)<br />\{<br />if (startA == -1)<br />\{<br />startA = i; // 첫 번째 발견된 문을 A문으로 설정<br />\}<br />else<br />\{<br />startB = i; // 두 번째 발견된 문을 B문으로 설정<br />\}<br />\}<br />\}<br />// 3차원 방문 배열 [A문의 위치][B문의 위치][처리한 손님 인덱스]<br />// 동일한 문 위치와 동일한 처리 단계를 중복 탐색하여 무한 루프에 빠지는 것을 방지합니다.<br />bool visited[5][5][13] = \{ false \};<br />queue<Node> q;<br />// 초기 상태를 큐에 넣고 방문 처리합니다.<br />Node startNode = \{ startA, startB, 0, 0, \{ NONE \} \};<br />q.push(startNode);<br />visited[startA][startB][0] = true;<br />// if 분기문을 대체하기 위해 방향과 위치 변화량을 매핑한 해시맵입니다.<br />// 각 방향에 대해 하나의 문만 1칸 움직이고 나머지 문은 0칸 움직이도록 설정되어 있습니다.<br />const unordered_map<Direction, DoorMove> moveMap = \{<br />\{ A_LEFT,  \{ -1, 0 \} \},<br />\{ A_RIGHT, \{ 1, 0 \}  \},<br />\{ B_LEFT,  \{ 0, -1 \} \},<br />\{ B_RIGHT, \{ 0, 1 \}  \}<br />\};<br />// BFS 탐색 시작<br />while (!q.empty())<br />\{<br />// 큐에서 가장 먼저 들어온 상태를 꺼냅니다.<br />Node cur = q.front();<br />q.pop();<br />// 손님이 연속해서 입장할 수 있는지 확인합니다.<br />// 현재 입장해야 할 손님의 칸(seq[cur.customer_idx])에<br />// A문(cur.a_pos)도 없고 B문(cur.b_pos)도 없다면 입장이 가능하므로 다음 손님으로 넘어갑니다.<br />while (cur.customer_idx < totalCustomers && cur.a_pos != seq[cur.customer_idx] &&<br />cur.b_pos != seq[cur.customer_idx])<br />\{<br />cur.customer_idx++;<br />\}<br />// 12명의 손님이 모두 입장했다면 누적된 이동 횟수를 출력하고 프로그램을 종료합니다.<br />// BFS의 특성상 가장 먼저 목표에 도달한 경우가 '최소 이동 횟수'를 보장합니다.<br />if (cur.customer_idx == totalCustomers)<br />\{<br />cout << cur.count << "<br/>";<br />return 0;<br />\}<br />// 현재 상태에서 문을 4가지 방향으로 밀어보는 경우의 수를 큐에 추가합니다.<br />for (const auto &[dir, move] : moveMap)<br />\{<br />// moveMap에 정의된 변화량을 더해 다음 문의 위치를 계산합니다.<br />int nextA = cur.a_pos + move.da;<br />int nextB = cur.b_pos + move.db;<br />// 예외 처리 1: 문이 0 ~ 4번 칸을 벗어나면 안 됩니다.<br />// 예외 처리 2: A문과 B문이 같은 칸에 겹치면 안 됩니다.<br />if (nextA < 0 || nextA >= 5 || nextB < 0 || nextB >= 5 || nextA == nextB)<br />\{<br />continue; // 불가능한 움직임이므로 건너뜁니다.<br />\}<br />// 예외 처리 3: 이미 방문했던(탐색했던) 상태라면 큐에 넣지 않습니다.<br />if (!visited[nextA][nextB][cur.customer_idx])<br />\{<br />// 방문 상태로 체크하여 중복 탐색을 막습니다.<br />visited[nextA][nextB][cur.customer_idx] = true;<br />// 다음 상태 노드를 만들어 큐에 삽입합니다.<br />Node nextNode = cur;<br />nextNode.a_pos = nextA;<br />nextNode.b_pos = nextB;<br />nextNode.path[nextNode.count] = dir; // 이동 경로 기록<br />nextNode.count++;                    // 문 이동 횟수 1 증가<br />q.push(nextNode);<br />\}<br />\}<br />\}<br />return 0;<br />\}</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h2 id="h-2">레벨 테스트</h2>
+<h4 id="h-3">테스트 1 : 8비트 켜기</h4>
+<hr />
+<p>8개 장치 중 지정한 장치를 켭니다. 지정되지 않은 장치는 상태가 그대로입니다. 이미 켜진 장치에 다시 켜기 요청을 해도 그 장치는 켜져 있어야 합니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0~255 정수의 k번 비트를 켜서 출력하세요. k는 0~7입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 8비트 정수와 오른쪽부터 0으로 센 비트 번호 k입니다.</p>
+<ul><li>출력</li></ul>
+<p>지정한 자리를 1로 만든 십진수를 출력합니다. 이미 켜져 있으면 원래 값을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>8 1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>10</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />8은 00001000 → 1번 비트가 켜져 00001010</p>
+<p>8은 3번 비트만 켜진 상태입니다. 1번도 켜면 3번과 1번이 함께 켜져 값이 10이 됩니다.<br /><b>실행에서 확인할 장면</b> 원본과 마스크, 결과를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 이미 켜진 비트를 다시 켜세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 2 : 8비트 끄기</h4>
+<hr />
+<p>지정한 장치 하나만 끄는 요청을 처리합니다. 나머지 비트까지 지우거나 지정 비트를 반대로 뒤집는 동작이 아닙니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0~255 정수의 k번 비트만 끄세요.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 8비트 정수와 오른쪽부터 0으로 센 비트 번호 k(0 이상 7 이하)입니다.</p>
+<ul><li>출력</li></ul>
+<p>지정한 자리를 0으로 만든 십진수를 출력합니다. 이미 꺼져 있으면 원래 값을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>15 2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>11</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />15는 00001111 → 2번 자리의 4를 빼면 00001011</p>
+<p>15에서 2번 비트의 값 4만 제거해 11입니다. 이미 꺼져 있었다면 그대로 꺼진 상태여야 합니다.<br /><b>실행에서 확인할 장면</b> 선택한 자리 외의 스위치가 조작 전과 같은 상태인지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 이미 꺼진 비트를 끄세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 3 : 스위치 최소 횟수</h4>
+<hr />
+<p>세 스위치 패널에서 버튼 한 번으로 스위치 하나를 반전할 수 있습니다. 현재 상태에서 목표 상태까지 가장 적게 누르는 횟수를 찾으세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>3개 스위치 상태 0~7에서 한 번에 비트 하나만 뒤집을 수 있습니다. start→target 최소 횟수를 BFS로 구하세요.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 시작 상태와 목표 상태입니다.</p>
+<ul><li>출력</li></ul>
+<p>버튼을 누른 최소 횟수를 출력합니다. 시작과 목표가 같으면 0을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0 7</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />000 → 001 → 011 → 111로 매번 한 자리씩 바뀜</p>
+<p>000에서 111로 가려면 세 자리 모두 바뀌어야 하므로 최소 세 번입니다. 상태 전체를 하나의 탐색 위치로 봅니다.<br /><b>실행에서 확인할 장면</b> 상태값 전체를 visited 인덱스로 사용하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> start=target을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 4 : 두 비트 동시 반전</h4>
+<hr />
+<p>네 스위치가 두 쌍으로 묶여 있습니다. 버튼은 정해진 쌍만 동시에 반전하며 한 스위치만 따로 누를 수 없습니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>4비트에서 마스크 3 또는 12와 XOR하는 버튼만 있습니다. 최소 버튼 수를 구하고 불가능하면 -1입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 시작 상태와 목표 상태입니다.</p>
+<ul><li>출력</li></ul>
+<p>최소 버튼 횟수를 출력합니다. 같은 상태면 0, 도달하지 못하면 -1을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0 15</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />0000 → 0011 → 1111, 두 버튼이 서로 다른 두 자리를 맡음</p>
+<p>0000에서 두 버튼을 한 번씩 누르면 1111이 됩니다. 스위치 네 개가 바뀌어도 버튼 수는 두 번입니다.<br /><b>실행에서 확인할 장면</b> 같은 상태를 다시 큐에 넣지 않는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> target=1을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 5 : 숫자 버튼 BFS</h4>
+<hr />
+<p>숫자 표시기에 +1, -1, 두 배 버튼이 있습니다. 허용 범위 안에서 표시 숫자를 목표로 만드는 최소 버튼 수를 구하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0~20에서 +1,-1,×2 버튼을 사용합니다. 범위를 벗어나면 무시합니다. 최소 횟수를 구하세요.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 시작 상태와 목표 상태입니다.</p>
+<ul><li>출력</li></ul>
+<p>버튼을 눌러 목표 숫자를 만드는 최소 횟수를 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>2 9</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />2를 두 배로 만들어 4 → 한 번 더 눌러 8 → 1을 더해 9</p>
+<p>2를 4,8로 두 배 한 뒤 9로 올리면 세 번입니다. 무조건 1씩 증가시키는 일곱 번보다 짧습니다.<br /><b>실행에서 확인할 장면</b> 같은 숫자에 더 늦게 도달한 경우를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> start=0,target=0을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 6 : 이전 상태로 경로 복원</h4>
+<hr />
+<p>최소 버튼 수뿐 아니라 화면에 지나간 숫자 경로도 보여 주는 기능을 만듭니다. 같은 길이 경로의 우선순위는 버튼 확인 순서로 정합니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0부터 20 사이의 숫자에서 한 번에 1을 더하거나, 1을 빼거나, 두 배로 만듭니다. 이 순서로 다음 숫자를 확인하며 범위를 벗어나면 건너뜁니다. 가장 적게 눌러 도착하는 과정 중 처음 발견한 경로를 기록하세요.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 시작 상태와 목표 상태입니다.</p>
+<ul><li>출력</li></ul>
+<p>시작과 도착을 포함해 거치는 숫자를 순서대로 출력합니다. 둘이 같으면 한 번만 씁니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>2 9</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2 4 8 9</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />2에서 3과 1과 4가 한 번에 도달 가능 → 4에서 8, 8에서 9</p>
+<p>예시 경로는 2,4,8,9입니다. 시작 숫자와 마지막 숫자를 모두 포함하므로 경로의 값 수는 버튼 수보다 하나 많습니다.<br /><b>실행에서 확인할 장면</b> 이전 상태 배열과 복원 방향을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> start=target이면 한 값만 출력하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 7 : 한 버튼 사용 금지</h4>
+<hr />
+<p>고장으로 두 배 버튼을 사용할 수 없게 되었습니다. 남은 버튼만으로 목표에 도달하는 최소 횟수를 다시 계산하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0~20에서 +1,-1만 허용해 최소 횟수를 구하세요.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 시작 상태와 목표 상태입니다.</p>
+<ul><li>출력</li></ul>
+<p>두 종류의 버튼만 사용했을 때 최소 횟수를 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>2 9</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>7</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />2 → 3 → 4 → 5 → 6 → 7 → 8 → 9</p>
+<p>2에서 9까지 +1만 일곱 번 누르면 됩니다. 앞 문제의 두 배 버튼을 이용한 경로는 더 이상 허용되지 않습니다.<br /><b>실행에서 확인할 장면</b> ×2가 이웃 후보에 남아 있지 않은지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 양끝 0과 20으로 실행하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 8 : 장애 상태</h4>
+<hr />
+<p>일부 숫자가 장치 오류를 일으켜 그 상태에 들어가는 버튼 입력은 금지됩니다. 우회할 수 있다면 허용된 상태만 지나 목표에 도달하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0~10에서 +1,-1,×2로 이동하되 금지 상태에는 들어갈 수 없습니다. 시작·도착은 금지가 아닙니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 시작과 목표 숫자, 둘째 줄에 금지할 숫자 개수 K, 마지막 줄에 서로 다른 금지 숫자 K개를 줍니다. K가 0이면 마지막 줄은 생략합니다.</p>
+<ul><li>출력</li></ul>
+<p>금지 숫자를 거치지 않는 최소 버튼 횟수를 출력합니다. 불가능하면 -1을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>1 6<br />1<br />3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />1 → 2 → 4 → 5 → 6으로 우회하면 금지된 3을 피할 수 있음</p>
+<p>1→2→4→5→6으로 네 번 만에 갑니다. 3을 지나는 더 짧은 후보는 금지 상태 때문에 사용할 수 없습니다.<br /><b>실행에서 확인할 장면</b> 금지 확인 후 방문을 표시하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 금지=\{2,3\}이면 도달 불가능인지 확인하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 9 : 키 소유 상태</h4>
+<hr />
+<p>잠긴 문 앞에 도착한 탐험가가 목적지까지의 최단 경로를 찾고 있습니다. 같은 칸이라도 열쇠를 얻기 전과 후에는 다음에 갈 수 있는 곳이 다릅니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>S에서 열쇠 없이 출발해 G까지 이동합니다. 한 번에 상하좌우 한 칸씩 갈 수 있으며 점은 빈칸입니다. a를 밟으면 열쇠가 생기고 이후 A를 통과할 수 있습니다. G에 가는 길이 열려 있다면 문을 거치지 않아도 됩니다. 같은 칸에 다시 오더라도 열쇠 유무에 따라 갈 수 있는 곳이 달라집니다.</p>
+<ul><li>입력</li></ul>
+<p>두 줄에 세 글자씩 공백 없이 줍니다. S, G, a, A가 각각 한 번 등장하고 나머지는 점입니다.</p>
+<ul><li>출력</li></ul>
+<p>최소 이동 횟수 하나를 출력합니다. 출발 칸은 세지 않습니다. 도착할 수 없으면 -1을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>SAG<br />.a.</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />S에서 아래로 이동 → 오른쪽에서 열쇠 획득 → 위로 문 통과 → 오른쪽 목표 도착</p>
+<p>시작점에서 문으로 바로 갈 수는 없습니다. 아래쪽 열쇠를 거쳐 문이나 오른쪽 길로 돌아가면 최소 네 번입니다.<br /><b>실행에서 확인할 장면</b> 같은 위치라도 키 상태가 다르면 별도 방문인지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 문을 .으로 바꾸면 2인지 확인하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 10 : 모든 스위치 끄기</h4>
+<hr />
+<p>네 스위치를 모두 끄려면 겹치는 스위치 쌍을 반전하는 버튼들을 골라야 합니다. 같은 스위치가 두 번 반전되면 처음 상태로 돌아갑니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>4비트 스위치에서 버튼은 3,6,12와 XOR합니다. 전부 끄는 최소 횟수를 구하세요. 불가능하면 -1입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 초기 스위치 상태 한 개(0 이상 15 이하)입니다.</p>
+<ul><li>출력</li></ul>
+<p>상태를 0으로 만드는 최소 버튼 횟수를 출력합니다. 이미 꺼져 있으면 0, 불가능하면 -1을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>15</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />1111에 0011 버튼을 누르면 1100 → 1100 버튼으로 0000</p>
+<p>1111에서 마스크 3과 12를 한 번씩 적용하면 0000입니다. 따라서 필요한 최소 버튼 수는 두 번입니다.<br /><b>실행에서 확인할 장면</b> 각 버튼의 전체 마스크와 다음 상태를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> start=1과 0을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="438fee753fc381a3b924db1317585402.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="438fee753fc381f386f6c60252999a00.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV13_1 Implement String Class (ya::String 직접 구현) | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV13_1 Implement String Class (ya::String 직접 구현)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV13_1 Implement String Class (ya::String 직접 구현)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">자료구조 직접구현</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-10-18</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">[] 인덱스 오퍼레이터가 참조값 반환을 하는 이유</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h1 id="h-1">String 클래스 마스터 하기</h1>
+<ul><li><code>main</code> 만 참고하여 구현하기</li><li>설명 가능한가 확인</li></ul>
+<ol><li>mCapacity를 왜 mSize보다 크게 할당하나요?</li><li>소멸자에서 delete[] 를 왜 꼭 해야 하나요?</li><li>[] 연산자에서 왜 참조(&)를 반환하나요?</li><li>+= 연산자에서 언제 재할당이 일어나나요?</li></ol>
+<ul><li>기능 추가하기<ul><li><code>IsEmpty()</code></li><li><code>Clrear()</code></li></ul></li></ul>
+<h3 id="h-2"><code>Main()</code></h3>
+<pre class="code-block"><code class="lang-c++">int main()
+{
+	// std::string 사용법 비교
+	std::string stdStr(&quot;Hello&quot;);
+	stdStr += &quot; World&quot;;
+	cout &lt;&lt; &quot;std::string: &quot; &lt;&lt; stdStr &lt;&lt; endl;
+	cout &lt;&lt; &quot;4번째 문자: &quot; &lt;&lt; stdStr[4] &lt;&lt; endl;
+
+	cout &lt;&lt; &quot;━━━━━━━━━━━━━━━━━━━━&quot; &lt;&lt; endl;
+
+	// 우리가 만든 ya::string 사용
+	ya::string myStr(&quot;Hello&quot;);
+	cout &lt;&lt; &quot;초기 문자열: &quot; &lt;&lt; myStr.c_str() &lt;&lt; endl;
+	cout &lt;&lt; &quot;길이: &quot; &lt;&lt; myStr.Size() &lt;&lt; endl;
+
+	// 문자열 추가
+	myStr += &quot; World&quot;;
+	cout &lt;&lt; &quot;\n문자열 추가 후: &quot; &lt;&lt; myStr.c_str() &lt;&lt; endl;
+	cout &lt;&lt; &quot;길이: &quot; &lt;&lt; myStr.Size() &lt;&lt; endl;
+
+	// 개별 문자 변경
+	myStr[0] = &#x27;h&#x27;; // &#x27;H&#x27; → &#x27;h&#x27;
+	cout &lt;&lt; &quot;\n첫 글자 변경 후: &quot; &lt;&lt; myStr.c_str() &lt;&lt; endl;
+
+	// 인덱스 접근
+	cout &lt;&lt; &quot;4번째 문자: &quot; &lt;&lt; myStr[4] &lt;&lt; endl;
+
+	return 0;
+}</code></pre>
+<details class="notion-toggle"><summary>실행결과</summary><div class="toggle-body"><p>std::string: Hello World<br />4번째 문자: o<br />━━━━━━━━━━━━━━━━━━━━<br />초기 문자열: Hello<br />길이: 5<br />문자열 추가 후: Hello World<br />길이: 11<br />첫 글자 변경 후: hello World<br />4번째 문자: o</p></div></details>
+<h3 id="h-3">작성 코드</h3>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+namespace sk
+{
+	class string
+	{
+	private:
+		int mCapacity = 0;
+		int mLen = 0;
+		char* mPtr = nullptr;
+	public:
+		string(const char* str)
+		{
+			mLen = strlen(str);
+			mCapacity = mLen * 1.5;
+
+			mPtr = new char[mCapacity];
+			memset(mPtr,0, mCapacity);
+			memcpy(mPtr, str, mLen + 1);
+		}
+		~string()
+		{
+			delete[] mPtr;
+			mPtr = nullptr;
+		}
+
+		// method
+		const char* c_str() { return mPtr; }
+		int Size() { return mLen; }
+
+		char&amp; operator[] (int idx) { return mPtr[idx]; }
+		void operator += (const char* str)
+		{
+			int nSize = strlen(str) + mLen;
+
+			if (mCapacity &lt; nSize)
+			{
+				mCapacity = nSize * 1.5;
+
+				char* nPtr = new char[mCapacity];
+				memset(nPtr, 0, mCapacity);
+				memcpy(nPtr, mPtr, mLen);
+				delete[] mPtr;
+				mPtr = nPtr;
+			}
+				memcpy(mPtr + mLen, str, strlen(str)); //널캐릭터 위치 부터
+				mLen = nSize;
+		}
+
+	};
+}
+
+int main()
+{
+	// std::string 사용법 비교
+	std::string stdStr(&quot;Hello&quot;);
+	stdStr += &quot; World&quot;;
+	std::cout &lt;&lt; &quot;std::string: &quot; &lt;&lt; stdStr &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;4번째 문자: &quot; &lt;&lt; stdStr[4] &lt;&lt; std::endl;
+
+	std::cout &lt;&lt; &quot;━━━━━━━━━━━━━━━━━━━━&quot; &lt;&lt; std::endl;
+
+	// 우리가 만든 ya::string 사용
+	sk::string myStr(&quot;Hello&quot;);
+	std::cout &lt;&lt; &quot;초기 문자열: &quot; &lt;&lt; myStr.c_str() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;길이: &quot; &lt;&lt; myStr.Size() &lt;&lt; std::endl;
+
+	// 문자열 추가
+	myStr += &quot; World&quot;;
+	std::cout &lt;&lt; &quot;\n문자열 추가 후: &quot; &lt;&lt; myStr.c_str() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;길이: &quot; &lt;&lt; myStr.Size() &lt;&lt; std::endl;
+
+	// 개별 문자 변경
+	myStr[0] = &#x27;h&#x27;; // &#x27;H&#x27; → &#x27;h&#x27;
+	std::cout &lt;&lt; &quot;\n첫 글자 변경 후: &quot; &lt;&lt; myStr.c_str() &lt;&lt; std::endl;
+
+	// 인덱스 접근
+	std::cout &lt;&lt; &quot;4번째 문자: &quot; &lt;&lt; myStr[4] &lt;&lt; std::endl;
+
+	return 0;
+}</code></pre>
+<h3 id="h-4"><code>IsEmpty()</code> , <code>Clear</code> ,  <code>find()</code></h3>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+namespace sk
+{
+	class string
+	{
+	private:
+		int mCapacity = 0;
+		int mLen = 0;
+		char* mPtr = nullptr;
+	public:
+		string(const char* str)
+		{
+			mLen = strlen(str);
+			mCapacity = mLen * 1.5;
+
+			mPtr = new char[mCapacity];
+			memset(mPtr,0, mCapacity);
+			memcpy(mPtr, str, mLen + 1);
+		}
+		~string()
+		{
+			delete[] mPtr;
+			mPtr = nullptr;
+		}
+
+		// method
+		const char* c_str() { return mPtr; }
+		int Size() { return mLen; }
+
+		char&amp; operator[] (int idx) { return mPtr[idx]; }
+		void operator += (const char* str)
+		{
+			int nSize = strlen(str) + mLen;
+
+			if (mCapacity &lt; nSize)
+			{
+				mCapacity = nSize * 1.5;
+
+				char* nPtr = new char[mCapacity];
+				memset(nPtr, 0, mCapacity);
+				memcpy(nPtr, mPtr, mLen);
+				delete[] mPtr;
+				mPtr = nPtr;
+			}
+				memcpy(mPtr + mLen, str, strlen(str)); //널캐릭터 위치 부터
+				mLen = nSize;
+		}
+
+		void clear() { mLen = 0; }
+		int find(const char* pattern)
+		{
+			int len = strlen(pattern);
+			
+			for (int i = 0; i &lt; mLen - len; i++)
+			{
+				int idx = 0;
+				while (idx &lt; len)
+				{
+					if (mPtr[i + idx] != pattern[idx]) break;
+					if (++idx == len) return i;
+				}
+			}
+			return -1;
+		}
+		bool empty() { return mLen == 0; }
+	};
+}
+
+int main()
+{
+	// std::string 사용법 비교
+	std::string stdStr(&quot;Hello&quot;);
+	stdStr += &quot; World&quot;;
+	std::cout &lt;&lt; &quot;std::string: &quot; &lt;&lt; stdStr &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;4번째 문자: &quot; &lt;&lt; stdStr[4] &lt;&lt; std::endl;
+
+	std:: cout &lt;&lt; &quot;llo : &quot; &lt;&lt; stdStr.find(&quot;llo&quot;) &lt;&lt; std::endl;
+	stdStr.clear();
+	std::cout &lt;&lt; &quot;is empty?: &quot; &lt;&lt; stdStr.empty() &lt;&lt; std::endl;
+
+	std::cout &lt;&lt; &quot;━━━━━━━━━━━━━━━━━━━━&quot; &lt;&lt; std::endl;
+
+	// 우리가 만든 ya::string 사용
+	sk::string myStr(&quot;Hello&quot;);
+	std::cout &lt;&lt; &quot;초기 문자열: &quot; &lt;&lt; myStr.c_str() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;길이: &quot; &lt;&lt; myStr.Size() &lt;&lt; std::endl;
+
+	// 문자열 추가
+	myStr += &quot; World&quot;;
+	std::cout &lt;&lt; &quot;\n문자열 추가 후: &quot; &lt;&lt; myStr.c_str() &lt;&lt; std::endl;
+	std::cout &lt;&lt; &quot;길이: &quot; &lt;&lt; myStr.Size() &lt;&lt; std::endl;
+
+	// 개별 문자 변경
+	myStr[0] = &#x27;h&#x27;; // &#x27;H&#x27; → &#x27;h&#x27;
+	std::cout &lt;&lt; &quot;\n첫 글자 변경 후: &quot; &lt;&lt; myStr.c_str() &lt;&lt; std::endl;
+
+	// 인덱스 접근
+	std::cout &lt;&lt; &quot;4번째 문자: &quot; &lt;&lt; myStr[4] &lt;&lt; std::endl;
+
+	//
+	std::cout &lt;&lt; &quot;llo : &quot; &lt;&lt; myStr.find(&quot;llo&quot;) &lt;&lt; std::endl;
+	myStr.clear();
+	std::cout &lt;&lt; &quot;is empty?: &quot; &lt;&lt; myStr.empty() &lt;&lt; std::endl;
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="43efee753fc383bdae5801a6a1d99bd1.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="cb9fee753fc38207ba4181bc6def5360.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="../styles.css?v=5" />
+  <link rel="stylesheet" href="../styles.css?v=6" />
 </head>
 <body>
   <header class="topbar">
@@ -50,11 +50,12 @@
 <h2 id="h-3">3. 웹 드라마 〈밝히는 ㄴ〉 — 현장 동시녹음 · 음향 오퍼레이터</h2>
 <ul><li><b>구분</b>: 웹 드라마 현장 동시녹음 · 음향 오퍼레이터</li><li><b>주요 내용</b>: 촬영 현장 대사 동시녹음 및 사운드 모니터링</li><li><b>영상 링크</b>: <a href="https://www.youtube.com/watch?v=lZzW33oOR2Q" target="_blank" rel="noopener">YouTube 시청하기</a></li></ul>
 <figure class="notion-figure"><div class="yt-wrap"><iframe src="https://www.youtube.com/embed/lZzW33oOR2Q?rel=0" title="웹 드라마 〈밝히는 ㄴ〉" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>웹 드라마 〈밝히는 ㄴ〉</figcaption></figure>
-<div class="notion-columns" style="--cols:2"><div class="notion-column"></div><div class="notion-column"></div></div>
+<div class="notion-columns" style="--cols:2"><div class="notion-column"><figure class="notion-figure"><img src="../assets/img/audio_drama.jpg" alt="" loading="lazy" /></figure></div><div class="notion-column"><figure class="notion-figure"><img src="../assets/img/audio_drama_2.jpg" alt="" loading="lazy" /></figure></div></div>
 <hr />
 <h2 id="h-4">4. 단편 영화 〈와류〉 — 현장 동시녹음 · 음향 오퍼레이터</h2>
 <ul><li><b>구분</b>: 단편 영화 현장 동시녹음 · 음향 오퍼레이터</li><li><b>주요 내용</b>: 단편 영화 〈와류〉 현장 붐/핀마이크 동시녹음 및 레코딩 오퍼레이팅</li></ul>
-<div class="notion-columns" style="--cols:2"><div class="notion-column"></div><div class="notion-column"></div></div>
+<div class="notion-columns" style="--cols:2"><div class="notion-column"><figure class="notion-figure"><img src="../assets/img/audio_waryu.jpg" alt="" loading="lazy" /></figure></div><div class="notion-column"><figure class="notion-figure"><img src="../assets/img/audio_waryu_2.jpg" alt="" loading="lazy" /></figure></div></div>
+<figure class="notion-figure"><img src="../assets/img/audio_waryu_3.jpg" alt="" loading="lazy" /></figure>
       </div>
       <div class="page-nav-footer">
         <a class="back-btn" href="../index.html#portfolio">← PORTPOLIO 목록으로 돌아가기</a>
@@ -89,12 +90,10 @@
         location.reload();
       });
 
-      // Mermaid
       if (window.mermaid && document.querySelector(".mermaid")) {
         mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
       }
 
-      // KaTeX auto-render
       window.addEventListener("load", () => {
         if (window.renderMathInElement) {
           renderMathInElement(document.body, {
@@ -108,7 +107,6 @@
         }
       });
 
-      // Lightbox on images
       const lb = document.getElementById("lightbox");
       const lbImg = document.getElementById("lbImg");
       const lbCap = document.getElementById("lbCap");

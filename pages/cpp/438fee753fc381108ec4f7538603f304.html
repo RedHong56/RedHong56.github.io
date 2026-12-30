@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고급 LV20 레드-블랙 트리 | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">고급 LV20 레드-블랙 트리</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">고급 LV20 레드-블랙 트리</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">고급 알고리즘</span></div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">교재 복습 실습</h2>
+<p>해당 장의 검수 교재에 있는 연습을 문제집에서도 바로 풀 수 있게 모았습니다.</p>
+<h4 id="h-2">개념 확인</h4>
+<p>회전 뒤 색 조건은 맞아도 부모 연결이 잘못되면 이후 어떤 기능이 영향을 받을 수 있나요?</p>
+<h4 id="h-2">짧은 구현</h4>
+<p>제공 구현에 여러 값을 삽입하고, 출력된 트리에서 검색 순서와 색 조건을 확인하세요. 삭제 복구는 앞의 그림에서 검정 노드 수가 어떻게 변하는지 설명해 보세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-2">직접 설계하는 응용</h4>
+<p>반복되는 삽입·삭제와 정렬된 조회가 필요한 목록을 기획하세요. 키 중복과 빈 상태 처리, 보존할 정보를 정해 구현 방식을 선택하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<p>> 학습 자료 레드-블랙 트리 | 색 규칙과 균형 유지 · RED / BLACK 트리 구현하기</p>
+<h2 id="h-2">레벨 테스트</h2>
+<h4 id="h-3">테스트 1 : 첫 루트 생성</h4>
+<hr />
+<p>빈 검색 트리에 첫 기록을 등록합니다. 레드-블랙 트리는 루트 색과 빈 자식의 색에 대한 규칙도 함께 지켜야 합니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>빈 트리에서 시작합니다. 입력 순서대로 키를 하나씩 넣고 같은 키는 다시 넣지 않습니다. 삽입과 삭제가 끝날 때마다 루트는 검정이어야 합니다. 빨강 노드 아래에 빨강 자식이 없고, 루트에서 검정 NIL까지 각 경로의 검정 수가 같아야 합니다. 검색 순서와 부모 연결도 검사하세요.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 삽입할 정수 키 하나입니다.</p>
+<ul><li>출력</li></ul>
+<p>삽입한 실제 노드 수와 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>10</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 VALID</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />첫 노드는 부모가 없는 루트 → 루트가 검정인지 확인</p>
+<p>키 10 하나가 검정 루트로 존재하면 실제 노드 수 1과 VALID입니다. 빈 자식 NIL은 실제 키 노드 수에 넣지 않습니다.<br /><b>실행에서 확인할 장면</b> 생성된 노드의 색과 루트 부모를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 빈 상태 검증 후 키 하나를 다시 넣으세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 2 : 연속 빨강 탐지</h4>
+<hr />
+<p>검증 기능이 잘못된 색 연결을 찾아내는지 시험합니다. 일부러 만든 잘못된 트리를 읽고 어떤 조건이 깨졌는지 설명하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>시험용 트리를 수동으로 구성하여 검증 함수가 빨강 부모와 빨강 자식의 연결을 찾아내는지 확인하세요. 남은 자식은 NIL입니다.</p>
+<p>빨강 노드가 두 개 있다는 사실보다 두 노드가 부모·자식으로 직접 붙어 있는지 확인합니다. 빈 자식은 검정입니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄은 노드 수 N입니다. 다음 N줄에 키, 색(B 또는 R), 왼쪽 자식 번호, 오른쪽 자식 번호를 줍니다. 첫 노드가 0번 루트이며 번호는 입력 순서입니다. -1은 검정 NIL입니다.</p>
+<ul><li>출력</li></ul>
+<p>모든 조건을 지키면 VALID, 하나라도 어기면 INVALID를 출력합니다. 이유는 실행 기록에만 적습니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3<br />10 B 1 -1<br />5 R 2 -1<br />2 R -1 -1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>INVALID</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />10의 왼쪽에 빨강 5 → 그 왼쪽에 또 빨강 2 → 연결된 두 빨강 발견</p>
+<p>빨강 5 아래에 빨강 2가 직접 연결되어 있습니다. 검색 순서가 맞아도 빨강이 연속되어 INVALID입니다.<br /><b>실행에서 확인할 장면</b> 검증이 처음 실패한 두 노드의 색을 기록하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 2를 제거하면 유효한지 다시 검사하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 3 : 검정 수 불일치</h4>
+<hr />
+<p>모든 루트-빈 자식 경로에서 검정 노드 수가 같은지 검사합니다. 빈 자식 NIL도 검정 노드로 세는 기준을 적용하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>경로별 검정 수가 다른 시험용 트리를 검증하세요. 루트와 NIL을 포함하여 셉니다.</p>
+<p>각 가지의 NIL 하나를 예로 표시했습니다. 왼쪽과 오른쪽 경로 모두 루트와 NIL을 포함해 검정 노드를 셉니다. 왼쪽 5B와 오른쪽 15R의 색이 달라 경로별 검정 수가 다릅니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄은 노드 수 N입니다. 다음 N줄에 키, 색(B 또는 R), 왼쪽 자식 번호, 오른쪽 자식 번호를 줍니다. 첫 노드가 0번 루트이며 번호는 입력 순서입니다. -1은 검정 NIL입니다.</p>
+<ul><li>출력</li></ul>
+<p>모든 경로의 검정 수를 포함한 검증 조건이 맞으면 VALID, 아니면 INVALID를 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3<br />10 B 1 2<br />5 B -1 -1<br />15 R -1 -1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>INVALID</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />왼쪽은 10, 5, NIL이 모두 검정 → 오른쪽은 10과 NIL만 검정</p>
+<p>왼쪽은 검정 5를 추가로 지나지만 오른쪽은 빨강 15를 지납니다. 두 경로의 검정 수가 달라 INVALID입니다.<br /><b>실행에서 확인할 장면</b> 왼쪽 경로 3개, 오른쪽 경로 2개의 검정 노드를 실제 세세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 15도 검정으로 바꾸어 유효한지 확인하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 4 : 색 변경이 필요한 삽입</h4>
+<hr />
+<p>새 기록을 넣은 뒤 색 규칙을 회복합니다. 조회 결과가 정렬되어 있다는 이유만으로 색 균형 검사를 생략하지 마세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>빈 트리에서 시작합니다. 입력 순서대로 키를 하나씩 넣고 같은 키는 다시 넣지 않습니다. 삽입과 삭제가 끝날 때마다 루트는 검정이어야 합니다. 빨강 노드 아래에 빨강 자식이 없고, 루트에서 검정 NIL까지 각 경로의 검정 수가 같아야 합니다. 검색 순서와 부모 연결도 검사하세요.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
+<ul><li>출력</li></ul>
+<p>첫 줄에 중위 순회한 키, 둘째 줄에 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>4<br />10 5 15 1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 5 10 15<br />VALID</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />10 아래에 5와 15가 있는 상태에서 5 아래에 1 추가 → 부모와 자식 색을 함께 점검</p>
+<p>1,5,10,15가 모두 남고 전체 색 조건이 VALID여야 합니다. 유효한 최종 모양을 하나로 강제하지 않습니다.<br /><b>실행에서 확인할 장면</b> 새 노드의 부모·삼촌 색과 루트 최종 색을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 반대쪽 20을 추가해 검사하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 5 : 안쪽 방향 삽입</h4>
+<hr />
+<p>왼쪽 가지의 안쪽으로 새 키가 들어오는 삽입을 시험합니다. 필요한 연결 변경과 색 변경을 수행해 모든 조건을 복원하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>빈 트리에서 시작합니다. 입력 순서대로 키를 하나씩 넣고 같은 키는 다시 넣지 않습니다. 삽입과 삭제가 끝날 때마다 루트는 검정이어야 합니다. 빨강 노드 아래에 빨강 자식이 없고, 루트에서 검정 NIL까지 각 경로의 검정 수가 같아야 합니다. 검색 순서와 부모 연결도 검사하세요.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
+<ul><li>출력</li></ul>
+<p>첫 줄에 중위 순회한 키, 둘째 줄에 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3<br />10 5 7</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>5 7 10<br />VALID</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />10보다 작고 5보다 큰 7 → 5의 오른쪽에 새 연결이 생김</p>
+<p>10,5,7 등록 후 조회 결과는 5,7,10입니다. 연결이 정리된 뒤 부모 포인터와 색 조건도 함께 유효해야 합니다.<br /><b>실행에서 확인할 장면</b> 회전 때 부모 연결과 색 변경을 함께 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 각 단계의 검증 결과를 기록하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 6 : 대칭 방향 삽입</h4>
+<hr />
+<p>앞 삽입과 반대 방향의 안쪽 삽입을 시험합니다. 한 방향에서만 동작하는 구현이 되지 않도록 대칭 상황을 확인하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>빈 트리에서 시작합니다. 입력 순서대로 키를 하나씩 넣고 같은 키는 다시 넣지 않습니다. 삽입과 삭제가 끝날 때마다 루트는 검정이어야 합니다. 빨강 노드 아래에 빨강 자식이 없고, 루트에서 검정 NIL까지 각 경로의 검정 수가 같아야 합니다. 검색 순서와 부모 연결도 검사하세요.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
+<ul><li>출력</li></ul>
+<p>첫 줄에 중위 순회한 키, 둘째 줄에 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3<br />5 10 7</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>5 7 10<br />VALID</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />5보다 크고 10보다 작은 7 → 10의 왼쪽에 새 연결이 생김</p>
+<p>5,10,7 등록 후에도 키는 5,7,10으로 조회되고 VALID여야 합니다. 회전 방향만 바꾸고 연결 갱신을 빠뜨리지 않습니다.<br /><b>실행에서 확인할 장면</b> 좌우 대칭 분기에서 연결 방향을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 앞 문제의 연결 변화와 비교하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 7 : 중복 삽입</h4>
+<hr />
+<p>같은 키의 재등록을 무시하는 기능을 색 균형 트리에도 적용합니다. 무시한 삽입이 노드 수나 색 상태를 바꾸어서는 안 됩니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>빈 트리에서 시작합니다. 입력 순서대로 키를 하나씩 넣고 같은 키는 다시 넣지 않습니다. 삽입과 삭제가 끝날 때마다 루트는 검정이어야 합니다. 빨강 노드 아래에 빨강 자식이 없고, 루트에서 검정 NIL까지 각 경로의 검정 수가 같아야 합니다. 검색 순서와 부모 연결도 검사하세요.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 개수 N(1 이상 30 이하), 다음 줄에 삽입할 키 N개를 순서대로 줍니다.</p>
+<ul><li>출력</li></ul>
+<p>중복을 제외한 실제 노드 수와 검증 결과를 한 줄에 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>5<br />10 5 15 5 10</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 VALID</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />10, 5, 15를 등록한 뒤 5와 10을 한 번 더 받아도 새 노드 없음</p>
+<p>10과 5를 두 번 요청했지만 실제 키는 5,10,15 세 개입니다. 중복 처리 뒤에도 VALID를 유지해야 합니다.<br /><b>실행에서 확인할 장면</b> 중복 요청이 색 복구나 크기 증가를 유발하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 루트 키만 반복 삽입하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 8 : 빨강 잎 삭제</h4>
+<hr />
+<p>유효한 트리에서 자식이 없는 빨강 기록을 제거합니다. 실제 자료 삭제와 부모의 빈 자식 연결이 함께 처리되어야 합니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>주어진 색과 연결대로 트리를 구성합니다. 입력에 지정한 잎을 삭제한 뒤 트리의 색과 연결을 조정하여 모든 검증 조건을 만족시키세요.</p>
+<p>B는 검정, R은 빨강입니다. 생략된 모든 빈 자식은 검정 NIL이며 실제 키 노드가 아닙니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄은 노드 수 N입니다. 다음 N줄에 키, 색(B 또는 R), 왼쪽 자식 번호, 오른쪽 자식 번호를 줍니다. 첫 노드가 0번 루트이며 번호는 입력 순서입니다. -1은 검정 NIL입니다. 마지막 줄에 삭제할 키를 줍니다.</p>
+<ul><li>출력</li></ul>
+<p>첫 줄에 삭제 후 중위 순회, 둘째 줄에 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3<br />10 B 1 2<br />5 R -1 -1<br />15 R -1 -1<br />5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>10 15<br />VALID</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />빨강 5를 지운 자리에는 검정 NIL → 양쪽 경로에서 검정 수는 그대로</p>
+<p>빨강 5만 사라져 10,15가 남습니다. 검색 관계와 검정 경로 수를 포함한 조건이 계속 유효해야 합니다.<br /><b>실행에서 확인할 장면</b> 삭제 전후 각 경로의 검정 수가 유지되는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 15도 삭제하여 루트만 남기세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 9 : 검정 잎 삭제</h4>
+<hr />
+<p>검정 말단을 삭제하면 일부 경로의 검정 수가 줄 수 있습니다. 지운 키만 없어져야 하고, 루트에서 각각의 빈 자식까지 세는 검정 노드 수는 모든 경로에서 같아야 합니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>주어진 색과 연결대로 트리를 구성합니다. 입력에 지정한 잎을 삭제한 뒤 트리의 색과 연결을 조정하여 모든 검증 조건을 만족시키세요.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄은 노드 수 N입니다. 다음 N줄에 키, 색(B 또는 R), 왼쪽 자식 번호, 오른쪽 자식 번호를 줍니다. 첫 노드가 0번 루트이며 번호는 입력 순서입니다. -1은 검정 NIL입니다. 마지막 줄에 삭제할 키를 줍니다.</p>
+<ul><li>출력</li></ul>
+<p>첫 줄에 삭제 후 중위 순회, 둘째 줄에 검증 결과를 출력합니다. 조건을 모두 지키면 VALID, 어기면 INVALID입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3<br />10 B 1 2<br />5 B -1 -1<br />15 B -1 -1<br />5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>10 15<br />VALID</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />검정 5가 빠진 직후 왼쪽의 검정 수가 하나 부족 → 복구 후 양쪽 수를 비교</p>
+<p>5를 제거한 뒤 키는 10,15입니다. 이 두 키가 출력되는 것만으로 끝내지 말고 복구된 색 조건을 검사합니다.<br /><b>실행에서 확인할 장면</b> 삭제된 위치의 검정 수 부족이 복구되는 과정을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 좌우를 바꿔 15 삭제도 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 10 : 혼합 명령 검증</h4>
+<hr />
+<p>여러 삽입과 서로 다른 종류의 삭제를 연달아 수행합니다. 마지막 결과뿐 아니라 각 단계가 다음 연산의 올바른 출발 상태인지 확인하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>빈 트리에서 시작합니다. 입력 순서대로 키를 하나씩 넣고 같은 키는 다시 넣지 않습니다. 모두 넣은 뒤 지정된 키를 차례로 삭제합니다. 없는 키는 건너뜁니다. 삽입과 삭제가 끝날 때마다 루트는 검정이어야 합니다. 빨강 노드 아래에 빨강 자식이 없고, 루트에서 검정 NIL까지 각 경로의 검정 수가 같아야 합니다. 검색 순서와 부모 연결도 검사하세요.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 삽입 횟수와 삭제 횟수, 둘째 줄에 삽입할 키, 셋째 줄에 삭제할 키를 처리 순서대로 줍니다.</p>
+<ul><li>출력</li></ul>
+<p>첫 줄에 최종 중위 순회, 둘째 줄에는 모든 단계가 유효하면 VALID, 한 단계라도 실패하면 INVALID를 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>7 3<br />20 10 30 5 15 25 35<br />20 5 35</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>10 15 25 30<br />VALID</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />처음 일곱 키에서 20 삭제 → 5 삭제 → 35 삭제 → 네 키가 남음</p>
+<p>20,5,35를 차례로 지우면 10,15,25,30이 남습니다. 모든 단계에서 검색, 연결, 색, 검정 수 조건이 유효해야 합니다.<br /><b>실행에서 확인할 장면</b> 루트 삭제, 후계자 이동, NIL 부모 처리, 최종 루트 색을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 모두 삭제한 뒤 재삽입하고 빈 트리 검증도 확인하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="438fee753fc3813f939be6a870e0f8c4.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="438fee753fc38169b527e9685e7c477c.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

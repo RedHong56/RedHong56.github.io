@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고급 LV08 완전탐색·백트래킹·플러드 필 | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">고급 LV08 완전탐색·백트래킹·플러드 필</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">고급 LV08 완전탐색·백트래킹·플러드 필</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">고급 알고리즘</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-12-27</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<p>> (앞 레벨과 중복되는 문제들이 있습니다. 해당문제는 STL을 사용하여 다른 방식으로 다시 풀어주세요. 앞전에 BFS로 풀었던문제를 DFS로 다시풀어주세요.)</p>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>시작 좌표에서 종료 좌표까지 최소 몇 회만에 갈 수 있는지 확인해주세요.<br />DFS 알고리즘을 사용하여 길을 찾아주세요.<br />아래 1의 위치로는 이동할 수 없습니다.<br />2차원 배열의 맵은 하드코딩하여 풀어 주세요.</p>
+<p><b>[입력]</b><br />시작 좌표 Y X 와, 그 다음 줄에 종료 좌표 Y X 를 입력하세요.<br /><b>[출력]</b><br />시작 좌표 부터 종료 좌표까지 최소 몇번 만에 도착할 수 있는지 출력해주세요.<br /><b>[예시 1]</b><br />시작 좌표 (0, 0) 과 도착 좌표 (3, 3) 이 입력 될때, 결과는 6회입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0 0<br />3 3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>6회</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+int map[4][4] =
+{
+    0,0,0,0,
+    1,1,0,1,
+    0,0,0,0,
+    1,0,1,0
+};
+
+struct Point
+{
+    int y, x;
+};
+Point s, e;
+
+int dir[4][2] =
+{
+    1,0,
+    0,1,
+    -1,0,
+    0,-1
+};
+
+int MinVal = INT_MAX;
+
+void dfs(Point p, int level)
+{
+    if (p.y == e.y &amp;&amp; p.x == e.x)
+    {
+        if (MinVal &gt; level)
+            MinVal = level;
+        return;
+    }
+    for (int i = 0; i &lt; 4; i++)
+    {
+        Point t = { dir[i][0] + p.y, dir[i][1] + p.x };
+        if (t.y &lt; 0 || t.y &gt; 3 || t.x &lt; 0 || t.x &gt; 3)
+            continue;
+        if (map[t.y][t.x])
+            continue;
+        map[t.y][t.x] = 1;
+        dfs(t, level + 1);
+        map[t.y][t.x] = 0;
+    }
+}
+int main()
+{
+    cin &gt;&gt; s.y &gt;&gt; s.x &gt;&gt; e.y &gt;&gt; e.x;
+
+    dfs(s, 0);
+
+    cout &lt;&lt; MinVal &lt;&lt; &quot;회&quot;;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>(0, 0)에 서있는 쥐는 치즈를 먼저 먹고, 친구를 만나러 가려고 합니다. DFS로 풀어주세요</p>
+<p>쥐는 ↑↓ ← → 로 이동 할 수 있습니다.<br /><b>[입력]</b><br />치즈 위치 (Y, X) 와 친구 좌표 (N, M) 을 입력 받으세요.<br /><b>[출력]</b><br />친구를 만나기까지의 최단 거리를 출력 해주세요.<br />한 칸을 이동했을때가 1입니다.<br /><b>[예시]</b><br />위 예제에서는 9회 이동으로 치즈를 먹고 친구를 만날 수 있습니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>2 0<br />0 3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>9</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+int map[3][5] =
+{
+    0,0,0,0,1,
+    1,0,1,0,0,
+    0,0,0,0,1
+};
+
+struct Point
+{
+    int y, x;
+    int retVal = INT_MAX;
+};
+Point cheeze, otherM;
+
+int dir[4][2] =
+{
+    1,0,
+    0,1,
+    -1,0,
+    0,-1
+};
+
+void dfs(Point p, int level, Point&amp; target)
+{
+    if (p.x == target.x &amp;&amp; p.y == target.y)
+    {
+        if (target.retVal &gt; level)
+        {
+            target.retVal = level;
+        }
+        return;
+    }
+    for (int i = 0; i &lt; 4; i++)
+    {
+        Point temp = { p.y + dir[i][0] ,p.x + dir[i][1] };
+        if (temp.y &lt; 0 || temp.y &gt; 2 || temp.x &lt; 0 || temp.x &gt; 4)
+            continue;
+        if (map[temp.y][temp.x])
+            continue;
+        map[temp.y][temp.x] = 1;
+        dfs(temp, level + 1, target);
+        map[temp.y][temp.x] = 0;
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; cheeze.y &gt;&gt; cheeze.x &gt;&gt; otherM.y &gt;&gt; otherM.x;
+
+    map[0][0] = 1;
+    dfs({ 0,0 }, 0, cheeze);
+
+    map[cheeze.y][cheeze.x] = 1;
+    dfs(cheeze, 0, otherM);
+
+    cout &lt;&lt; cheeze.retVal + otherM.retVal;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번:</h4>
+<p>4 x 6 사이즈의 맵에 있는 모든 치킨을 먹으려고 합니다.<br />지혁이는 [0, 0]에서 출발하고, ↑↓ ← → 방향으로 이동할 수 있습니다. DFS</p>
+<p>1은 벽이라 이동할 수없습니다.<br />2는 고기 입니다.<br />0과 2로 표시된 칸으로 이동할 수 있습니다. 도달한 2는 한 번만 먹은 것으로 세며 1은 통과할 수 없습니다.<br /><b>[입력]</b><br />4 X 6 의 2차원 배열 정보를 입력 받으세요.<br /><b>[출력]</b><br />치킨을 총 몇 마리 먹을 수 있는지 출력하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0 0 1 2 1 2<br />1 0 0 1 0 1<br />0 0 1 2 0 0<br />2 0 0 0 0 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+int map[4][6];
+
+int dir[4][2] =
+{
+    1,0,
+    0,1,
+    -1,0,
+    0,-1
+};
+
+int result = 0;
+
+void dfs(int y, int x)
+{
+
+    for (int i = 0; i &lt; 4; i++)
+    {
+        int dy = y + dir[i][0];
+        int dx = x + dir[i][1];
+        if (dy &lt; 0 || dy &gt; 3 || dx &lt; 0 || dx &gt; 5)
+            continue;
+        if (map[dy][dx] == 1)
+            continue;
+        
+        if (map[dy][dx] == 2)
+            result++;
+
+        map[dy][dx] = 1;
+        dfs(dy, dx);
+        map[dy][dx] = 0;
+    }
+    
+}
+
+int main()
+{
+    for (int i = 0; i &lt; 4; i++)
+        for (int j = 0; j &lt; 6; j++)
+            cin &gt;&gt; map[i][j];
+    dfs(0, 0);
+
+    cout &lt;&lt; result;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번:</h4>
+<p>현준이가 설치한 폭죽은 1초당 한번씩 불꽃이 사방으로 퍼져나갑니다.<br />폭죽이 한번 터질 때 마다 8방향 으로 터져 나가고, 연달아 8 방향 (←⬉↑⬈→⬊↓⬋)으로 또 터집니다.<br />만약 0초에 폭죽이 1개 있다면,<br />0초의 모든 1에서 동시에 시작합니다. 매초 불이 붙은 칸의 8방향 이웃에 불이 번지고, 이미 불이 붙은 칸은 계<br />속 켜져 있습니다. 격자 밖으로 나가지 않으며 같은 칸이 여러 불꽃을 받아도 한 칸으로 셉니다.<br />먼저 4 x 5 사이즈의 맵을 입력 받으세요.<br />0은 빈 하늘을, 1은 폭죽을 의미합니다.</p>
+<p><b>[입력]</b><br />4 X 5 사이즈의 맵을 입력 하세요.<br /><b>[출력]</b><br />하늘 전체를 불꽃으로 채우는데 걸리는 시간을 출력 해주세요.<br /><b>[예시 1]</b><br /><b>[1초 경과]</b></p>
+<p><b>[2초 경과]</b></p>
+<p><b>[3초 경과]</b></p>
+<p>예시 1에서 하늘을 불꽃으로 모두 채우는데 걸리는 시간은 3초 입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0 0 1 0 1<br />0 0 0 0 0<br />0 1 0 0 0<br />0 0 0 0 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+vector&lt;vector&lt;int&gt;&gt;map(4, vector&lt;int&gt;(5,0));
+
+int dir[8][2] =
+{
+    1,0,
+    0,1,
+    -1,0,
+    0,-1
+    -1,-1,
+    -1,1,
+    1,1,
+    1,-1
+};
+
+int result = 0;
+
+void dfs(int y, int x)
+{
+
+    for (int i = 0; i &lt; 4; i++)
+    {
+        int dy = y + dir[i][0];
+        int dx = x + dir[i][1];
+        if (dy &lt; 0 || dy &gt; 3 || dx &lt; 0 || dx &gt; 5)
+            continue;
+        if (map[dy][dx] == 1)
+            continue;
+        
+        if (map[dy][dx] == 2)
+            result++;
+
+        map[dy][dx] = 1;
+        dfs(dy, dx);
+        map[dy][dx] = 0;
+    }
+    
+}
+
+bool isComplete()
+{
+    for (int i = 0; i &lt; 4; i++)
+    {
+        for (int j = 0; j &lt; 5; j++)
+        {
+            if (map[i][j] == 0)
+                return true;
+        }
+    }
+    return false;
+}
+
+void boom(int y, int x, vector&lt;vector&lt;int&gt;&gt;&amp; copy)
+{
+    for (int i = 0; i &lt; 8; i++)
+    {
+        int dy = y + dir[i][0];
+        int dx = x + dir[i][1];
+        if (dy &lt; 0 || dy&gt; 3 || dx &lt; 0 || dx &gt; 4)
+            continue;
+        if (map[dy][dx])
+            continue;
+        copy[dy][dx] = 1;
+    }
+}
+
+int main()
+{
+    for (int i = 0; i &lt; 4; i++)
+        for (int j = 0; j &lt; 5; j++)
+            cin &gt;&gt; map[i][j];
+
+    int time = 0;
+    while (isComplete())
+    {
+        time++;
+        vector&lt;vector&lt;int&gt;&gt; copy = map;
+        for (int i = 0; i &lt; 4; i++)
+        {
+            for (int j = 0; j &lt; 5; j++)
+            {
+                if (map[i][j])
+                    boom(i, j, copy);
+            }
+        }
+        map = copy;
+
+    }
+    cout &lt;&lt; time;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번:</h4>
+<p>지효는 땅이 얼마나 큰지 알아내는 드론을 띄웠습니다.<br /><b>↑ ↓ ← →</b> 으로 땅이 붙어있는 경우는 하나의 땅입니다.</p>
+<p><b>[입력]</b><br />4x4 땅 상태를 입력 받아 주세요.</p>
+<p><b>[출력]</b><br />(0, 0) 부터 상, 하, 좌, 우 네 방향으로 붙어있는 육지의 크기를 출력해주세요.<br />위 예제에서 사이즈는 5 입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>1 1 0 1<br />0 1 0 1<br />0 1 1 0<br />1 0 0 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>5</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+vector&lt;vector&lt;int&gt;&gt;map(4, vector&lt;int&gt;(4,0));
+
+int dir[4][2] =
+{
+    1,0,
+    0,1,
+    -1,0,
+    0,-1
+};
+
+struct Point
+{
+    int y, x;
+};
+
+int main()
+{
+    for (int i = 0; i &lt; 4; i++)
+        for (int j = 0; j &lt; 4; j++)
+            cin &gt;&gt; map[i][j];
+
+    queue&lt;Point&gt; q;
+    int visited[4][4];
+
+    q.push({ 0,0 });
+    visited[0][0] = true;
+    int result = 0;
+    while (!q.empty())
+    {
+        Point t = q.front();
+        q.pop();
+        result++;
+
+        for (int i = 0; i &lt; 4; i++)
+        {
+            int dy = t.y + dir[i][0];
+            int dx = t.x + dir[i][1];
+            if (dy &lt; 0 || dy &gt; 3 || dx &lt; 0 || dx &gt; 3)
+                continue;
+            if (map[dy][dx] == 0)
+                continue;
+            if (visited[dy][dx] == true)
+                continue;
+            visited[dy][dx] = true;
+            q.push({ dy,dx });
+        }
+    }
+
+    cout &lt;&lt; result;
+    return 0;
+}</code></pre>
+<p><h4><br/>연습 문제 6번:<br/></h4></p>
+<p>배달맨은 배달지역 가장 가까운 숫자를 향해 달려 갑니다.<br />1 ~ 4번 배달지역이 있고, 배달맨은 1 2 3 4번 지역을 한번씩만 들리면 됩니다.<br />(0, 0)에서 차량은 출발합니다.<br />만약 아래와 같이 입력받았다면, 아래 그림과 같습니다.<br />숫자는 지나갈 수 있는 지역, #은 벽 입니다.<br />30002<br />##4##<br />01024</p>
+<p>배달맨은<br />(0,0)에서 가장 가까운 1번 지역에 도착합니다.<br />그리고 도착한 지역에서 가장 가까운 2번 지역에 도착합니다.<br />2번 지역에 도착하면, 가장 가까운 3번 지역에 도착합니다.<br />3번 지역에 도착하면, 가장 가까운 4번 지역에 도착합니다.<br />(거리가 같은 경우는 입력으로 주어지지 않습니다)<br />총 몇 번의 이동만에 모든 배달을 마칠 수 있을까요?</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>30002<br />##4##<br />01024</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>15회</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+vector&lt;string&gt; map(3);
+
+int dir[4][2] =
+{
+    1,0,
+    0,1,
+    -1,0,
+    0,-1
+};
+
+struct Point
+{
+    int y, x;
+    int cost;
+};
+int main()
+{
+    for (int i = 0; i &lt; 3; i++)
+        cin &gt;&gt; map[i];
+    
+    int target = 1;
+    int move = 0;
+    
+    Point start(0, 0, 0);
+    while (target != 5)
+    {
+        queue&lt;Point&gt; q;
+        vector&lt;string&gt; visited = map;
+        q.push(start);
+        visited[start.y][start.x] = &#x27;#&#x27;;
+
+        while (!q.empty())
+        {
+            Point t = q.front();
+            q.pop();
+            if (visited[t.y][t.x] == target+&#x27;0&#x27;)
+            {
+                move += t.cost;
+                start = { t.y, t.x, 0 };
+                target++;
+                
+                break;
+            }
+
+            for (int i = 0; i &lt; 4; i++)
+            {
+                int dy = t.y + dir[i][0];
+                int dx = t.x + dir[i][1];
+                if (dy &lt; 0 || dy &gt; 2 || dx &lt; 0 || dx &gt;4)
+                    continue;
+                if (visited[dy][dx] == &#x27;#&#x27;)
+                    continue;
+
+                visited[dy][dx] = &#x27;#&#x27;;
+                q.push({ dy,dx, t.cost + 1 });
+            }
+        }
+
+    }
+    cout &lt;&lt; move &lt;&lt; &quot;회&quot;;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<p>바이러스를 투여하고, 바이러스가 모두 퍼지고 난 뒤의 결과를 출력해주세요.<br />바이러스는 두 곳에 투여되며, 상, 하, 좌, 우 네 방향으로 퍼지게 됩니다.<br />바이러스가 퍼지는 맵의 크기는 3 X 3 입니다.</p>
+<p><b>[입력]</b><br />바이러스가 투여되는 좌표 Y X 두곳을 입력하세요.<br /><b>[출력]</b><br />바이러스가 모두 퍼지고 난 뒤의 상태를 출력해주세요.<br /><b>[예시 1]</b><br />(0, 0) 과 (2, 2) 에 바이러스를 투여한다면 아래처럼 바이러스는 상하좌우 네 방향으로 퍼지며, 강도는 1씩 증가<br />합니다.<br />(0, 0) 과 (2, 2) 에서 바이러스가 모두 퍼지면 위와 같은 결과가 출력되어야 합니다.</p>
+<p><b>[예시 2]</b><br />만약 (2, 1) (2, 2)에 바이러스를 투여한다면 아래와 같은 결과가 출력되어야 합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0 0<br />2 2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>123<br />232<br />321</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+
+vector&lt;vector&lt;int&gt;&gt; map(3, vector&lt;int&gt;(3, INT_MAX));
+
+int dir[4][2] =
+{
+    1,0,
+    0,1,
+    -1,0,
+    0,-1
+};
+
+void dfs(int y, int x, int damage)
+{
+    if (damage &gt; map[y][x])
+        return;
+    map[y][x] = damage;
+
+    for (int i = 0; i &lt; 4; i++)
+    {
+        int dy = y + dir[i][0];
+        int dx = x + dir[i][1];
+        if (dy &lt; 0 || dy &gt; 2 || dx &lt; 0 || dx &gt; 2)
+            continue;
+        dfs(dy, dx, damage + 1);
+    }
+}
+
+int main()
+{
+    int val = 1;
+    for (int i = 0; i &lt; 2; i++)
+    {
+        int y, x;
+        cin &gt;&gt; y &gt;&gt; x;
+        
+        dfs(y, x, 1);
+    }
+
+    for (int i = 0; i &lt; 3; i++)
+    {
+        for (int j = 0; j &lt; 3; j++)
+        {
+            cout &lt;&lt; map[i][j];
+        }
+        cout &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 8번:</h4>
+<p>위의 맵배열을 하드코딩 한 후,<br /><b>시작 위치와 도착지점을</b> <b>입력</b> 받으세요.<br /><b>최소 몇칸만에</b> 갈 수 있는지 DFS를 돌려 답을 구해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0 0<br />3 3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>6</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+vector&lt;vector&lt;int&gt;&gt; map =
+{
+    { 0,0,0,0,},
+    { 1,1,0,1 },
+    { 0,0,0,0 },
+    { 0,1,1,0 }
+};
+
+int dir[4][2] =
+{
+    1,0,
+    0,1,
+    -1,0,
+    0,-1
+};
+
+int sY, sX;
+int eY, eX;
+int minVal = INT_MAX;
+
+void dfs(int y, int x, int level)
+{
+    if (y == eY &amp;&amp; x == eX)
+    {
+        if (level &lt; minVal)
+            minVal = level;
+        return;
+    }
+    for (int i = 0; i &lt; 4; i++)
+    {
+        int dy = y + dir[i][0];
+        int dx = x + dir[i][1];
+        if (dy &lt; 0 || dy &gt; 3 || dx &lt; 0 || dx &gt;3)
+            continue;
+        if (map[dy][dx])
+            continue;
+        map[dy][dx] = 1;
+        dfs(dy, dx, level + 1);
+        map[dy][dx] = 0;
+    }
+}
+int main()
+{
+    cin &gt;&gt; sY &gt;&gt; sX &gt;&gt; eY &gt;&gt; eX;
+    map[sY][sX] = 1;
+    dfs(sY, sX, 0);
+    cout &lt;&lt; minVal;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 9번:</h4>
+<p>링크드리스트로 아래와 같이 노드를 만들어주세요.</p>
+<p>링크드리스트를 DFS로 돌리고, 탐색순서를 출력 해주세요.(입력값 없음)</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1267543</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* left =  nullptr;
+    Node* right = nullptr;
+};
+
+void dfs(Node* node)
+{
+    if (node == nullptr)
+        return;
+
+    cout &lt;&lt; node-&gt;data;
+    dfs(node-&gt;left);
+    dfs(node-&gt;right);
+
+    delete node;
+}
+
+int main()
+{
+    Node* head = new Node(1);
+    head-&gt;left = new Node(2);
+    head-&gt;right = new Node(5);
+
+    head-&gt;left-&gt;left = new Node(6);
+    head-&gt;left-&gt;right = new Node(7);
+
+    head-&gt;right-&gt;left = new Node(4);
+    head-&gt;right-&gt;right = new Node(3);
+
+    dfs(head);
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 10번:</h4>
+<p><b>3x3 맵을 입력</b>받고,<br /><b>(0,0) 시작점에서 (2,2) 도착지점까지 갈 수 있는지를 판단</b>하는 프로그램을 작성해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>0 1 0<br />0 1 1<br />0 0 0</td>
+<td>0 0 0<br />1 1 1<br />0 0 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>가능</td>
+<td>불가능</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+vector&lt;vector&lt;int&gt;&gt; map(3, vector&lt;int&gt;(3, 0));
+
+int dir[4][2] =
+{
+    1,0,
+    0,1,
+    -1,0,
+    0,-1
+};
+
+int main()
+{
+    for (int i = 0; i &lt; 3; i++)
+        for (int j = 0; j &lt; 3; j++)
+            cin &gt;&gt; map[i][j];
+    int result = 0;
+    queue&lt;pair&lt;int, int&gt;&gt; q;
+    q.push({0, 0});
+    map[0][0] = 1;
+
+    while (!q.empty())
+    {
+        pair&lt;int, int&gt; t = q.front();
+        q.pop();
+        if (t.first == 2 &amp;&amp; t.second == 2)
+        {
+            result = 1;
+            break;
+        }
+
+        for (int i = 0; i &lt; 4; i++)
+        {
+            int dy = t.first + dir[i][0];
+            int dx = t.second + dir[i][1];
+            if (dy &lt; 0 || dy &gt; 2 || dx &lt; 0 || dx &gt; 2)
+                continue;
+            if (map[dy][dx])
+                continue;
+            map[dy][dx] = 1;
+            q.push({dy, dx});
+        }
+    }
+    if (result)
+        cout &lt;&lt; &quot;가능&quot;;
+    else
+        cout &lt;&lt; &quot;불가능&quot;;
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 11번:</h4>
+<p>대글자로 된 두 문장의 유사도를 판단하려고 합니다. (최대 10글자)<br />두 문장을 입력, 아래 계산방법에 따라 유사도를 출력 해 주세요<br />1. ex) EFEAEA // EFAEQ<br />연결된 두 글자로 단어를 만들면 아래와 같습니다.<br />EF FE EA AE EA // EF FA AE EQ<br />교집합인 단어들은 총 2개 (EF, AE)<br />합집합인 단어들은 총 6개 (EF FE EA AE FA EQ)<br />서로 다른 두 글자 쌍의 집합을 비교합니다. 중복 쌍은 한 번만 셉니다.<br />2 / 6 x 100 = 33<br />(소수점 아래는 버립니다)<br />정답은 33 입니다.<br /><b>HASH를 이용해서 풀어주세요</b></p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>EFEAEA<br />EFAEQ</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>33</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+using namespace std;
+
+map&lt;string, int&gt; m;
+
+void check(string str)
+{
+    map&lt;string, int&gt; temp;
+    for (int i = 0; i &lt; str.length() - 1; i++)
+    {
+        string s = str.substr(i, 2);
+        if (temp[s]) continue;
+        m[s]++;
+        temp[s]++;
+    }
+}
+
+void result()
+{
+    float uni = 0;
+    float inter = 0;
+    for (auto i : m)
+    {
+        if (i.second &gt; 1)
+            inter++;
+        uni++;
+    }
+    int result = inter / uni * 100;
+    cout &lt;&lt; result;
+}
+int main()
+{
+    string str1;
+    string str2;
+    cin &gt;&gt; str1 &gt;&gt; str2;
+    check(str1);
+    check(str2);
+
+    result();
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 12번:</h4>
+<p><b>숫자카드 5개에 들어갈 숫자를 입력 받아주세요</b><br /><b>이 숫자는 모두 다른 숫자 이어야 합니다.</b><br /><b>이 중 3장의 카드를 뽑으려고 할 때</b><br /><b>조합해서 나올 수 있는 max값과 min 값을 </b>출력해주세요.<br />1. ex) 1 9 4 8 2<br />MAX:984<br />MIN:124</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>5 3 7 6 4</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>MAX:765<br />MIN:345</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+using namespace std;
+
+int minVal = INT_MAX;
+int maxVal = INT_MIN;
+int used[5];
+vector&lt;int&gt; cards(5, 0);
+
+void DFS(int level, int val)
+{
+    if (level == 0)
+    {
+        if (val &gt; maxVal)
+            maxVal = val;
+        if (val &lt; minVal)
+            minVal = val;
+        return;
+    }
+
+    for (int i = 0; i &lt; 5; i++)
+    {
+        if (level == 100 &amp;&amp; cards[i] == 0)
+            continue;
+        if (used[i])
+            continue;
+        used[i] = 1;
+        DFS(level / 10, val + cards[i] * level);
+        
+        used[i] = 0;
+    }
+}
+
+int main()
+{
+    for (int i = 0; i &lt; 5; i++)
+        cin &gt;&gt; cards[i];
+    DFS(100, 0);
+
+    cout &lt;&lt; &quot;MAX: &quot; &lt;&lt; maxVal &lt;&lt; endl;
+    cout &lt;&lt; &quot;MIN: &quot; &lt;&lt; minVal &lt;&lt; endl;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 13번:</h4>
+<p>위 그림과 같이 네비게이션을 만드려고 합니다.<br /><b>시작 위치와 도착 위치를 입력 받았을 때 최소시간을 출력 </b>해주세요.<br /><b>(DFS, BFS 2가지 경우를 사용해서 풀이를 2개 제출해주세요.)</b></p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>N G</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>70</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+char Nodes[4] = { &#x27;G&#x27;, &#x27;Y&#x27;, &#x27;N&#x27;, &#x27;D&#x27; };
+int visited[4];
+int Road[4][4]
+{
+    {0, 40, 80, 0},
+    {40, 0, 30, 70},
+    {80, 30,0, 60},
+    {0, 70, 60, 0}
+};
+
+char start;
+char target;
+int minVal = INT_MAX;
+
+void DFS(int idx, int cost, int level)
+{
+    if (Nodes[idx] == target)
+    {
+        if (cost &lt; minVal)
+            minVal = cost;
+        return;
+    }
+
+    if (level == 4)
+    {
+        return;
+    }
+
+    for (int i = 0; i &lt; 4; i++)
+    {
+        if (Road[idx][i] == 0)
+            continue;
+        if (visited[i]) continue;
+        visited[i] = 1;
+        DFS(i, cost + Road[idx][i], level+1);
+        visited[i] = 0;
+    }
+}
+
+struct Node
+{
+    int idx;
+    int cost;
+    int visited[4];
+};
+
+void BFS(int start)
+{
+    queue&lt;Node&gt; q;
+    Node s(start, 0, {0});
+    s.visited[start] = 1;
+    q.push(s);
+
+    while (!q.empty())
+    {
+        Node t = q.front();
+        q.pop();
+        if (Nodes[t.idx] == target) {
+            if (minVal &gt; t.cost) 
+                minVal = t.cost;
+            continue; 
+        }
+
+        for (int i = 0; i &lt; 4; i++)
+        {
+            if (Road[t.idx][i] == 0)
+                continue;
+
+            if (t.visited[i])
+                continue;
+            
+            Node insert = t;
+            insert.idx = i;
+            insert.cost = t.cost + Road[t.idx][i];
+            insert.visited[i] = 1;
+            q.push(insert);
+        }
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; start &gt;&gt; target;
+    int i = 0;
+    for (; i &lt; 4; i++)
+    {
+        if (Nodes[i] == start)
+        {
+            DFS(i, 0, 0);
+            cout &lt;&lt; minVal &lt;&lt; endl;
+            minVal = INT_MAX;
+            break;
+        }
+    }
+    BFS(i);
+    cout &lt;&lt; minVal &lt;&lt; endl;
+    return 0;
+}</code></pre>
+<h2 id="h-2">레벨 테스트</h2>
+<h4 id="h-3">테스트 1 : 영역 칠하기</h4>
+<hr />
+<p>그림판에서 선택한 칸과 같은 색으로 이어진 부분을 한 번에 다시 칠합니다. 대각선으로만 닿은 같은 색은 별도 영역입니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>시작 칸과 같은 색으로 이어진 영역을 새 색으로 바꾸세요. 상하좌우만 연결됩니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 행 수 R과 열 수 C를 입력합니다. 다음 R줄에는 위에서부터 한 행씩 정수 C개를 왼쪽부터 적습니다. 좌표는 0부터 세며 행이 먼저입니다. 마지막 줄은 시작 행, 열, 새 색 번호입니다.</p>
+<ul><li>출력</li></ul>
+<p>같은 색으로 이어지는 칸만 바꾼 표를 한 행씩 출력합니다. 색이 같으면 그대로 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3 3<br />1 1 0<br />1 0 0<br />0 0 1<br />0 0 2</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2 2 0<br />2 0 0<br />0 0 1</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />(0,0)에서 오른쪽과 아래로 연결 → 오른쪽 아래 1은 떨어져 있어 제외</p>
+<p>왼쪽 위와 연결된 세 개의 1만 2로 바뀝니다. 오른쪽 아래의 1은 떨어져 있어 원래 색으로 남습니다.<br /><b>실행에서 확인할 장면</b> 기존 색을 기억하고 새 색으로 방문을 표시하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 새 색이 기존 색과 같은 경우를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+int r, c;
+vector&lt;vector&lt;int&gt;&gt; map;
+
+int dir[4][2] =
+{
+    1, 0,
+    0, 1,
+    -1, 0,
+    0, -1
+};
+
+void dfs(int y, int x, int newColor, int oldColor)
+{
+    if (map[y][x] != oldColor)
+        return;
+
+    map[y][x] = newColor;
+
+    for (int i = 0; i &lt; 4; i++)
+    {
+        int dy = y + dir[i][0];
+        int dx = x + dir[i][1];
+        if (dy &lt; 0 || dy &gt;= r || dx &lt; 0 || dx &gt;= c)
+            continue;
+        dfs(dy, dx, newColor, oldColor);
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; r &gt;&gt; c;
+    map = vector&lt;vector&lt;int&gt;&gt;(r, vector&lt;int&gt;(c, 0));
+    for (int i = 0; i &lt; r; i++)
+        for (int j = 0; j &lt; c; j++)
+            cin &gt;&gt; map[i][j];
+
+    int y, x, color;
+    cin &gt;&gt; y &gt;&gt; x &gt;&gt; color;
+    
+    dfs(y, x, color, map[y][x]);
+
+    for (int i = 0; i &lt; r; i++)
+    {
+        for (int j = 0; j &lt; c; j++)
+            cout &lt;&lt; map[i][j] &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 2 : 섬 개수</h4>
+<hr />
+<p>지도에서 육지 1이 상하좌우로 이어진 덩어리 수를 조사합니다. 대각선으로 닿은 육지는 다리 없이 연결된 것으로 보지 않습니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0/1 표에서 상하좌우로 이어진 1 덩어리 개수를 구하세요.</p>
+<p>행은 위에서 아래로, 열은 왼쪽에서 오른쪽으로 0부터 셉니다. 칸의 숫자는 값이며 좌표가 아닙니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 행 수 R과 열 수 C를 입력합니다. 다음 R줄에는 위에서부터 한 행씩 정수 C개를 왼쪽부터 적습니다. 좌표는 0부터 세며 행이 먼저입니다.</p>
+<ul><li>출력</li></ul>
+<p>서로 떨어진 1 영역의 수를 출력합니다. 대각선 접촉은 연결로 세지 않습니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3 3<br />1 0 1<br />1 0 0<br />0 1 1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />왼쪽 세로 두 칸, 오른쪽 위 한 칸, 아래 가로 두 칸으로 분리</p>
+<p>왼쪽의 세로 두 칸, 오른쪽 위 한 칸, 아래쪽 두 칸이 세 섬입니다. 육지 전체 칸 수와 섬 수는 다릅니다.<br /><b>실행에서 확인할 장면</b> 새 영역을 시작할 때만 개수를 늘리는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 전부 0과 전부 1인 표를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+int r, c;
+vector&lt;vector&lt;int&gt;&gt; map;
+
+int dir[4][2] =
+{
+    1, 0,
+    0, 1,
+    -1, 0,
+    0, -1
+};
+int cnt = 0;
+
+void dfs(int y, int x)
+{
+    if (map[y][x] == 0)
+        return;
+    map[y][x] = 0;
+
+    for (int i = 0; i &lt; 4; i++)
+    {
+        int dy = y + dir[i][0];
+        int dx = x + dir[i][1];
+        if (dy &lt; 0 || dy &gt;= r || dx &lt; 0 || dx &gt;= r)
+            continue;
+        dfs(dy, dx);
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; r &gt;&gt; c;
+    map = vector&lt;vector&lt;int&gt;&gt;(r, vector&lt;int&gt;(c, 0));
+    for (int i = 0; i &lt; r; i++)
+        for (int j = 0; j &lt; c; j++)
+            cin &gt;&gt; map[i][j];
+    
+    for (int i = 0; i &lt; r; i++)
+    {
+        for (int j = 0; j &lt; c; j++)
+        {
+            if (map[i][j])
+            {
+                dfs(i, j);
+                cnt++;
+            }
+        }
+    }
+
+    cout &lt;&lt; cnt;
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 3 : 가장 큰 영역</h4>
+<hr />
+<p>여러 시설 영역 중 가장 넓은 영역의 칸 수를 구합니다. 연결된 대상 1칸만 세며 0은 영역을 잇는 통로가 아닙니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>1로 이루어진 영역의 최대 크기를 구하세요. 1이 없으면 0입니다.</p>
+<p>행은 위에서 아래로, 열은 왼쪽에서 오른쪽으로 0부터 셉니다. 칸의 숫자는 값이며 좌표가 아닙니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 행 수 R과 열 수 C를 입력합니다. 다음 R줄에는 위에서부터 한 행씩 정수 C개를 왼쪽부터 적습니다. 좌표는 0부터 세며 행이 먼저입니다.</p>
+<ul><li>출력</li></ul>
+<p>가장 넓은 1 영역의 칸 수를 출력합니다. 1이 없으면 0을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3 3<br />1 1 0<br />0 1 0<br />1 0 1</td>
+<td>3 3<br />1 1 1<br />1 1 0<br />0 0 1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3</td>
+<td>5</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />윗부분 세 칸이 하나로 연결 → 맨 아래 양쪽은 각 한 칸</p>
+<p>왼쪽 위에 이어진 세 칸이 최대입니다. 떨어진 두 개의 1을 여기에 합하지 않습니다.<br /><b>실행에서 확인할 장면</b> 영역마다 크기를 초기화하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 대각선으로만 붙은 1들을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+int r, c;
+vector&lt;vector&lt;int&gt;&gt; map;
+
+int dir[4][2] =
+{
+    1, 0,
+    0, 1,
+    -1, 0,
+    0, -1
+};
+int maxVal = INT_MIN;
+
+int dfs(int y, int x)
+{
+    if (map[y][x] == 0)
+        return 0;
+    map[y][x] = 0;
+    int result = 1;
+    for (int i = 0; i &lt; 4; i++)
+    {
+        int dy = y + dir[i][0];
+        int dx = x + dir[i][1];
+        if (dy &lt; 0 || dy &gt;= r || dx &lt; 0 || dx &gt;= r)
+            continue;
+        result += dfs(dy, dx);
+    }
+    return result;
+}
+
+int main()
+{
+    cin &gt;&gt; r &gt;&gt; c;
+    map = vector&lt;vector&lt;int&gt;&gt;(r, vector&lt;int&gt;(c, 0));
+    for (int i = 0; i &lt; r; i++)
+        for (int j = 0; j &lt; c; j++)
+            cin &gt;&gt; map[i][j];
+    
+    for (int i = 0; i &lt; r; i++)
+    {
+        for (int j = 0; j &lt; c; j++)
+        {
+            if (map[i][j])
+            {
+                int val = dfs(i, j);
+                if (val &gt; maxVal)
+                    maxVal = val;
+            }
+        }
+    }
+
+    cout &lt;&lt; maxVal;
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 4 : 같은 숫자 영역</h4>
+<hr />
+<p>같은 숫자의 타일이 이어진 덩어리 중 가장 큰 덩어리를 찾습니다. 숫자가 달라지는 경계에서는 같은 영역으로 이어 가지 않습니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>정수 표에서 같은 숫자로 상하좌우 연결된 영역 중 최대 크기를 구하세요.</p>
+<p>행은 위에서 아래로, 열은 왼쪽에서 오른쪽으로 0부터 셉니다. 칸의 숫자는 값이며 좌표가 아닙니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 행 수 R과 열 수 C를 입력합니다. 다음 R줄에는 위에서부터 한 행씩 정수 C개를 왼쪽부터 적습니다. 좌표는 0부터 세며 행이 먼저입니다.</p>
+<ul><li>출력</li></ul>
+<p>같은 숫자가 가로세로로 이어진 가장 큰 영역의 칸 수를 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3 3<br />2 2 3<br />2 3 3<br />4 4 3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />숫자 2는 세 칸, 3은 네 칸, 4는 두 칸으로 연결</p>
+<p>3 타일 네 개가 서로 연결되어 가장 큽니다. 2 타일 세 개와 4 타일 두 개는 별도 영역입니다.<br /><b>실행에서 확인할 장면</b> 시작 숫자와 같은 이웃만 확장하는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 모든 값이 다른 표를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+int r, c;
+vector&lt;vector&lt;int&gt;&gt; map;
+
+int dir[4][2] =
+{
+    1, 0,
+    0, 1,
+    -1, 0,
+    0, -1
+};
+int maxVal = INT_MIN;
+
+int dfs(int y, int x, int val)
+{
+    if (map[y][x] != val)
+        return 0;
+
+    map[y][x] = 0;
+    int result = 1;
+    for (int i = 0; i &lt; 4; i++)
+    {
+        int dy = y + dir[i][0];
+        int dx = x + dir[i][1];
+        if (dy &lt; 0 || dy &gt;= r || dx &lt; 0 || dx &gt;= r)
+            continue;
+        result += dfs(dy, dx, val);
+    }
+    return result;
+}
+
+int main()
+{
+    cin &gt;&gt; r &gt;&gt; c;
+    map = vector&lt;vector&lt;int&gt;&gt;(r, vector&lt;int&gt;(c, 0));
+    for (int i = 0; i &lt; r; i++)
+        for (int j = 0; j &lt; c; j++)
+            cin &gt;&gt; map[i][j];
+    
+    for (int i = 0; i &lt; r; i++)
+    {
+        for (int j = 0; j &lt; c; j++)
+        {
+            if (map[i][j])
+            {
+                int val = dfs(i, j, map[i][j]);
+                if (val &gt; maxVal)
+                    maxVal = val;
+            }
+        }
+    }
+
+    cout &lt;&lt; maxVal;
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 5 : 부분집합 합</h4>
+<hr />
+<p>각 물건을 고를지 말지 결정해 합계가 목표가 되는 선택을 셉니다. 물건 순서만 바꾼 선택은 새 경우로 세지 않습니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>정수 배열에서 각 원소를 최대 한 번 사용해 target 합을 만드는 부분집합 수를 구하세요. 빈 집합 포함, 길이 ≤10입니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 개수 N(0 이상 10 이하), 다음 줄에 정수 N개를 순서대로 줍니다. N이 0이면 값이 들어갈 줄은 생략합니다. 마지막 줄에는 기준이 되는 정수 target을 줍니다.</p>
+<ul><li>출력</li></ul>
+<p>합이 목표와 같은 선택 수를 출력합니다. 위치가 다르면 같은 값도 별개이고 목표가 0이면 빈 선택도 한 가지입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3<br />1 2 3<br />3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />3 한 개를 고르거나 1과 2를 함께 선택</p>
+<p>3 하나를 고르거나 1과 2를 함께 고르는 두 선택입니다. 같은 원소를 여러 번 사용하지 않습니다.<br /><b>실행에서 확인할 장면</b> 선택과 미선택 갈래에서 합을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> target=0을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+int n;
+int target;
+int cnt = 0;
+
+vector&lt;int&gt; arr;
+int path[3];
+
+void dfs(int idx, int val)
+{
+    if (val == target)
+    {
+        cnt++;
+        return;
+    }
+
+    if (idx &gt;= n)
+        return;
+    if (val &gt; target)
+        return;
+
+    
+    path[idx] = arr[idx];
+    dfs(idx + 1, val + arr[idx]);
+
+    path[idx] = arr[0];
+    dfs(idx + 1, val);
+}
+
+int main()
+{
+    cin &gt;&gt; n;
+    arr = vector&lt;int&gt;(n, 0);
+
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; arr[i];
+    cin &gt;&gt; target;
+
+    dfs(0, 0);
+
+    cout &lt;&lt; cnt;
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 6 : 최소 동전 수 완전탐색</h4>
+<hr />
+<p>동전을 여러 번 사용할 수 있을 때 목표 금액을 가장 적은 동전으로 만듭니다. 물건을 한 번만 고르는 앞 문제와 사용 규칙이 다릅니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>동전 종류 [2,3,5]를 무제한 사용해 목표 금액의 최소 동전 수를 구하세요. 목표는 0~20, 불가능하면 -1입니다.</p>
+<ul><li>입력</li></ul>
+<p>한 줄에 입력할 값은 만들 금액입니다.</p>
+<ul><li>출력</li></ul>
+<p>최소 동전 수를 출력합니다. 0원은 0개, 불가능하면 -1을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>7</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />7원짜리는 없음 → 2원과 5원을 한 개씩 사용</p>
+<p>7은 2와 5 두 동전으로 만들 수 있습니다. 동전 순서를 바꾼 것을 별도 최소 개수로 세지 않습니다.<br /><b>실행에서 확인할 장면</b> 현재 개수와 남은 금액을 함께 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> target=0과 1을 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+int n;
+int coins[3] = { 2,3,5 };
+int cnt = 0;
+
+void dfs(int target,int idx)
+{
+
+    if (target &lt; 0)
+        return;
+
+    if (target == 0)
+    {
+        cnt++;
+        return;
+    }
+
+    if (idx &gt; 2)
+        return;
+    dfs(target - coins[idx], idx);
+    
+    dfs(target, idx + 1);
+}
+
+int main()
+{
+    cin &gt;&gt; n;
+    dfs(n, 0);
+
+    cout &lt;&lt; cnt;
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 7 : 격자 최단 DFS</h4>
+<hr />
+<p>작은 격자에서 가능한 단순 경로들을 비교해 가장 짧은 이동을 찾습니다. 같은 경로 안에서 지나온 칸을 다시 방문하지 않습니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>0은 길,1은 벽인 최대 4×4 표에서 단순 경로를 DFS로 모두 비교해 최소 이동 수를 구하세요. 없으면 -1입니다.</p>
+<p>행은 위에서 아래로, 열은 왼쪽에서 오른쪽으로 0부터 셉니다. 칸의 숫자는 값이며 좌표가 아닙니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 행 수 R과 열 수 C를 입력합니다. 다음 R줄에는 위에서부터 한 행씩 정수 C개를 왼쪽부터 적습니다. 좌표는 0부터 세며 행이 먼저입니다. 다음 두 줄에 출발지와 도착지의 행과 열을 한 쌍씩 줍니다. 두 칸 모두 길입니다.</p>
+<ul><li>출력</li></ul>
+<p>상하좌우 한 칸을 한 번으로 센 최소 이동 횟수를 출력합니다. 같은 칸이면 0, 막혔으면 -1을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3 3<br />0 0 0<br />1 1 0<br />0 0 0<br />0 0<br />2 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>6</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />오른쪽 두 번 → 아래 두 번 → 왼쪽 두 번 → (2,0)에 도착</p>
+<p>벽 때문에 오른쪽 끝을 거쳐 아래쪽으로 돌아야 합니다. 출발 칸을 제외한 실제 이동은 여섯 번입니다.<br /><b>실행에서 확인할 장면</b> 경로별 visited 복구와 최솟값을 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> start=end를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+int r, c;
+vector&lt;vector&lt;int&gt;&gt; map;
+
+struct Point
+{
+    int y, x;
+};
+
+int minVal = INT_MAX;
+
+Point Start, End;
+int dir[4][2] =
+{
+    1,0,
+    0,1,
+    -1,0,
+    0,-1
+};
+void DFS(int y, int x, int cost)
+{
+    if (y == End.y &amp;&amp; x == End.x)
+    {
+        if (cost &lt; minVal)
+            minVal = cost;
+        return;
+    }
+    for (int i = 0; i &lt; 4; i++)
+    {
+        int dy = y + dir[i][0];
+        int dx = x + dir[i][1];
+        if (dy &lt; 0 || dy &gt;= r || dx &lt; 0 || dx &gt;= r)
+            continue;
+        if (map[dy][dx])
+            continue;
+        map[dy][dx] = 1;
+        DFS(dy, dx, cost + 1);
+        map[dy][dx] = 0;
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; r &gt;&gt; c;
+    map = vector&lt;vector&lt;int&gt;&gt;(r, vector&lt;int&gt;(c, 0));
+    for (int i = 0; i &lt; r; i++)
+        for (int j = 0; j &lt; c; j++)
+            cin &gt;&gt; map[i][j];
+    
+    cin &gt;&gt; Start.y &gt;&gt; Start.x &gt;&gt; End.y &gt;&gt; End.x;
+    map[Start.y][Start.x] = 1;
+    DFS(Start.y, Start.x, 0);
+    
+    cout &lt;&lt; minVal;
+    return 0;
+}</code></pre>
+<h4 id="h-3">테스트 8 : 경계 닿는 영역</h4>
+<hr />
+<p>지도 경계와 맞닿은 시설 영역만 집계합니다. 한 영역의 경계 칸이 여러 개여도 영역 수는 한 번만 증가합니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>1의 영역 중 표 가장자리에 한 칸이라도 닿는 영역 개수를 구하세요.</p>
+<p>행은 위에서 아래로, 열은 왼쪽에서 오른쪽으로 0부터 셉니다. 칸의 숫자는 값이며 좌표가 아닙니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 행 수 R과 열 수 C를 입력합니다. 다음 R줄에는 위에서부터 한 행씩 정수 C개를 왼쪽부터 적습니다. 좌표는 0부터 세며 행이 먼저입니다.</p>
+<ul><li>출력</li></ul>
+<p>첫 행, 끝 행, 첫 열, 끝 열 중 하나 이상에 닿은 1 영역 수를 출력합니다. 여러 변에 닿아도 한 번만 셉니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3 3<br />1 0 0<br />0 1 0<br />0 0 1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>2</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />왼쪽 위와 오른쪽 아래는 경계에 닿음 → 가운데는 대각선만 맞닿음</p>
+<p>모서리의 두 1영역은 경계에 닿고 중앙의 1영역은 닿지 않습니다. 따라서 해당 영역은 두 개입니다.<br /><b>실행에서 확인할 장면</b> 영역 내부의 경계 접촉 flag를 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 중앙만 1인 표를 시험하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 9 : 영역 둘레</h4>
+<hr />
+<p>육지 칸의 바깥에 노출된 변을 모두 더해 울타리 길이를 구합니다. 육지끼리 공유하는 변에는 울타리가 필요 없습니다.</p>
+<ul><li>동작 규칙</li></ul>
+<p>1로 된 모든 칸의 노출 변 수를 합합니다. 표 밖 또는 0과 맞닿은 변이 노출 변입니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 행 수 R과 열 수 C를 입력합니다. 다음 R줄에는 위에서부터 한 행씩 정수 C개를 왼쪽부터 적습니다. 좌표는 0부터 세며 행이 먼저입니다.</p>
+<ul><li>출력</li></ul>
+<p>노출된 단위 변의 총수를 출력합니다. 두 칸이 공유하는 변은 세지 않습니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>2 2<br />1 1<br />1 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>8</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />세 칸의 변 12개 → 공유한 두 변을 양쪽에서 빼면 8</p>
+<p>세 육지 칸이 공유하는 안쪽 변을 제외하면 노출 변은 여덟 개입니다. 지도 밖과 닿은 변도 노출 변입니다.<br /><b>실행에서 확인할 장면</b> 이웃 칸 수가 아니라 변의 수를 세는지 확인하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 1칸짜리 섬의 둘레 4를 확인하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+<h4 id="h-3">테스트 10 : 지도 분석</h4>
+<hr />
+<p>시설 지도 보고서에 영역 수, 가장 큰 영역 크기, 대상 전체 칸 수를 함께 적습니다. 서로 다른 세 집계 기준을 구별하세요.</p>
+<ul><li>동작 규칙</li></ul>
+<p>1 영역의 개수·최대 크기·전체 1칸 수를 출력하세요.</p>
+<p>행은 위에서 아래로, 열은 왼쪽에서 오른쪽으로 0부터 셉니다. 칸의 숫자는 값이며 좌표가 아닙니다.</p>
+<ul><li>입력</li></ul>
+<p>첫 줄에 행 수 R과 열 수 C를 입력합니다. 다음 R줄에는 위에서부터 한 행씩 정수 C개를 왼쪽부터 적습니다. 좌표는 0부터 세며 행이 먼저입니다.</p>
+<ul><li>출력</li></ul>
+<p>1 영역 수, 가장 넓은 영역의 칸 수, 모든 1의 수를 출력합니다. 모두 0인 표라면 0 0 0을 출력합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3 3<br />1 1 0<br />0 1 0<br />1 0 1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 3 5</td>
+</tr>
+</table></div>
+<p>> <b><예제 진행 과정></b><br />윗부분 세 칸과 아래쪽의 한 칸짜리 두 곳 → 크기 목록 3, 1, 1</p>
+<p>영역은 세 개, 가장 큰 영역은 세 칸, 전체 1칸은 다섯 개입니다. 큰 영역 크기를 전체 개수로 대신하지 않습니다.<br /><b>실행에서 확인할 장면</b> 영역별 집계와 지도 전체 집계를 구별하세요.<br /><b>조건을 바꾸어 다시 실행하기</b> 1이 없는 표는 0 0 0인지 확인하세요.</p>
+<pre class="code-block"><code class="lang-c++"></code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="438fee753fc381b48f41d69ba752dd60.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="438fee753fc3811a8ed7fd00eed09ac1.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

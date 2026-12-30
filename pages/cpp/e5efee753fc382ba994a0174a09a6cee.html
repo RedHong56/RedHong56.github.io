@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV02 cin, Conditionals | C++ 기초 문법 &amp; OOP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-basic-oop.html">C++ 기초 문법 &amp; OOP</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV02 cin, Conditionals</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-basic-oop.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV02 cin, Conditionals</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 문법</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-07-27</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>1</span></li></ul>
+<pre class="code-block"><code class="lang-c++">//  운동횟수 입력 받고 칭찬하기
+// 출력 예시:
+// 멋지군요!! 칭찬합니다.
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int exercise = 0;
+
+	std::cin &gt;&gt; exercise;
+
+	if (exercise &gt; 3) {
+		std::cout &lt;&lt; &quot;멋지군요!! 칭찬합니다.&quot;;
+	}
+	else {
+		std::cout &lt;&lt; &quot;더 노력해봐요!&quot;;
+	}
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>2</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 숫자 입력 받고 그대로 출력
+// 입력 예시
+// 3
+// 출력 예시
+// 3 입력하셨군요
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int val = 0;
+
+	std::cin &gt;&gt; val;
+
+	std::cout &lt;&lt; val &lt;&lt; &quot; 입력하셨군요&quot;;
+
+	return 0;
+	}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>3</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 숫자를 입력 받고 3 번 출력
+// 입력 예시:
+// 3
+// 출력 예시
+// 3 3 3
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int val = 0;
+
+	std::cin &gt;&gt; val;
+
+	std::cout &lt;&lt; val &lt;&lt; &quot; &quot; &lt;&lt; val &lt;&lt; &quot; &quot; &lt;&lt; val;
+
+		return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>4</span></li></ul>
+<ul><li>입력 3 <br/> 5 <br/> 9 <br/> == 3 5 9 된다 어떻게 구분자를 공백으로 잡는거지?<ul><li>3,5,9 같은경우는 쓰레기 값 나옴</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c++">    (입력)
+    3,5,9
+    (출력) 
+    333
+    000
+    -858993460-858993460-858993460</code></pre>
+<ul><li><code>>></code> 연산자(추출 연산자)가 값을 나눠 읽는 기준이 공백문자(whitespace)이기 때문<ul><li><code>\t</code>  <code>\n</code> 도 공백 문자</li></ul></li></ul>
+<pre class="code-block"><code class="lang-c++">// a,b,c 입력 받고 3번씩 출력
+// 입력 예시
+// 3 5 9
+// 출력 예시
+// 333
+// 555
+// 999
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b, c;
+
+	std::cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+
+	std::cout &lt;&lt; a &lt;&lt; a &lt;&lt; a &lt;&lt; &quot;\n&quot; 
+		&lt;&lt; b &lt;&lt; b &lt;&lt; b &lt;&lt; &quot;\n&quot; 
+		&lt;&lt; c &lt;&lt; c &lt;&lt; c;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>5</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 숫자 2개를 입력 받기 합 차를 출력
+// 입력 예시
+// 30 10
+// 출력 예시
+// 두 숫자의 차는 20 입니다.
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b;
+
+	std::cin &gt;&gt; a &gt;&gt; b;
+	
+	std::cout &lt;&lt; &quot;두 숫자의 차는 &quot; &lt;&lt; a - b &lt;&lt; &quot; 입니다.&quot;;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>6</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 입력 예시
+// 5 2
+// 출력 예시
+// 5+2=7
+// 5*2=10
+// 5/2=2
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b;
+
+	std::cin &gt;&gt; a &gt;&gt; b;
+
+	std::cout &lt;&lt; a &lt;&lt; &quot;+&quot; &lt;&lt; b &lt;&lt; &quot;=&quot; &lt;&lt; a + b &lt;&lt; &quot;\n&quot;
+		&lt;&lt; a &lt;&lt; &quot;*&quot; &lt;&lt; b &lt;&lt; &quot;=&quot; &lt;&lt; a * b &lt;&lt; &quot;\n&quot;
+		&lt;&lt; a &lt;&lt; &quot;/&quot; &lt;&lt; b &lt;&lt; &quot;=&quot; &lt;&lt; a / b;
+
+	return 0;
+}</code></pre>
+<hr />
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>7</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 변수 a,b 입력 받고 a&gt;b 일 때, &quot;a가b보다 크다&quot; 출력 그렇지 않을때 &quot;b가a보다같거나크다&quot; 출력
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b;
+
+	std::cin &gt;&gt; a &gt;&gt; b;
+
+	if (a &gt; b) {
+		std::cout &lt;&lt; &quot;a가b보다 크다&quot;;
+	}
+	else {
+		std::cout &lt;&lt; &quot;b가a보다같거나크다&quot;;
+	}
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>8</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 숫자 2개 입력받고, 둘 중 큰 수를 4번 출력
+// 입력 
+// 3 5
+// 출력 
+// 5555
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b; 
+
+	std::cin &gt;&gt; a &gt;&gt; b;
+
+	int max_val;
+
+	if (a &gt; b) {
+		max_val = a;
+	}
+	else {
+		max_val = b;
+	}
+
+	std::cout &lt;&lt; max_val &lt;&lt; max_val &lt;&lt; max_val &lt;&lt; max_val;
+	
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>9</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 입력 예시
+// 5
+// 출력 예시
+// a++를 수행하면 6이 됩니다
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a;
+
+	std::cin &gt;&gt; a;
+
+	std::cout &lt;&lt; &quot;a++를 수행하면 &quot; &lt;&lt; ++a &lt;&lt; &quot;이 됩니다&quot;;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>10</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 변수 인풋 받고 3보다 크면 +1 그렇지 않으면 -1 출력
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int val;
+
+	std::cin &gt;&gt; val;
+
+	if (val &gt; 3) {
+		val++;
+	}
+	else {
+		val--;
+	}
+	std::cout &lt;&lt; val;
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>11</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 변수 숫자 인풋 1개 양수라면 ###\n###\n### 음수라면 $$$\n$$$
+//출력 예시
+#include &lt;iostream&gt;
+
+int main()
+{
+	int val;
+
+	std::cin &gt;&gt; val;
+
+	if (val == 0) {
+		return 0;
+	}
+
+	if (val &lt; 0) {
+		std::cout &lt;&lt; &quot;$$$\n$$$&quot;;
+	}
+	else {
+		std::cout &lt;&lt; &quot;###\n###\n###&quot;;
+	}
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>12</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 숫자 3개 입력
+// 세 수의 합이 세수의 곱보다 같거나 크다면 행운의 수 출력 아니면 소소한 수 출력
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b, c;
+
+	std::cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+
+	int multi = a * b * c;
+	int sum = a + b + c;
+
+	if (sum &gt;= multi) {
+		std::cout &lt;&lt; &quot;행운의 수&quot;;
+	}
+	else {
+		std::cout &lt;&lt; &quot;소소한 수&quot;;
+	}
+}</code></pre>
+<h2 id="h-2">복습 문제</h2>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>1</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 출력 예시
+//WWW.&quot;LJJ&quot;CODING.CO.KR
+#include &lt;iostream&gt;
+
+int main()
+{
+	std::cout &lt;&lt; &quot;WWW.\&quot;LJJ\&quot;CODING.CO.KR&quot;;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>2</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// input 2개 받고 같다면 &quot;같습니다&quot; 출력 다르면 &quot;다릅니다&quot; 출력
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b;
+
+	std::cin &gt;&gt; a &gt;&gt; b;
+
+	if (a == b) {
+		std::cout &lt;&lt; &quot;같습니다&quot;;
+	}
+	else {
+		std::cout &lt;&lt; &quot;다릅니다&quot;;
+	}
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>3</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 숫자 세개 입력 받기
+// 출력 예시
+// 첫번째 숫자는 {} 입니다.
+// 두번째 숫자는 {} 입니다.
+// 세번째 숫자는 {} 입니다.
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b, c;
+	
+	std::cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+
+	std::cout &lt;&lt; &quot;첫번째 숫자는 &quot; &lt;&lt; a &lt;&lt; &quot; 입니다.\n&quot;
+		&lt;&lt; &quot;두번째 숫자는 &quot; &lt;&lt; b &lt;&lt; &quot; 입니다.\n&quot;
+		&lt;&lt; &quot;세번째 숫자는 &quot; &lt;&lt; c &lt;&lt; &quot; 입니다.&quot;;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>4</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// a,b,c,d 입력 받고 a+b 출력후 c+d 출력gn a+b+c+d 출력
+//출력 예시
+// a + b = n
+// c + d = m
+// ALL SUM = k
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b, c, d;
+
+	std::cin &gt;&gt; a &gt;&gt; b &gt;&gt; c &gt;&gt; d;
+
+	std::cout &lt;&lt; &quot;a + b = &quot; &lt;&lt; a + b &lt;&lt; &quot;\n&quot;
+		&lt;&lt; &quot;a + b = &quot; &lt;&lt; c + d &lt;&lt; &quot;\n&quot;
+		&lt;&lt; &quot;ALL SUM = &quot; &lt;&lt; a + b + c + d;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>5</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 숫자 3개를 변수 abc에 입력 받고 모두 같으면 만세 출력 같지 않으면 출력 없음
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b, c;
+
+	std::cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+
+	if (a == b &amp;&amp; b == c) {
+		std::cout &lt;&lt; &quot;만세&quot;;
+	}
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>6</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// b1, b2, b3, b4 입력받고 &quot;사진&quot;에 있는대로 겹 조건문 작성
+#include &lt;iostream&gt;
+
+int main()
+{
+	int b1, b2, b3, b4;
+
+	std::cin &gt;&gt; b1 &gt;&gt; b2 &gt;&gt; b3 &gt;&gt; b4;
+
+	if (b1 &gt;= b2) {
+		if (b1 &gt;= b3) {
+			if (b1 &gt;= b4) {
+				std::cout &lt;&lt; &quot;b1이 가장 크다&quot;;
+			}
+		}
+	}
+	
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>7</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 변수 4개 선언 후 입력을 받는데 평균을 구하고 숫자들이 평균 보다 큰지 같은지 작은 비교
+// 입력 예시
+// 3 4 5 6
+// 출력 예시
+// 3 &lt; 4
+// 4 == 4
+// 5 &gt; 4
+// 6 &gt; 4
+
+#include &lt;iostream&gt;
+
+void cmp(int n, int avg)
+{
+	if (n &gt; avg) {
+		std::cout &lt;&lt; n &lt;&lt; &quot;&gt;&quot; &lt;&lt; avg &lt;&lt; std::endl;
+	}
+	else if (n == avg) {
+		std::cout &lt;&lt; n &lt;&lt; &quot;==&quot; &lt;&lt; avg &lt;&lt; std::endl;
+	}
+	else {
+		std::cout &lt;&lt; n &lt;&lt; &quot;&lt;&quot; &lt;&lt; avg &lt;&lt; std::endl;
+	}
+}
+
+int main()
+{
+	int a, b, c, d;
+
+	std::cin &gt;&gt; a &gt;&gt; b &gt;&gt; c &gt;&gt; d;
+	int avg = (a + b + c + d) / 4;
+
+	cmp(a, avg);
+	cmp(b, avg);
+	cmp(c, avg);
+	cmp(d, avg);
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>8</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 숫자 2개 입력 값 차이가 5 이상이면 멀다 출력 아니면 가깝다 출력 (항상 첫번째 숫자가 더 큼)
+
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b;
+
+	std::cin &gt;&gt; a &gt;&gt; b;
+
+	int diff = a - b;
+
+	if (diff &gt;= 5) {
+		std::cout &lt;&lt; &quot;멀다&quot;;
+	}
+	else {
+		std::cout &lt;&lt; &quot;가깝다&quot;;
+	}
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>9</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 숫자 2개 입력 받고, 합과 곱을 구하고 비교 후 합 &gt; 곱 &quot;합만세&quot; 반대면 &quot;곱만세&quot;
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b;
+
+	std::cin &gt;&gt; a &gt;&gt; b;
+
+	int sum = a + b;
+	int multi = a * b;
+
+	if (sum == multi) {
+		return 0;
+	}
+
+	if (sum &gt; multi) {
+		std::cout &lt;&lt; &quot;합만세&quot;;
+	}
+	else {
+		std::cout &lt;&lt; &quot;곱만세&quot;;
+	}
+	
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>10</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// 숫자 7개 입력 받기 그리고 마지막을 입력 받은 숫자 4개만 출력
+#include &lt;iostream&gt;
+
+int main()
+{
+	int a, b, c, d, e, f, g;
+	std::cin &gt;&gt; a &gt;&gt; b &gt;&gt; c &gt;&gt; d &gt;&gt; e &gt;&gt; f &gt;&gt; g;
+
+	std::cout &lt;&lt; d &lt;&lt; &quot; &quot; &lt;&lt; e &lt;&lt; &quot; &quot;  &lt;&lt; f &lt;&lt; &quot; &quot;  &lt;&lt; g;
+
+	return 0;
+}</code></pre>
+<ul class="todo-list"><li class="todo-item"><span class="todo-box">☑</span><span>11</span></li></ul>
+<pre class="code-block"><code class="lang-c++">// for 문을 사용해 # 출력 10 번
+// 출력 예시
+// ##########
+#include &lt;iostream&gt;
+
+int main()
+{
+	for (int i = 0; i &lt; 10; i++) {
+		std::cout &lt;&lt; &quot;#&quot;;
+	}
+
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="519fee753fc3829a93f8016cec2bb9c3.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-basic-oop.html">목록으로</a>
+        <a class="back-btn" href="7d1fee753fc3829f9d80819370b4be05.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

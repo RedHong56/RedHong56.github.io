@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV16 DFS | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV16 DFS</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV16 DFS</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 알고리즘</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-11-08</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">힙 할당 초기화 주의</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>현수는 다른 조직으로 이직에 성공했습니다.<br />이 그룹의 조직도를 인접행렬(N x N 사이즈)로 전달 받으면, 현수의 직속 보스와<br />직속 부하 들이 누군지 출력 해 주세요.</p>
+<blockquote class="notion-quote"><p>문제 조건</p>
+<ol><li>현수는 0번 노드입니다.</li><li>부하들끼리 번호 순서대로 출력 해 주세요</li></ol></blockquote>
+<blockquote class="notion-quote"><p>예시<br /></p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>7<br />0 0 0 0 1 0 1<br />0 0 0 0 0 1 0<br />1 1 0 1 0 0 0<br />0 0 0 0 0 0 0<br />0 0 0 0 0 0 0<br />0 0 0 0 0 0 0<br />0 0 0 0 0 0 0<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>boss:2<br />under:4 6<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int n;
+	std::cin &gt;&gt; n;
+	int** arr = new int*[n];
+	for (int i = 0; i &lt; n; i++)
+		arr[i] = new int[n];
+
+	for (int i = 0; i &lt; n; i++)
+	{
+		for (int j = 0; j &lt; n; j++)
+		{
+			std::cin &gt;&gt; arr[i][j];
+			if (j == 0 &amp;&amp; arr[i][j])
+			{
+				std::cout &lt;&lt; &quot;boss:&quot; &lt;&lt; i &lt;&lt; std::endl;
+			}
+		}
+
+	}
+
+	// under
+	std::cout &lt;&lt; &quot;under:&quot;;
+	for (int i = 0; i &lt; n; i++)
+	{
+		if (arr[0][i])
+			std::cout &lt;&lt; i &lt;&lt; &#x27; &#x27;;
+	}
+	std::cout &lt;&lt; std::endl;
+
+
+	for (int i = 0; i &lt; n; i++)
+	{
+		delete[] arr[i];
+	}
+	delete[] arr;
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>마마코코 가족의 계보는 다음과 같습니다. (A ~ H)</p>
+<p>다음과 같은 그래프를 인접행렬 (2차배열)로 하드코딩 해주세요.<br />이제 노드이름을 입력받고, 그 노드의 형제들을 모두 출력 해주세요.<br />(만약 형제들이 없다면 "없음" 을 출력해주시면 됩니다.)<br />예를들어 H의 형제는 B와 C입니다.<br />A의 형제는 없습니다.<br />C의 형제는 B와 H입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>H</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>B C</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int matrix[8][8] =
+{
+	0,1,1,0,0,0,0,1,
+	1,0,0,0,0,0,0,0,
+	1,0,0,1,1,0,1,0,
+	0,0,1,0,0,1,0,0,
+	0,0,1,0,0,0,0,0,
+	0,0,0,1,0,0,0,0,
+	0,0,1,0,0,0,0,0,
+	1,0,0,0,0,0,0,0
+};
+
+void sibling(int me, int root)
+{
+	for (int i = 0; i &lt; 8; i++)
+	{
+		if (i != me &amp;&amp; matrix[root][i])
+			std::cout &lt;&lt; (char)(i + &#x27;A&#x27;) &lt;&lt; &#x27; &#x27;;
+	}
+}
+
+int main()
+{
+	char input;
+	std::cin &gt;&gt; input;
+
+	for (int i = 0; i &lt; 8; i++)
+	{
+		if (matrix[input-&#x27;A&#x27;][i])
+			sibling(input - &#x27;A&#x27;, i);
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번:</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>아래 이진 트리를 1차원 배열에 저장하세요.<br />(Root 노드인 'A'를 1번 Index에 두는 것을 잊지마세요.)</p></div></div>
+<p>이제 문자 2개를 입력 받으세요.<br />그 문자에 해당하는 노드가 서로 부모자식 관계인지 아닌지 출력 하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>G F</td>
+<td>Z C</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>부모자식관계</td>
+<td>아님</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	char tree[256] = { &#x27;0&#x27;, &#x27;A&#x27;, &#x27;D&#x27;, &#x27;F&#x27;, &#x27;Z&#x27;, &#x27;C&#x27;, &#x27;G&#x27;, &#x27;Q&#x27;, &#x27;H&#x27;, &#x27;\0&#x27;};
+	char parent, child;
+	std::cin &gt;&gt; parent &gt;&gt; child;
+
+	int idx1 = 0, idx2 = 0;
+	for (int i = 0; i &lt; strlen(tree); i++)
+	{
+		if (tree[i] == parent) idx1 = i;
+		if (tree[i] == child) idx2 = i;
+	}
+
+	if (idx1 &gt; idx2 &amp;&amp; idx1 &amp;&amp; idx2)
+	{
+		int tIdx = idx1;
+		idx1 = idx2;
+		idx2 = tIdx;
+
+		char t = parent;
+		parent = child;
+		child = t;
+	}
+
+	if (tree[idx1 * 2] == child || tree[idx1 * 2 - 1] == child)
+	{
+		std::cout &lt;&lt; &quot;부모자식관계&quot;;
+		return 0;
+	}
+	
+	std::cout &lt;&lt; &quot;아님&quot;;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번:</h4>
+<p>DFS는 그래프 / 트리를 탐색하는 방법입니다. 배열 or 링크드리스트 자료구조는<br />for문으로 쉽게 탐색이 가능하지만,<br />그래프 같은 자료구조는 for문으로 탐색이 어렵습니다. DFS로 탐색을 하곤 합니다.</p>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>N x N 그래프를 인접행렬로 입력받고,<br />DFS 탐색 순서대로 출력 해 주세요.</p>
+<p>출력결과 : 0 2 5 6 3 1 4</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>7<br />0 0 1 1 1 0 0<br />0 0 0 0 0 0 0<br />0 0 0 0 0 1 1<br />0 1 0 0 0 0 0<br />0 0 0 0 0 0 0<br />0 0 0 0 0 0 0<br />0 0 0 0 0 0 0<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>0 2 5 6 3 1 4</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int** arr;
+bool* visited;
+int n;
+
+void dfs(int node)
+{
+	if (visited[node]) return;
+
+	std::cout &lt;&lt; node &lt;&lt; &#x27; &#x27;;
+	visited[node] = true;
+	
+	for (int i = 0; i &lt; n; i++)
+	{
+		if (arr[node][i])
+		{
+			dfs(i);
+		}
+	}
+}
+
+int main()
+{	
+	std::cin &gt;&gt; n;
+	visited = new bool[n](false);
+	arr = new int* [n];
+	
+	for (int i = 0; i &lt; n; i++)
+		arr[i] = new int[n];
+
+	for (int i = 0; i &lt; n; i++)
+		for (int j = 0; j &lt; n; j++)
+			std::cin &gt;&gt; arr[i][j];
+
+	dfs(0);
+
+	for (int i = 0; i &lt; n; i++)
+		delete[] arr[i];
+
+	delete[] arr;
+	delete[] visited;
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번:</h4>
+<p>다음을 하드코딩 해주세요. \{0,3,4,2,4,1,0,3\}</p>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>위 1차배열은 다음 이진 트리를 나타냅니다.<br />이제 변경할 index와 값을 입력받아주세요.<br />만약 4 7 을 입력 받았다면,<br />배열의 4번 index의 값을 7로 바꾼 후 DFS를 돌리면 됩니다.<br />DFS 돌린 결과를 출력 해 주세요</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>4 7</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 4 7 1 2 3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int tree[8] = {0,3,4,2,4,1,0,3};
+
+void dfs(int index)
+{
+	if (index &gt; 7 || !tree[index]) return;
+
+	std::cout &lt;&lt; tree[index] &lt;&lt; &#x27; &#x27;;
+
+	dfs(index * 2);
+	dfs(index * 2 + 1);
+}
+
+int main()
+{	
+
+	int idx, val;
+	std::cin &gt;&gt; idx &gt;&gt; val;
+	tree[idx] = val;
+	dfs(1);
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번:</h4>
+<p>N x N인접행렬 트리를 입력받아주세요.<br />Level 2에 도착했을 때 마다 경로를 출력하면 됩니다.</p>
+<p>만약 위와 같은 트리를 입력받았다면, 다음과 같이 출력하면 됩니다.<br />0 1 3<br />0 1 4<br />0 1 5<br />0 2 6<br />0 2 7<br />0 2 8</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>9<br />0 1 1 0 0 0 0 0 0<br />0 0 0 1 1 1 0 0 0<br />0 0 0 0 0 0 1 1 1<br />0 0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 0 0 0<br />0 0 0 0 0 0 0 0 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>0 1 3<br />0 1 4<br />0 1 5<br />0 2 6<br />0 2 7<br />0 2 8<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+int n;
+int** tree;
+int path[3] = { 0 };
+
+void dfs(int level, int node)
+{
+	if (level == 2)
+	{
+		path[level] = node;
+
+		for (int i = 0; i &lt; 3; i++)
+			std::cout &lt;&lt; path[i] &lt;&lt; &#x27; &#x27;;
+		std::cout &lt;&lt; std::endl;
+
+		path[level] = 0;
+		return; 
+	}
+	path[level] = node;
+	for (int i = 0; i &lt; n; i++)
+	{
+		if (tree[node][i])
+			dfs(level + 1, i);
+	}
+	path[level] = 0;
+}
+
+int main()
+{
+	std::cin &gt;&gt; n;
+
+	tree = new int* [n];
+	for (int i = 0; i &lt; n; i++)
+		tree[i] = new int[n];
+
+	for (int i = 0; i &lt; n; i++)
+		for (int j = 0; j &lt; n; j++)
+			std::cin &gt;&gt; tree[i][j];
+
+	dfs(0, 0);
+
+	for (int i = 0; i &lt; n; i++)
+		delete[] tree[i];
+
+	delete[] tree;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>최대 Level이 2인, Binary Tree를 1차원 배열에 입력받아주세요.<br />(숫자 8개 입력, 숫자 0 은 없는 노드입니다.)<br />짝수 노드를 발견할 때마다<br />탐색을 멈추고, 왔었던 경로를 출력하시면 됩니다.<br />만약 아래 트리와 같이 입력받았다면</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>0 3 7 10 5 6 3 6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 7 6<br />3 10<br />3 10 6<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int path[3] = { 0 };
+int tree[8];
+
+void dfs(int level, int node)
+{
+	if (level &gt; 2 || level &gt; 7)
+		return;
+
+	if (tree[node])
+		path[level] = tree[node];
+
+	if (tree[node] % 2 == 0)
+	{
+		for (int i = 0; i &lt; 3; i++)
+		{
+			if(path[i])
+				std::cout &lt;&lt; path[i] &lt;&lt; &#x27; &#x27;;
+		}
+		std::cout &lt;&lt; std::endl;
+	}
+	
+	dfs(level + 1, node * 2);
+	dfs(level + 1, node * 2 + 1);
+	
+	path[level] = 0;
+}
+
+int main()
+{
+	for (int i = 0; i &lt; 8; i++)
+		std::cin &gt;&gt; tree[i];
+
+	dfs(0,1);
+
+	return 0;
+}</code></pre>
+<h2 id="h-2">복습 문제</h2>
+<h4 id="h-3">복습 문제 1번:</h4>
+<p>문자와 숫자로 구성된 세트를 n개 입력 받습니다.<br />(노드를 만들고 구조체 배열에 입력 받아주세요)<br />아래와 같은 우선순위를 기준으로, 정렬 후 결과를 출력 해주세요.</p>
+<blockquote class="notion-quote"><p>정렬 우선순위</p>
+<ol><li>문자 우선</li><li>같은 문자라면 숫자를 기준으로 정렬</li></ol></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>8<br />A 3<br />C 2<br />H 9<br />I 8<br />H 2<br />C 9<br />C 1<br />A 10<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>A 3<br />A 10<br />C 1<br />C 2<br />C 9<br />H 2<br />H 9<br />I 8<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int n;
+
+struct Data
+{
+	char c;
+	int priority;
+};
+
+void sort(Data* A)
+{
+	for (int i = 0; i &lt; n-1; i++)
+	{
+		for (int j = i+1; j &lt; n; j++)
+		{
+			if (A[j].c &lt; A[i].c)
+			{
+				// char
+				char tC = A[i].c;
+				A[i].c = A[j].c;
+				A[j].c = tC;
+
+				// priority
+				int tPrior = A[i].priority;
+				A[i].priority = A[j].priority;
+				A[j].priority = tPrior;
+
+			}
+
+			if (A[j].c == A[i].c &amp;&amp; A[j].priority &lt; A[i].priority)
+			{
+				int t = A[i].priority;
+				A[i].priority = A[j].priority;
+				A[j].priority = t;
+			}
+			
+		}
+	}
+}
+
+int main()
+{
+	// 입력
+	std::cin &gt;&gt; n;
+
+	Data* arr = new Data [n];
+
+	for (int i = 0; i &lt; n; i++)
+		std::cin &gt;&gt; arr[i].c &gt;&gt; arr[i].priority;
+
+	sort(arr);
+
+	std::cout &lt;&lt; &quot;---------------&quot; &lt;&lt; std::endl;
+	for (int i = 0; i &lt; n; i++)
+	{
+		std::cout &lt;&lt; arr[i].c &lt;&lt; &#x27; &#x27; &lt;&lt; arr[i].priority &lt;&lt; std::endl;
+	}
+	delete[] arr;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 2번:</h4>
+<p>Level depth와 Branch수를 입력 받으세요.</p>
+<p>아래 그림과 같이 동작하는 재귀호출을 구현하고,<br />마지막 Level 에서 경로를 모두 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>2<br />3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>0 0<br />0 1<br />0 2<br />1 0<br />1 1<br />1 2<br />2 0<br />2 1<br />2 2<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int depth;
+int branch;
+int* path;
+
+void dfs(int level)
+{
+	if (level &gt;= depth)
+	{
+		for (int i = 0; i &lt; depth; i++)
+		{
+			std::cout &lt;&lt; path[i] &lt;&lt; &#x27; &#x27;;
+		}
+		std::cout &lt;&lt; std::endl;
+		return;
+	}
+
+	for (int i = 0; i &lt; branch; i++)
+	{
+		path[level] = i;
+		dfs(level + 1);
+		path[level] = 0;
+	}
+}
+
+int main()
+{
+	std::cin &gt;&gt; depth &gt;&gt; branch;
+	path = new int[depth];
+
+	dfs(0);
+
+	delete[] path;
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 3번:</h4>
+<p>6칸짜리 두 배열이 있습니다.<br />두배열에 6자리 숫자를 각각 채워주세요.<br />그리고 두 숫자의 합을 출력 해주세요.<br />(두 수의 합이 1,000,000보다 작은 입력값으로 주어집니다.)</p>
+<blockquote class="notion-quote"><p>ex)<br />351429</p>
+<p>+137735</p>
+<hr />
+<p>489164</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 5 1 4 2 9<br />1 3 7 7 3 5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4 8 9 1 6 4<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	char A[6];
+	char B[6];
+	for (int i = 0; i &lt; 6; i++)
+		std::cin &gt;&gt; A[i];
+	for (int i = 0; i &lt; 6; i++)
+		std::cin &gt;&gt; B[i];
+
+	char result[7] = {&#x27;0&#x27;};
+	int a = 0;
+	int b = 0;
+	int d = 1;
+	for (int i = 5; i &gt;= 0; i--)
+	{
+		a += (A[i] - &#x27;0&#x27;) * d;
+		b += (B[i] - &#x27;0&#x27;) * d;
+		d *= 10;
+	}
+	a += b;
+
+	for (int i = 0; i &lt; 7; i++)
+	{
+		result[i] = a / d + &#x27;0&#x27;;
+		a -= a / d * d;
+		d /= 10;
+
+		if(result[i] != &#x27;0&#x27;)
+			std::cout &lt;&lt; result[i] &lt;&lt; &#x27; &#x27;;
+	}
+	
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 4번:</h4>
+<p>5개의 숫자를 배열에 입력 받으세요.<br />이 숫자가 증가되는 숫자로 되어 있는지 확인하는 프로그램을 작성해주세요.<br />(Hint:1중 for문을 사용하면 됩니다)<br />증가되는 숫자로 되어 있으면 "증가됨"<br />아니면 "증가안됨" 이라고 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 9 7 10 5</td>
+<td>3 7 9 10 15</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>증가안됨</td>
+<td>증가됨</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int A[5];
+	
+	bool result = true;
+	for (int i = 0; i &lt; 5; i++)
+	{
+		std::cin &gt;&gt; A[i];
+		if (i &gt; 0 &amp;&amp; A[i - 1] &gt; A[i])
+			result = false;
+	}
+
+	if (result)
+		std::cout &lt;&lt; &quot;증가됨&quot;;
+	else
+		std::cout &lt;&lt; &quot;증가안됨&quot;;
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 5번:</h4>
+<p>다섯 자리 숫자 1개를 입력으세요. (10000 ~ 89999 사이 숫자)<br />그리고 이 숫자를 분해하여 배열에 각 숫자들을 집어 넣어 주세요.<br />그 다음 각각 1씩 더하여 거꾸로 출력 하면 됩니다.<br />(자리올림을 신경쓰셔야 합니다)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>35421</td>
+<td>39421</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>23564</td>
+<td>23604</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+int main()
+{
+	int a;
+	std::cin &gt;&gt; a;
+	if (a &lt; 10000 || a&gt;89999) return 0;
+
+	char result[5] = { &#x27;0&#x27; };
+	int d = 10000;
+	for (int i = 0; i &lt; 5; i++)
+	{
+		result[i] = a / d + &#x27;0&#x27;;
+		a %= d;
+		d /= 10;
+	}
+
+
+	for (int i = 4; i &gt;= 0; i--)
+	{
+		if (++result[i] &gt; &#x27;9&#x27; &amp;&amp; i &lt; 5)
+		{
+			result[i] -= 10;
+			result[i + 1]++;
+		}
+	}
+	for (int i = 4; i &gt;= 0; i--)
+		std::cout &lt;&lt; result[i];
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 6번:</h4>
+<p>한 문장을 입력 받으세요.(최대 10글자)<br />도플이니셜(같은 알파벳이 있는 문자)들을 찾고, 정렬해서 출력 해주세요.<br />만약 ATKPGTBA를 입력받았다면,<br />A와 T만 2개 이상 있으므로, 도플이니셜입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>ATKPGTBA</td>
+<td>AABBCCDD</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>AT</td>
+<td>ABCD</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+char arr[11];
+int len;
+
+void sort(char* arr)
+{
+	for (int i = 0; i &lt; len - 1; i++)
+	{
+		for (int j = i+1; j &lt; len; j++)
+		{
+			if (arr[i] &gt; arr[j])
+			{
+				char t = arr[i];
+				arr[i] = arr[j];
+				arr[j] = t;
+			}
+		}
+	}
+}
+
+int main()
+{
+	std::cin &gt;&gt; arr;
+	len = strlen(arr);
+
+	sort(arr);
+
+	char target = &#x27;0&#x27;;
+	int cnt = 0;
+
+	for (int i = 0; i &lt; len; i++)
+	{
+		if (target != arr[i])
+		{
+			if (cnt &gt; 1)
+				std::cout &lt;&lt; arr[i-1];
+			target = arr[i];
+			cnt = 1;
+		}
+		else
+			cnt++;
+	}
+	if (cnt &gt; 1)
+		std::cout &lt;&lt; arr[len - 1];
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 7번:</h4>
+<div class="notion-columns" style="--cols:1"><div class="notion-column"><p>2차배열에 1~6까지의 숫자가 있습니다.<br />아래 2차배열을 하드코딩 해주세요.<br />그리고 숫자들의 빈도수를 그래프로 표현해주세요.(Direct Addressing Table<br />이용)<br />빈도수 그래프를 화면에 그대로 표현(출력) 해주시면 됩니다.</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 * *<br />2 *<br />3 * * *<br />4 * *<br />5 * *<br />6 * *</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+int arr[4][3] =
+{
+	3,5,1,
+	3,1,2,
+	3,4,6,
+	5,4,6
+};
+
+int cnt[7] = { 0 };
+int main()
+{
+	for (int i = 0; i &lt; 4; i++)
+		for (int j = 0; j &lt; 3; j++)
+			cnt[arr[i][j]]++;
+
+	for (int i = 1; i &lt; 7; i++)
+	{
+		std::cout &lt;&lt; i;
+		for(int j = 0; j &lt; cnt[i]; j++)
+			std::cout &lt;&lt; &#x27;*&#x27;;
+		std::cout &lt;&lt; std::endl;
+	}
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="e04fee753fc38399a29501a1d8a1fee2.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="435fee753fc382e582538185b618323f.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OOP LV11_1 Inheritance, Virtual Func part.1 | C++ 기초 문법 &amp; OOP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-basic-oop.html">C++ 기초 문법 &amp; OOP</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">OOP LV11_1 Inheritance, Virtual Func part.1</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-basic-oop.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">OOP LV11_1 Inheritance, Virtual Func part.1</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">OOP · 클래스</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-10-04</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <blockquote class="notion-quote"><p><toggle heading="h1"><br/>개요</p>
+<ul><li>각 문제는 작은 서비스의 기획입니다. 먼저 사용자가 무엇을 하려는지, 어떤 정보가 필요한지, 요청 후 어떤 결과를 받아야 하는지를 읽으세요. 그 요구를 만족시키는 클래스 구성과 책임 분담은 직접 정합니다.</li></ul>
+<h4 id="h-1">학습 방향</h4>
+<ol><li>기획 이해: 기본 기능과 규칙, 확장 요청, 사용 흐름을 읽고 서비스를 자신의 말로 설명합<br />니다.</li><li>사용 예시 확인: 제공 main()의 생성과 요청을 살펴보며 기획이 코드에서 어떻게 사용되<br />는지 확인합니다. 첫 구현에서는 제공 main()의 이름·호출 형식·기대값을 유지합니다.</li><li>직접 설계: 등장 대상, 필요한 정보, 가능한 행동과 대상 사이의 관계를 스스로 정리합니<br />다. 내부 멤버·보조 클래스·저장 방법은 직접 선택합니다.</li><li>구현과 동작 확인: 설계한 내용을 구현하고 사용 흐름의 결과와 비교합니다. 기획과 다른<br />동작이 나오면 원인을 찾아 고칩니다.</li><li>반복과 변경: 다음 회차에는 이전 구현을 닫고 같은 기획과 main()에서 다시 설계합니다. 이후 다음 기획 변경을 적용하고 바뀐 설계 판단을 기록합니다.</li></ol>
+<h4 id="h-1">문서에서 정해 주는 범위</h4>
+<p>본문은 기능, 처리 조건, 사용자에게 보이는 결과를 정합니다. 어떤 클래스에 정보를 넣을지,<br />어떤 객체가 요청을 전달할지, 공통 기능을 어떻게 나눌지는 학습자의 설계입니다. 각 문제<br />마지막의 회고는 구현을 마친 뒤 참고하며 디자인 패턴 이름을 외우거나 특정 패턴을 적용할<br />필요는 없습니다.<br />사용 흐름 예시는 기획의 의미를 확인하기 위한 사례입니다. 이어서 일어나는 행동은 앞 행<br />동의 결과에서 진행하며, 별도 사례는 설명한 시작 조건으로 다시 진행합니다. 예시 외에도<br />같은 규칙을 지키는 결과가 나와야 합니다.<br />위 실험실에서 실제 동작을 관찰할 수 있습니다. 제공 main()은 구현해야 할 사용 방식의 예<br />시로 남겨 두었습니다. 기획을 읽고 자신의 설계를 만든 뒤 두 자료를 결과 확인에 활용하세<br />요.</p>
+<h4 id="h-1">공통 운영 규칙</h4>
+<ul><li>따로 정하지 않은 거절된 요청은 기존 정보를 유지하며 처리할 수 없음을 알립니다. 조회<br />만으로 위치·체력·잔액·주문 내용이 바뀌지 않습니다.</li><li>PART2의 등록 목록과 기록은 별도 지정이 없으면 최대 8개입니다. 같은 대상의 중복<br />등록, 없는 대상의 제거, 정원 초과는 거절합니다. 옵션 중복처럼 문제에서 허용한 경우<br />에는 해당 규칙을 따릅니다.</li><li>빈 목록은 처리할 대상이 없는 결과로 마칩니다. 요청에 필요한 대상이 없으면 받아들이<br />지 않습니다. 하나의 목록에서 대상을 제외하는 일이 그 대상의 정보 자체를 없애는 일인<br />지는 각 기획을 따릅니다.</li><li>금액·시간·개수의 단위는 문제에서 정합니다. 안내 문구의 모양은 자유지만 대상·값·순<br />서·처리 결과를 분명하게 구별할 수 있어야 합니다.</li><li>실제 결제·인증·배송·파일 읽기는 하지 않습니다. 모든 기능은 연습용 수치와 콘솔 안내<br />로 표현합니다.</li></ul>
+<p></toggle></p></blockquote>
+<h1 id="h-1">1단계- 같은 호출, 다른 동작 (1~10)</h1>
+<h2 id="h-2">문제 1:동물 소리 출력</h2>
+<h4 id="h-3">기획의도</h4>
+<p>동물 소개 프로그램입니다. 방문자가 목록을 재생하면 등록된 동물의 이름과 울음소리가 차<br />례로 나타납니다. 같은 종류의 동물이 여러 마리 있어도 각각의 이름으로 소개해야 합니다.</p>
+<h4 id="h-3">기본 기능과 동작 규칙</h4>
+<ul><li>처음에는 강아지 Baekgu와 고양이 Nabi를 소개합니다. 강아지의 울음소리는 barks!,<br />고양이는 meows!입니다. 한 번의 소개에 이름과 울음소리를 함께 보여 줍니다.</li><li>소개 순서는 운영자가 목록에 넣은 순서를 따릅니다. 소개를 다시 재생해도 이름이나 순<br />서는 저절로 바뀌지 않습니다.</li></ul>
+<h4 id="h-3">확장 요청</h4>
+<ul><li>강아지 Bori를 추가한 뒤에도 목록 재생이라는 같은 기능으로 모든 동물을 소개할 수 있<br />어야 합니다. 운영자는 동물마다 다른 소개 화면을 따로 실행하지 않습니다.</li></ul>
+<h4 id="h-3">사용 흐름 예시</h4>
+<ol><li>Baekgu, Nabi, Bori 순으로 등록하면 Baekgu barks!, Nabi meows!, Bori barks!<br />순으로 소개됩니다.</li><li>운영자가 Bori만 소개 대상으로 선택하면 Bori의 이름으로 소개됩니다. 같은 동물을 목<br />록에서 두 번 선택했다면 그 동물의 소개가 두 번 재생됩니다.</li></ol>
+<h4 id="h-3">다음 기획 변경</h4>
+<p>다음 기획에서는 오리와 양을 소개하려고 합니다. 새 동물의 이름과 울음소리를 정하고 같은<br />소개 기능을 제공하세요.</p>
+<h4 id="h-3">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">int main() 
+{
+	Dog d1(&quot;Baekgu&quot;), d2(&quot;Bori&quot;);
+	Cat c1(&quot;Nabi&quot;);
+	Animal* animals[] = { &amp;d1, &amp;c1, &amp;d2 };
+	for (Animal* animal : animals) {
+		animal-&gt;Speak();
+	}
+	// Baekgu barks! / Nabi meows! / Bori barks!
+}</code></pre>
+<h4 id="h-3">작성 코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+
+class Animal
+{
+public:
+	char mName[10];
+
+	Animal(char const* name) { strcpy_s(mName, name); }
+
+	virtual void Speak() = 0;
+};
+
+class Dog : public Animal
+{
+public:
+	Dog(char const* name) : Animal(name) {}
+
+
+	void Speak()
+	{
+		std::cout &lt;&lt; mName &lt;&lt; &quot;barks!&quot;;
+	};
+};
+
+class Cat : public Animal
+{
+public:
+	Cat(char const* name) : Animal(name) {}
+
+
+	void Speak()
+	{
+		std::cout &lt;&lt; mName &lt;&lt; &quot;meows!&quot;;
+	};
+};
+
+class Sheep : public Animal
+{
+public:
+	Sheep(char const* name) : Animal(name) {}
+
+
+	void Speak()
+	{
+		std::cout &lt;&lt; mName &lt;&lt; &quot;mememememe!&quot;;
+	};
+};
+
+class Duck : public Animal
+{
+public:
+	Duck(char const* name) : Animal(name) {}
+
+
+	void Speak()
+	{
+		std::cout &lt;&lt; mName &lt;&lt; &quot;Guap!&quot;;
+	};
+};
+
+int main()
+{
+	Dog d1(&quot;Baekgu&quot;), d2(&quot;Bori&quot;);
+	Cat c1(&quot;Nabi&quot;);
+	Animal* animals[] = { &amp;d1, &amp;c1, &amp;d2 };
+	for (Animal* animal : animals) {
+		animal-&gt;Speak();
+	}
+	// Baekgu barks! / Nabi meows! / Bori barks!
+}</code></pre>
+<h2 id="h-3">문제 2: 도형 면적 계산</h2>
+<h4 id="h-4">기획의도</h4>
+<p>여러 도형의 크기를 비교하는 면적 안내 화면입니다. 사용자는 원이나 직사각형의 치수를 입<br />력하고, 각 도형의 면적과 목록 전체의 면적 합계를 확인합니다.</p>
+<h4 id="h-4">기본 기능과 동작 규칙</h4>
+<ul><li>원에는 반지름, 직사각형에는 가로와 세로를 입력합니다. 길이는 0 이상이며, 원주율은<br />3.14159로 정합니다. 원의 면적은 원주율×반지름×반지름, 직사각형은 가로×세로입니<br />다.</li><li>면적을 조회하는 기능과 목록을 보여 주는 기능을 제공합니다. 크기가 0인 도형의 면적<br />은 0이며, 조회를 여러 번 해도 입력한 치수는 유지됩니다.</li></ul>
+<h4 id="h-4">확장 요청</h4>
+<ul><li>원과 직사각형을 한 목록에서 확인할 수 있어야 합니다. 전체 면적은 현재 목록에 있는<br />각 도형의 면적을 더한 값입니다.</li></ul>
+<h4 id="h-4">사용 흐름 예시</h4>
+<ol><li>반지름 3인 원은 28.27431, 가로 4·세로 2인 직사각형은 8로 안내합니다. 크기가 0인<br />원도 함께 있으면 전체 면적은 36.27431입니다.</li><li>같은 목록을 다시 열면 같은 면적과 합계를 보여 줍니다. 이전 조회의 합계가 다시 더해<br />지지 않습니다.</li></ol>
+<h4 id="h-4">다음 기획 변경</h4>
+<p>밑변과 높이로 면적을 구하는 삼각형을 목록에 추가하려고 합니다. 기존 면적 안내와 전체<br />합계 기능에서도 사용할 수 있게 하세요</p>
+<h4 id="h-4">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+#include &lt;cmath&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	 Circle c(3.0), zero(0.0);
+	 Rectangle r(4.0, 2.0);
+	 const Shape* shapes[] = { &amp;c, &amp;r, &amp;zero };
+	 double total = 0.0;
+	 for (const Shape* shape : shapes) {
+	 std::cout &lt;&lt; shape-&gt;Area() &lt;&lt; &#x27;\n&#x27;;
+	 total += shape-&gt;Area();
+	 }
+	
+	assert(std::abs(total - 36.27431) &lt; 0.001);
+  assert(zero.Area() == 0.0);
+}</code></pre>
+<h4 id="h-4">작성 코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+#include &lt;cmath&gt;
+
+class Shape
+{
+public:
+	virtual double Area() const = 0;
+
+};
+
+class Circle : public Shape
+{
+public:
+	int mR;
+	Circle(int r) : mR(r) {}
+
+	double Area() const
+	{
+		return mR * mR * 3.141592;
+	}
+};
+class Rectangle : public Shape
+{
+public:
+	int mH;
+	int mW;
+	Rectangle(int w, int h) : mW(w), mH(h) {}
+
+	double Area()const
+	{
+		return mW * mH;
+	}
+};
+
+class Triangle : public Shape
+{
+public:
+	int mH;
+	int mW;
+	Triangle(int w, int h) : mW(w), mH(h) {}
+
+	double Area()const
+	{
+		return mW * mH / 2;
+	}
+};
+
+int main() {
+	Circle c(3.0), zero(0.0);
+	Rectangle r(4.0, 2.0);
+	const Shape* shapes[] = { &amp;c, &amp;r, &amp;zero };
+	double total = 0.0;
+	for (const Shape* shape : shapes) {
+		std::cout &lt;&lt; shape-&gt;Area() &lt;&lt; &#x27;\n&#x27;;
+		total += shape-&gt;Area();
+	}
+	assert(std::abs(total - 36.27431) &lt; 0.001);
+	assert(zero.Area() == 0.0);
+}</code></pre>
+<h2 id="h-4">문제 3: 직원 급여 계산</h2>
+<h4 id="h-5">기획의도</h4>
+<p>회사 급여 담당자가 직원별 지급액과 이번 지급 총액을 확인하는 프로그램입니다. 직원의 이<br />름과 기본급은 같더라도 직무에 따라 추가 지급률이 다릅니다.</p>
+<h4 id="h-5">기본 기능과 동작 규칙</h4>
+<ul><li>직원마다 이름과 기본급이 있습니다. 관리자는 기본급의 50%, 개발자는 기본급의 10%<br />를 추가로 받습니다. 지급액은 기본급과 추가 지급액의 합입니다.</li><li>기본급은 0 이상이며 계산이 깔끔하도록 10의 배수로 주어집니다. 지급액을 조회하는<br />일은 기본급을 인상하거나 실제 송금하는 일이 아닙니다.</li></ul>
+<h4 id="h-5">확장 요청</h4>
+<ul><li>직원 목록에서 이름과 지급액을 함께 안내하고, 회사의 총 지급액을 보여 줍니다. 새 직<br />무가 생겨도 급여 담당자는 같은 목록 화면에서 확인할 수 있어야 합니다.</li></ul>
+<h4 id="h-5">사용 흐름 예시</h4>
+<ol><li>기본급 5000인 관리자는 7500, 기본급 3000인 개발자는 3300을 받으므로 두 사람<br />의 총 지급액은 10800입니다.</li><li>같은 급여표를 다시 조회해도 지급액은 동일합니다. 기본급이 0이면 추가 지급액도 0입<br />니다.</li></ol>
+<h4 id="h-5">다음 기획 변경</h4>
+<p>보너스를 받지 않는 인턴을 추가하려고 합니다. 인턴도 직원별 지급액과 회사 총액에 포함하<br />세요.</p>
+<h4 id="h-5">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+int main() {
+	Manager m(&quot;Kim&quot;, 5000);
+	Developer d(&quot;Lee&quot;, 3000);
+	const Employee* staff[] = { &amp;m, &amp;d };
+	int total = 0;
+	for (const Employee* employee : staff) {
+		const int salary = employee-&gt;CalculateSalary();
+		std::cout &lt;&lt; employee-&gt;GetName() &lt;&lt; &quot;: &quot; &lt;&lt; salary
+			&lt;&lt; &#x27;\n&#x27;;
+		assert(employee-&gt;CalculateSalary() == salary);
+		total += salary;
+	}
+	assert(total == 10800);
+}</code></pre>
+<h4 id="h-5">작성 코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Employee
+{
+public:
+	Employee(const char* name, int pay)
+	{
+		strcpy_s(mName, name);
+		mSalary = pay;
+	}
+	virtual int CalculateSalary() = 0;
+	virtual char* GetName() { return mName; }
+	char mName[10];
+	int mSalary;
+};
+
+class Manager : public Employee
+{
+public:
+	Manager(const char* name, int pay) :Employee(name, pay) {}
+	int CalculateSalary() { return  mSalary * 1.5;}
+};
+class Developer : public Employee
+{
+public:
+	Developer(const char* name, int pay) :Employee(name, pay) {}
+	int CalculateSalary() { return  mSalary * 1.1; }
+};
+
+int main() {
+	Manager m(&quot;Kim&quot;, 5000);
+	Developer d(&quot;Lee&quot;, 3000);
+	Employee* staff[] = { &amp;m, &amp;d };
+	int total = 0;
+	for (Employee* employee : staff) {
+		int salary = employee-&gt;CalculateSalary();
+		std::cout &lt;&lt; employee-&gt;GetName() &lt;&lt; &quot;: &quot; &lt;&lt; salary
+			&lt;&lt; &#x27;\n&#x27;;
+		assert(employee-&gt;CalculateSalary() == salary);
+		total += salary;
+	}
+	assert(total == 10800);
+}</code></pre>
+<h2 id="h-5">문제 4: 악기 연주</h2>
+<h4 id="h-6">기획의도</h4>
+<p>공연자가 연주할 악기를 순서대로 골라 짧은 합주를 재생합니다. 선택한 악기의 종류와 순서<br />가 들리는 소리의 순서를 결정합니다.</p>
+<h4 id="h-6">기본 기능과 동작 규칙</h4>
+<p>피아노를 연주하면 ding ding!, 기타를 연주하면 strum strum!을 보여 줍니다. 실제 소<br />리를 재생하는 대신 콘솔 문구로 연주를 표현합니다.<br />한 번 재생하면 선택 목록의 악기들을 앞에서부터 한 번씩 연주합니다. 같은 악기를 여러<br />번 선택할 수 있습니다.</p>
+<h4 id="h-6">확장 요청</h4>
+<p>악기의 순서를 바꾼 뒤에도 같은 재생 기능을 사용합니다. 목록을 뒤집으면 연주 순서도<br />그대로 뒤집힙니다.</p>
+<h4 id="h-6">사용 흐름 예시</h4>
+<ol><li>피아노 다음 기타를 선택하면 ding ding!, strum strum! 순서입니다. 기타 다음 피아노<br />로 바꾸면 소리도 그 순서로 바뀝니다.</li><li>피아노를 연속 두 번 선택하면 피아노 소리가 두 번 나옵니다. 선택하지 않은 악기를 임<br />의로 연주하지 않습니다.</li></ol>
+<h4 id="h-6">다음 기획 변경</h4>
+<p>드럼을 추가하려고 합니다. 선택한 악기 수가 늘거나 줄어도 모든 선택을 순서대로 재생하세<br />요.</p>
+<h4 id="h-6">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Piano piano;
+	Guitar guitar;
+	Instrument* first[] = { &amp;piano, &amp;guitar };
+	Instrument* second[] = { &amp;guitar, &amp;piano, &amp;piano };
+	for (Instrument* instrument : first) {
+		instrument-&gt;Play();
+	}
+	for (Instrument* instrument : second) {
+		instrument-&gt;Play();
+	}
+	// 첫 목록: ding ding! / strum strum!
+	// 두 번째: strum strum! / ding ding! / ding ding!
+}</code></pre>
+<h4 id="h-6">작성 코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+
+class Instrument
+{
+public:
+	virtual void Play() = 0;
+};
+
+class Piano : public Instrument
+{
+public:
+	void Play()
+	{
+		std::cout &lt;&lt; &quot;ding ding!&quot;;
+	}
+};
+class Guitar : public Instrument
+{
+public:
+	void Play()
+	{
+		std::cout &lt;&lt; &quot;strum strum!&quot;;
+	}
+};
+int main() {
+	Piano piano;
+	Guitar guitar;
+	Instrument* first[] = { &amp;piano, &amp;guitar };
+	Instrument* second[] = { &amp;guitar, &amp;piano, &amp;piano };
+	for (Instrument* instrument : first) {
+		instrument-&gt;Play();
+	}
+	for (Instrument* instrument : second) {
+		instrument-&gt;Play();
+	}
+	// 첫 목록: ding ding! / strum strum!
+	// 두 번째: strum strum! / ding ding! / ding ding!
+}</code></pre>
+<h2 id="h-6">문제 5: 게임 캐릭터 공격</h2>
+<h4 id="h-7">기획의도</h4>
+<p>게임의 캐릭터 소개 화면에서 각 인물의 대표 공격 연출을 보여 줍니다. 이번 기획은 공격 문<br />구를 보여 주는 데까지이며 적의 체력이나 실제 피해 판정은 다루지 않습니다.</p>
+<h4 id="h-7">기본 기능과 동작 규칙</h4>
+<p>기사 Arthur는 Arthur slashes with sword!, 마법사 Merlin은 Merlin casts a<br />spell!을 표시합니다. 이름과 직업별 공격 연출을 함께 보여 줍니다.<br />같은 직업의 캐릭터도 서로 다른 이름을 가질 수 있습니다. 공격 연출을 재생해도 이름이<br />바뀌거나 다른 캐릭터의 정보가 섞이지 않습니다.</p>
+<h4 id="h-7">확장 요청</h4>
+<p>기사 Lancelot를 추가하고 세 인물의 연출을 한 목록에서 재생합니다. 같은 직업이라고<br />같은 이름으로 소개하면 안 됩니다.</p>
+<h4 id="h-7">사용 흐름 예시</h4>
+<ol><li>Arthur, Merlin, Lancelot 순으로 선택하면 각자의 이름으로 검 공격, 마법, 검 공격 연<br />출이 나옵니다.</li><li>Lancelot만 선택한 경우에도 Arthur가 아니라 Lancelot의 이름을 보여 줍니다. 반복<br />재생해도 캐릭터 정보는 같습니다.</li></ol>
+<h4 id="h-7">다음 기획 변경</h4>
+<p>활을 쏘는 직업을 추가하려고 합니다. 이름과 대표 공격 연출을 정하고 기존 재생 기능에서<br />함께 사용하세요.</p>
+<h4 id="h-7">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Knight arthur(&quot;Arthur&quot;), lancelot(&quot;Lancelot&quot;);
+	Mage merlin(&quot;Merlin&quot;);
+	Character* party[] = { &amp;arthur, &amp;merlin, &amp;lancelot };
+	for (Character* character : party) {
+		character-&gt;Attack();
+	}
+	// 기사 둘은 각자의 이름과 slashes with sword! 출력
+	 // 마법사는 Merlin casts a spell! 출력
+}</code></pre>
+<h4 id="h-7">작성 코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class Character
+{
+public:
+	std::string mName;
+	Character(const char* name) :mName(name) {}
+
+	virtual void Attack() = 0;
+
+};
+
+class Knight : public Character
+{
+public:
+	Knight(const char* name) :Character(name) {}
+	void Attack()
+	{
+		std::cout &lt;&lt; mName &lt;&lt; &quot; slashes with sword!\n&quot;;
+	}
+};
+
+class Mage : public Character
+{
+public:
+	Mage(const char* name) :Character(name) {}
+	void Attack()
+	{
+		std::cout &lt;&lt; mName &lt;&lt;&quot; casts a spell!\n&quot;;
+	}
+};
+
+int main() {
+	Knight arthur(&quot;Arthur&quot;), lancelot(&quot;Lancelot&quot;);
+	Mage merlin(&quot;Merlin&quot;);
+	Character* party[] = { &amp;arthur, &amp;merlin, &amp;lancelot };
+	for (Character* character : party) {
+		character-&gt;Attack();
+	}
+	// 기사 둘은 각자의 이름과 slashes with sword! 출력
+	 // 마법사는 Merlin casts a spell! 출력
+}</code></pre>
+<h2 id="h-7">문제 6: 스마트기기 명령</h2>
+<h4 id="h-8">기획의도</h4>
+<p>스마트홈 화면에서 조명과 스피커의 전원을 관리합니다. 사용자는 기기 하나를 선택하거나<br />등록된 기기 전체에 같은 전원 명령을 보낼 수 있습니다.</p>
+<h4 id="h-8">기본 기능과 동작 규칙</h4>
+<p>조명과 스피커는 처음에 모두 꺼져 있습니다. on은 켜기, off는 끄기이며 다른 명령은 받<br />아들이지 않습니다.<br />기기 종류와 현재 전원을 안내합니다. 이미 켜진 기기에 켜기를 요청하거나 꺼진 기기에<br />끄기를 요청해도 요청은 정상 처리되며 상태는 유지됩니다.</p>
+<h4 id="h-8">확장 요청</h4>
+<p>전체 켜기와 전체 끄기를 제공합니다. 잘못된 명령이 들어오면 기기 전원을 바꾸지 않고<br />처리할 수 없음을 알려 줍니다.</p>
+<h4 id="h-8">사용 흐름 예시</h4>
+<ol><li>전체 켜기 후에는 조명과 스피커가 모두 켜집니다. 이어 전체 끄기를 하면 둘 다 꺼집니<br />다.</li><li>켜진 조명에 on을 다시 요청해도 켜져 있습니다. blink처럼 지원하지 않는 명령은 거절<br />하고 직전 전원을 유지합니다.</li></ol>
+<h4 id="h-8">다음 기획 변경</h4>
+<p>선풍기를 세 번째 기기로 등록하려고 합니다. 기존 전체 전원 제어에 포함하세요.</p>
+<h4 id="h-8">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	SmartLight light;
+	SmartSpeaker speaker;
+	SmartDevice* devices[] = { &amp;light, &amp;speaker };
+	for (SmartDevice* device : devices) {
+		assert(!device-&gt;IsOn());
+		bool ok = device-&gt;Execute(&quot;on&quot;);
+		assert(ok &amp;&amp; device-&gt;IsOn());
+		ok = device-&gt;Execute(&quot;on&quot;);
+		assert(ok &amp;&amp; device-&gt;IsOn());
+		ok = device-&gt;Execute(&quot;blink&quot;);
+		assert(!ok &amp;&amp; device-&gt;IsOn());
+		ok = device-&gt;Execute(&quot;off&quot;);
+		assert(ok &amp;&amp; !device-&gt;IsOn());
+		ok = device-&gt;Execute(&quot;&quot;);
+		assert(!ok &amp;&amp; !device-&gt;IsOn());
+	}
+}</code></pre>
+<h4 id="h-8">작성 코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class SmartDevice
+{
+public:
+	SmartDevice() :mStatus(0) {}
+	bool mStatus;
+	bool IsOn() { return mStatus ? true : false; }
+	bool Execute(const char* cmd)
+	{
+		if (!strcmp(cmd, &quot;on&quot;))
+		{
+			mStatus = 1;
+			return 1;
+		}
+		else if (!strcmp(cmd, &quot;off&quot;))
+		{
+			mStatus = 0;
+			return 1;
+		}
+		else return 0;
+	}
+};
+class SmartLight : public SmartDevice
+{
+public:
+};
+class SmartSpeaker : public SmartDevice
+{
+public:
+};
+
+int main() {
+	SmartLight light;
+	SmartSpeaker speaker;
+	SmartDevice* devices[] = { &amp;light, &amp;speaker };
+	for (SmartDevice* device : devices) {
+		assert(!device-&gt;IsOn());
+		bool ok = device-&gt;Execute(&quot;on&quot;);
+		assert(ok &amp;&amp; device-&gt;IsOn());
+		ok = device-&gt;Execute(&quot;on&quot;);
+		assert(ok &amp;&amp; device-&gt;IsOn());
+		ok = device-&gt;Execute(&quot;blink&quot;);
+		assert(!ok &amp;&amp; device-&gt;IsOn());
+		ok = device-&gt;Execute(&quot;off&quot;);
+		assert(ok &amp;&amp; !device-&gt;IsOn());
+		ok = device-&gt;Execute(&quot;&quot;);
+		assert(!ok &amp;&amp; !device-&gt;IsOn());
+	}
+}</code></pre>
+<h2 id="h-8">문제 7: 유닛 이동</h2>
+<h4 id="h-9">기획의도</h4>
+<p>게임에서 여러 유닛에게 전진 명령을 내립니다. 같은 전진 명령을 받아도 유닛의 이동 특성<br />에 따라 실제 이동 거리가 다릅니다.</p>
+<h4 id="h-9">기본 기능과 동작 규칙</h4>
+<p>전사와 궁수는 모두 x좌표 0에서 시작합니다. 전진 한 번에 전사는 1, 궁수는 2만큼 x좌<br />표가 증가합니다.<br />화면에는 유닛의 이름과 현재 위치를 보여 줍니다. 두 번째 전진은 이미 이동한 위치에서<br />이어서 진행합니다.</p>
+<h4 id="h-9">확장 요청</h4>
+<p>선택한 유닛 전체에 전진 명령을 세 번 보냅니다. 위치 안내만 다시 요청했을 때는 추가<br />로 움직이지 않습니다.</p>
+<h4 id="h-9">사용 흐름 예시</h4>
+<ol><li>첫 전진 뒤 전사는 1, 궁수는 2입니다. 세 번 전진한 뒤에는 각각 3과 6입니다.</li><li>세 번 전진한 후 위치 화면을 다시 열어도 각각 3과 6입니다. 새 전진 명령을 보내야 다<br />음 위치로 이동합니다.</li></ol>
+<h4 id="h-9">다음 기획 변경</h4>
+<p>한 번에 3만큼 이동하는 유닛을 추가하려고 합니다. 같은 전진 명령으로 함께 이동시키세요.</p>
+<h4 id="h-9">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">int main() {
+	Warrior warrior(&quot;Thor&quot;);
+	Archer archer(&quot;Robin&quot;);
+	Unit* units[] = { &amp;warrior, &amp;archer };
+	for (int turn = 0; turn &lt; 3; ++turn) {
+		for (Unit* unit : units) {
+			unit-&gt;Move();
+			std::cout &lt;&lt; unit-&gt;GetName() &lt;&lt; &quot;: &quot; 
+				&lt;&lt; unit-&gt;GetX() &lt;&lt; &#x27;\n&#x27;;
+		}
+	}
+	assert(warrior.GetX() == 3);
+	assert(archer.GetX() == 6);
+}</code></pre>
+<h4 id="h-9">작성 코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Unit
+{
+public:
+	int mPosX;
+	std::string mName;
+
+	Unit(const char* name) : mName(name), mPosX(0) {}
+	
+	std::string GetName() { return mName; }
+	int GetX() { return mPosX; }
+	virtual void Move() = 0;
+};
+
+class Warrior : public Unit
+{
+public:
+	Warrior(const char* name) : Unit(name) {}
+
+	void Move()
+	{
+		mPosX += 1;
+	}
+};
+class Archer : public Unit
+{
+public:
+	Archer(const char* name) : Unit(name) {}
+
+	void Move()
+	{
+		mPosX += 2;
+	}
+};
+int main() {
+	Warrior warrior(&quot;Thor&quot;);
+	Archer archer(&quot;Robin&quot;);
+	Unit* units[] = { &amp;warrior, &amp;archer };
+	for (int turn = 0; turn &lt; 3; ++turn) {
+		for (Unit* unit : units) {
+			unit-&gt;Move();
+			std::cout &lt;&lt; unit-&gt;GetName() &lt;&lt; &quot;: &quot; 
+				&lt;&lt; unit-&gt;GetX() &lt;&lt; &#x27;\n&#x27;;
+		}
+	}
+	assert(warrior.GetX() == 3);
+	assert(archer.GetX() == 6);
+}</code></pre>
+<h2 id="h-9">문제 8: 알람 시스템</h2>
+<h4 id="h-10">기획의도</h4>
+<p>공지 내용을 이메일과 문자로 전달하는 모의 알림 서비스입니다. 공지 담당자는 보낼 내용을<br />정하고, 각 수신처에 어떤 채널로 전달되는지 확인합니다.</p>
+<h4 id="h-10">기본 기능과 동작 규칙</h4>
+<p>이메일 알림에는 수신 이메일 주소, 문자 알림에는 수신 전화번호가 필요합니다. 전송 결<br />과에는 채널·수신자·내용을 함께 표시합니다.<br />실제 이메일이나 문자를 보내지는 않습니다. 수신자가 없거나 내용이 비어 있으면 전송<br />을 거절하며 전송 완료 표시도 남기지 않습니다.</p>
+<h4 id="h-10">확장 요청</h4>
+<p>등록된 여러 수신처에 같은 공지를 전달합니다. 각 알림은 자신의 채널과 수신처를 사용<br />하며 한 수신처의 정보가 다른 알림에 섞이지 않습니다.</p>
+<h4 id="h-10">사용 흐름 예시</h4>
+<ol><li>Hello라는 공지를 정상 이메일과 전화번호로 보내면 각 채널과 해당 수신처, Hello가 표<br />시됩니다.</li><li>내용이 없는 공지를 보내거나 수신처 없이 전송하려고 하면 전송되지 않습니다. 이전에<br />정상 전송한 다른 알림은 영향을 받지 않습니다.</li></ol>
+<h4 id="h-10">다음 기획 변경</h4>
+<p>앱 안에서 공지를 보여 주는 채널을 추가하려고 합니다. 공지 담당자는 같은 전송 흐름으로<br />사용할 수 있어야 합니다.</p>
+<h4 id="h-10">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	EmailNotification email(&quot;kim@example.com&quot;);
+	SMSNotification sms(&quot;010-1234-5678&quot;);
+	EmailNotification emptyRecipient(&quot;&quot;);
+	Notification* notices[] = { &amp;email, &amp;sms };
+	for (Notification* notice : notices) {
+		bool ok = notice-&gt;Send(&quot;Hello&quot;);
+		assert(ok);
+		ok = notice-&gt;Send(&quot;&quot;);
+		assert(!ok); // 성공 전송 출력도 없어야 함
+	}
+	const bool ok = emptyRecipient.Send(&quot;Hello&quot;);
+	assert(!ok);
+}</code></pre>
+<h4 id="h-10">작성 코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class Notification
+{
+public:
+	std::string mReceiver;
+	Notification(const char* receiver) : mReceiver(receiver) {}
+
+	bool Send(std::string message)
+	{
+		if (mReceiver == &quot;&quot; || message == &quot;&quot;) return 0;
+		std::cout &lt;&lt; mReceiver &lt;&lt; &quot;에게 &quot; &lt;&lt; message &lt;&lt; &quot; 전송 완료!\n&quot;;
+		return 1;
+	}
+};
+class EmailNotification: public Notification
+{
+public:
+	EmailNotification(const char* receiver) : Notification(receiver) {}
+};
+
+class SMSNotification : public Notification
+{
+public:
+	SMSNotification(const char* receiver) : Notification(receiver) {}
+};
+int main() {
+	EmailNotification email(&quot;kim@example.com&quot;);
+	SMSNotification sms(&quot;010-1234-5678&quot;);
+	EmailNotification emptyRecipient(&quot;&quot;);
+	Notification* notices[] = { &amp;email, &amp;sms };
+	for (Notification* notice : notices) {
+		bool ok = notice-&gt;Send(&quot;Hello&quot;);
+		assert(ok);
+		ok = notice-&gt;Send(&quot;&quot;);
+		assert(!ok); // 성공 전송 출력도 없어야 함
+	}
+	const bool ok = emptyRecipient.Send(&quot;Hello&quot;);
+	assert(!ok);
+}</code></pre>
+<h2 id="h-10">문제 9: 몬스터 전투 준비</h2>
+<h4 id="h-11">기획의도</h4>
+<p>전투 화면에서 몬스터의 공격 연출과 피해 후 생존 여부를 확인합니다. 살아 있는 몬스터만<br />공격할 수 있으며, 쓰러진 몬스터는 다시 공격하지 않습니다.</p>
+<h4 id="h-11">기본 기능과 동작 규칙</h4>
+<p>고블린은 체력 50, 오크는 체력 100으로 시작합니다. 살아 있는 고블린은 throws<br />rock!, 오크는 swings axe!를 이름과 함께 보여 줍니다.<br />양수 피해를 받으면 그만큼 체력이 줄어듭니다. 남은 체력보다 큰 피해를 받아도 체력은<br />0에서 멈춥니다. 0 이하 피해는 거절합니다.</p>
+<h4 id="h-11">확장 요청</h4>
+<p>피해를 받은 뒤에도 현재 체력에 맞게 공격 가능 여부를 안내합니다. 공격 연출 자체는<br />자신의 체력을 소비하지 않습니다.</p>
+<h4 id="h-11">사용 흐름 예시</h4>
+<ol><li>체력 50인 고블린에게 80의 피해를 주면 체력은 0이며 이후 공격 요청은 거절됩니다.</li><li>피해를 받지 않은 오크는 체력 100으로 공격할 수 있습니다. 공격 연출을 반복해도 체력<br />100을 유지하며 0 이하 피해도 체력을 바꾸지 않습니다.</li></ol>
+<h4 id="h-11">다음 기획 변경</h4>
+<p>시작 체력과 공격 연출이 다른 몬스터를 추가하려고 합니다. 같은 전투 진행에서 함께 사용<br />할 수 있게 하세요.</p>
+<h4 id="h-11">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Goblin goblin(&quot;Goblin&quot;, 50);
+	Orc orc(&quot;Orc&quot;, 100);
+	Monster* monsters[] = { &amp;goblin, &amp;orc };
+	for (Monster* monster : monsters) {
+		const bool ok = monster-&gt;Attack();
+		assert(ok);
+	}
+	bool ok = goblin.TakeDamage(20);
+	assert(ok &amp;&amp; goblin.GetHP() == 30);
+	ok = goblin.TakeDamage(40);
+	assert(ok &amp;&amp; goblin.GetHP() == 0);
+	ok = goblin.Attack();
+	assert(!ok);
+	ok = orc.TakeDamage(-1);
+	assert(!ok &amp;&amp; orc.GetHP() == 100);
+}</code></pre>
+<h4 id="h-11">작성 코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Monster
+{
+public:
+	char mName[10];
+	int mHp;
+	Monster(const char* name, int hp)
+	{
+		strcpy_s(mName, name);
+		mHp = hp;
+	}
+
+	bool TakeDamage(int damage)
+	{
+		if (mHp == 0 || damage &lt;0) return 0;
+
+		if (mHp - damage &lt;= 0)
+		{
+			mHp = 0;
+			return 1;
+		}
+		
+		mHp -= damage;
+
+		return 1;
+	}
+	int GetHP() { return mHp; }
+
+	virtual	bool Attack() = 0;
+
+};
+
+class Goblin : public Monster
+{
+public:
+	Goblin(const char* name, int hp) : Monster(name, hp) {}
+
+	bool Attack()
+	{
+		if (mHp == 0) return 0;
+
+		std::cout &lt;&lt; &quot;throws rock!\n&quot;;
+	}
+};
+class Orc : public Monster
+{
+public:
+	Orc(const char* name, int hp) : Monster(name, hp) {}
+
+	bool Attack()
+	{
+		if (mHp == 0) return 0;
+
+		std::cout &lt;&lt; &quot;swings axe!\n&quot;;
+		return 1;
+	}
+};
+
+int main() {
+	Goblin goblin(&quot;Goblin&quot;, 50);
+	Orc orc(&quot;Orc&quot;, 100);
+	Monster* monsters[] = { &amp;goblin, &amp;orc };
+	for (Monster* monster : monsters) {
+		const bool ok = monster-&gt;Attack();
+		assert(ok);
+	}
+	bool ok = goblin.TakeDamage(20);
+	assert(ok &amp;&amp; goblin.GetHP() == 30);
+	ok = goblin.TakeDamage(40);
+	assert(ok &amp;&amp; goblin.GetHP() == 0);
+	ok = goblin.Attack();
+	assert(!ok);
+	ok = orc.TakeDamage(-1);
+	assert(!ok &amp;&amp; orc.GetHP() == 100);
+}</code></pre>
+<h2 id="h-11">문제 10: 결제 시스템</h2>
+<h4 id="h-12">기획의도</h4>
+<p>여러 결제 요청을 승인하고 승인된 금액의 합계를 안내하는 연습용 결제 창구입니다. 실제<br />카드사나 은행에 연결하지 않습니다</p>
+<h4 id="h-12">기본 기능과 동작 규칙</h4>
+<p>카드와 현금의 결제 요청에는 각각 결제 금액이 있습니다. 양수 금액만 승인하며 승인 결<br />과에 채널과 금액을 보여 줍니다.<br />0 또는 음수 금액은 거절합니다. 거절된 금액은 승인 합계에 포함하지 않습니다.</p>
+<h4 id="h-12">확장 요청</h4>
+<p>한 목록의 결제 요청을 차례로 처리하고 이번 처리의 승인 총액을 안내합니다. 같은 결제<br />를 다시 요청하면 새로운 승인 시도로 취급하며, 과거 결제 이력 관리나 중복 결제 방지<br />는 이번 범위에 없습니다.</p>
+<h4 id="h-12">사용 흐름 예시</h4>
+<ol><li>카드 10000과 현금 5000이 승인되면 이번 처리 총액은 15000입니다. 0원 결제 요청<br />은 승인되지 않습니다.</li><li>결제 목록을 새로 처리하면 그 처리에 해당하는 총액을 구합니다. 이전 처리의 합계를 이<br />번 합계에 자동으로 덧붙이지 않습니다.</li></ol>
+<h4 id="h-12">다음 기획 변경</h4>
+<p>계좌이체 결제를 추가하려고 합니다. 같은 승인 목록과 합계 안내에 포함하세요.</p>
+<h4 id="h-12">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	CreditCard card(10000), zero(0);
+	Cash cash(5000), negative(-100);
+	Payment* payments[] = { &amp;card, &amp;cash, &amp;zero, &amp;negative
+	};
+	int total = 0;
+	for (Payment* payment : payments) {
+		const bool ok = payment-&gt;Process();
+		if (ok) {
+			total += payment-&gt;GetAmount();
+		}
+	}
+	assert(total == 15000);
+}</code></pre>
+<h4 id="h-12">작성 코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Payment
+{
+public:
+	int mAmount;
+	Payment(int amount) : mAmount(amount) {}
+
+	bool Process(){ return mAmount &gt; 0 ? 1 : 0;}
+	int GetAmount() { return mAmount; }
+};
+
+class CreditCard : public Payment
+{
+public:
+	CreditCard(int amount) : Payment(amount){}
+};
+
+class Cash : public Payment
+{
+public:
+	Cash(int amount) : Payment(amount) {}
+};
+
+int main() {
+	CreditCard card(10000), zero(0);
+	Cash cash(5000), negative(-100);
+	Payment* payments[] = { &amp;card, &amp;cash, &amp;zero, &amp;negative
+	};
+	int total = 0;
+	for (Payment* payment : payments) {
+		const bool ok = payment-&gt;Process();
+		if (ok) {
+			total += payment-&gt;GetAmount();
+		}
+	}
+	assert(total == 15000);
+}</code></pre>
+<h1 id="h-12">2단계- 상태 변화와 여러 행동 (11~20)</h1>
+<h2 id="h-13">문제 11: 운동 기록</h2>
+<h4 id="h-14">기획의도</h4>
+<p>운동 기록 화면에서 여러 활동의 소모 칼로리를 확인합니다. 기록에 적힌 시간은 운동별로<br />다르며, 이번 실습에서는 정해진 분당 소모량으로 계산합니다.</p>
+<h4 id="h-14">기본 기능과 동작 규칙</h4>
+<p>달리기는 분당 10kcal, 자전거는 분당 6kcal입니다. 기록 시간은 0분 이상이며 소모량<br />은 운동 시간×분당 소모량입니다.<br />각 활동의 종류·시간·소모 칼로리를 안내합니다. 조회는 기록을 읽는 기능이며 운동 시간<br />을 늘리지 않습니다.</p>
+<h4 id="h-14">확장 요청</h4>
+<p>달리기와 자전거를 한 기록 목록에 표시하고 전체 소모 칼로리를 합산합니다. 0분 기록<br />도 목록에 표시할 수 있으며 소모량은 0입니다.</p>
+<h4 id="h-14">사용 흐름 예시</h4>
+<ol><li>달리기 30분은 300kcal, 자전거 60분은 360kcal이며 합계는 660kcal입니다.</li><li>기록 화면을 다시 열어도 시간과 소모량이 같습니다. 운동 시간 0분의 기록을 추가해도<br />기존 합계는 늘지 않습니다.</li></ol>
+<h4 id="h-14">다음 기획 변경</h4>
+<p>분당 8kcal를 사용하는 수영 기록을 추가하려고 합니다. 같은 기록 화면과 합계에 포함하세<br />요.</p>
+<h4 id="h-14">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Running run(30), rest(0);
+	Cycling cycling(60);
+	const Exercise* logs[] = { &amp;run, &amp;cycling, &amp;rest };
+	int total = 0;
+	for (const Exercise* exercise : logs) {
+		exercise-&gt;PrintCalories();
+		total += exercise-&gt;CalculateCalories();
+	}
+	assert(total == 660);
+	assert(rest.CalculateCalories() == 0);
+}</code></pre>
+<h4 id="h-14">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Exercise
+{
+public:
+	int mMinute;
+	Exercise(int m) :mMinute(m) {}
+	virtual void PrintCalories() const = 0 ;
+	virtual int CalculateCalories() const = 0;
+};
+
+class Running : public Exercise
+{
+public:
+	Running(int m) : Exercise(m) {}
+	void PrintCalories() const
+	{
+		std::cout &lt;&lt; 10 * mMinute;
+	}
+	int CalculateCalories() const
+	{
+		return 10 * mMinute;
+	}
+};
+
+class Cycling : public Exercise
+{
+public:
+	Cycling(int m) : Exercise(m) {}
+	void PrintCalories() const
+	{
+		std::cout &lt;&lt; 6 * mMinute;
+	}
+	int CalculateCalories() const
+	{
+		return 6 * mMinute;
+	}
+};
+
+int main() {
+	Running run(30), rest(0);
+	Cycling cycling(60);
+	const Exercise* logs[] = { &amp;run, &amp;cycling, &amp;rest };
+	int total = 0;
+	for (const Exercise* exercise : logs) {
+		exercise-&gt;PrintCalories();
+		total += exercise-&gt;CalculateCalories();
+	}
+	assert(total == 660);
+	assert(rest.CalculateCalories() == 0);
+}</code></pre>
+<h2 id="h-14">문제 12: 책 정보 출력</h2>
+<h4 id="h-15">기획의도</h4>
+<p>도서 목록에서 책을 구분하는 기본 정보와 종류별 상세 정보를 확인합니다. 독자는 전자책인<br />지 종이책인지에 따라 구매 전에 확인해야 할 정보가 다릅니다.</p>
+<h4 id="h-15">기본 기능과 동작 규칙</h4>
+<p>모든 책은 제목과 저자를 보여 줍니다. 전자책은 파일 크기를 MB 단위로, 종이책은 페이<br />지 수를 추가로 안내합니다.<br />한 책의 소개에서 제목과 저자가 빠지거나 두 번 반복되지 않아야 합니다. 조회로 책 정<br />보가 바뀌지 않습니다.</p>
+<h4 id="h-15">확장 요청</h4>
+<p>서로 다른 종류의 책을 같은 목록에서 소개합니다. 사용자는 책마다 따로 다른 조회 화면<br />을 실행하지 않아도 상세 정보를 볼 수 있습니다.</p>
+<h4 id="h-15">사용 흐름 예시</h4>
+<ol><li>Clean Code 전자책은 Robert Martin과 5.2MB를, Refactoring 종이책은 Martin<br />Fowler와 450페이지를 제목과 함께 보여 줍니다.</li><li>목록 순서를 바꾸면 소개 순서만 바뀝니다. 전자책에 페이지 수를 표시하거나 종이책에<br />파일 크기를 표시하지 않습니다.</li></ol>
+<h4 id="h-15">다음 기획 변경</h4>
+<p>재생 시간을 분 단위로 보여 주는 오디오북을 추가하려고 합니다. 제목과 저자를 포함한 같<br />은 도서 목록에 넣으세요.</p>
+<h4 id="h-15">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	EBook ebook(&quot;Clean Code&quot;, &quot;Robert Martin&quot;, 5.2);
+	PaperBook paper(&quot;Refactoring&quot;, &quot;Martin Fowler&quot;, 450);
+	const Book* books[] = { &amp;ebook, &amp;paper };
+	for (const Book* book : books) {
+		book-&gt;Display();
+	}
+	// 전자책: 제목 / 저자 / 5.2 MB
+	// 종이책: 제목 / 저자 / 450 pages
+}</code></pre>
+<h4 id="h-15">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+class Book
+{
+public:
+	char mTitle[20];
+	char mAuthor[20];
+
+	Book(const char* title, const char* author)
+	{
+		strcpy_s(mTitle, title);
+		strcpy_s(mAuthor, author);
+	}
+
+	virtual void Display() const = 0;
+};
+
+class EBook : public Book
+{
+public:
+	float mFileSize;
+
+	EBook(const char* title, const char* author, float fileSize) :
+		Book(title, author), mFileSize(fileSize) {}
+
+	void Display() const
+	{
+		std::cout &lt;&lt; mTitle &lt;&lt; &quot; / &quot; &lt;&lt; mAuthor &lt;&lt; &quot; / &quot; &lt;&lt; mFileSize &lt;&lt; &quot; MB\n&quot;;
+	}
+};
+
+class PaperBook : public Book
+{
+public:
+	int mPage;
+
+	PaperBook(const char* title, const char* author, float page) :
+		Book(title, author), mPage(page) {
+	}
+
+	void Display() const
+	{
+		std::cout &lt;&lt; mTitle &lt;&lt; &quot; / &quot; &lt;&lt; mAuthor &lt;&lt; &quot; / &quot; &lt;&lt; mPage &lt;&lt; &quot; pages\n&quot;;
+	}
+};
+int main() {
+	EBook ebook(&quot;Clean Code&quot;, &quot;Robert Martin&quot;, 5.2);
+	PaperBook paper(&quot;Refactoring&quot;, &quot;Martin Fowler&quot;, 450);
+	const Book* books[] = { &amp;ebook, &amp;paper };
+	for (const Book* book : books) {
+		book-&gt;Display();
+	}
+	// 전자책: 제목 / 저자 / 5.2 MB
+	// 종이책: 제목 / 저자 / 450 pages
+}</code></pre>
+<h2 id="h-15">문제 13: RPG 캐릭터의 정보 확장</h2>
+<h4 id="h-16">기획의도</h4>
+<p>RPG의 캐릭터 상태 창입니다. 플레이어가 캐릭터를 선택하면 이름, 현재 체력, 공격력을 한<br />화면에서 확인합니다. 여러 직업이 있어도 같은 상태 보기 기능을 사용합니다.</p>
+<h4 id="h-16">기본 기능과 동작 규칙</h4>
+<p>전사와 마법사는 각각 이름·체력·공격력을 가집니다. 체력은 생존 상태를, 공격력은 공격<br />능력을 나타내며 둘은 서로 다른 정보입니다.<br />상태 화면은 세 정보를 모두 보여 줍니다. 이번 문제에서는 실제 공격이나 피해 계산 없<br />이 등록된 정보를 안내합니다.</p>
+<h4 id="h-16">확장 요청</h4>
+<p>여러 직업을 한 캐릭터 목록에서 조회합니다. 목록에 새 직업을 넣어도 기존 상태 화면의<br />표시 내용이 빠지지 않아야 합니다.</p>
+<h4 id="h-16">사용 흐름 예시</h4>
+<ol><li>Gorath는 체력 100·공격력 30, Azura는 체력 80·공격력 50으로 안내합니다. 이름과<br />수치가 다른 캐릭터에 섞이지 않습니다.</li><li>같은 캐릭터의 상태를 다시 열면 같은 정보를 보여 줍니다. 조회 횟수 때문에 체력이나<br />공격력이 변하지 않습니다.</li></ol>
+<h4 id="h-16">다음 기획 변경</h4>
+<p>세 번째 직업의 이름·체력·공격력을 정해 추가하려고 합니다. 상태 창에서 같은 정보 항목을<br />보여 주세요.</p>
+<h4 id="h-16">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Warrior warrior(&quot;Gorath&quot;, 100, 30);
+	Wizard wizard(&quot;Azura&quot;, 80, 50);
+	const Character* party[] = { &amp;warrior, &amp;wizard };
+	for (const Character* character : party) {
+		character-&gt;ShowStatus();
+	}
+	// Gorath / HP 100 / ATK 30
+	// Azura / HP 80 / ATK 50
+}</code></pre>
+<h4 id="h-16">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class Character
+{
+public:
+	char mName[10];
+	int mHP;
+	int mAtk;
+	Character(const char* name, int hp, int atk)
+	{
+		strcpy_s(mName, name);
+		mHP = hp;
+		mAtk = atk;
+	}
+	virtual void ShowStatus() const = 0;
+};
+
+class Warrior : public Character
+{
+public:
+	Warrior(char const* name, int hp, int atk) :Character(name, hp, atk) {}
+	void ShowStatus() const
+	{
+		std::cout &lt;&lt; mName &lt;&lt; &quot; / HP &quot; &lt;&lt; mHP &lt;&lt; &quot; / ATK &quot; &lt;&lt; mAtk &lt;&lt; &#x27;\n&#x27;;
+	}
+};
+class Wizard : public Character
+{
+public:
+	Wizard(char const* name, int hp, int atk) :Character(name, hp, atk) {}
+	
+	void ShowStatus() const
+	{
+		std::cout &lt;&lt; mName &lt;&lt; &quot; / HP &quot; &lt;&lt; mHP &lt;&lt; &quot; / ATK &quot; &lt;&lt; mAtk &lt;&lt; &#x27;\n&#x27;;
+	}
+};
+int main() {
+	Warrior warrior(&quot;Gorath&quot;, 100, 30);
+	Wizard wizard(&quot;Azura&quot;, 80, 50);
+	const Character* party[] = { &amp;warrior, &amp;wizard };
+	for (const Character* character : party) {
+		character-&gt;ShowStatus();
+	}
+	// Gorath / HP 100 / ATK 30
+	// Azura / HP 80 / ATK 50
+}</code></pre>
+<h2 id="h-16">문제 14: 교통수단의 시동과 운행</h2>
+<h4 id="h-17">기획의도</h4>
+<p>운행 관리 화면에서 자동차와 오토바이의 시동을 제어하고 운행을 요청합니다. 시동을 켜는<br />일과 실제 운행은 서로 다른 동작입니다.</p>
+<h4 id="h-17">기본 기능과 동작 규칙</h4>
+<p>두 교통수단은 처음에 시동이 꺼져 있습니다. 시동을 켠 뒤에만 운행할 수 있으며 시동이<br />꺼져 있을 때의 운행은 거절합니다.<br />켜기·운행·끄기 결과에는 어떤 교통수단을 처리했는지 표시합니다. 시동을 이미 켰거나<br />껐더라도 같은 요청을 다시 받으면 정상 처리하고 현재 상태를 유지합니다.</p>
+<h4 id="h-17">확장 요청</h4>
+<p>여러 교통수단에 시동 켜기 → 운행 → 시동 끄기를 진행할 수 있어야 합니다. 한 교통수<br />단의 시동 조작이 다른 교통수단의 시동을 바꾸지 않습니다.</p>
+<h4 id="h-17">사용 흐름 예시</h4>
+<ol><li>자동차의 시동을 켜고 운행을 요청하면 운행됩니다. 이후 시동을 끄고 운행을 요청하면<br />운행되지 않습니다.</li><li>꺼진 오토바이에 끄기를 다시 요청해도 정상 처리됩니다. 켜기를 두 번 요청한 뒤에는 시<br />동이 켜진 상태입니다.</li></ol>
+<h4 id="h-17">다음 기획 변경</h4>
+<p>버스를 등록하려고 합니다. 같은 시동 조작과 운행 흐름에서 사용할 수 있게 하세요.</p>
+<h4 id="h-17">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Car car;
+	Motorcycle motorcycle;
+	Vehicle* vehicles[] = { &amp;car, &amp;motorcycle };
+	for (Vehicle* vehicle : vehicles) {
+		bool ok = vehicle-&gt;Drive();
+		assert(!ok);
+		ok = vehicle-&gt;StartEngine();
+		assert(ok);
+		ok = vehicle-&gt;StartEngine();
+		assert(ok);
+		ok = vehicle-&gt;Drive();
+		assert(ok);
+		ok = vehicle-&gt;StopEngine();
+		assert(ok);
+		ok = vehicle-&gt;Drive();
+		assert(!ok);
+	}
+}</code></pre>
+<h4 id="h-17">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+class Vehicle
+{
+public:
+	bool mStatus;
+	Vehicle() :mStatus(0) {}
+	bool Drive()
+	{
+		if (!mStatus) return 0;
+		return 1;
+	}
+	bool StartEngine()
+	{
+		mStatus = 1;
+		return 1;
+	}
+	bool StopEngine()
+	{
+		mStatus = 0;
+		return 1;
+	}
+
+};
+
+class Car : public Vehicle
+{
+public:
+	Car() : Vehicle() {}
+};
+class Motorcycle : public Vehicle
+{
+public:
+	Motorcycle() : Vehicle() {}
+};
+int main() {
+	Car car;
+	Motorcycle motorcycle;
+	Vehicle* vehicles[] = { &amp;car, &amp;motorcycle };
+	for (Vehicle* vehicle : vehicles) {
+		bool ok = vehicle-&gt;Drive();
+		assert(!ok);
+		ok = vehicle-&gt;StartEngine();
+		assert(ok);
+		ok = vehicle-&gt;StartEngine();
+		assert(ok);
+		ok = vehicle-&gt;Drive();
+		assert(ok);
+		ok = vehicle-&gt;StopEngine();
+		assert(ok);
+		ok = vehicle-&gt;Drive();
+		assert(!ok);
+	}
+}</code></pre>
+<h2 id="h-17">문제 15: 상점 아이템 정보</h2>
+<h4 id="h-18">기획의도</h4>
+<p>게임 상점의 상품 목록입니다. 구매자는 이름과 가격뿐 아니라 무기나 물약을 사용했을 때<br />기대할 수 있는 효과를 확인합니다.</p>
+<h4 id="h-18">기본 기능과 동작 규칙</h4>
+<p>무기는 이름·가격·공격력을, 물약은 이름·가격·회복량을 안내합니다. 가격과 효과 수치<br />는 모두 0 이상입니다.<br />상품을 조회하는 일은 구매하거나 사용하는 일이 아닙니다. 정보를 여러 번 확인해도 가<br />격과 효과가 그대로 유지됩니다.</p>
+<h4 id="h-18">확장 요청</h4>
+<p>서로 다른 상품을 한 목록에서 보여 주고 목록 전체의 가격 합계도 안내합니다. 합계에는<br />각 상품의 가격만 포함하며 공격력이나 회복량을 더하지 않습니다.</p>
+<h4 id="h-18">사용 흐름 예시</h4>
+<ol><li>Iron Sword가 가격 100·공격력 25, Health Potion이 가격 50·회복량 30이면 두 상품<br />가격의 합계는 150입니다.</li><li>상품 순서를 바꾸어도 합계는 150이며 각 상품의 상세 정보는 자신의 종류에 맞게 표시<br />됩니다.</li></ol>
+<h4 id="h-18">다음 기획 변경</h4>
+<p>가격과 방어력을 가진 갑옷을 추가하려고 합니다. 같은 상품 목록과 합계 기능에 포함하세<br />요.</p>
+<h4 id="h-18">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Weapon sword(&quot;Iron Sword&quot;, 100, 25);
+	Potion potion(&quot;Health Potion&quot;, 50, 30);
+	const Item* items[] = { &amp;sword, &amp;potion };
+	int total = 0;
+	for (const Item* item : items) {
+		item-&gt;GetInfo();
+		total += item-&gt;GetPrice();
+	}
+	assert(total == 150);
+	sword.GetInfo(); // 다시 조회해도 같은 정보
+	potion.GetInfo();
+}</code></pre>
+<h4 id="h-18">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Item
+{
+public:
+	char mName[15];
+	int mPrice;
+	Item(char const* name, int price)
+	{
+		strcpy_s(mName, name);
+		mPrice = price;
+	}
+
+	int GetPrice() const { return mPrice; }
+	virtual void GetInfo() const = 0;
+};
+
+class Weapon : public Item
+{
+public:
+	int mAtk;
+	Weapon(const char* name, int price, int atk) : Item(name,price), mAtk(atk) {}
+	
+	void GetInfo() const
+	{
+		std::cout &lt;&lt; mName &lt;&lt; &quot; / Price: &quot; &lt;&lt; mPrice &lt;&lt; &quot;/ Atk: &quot; &lt;&lt; mAtk &lt;&lt; &#x27;\n&#x27;;
+	}
+};
+
+class Potion : public Item
+{
+public:
+	int mHeal;
+	Potion(const char* name, int price, int heal) : Item(name, price), mHeal(heal) {}
+
+	void GetInfo() const
+	{
+		std::cout &lt;&lt; mName &lt;&lt; &quot; / Price: &quot; &lt;&lt; mPrice &lt;&lt; &quot;/ Atk: &quot; &lt;&lt; mHeal &lt;&lt; &#x27;\n&#x27;;
+	}
+};
+
+int main() {
+	Weapon sword(&quot;Iron Sword&quot;, 100, 25);
+	Potion potion(&quot;Health Potion&quot;, 50, 30);
+	const Item* items[] = { &amp;sword, &amp;potion };
+	int total = 0;
+	for (const Item* item : items) {
+		item-&gt;GetInfo();
+		total += item-&gt;GetPrice();
+	}
+	assert(total == 150);
+	sword.GetInfo(); // 다시 조회해도 같은 정보
+	potion.GetInfo();
+}</code></pre>
+<h2 id="h-18">문제 16: 계좌 입출금과 이자</h2>
+<h4 id="h-19">기획의도</h4>
+<p>은행 창구에서 저축 계좌와 일반 입출금 계좌를 관리합니다. 고객은 입금·출금·잔액 조회를<br />같은 방식으로 요청하지만 계좌 종류에 따라 이자와 출금 수수료가 다릅니다.</p>
+<h4 id="h-19">기본 기능과 동작 규칙</h4>
+<p>저축 계좌는 잔액 1000, 이율 3%로 시작합니다. 양수 금액만 입금·출금할 수 있고 출금<br />수수료는 없습니다. 잔액보다 많은 출금은 거절합니다.<br />이자는 고객이 이자 적용을 요청한 때의 잔액을 기준으로 한 번 붙습니다. 이자 금액의<br />소수 부분은 버리며 잔액 조회만으로 이자가 붙지는 않습니다.</p>
+<h4 id="h-19">확장 요청</h4>
+<p>일반 입출금 계좌는 잔액 2000, 출금 수수료 15로 시작합니다. 출금액과 수수료를 모두<br />낼 수 있을 때만 출금됩니다. 입금에는 수수료가 없습니다.<br />거절된 거래에서는 돈이나 수수료가 일부만 빠져나가면 안 됩니다. 0 이하 금액 요청도<br />거절하며 거래 전 잔액을 유지합니다.</p>
+<h4 id="h-19">사용 흐름 예시</h4>
+<ol><li>저축 계좌에 500을 입금하고 200을 출금하면 1300이 남습니다. 이자를 한 번 적용하<br />면 39가 추가되어 1339이며 조회를 다시 해도 1339입니다.</li><li>일반 계좌에 500을 입금하고 200을 출금하면 수수료 15도 빠져 2285가 남습니다.</li><li>일반 계좌의 잔액이 215이면 200을 출금할 수 있고 0이 남습니다. 잔액이 214인 경우<br />에는 출금이 거절되며 214가 그대로 남습니다.</li></ol>
+<h4 id="h-19">다음 기획 변경</h4>
+<p>일반 계좌의 수수료를 20으로 바꾸려 합니다. 새 수수료에서도 출금 가능 여부와 잔액 안내<br />가 일치하도록 하세요.</p>
+<h4 id="h-19">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">int main() {
+	SavingsAccount savings(1000, 0.03);
+	CheckingAccount checking(2000, 15);
+	Account* accounts[] = { &amp;savings, &amp;checking };
+	for (Account* account : accounts) {
+		bool ok = account-&gt;Deposit(500);
+		assert(ok);
+		ok = account-&gt;Withdraw(200);
+		assert(ok);
+		account-&gt;ShowBalance();
+	}
+	assert(savings.GetBalance() == 1300);
+	assert(checking.GetBalance() == 2285);
+	savings.ApplyInterest();
+	assert(savings.GetBalance() == 1339);
+	CheckingAccount exact(215, 15), shortByOne(214, 15);
+	bool ok = exact.Withdraw(200);
+	assert(ok &amp;&amp; exact.GetBalance() == 0);
+	ok = shortByOne.Withdraw(200);
+	assert(!ok &amp;&amp; shortByOne.GetBalance() == 214);
+	ok = savings.Deposit(-100);
+	assert(!ok &amp;&amp; savings.GetBalance() == 1339);
+}</code></pre>
+<h4 id="h-19">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class Account
+{
+public:
+	int mAccount;
+	Account(int acc) : mAccount(acc) {}
+	bool Deposit(int m)
+	{
+		if (m &lt; 0) return 0;
+		mAccount += m;
+		return 1;
+	}
+	void ShowBalance()
+	{
+		std::cout &lt;&lt; mAccount &lt;&lt; &#x27;\n&#x27;;
+	}
+	int GetBalance() { return mAccount; }
+
+	virtual bool Withdraw(int m) = 0;
+	virtual void ApplyInterest() {}
+};
+
+class SavingsAccount : public Account
+{
+public:
+	float mInterestRate;
+	SavingsAccount(int acc, float rate) : Account(acc), mInterestRate(rate) {}
+
+	bool Withdraw(int m)
+	{
+		if (mAccount - m &lt; 0) return 0;
+
+		mAccount -= m;
+		return 1;
+	}
+	void ApplyInterest()
+	{
+		mAccount *= (mInterestRate + 1);
+	}
+};
+
+class CheckingAccount : public Account
+{
+public:
+	int mTrans;
+	CheckingAccount(int acc, int rate) : Account(acc), mTrans(rate) {}
+
+	bool Withdraw(int m)
+	{
+		if (mAccount - (m + mTrans) &lt; 0) return 0;
+		mAccount -= (m + mTrans);
+		return 1;
+	}
+};
+
+int main() {
+	SavingsAccount savings(1000, 0.03);
+	CheckingAccount checking(2000, 15);
+	Account* accounts[] = { &amp;savings, &amp;checking };
+	for (Account* account : accounts) {
+		bool ok = account-&gt;Deposit(500);
+		assert(ok);
+		ok = account-&gt;Withdraw(200);
+		assert(ok);
+		account-&gt;ShowBalance();
+	}
+	assert(savings.GetBalance() == 1300);
+	assert(checking.GetBalance() == 2285);
+	savings.ApplyInterest();
+	assert(savings.GetBalance() == 1339);
+	CheckingAccount exact(215, 15), shortByOne(214, 15);
+	bool ok = exact.Withdraw(200);
+	assert(ok &amp;&amp; exact.GetBalance() == 0);
+	ok = shortByOne.Withdraw(200);
+	assert(!ok &amp;&amp; shortByOne.GetBalance() == 214);
+	ok = savings.Deposit(-100);
+	assert(!ok &amp;&amp; savings.GetBalance() == 1339);
+}</code></pre>
+<h2 id="h-19">문제 17: 음료 자판기</h2>
+<h4 id="h-20">기획의도</h4>
+<p>음료를 선택하고 돈을 넣으면 한 잔을 제공하는 자판기입니다. 구매자는 음료를 받거나 구매<br />가 거절된 이유와 돌려받을 돈을 확인할 수 있어야 합니다.</p>
+<h4 id="h-20">기본 기능과 동작 규칙</h4>
+<p>Coke는 가격 1500·재고 2, Orange는 가격 2000·재고 1로 시작합니다. 투입액은 0<br />이상의 정수입니다.<br />선택한 음료의 재고가 있고 돈이 충분할 때만 한 잔을 제공합니다. 성공하면 재고가 1 줄<br />며 가격을 제외한 나머지 금액을 거스름돈으로 알려 줍니다.</p>
+<h4 id="h-20">확장 요청</h4>
+<p>재고 부족 또는 금액 부족이면 음료를 제공하지 않습니다. 재고를 유지하고 투입금을 전<br />부 반환합니다. 이번에는 가격 변경과 동전 재고 관리를 다루지 않습니다.</p>
+<h4 id="h-20">사용 흐름 예시</h4>
+<ol><li>Coke에 2000을 넣으면 한 잔이 나오고 500을 돌려받습니다. Coke 재고는 1이 됩니<br />다.</li><li>Orange에 2000을 넣으면 한 잔이 나오고 거스름돈은 0입니다. 이어 같은 음료를 다시<br />구매하면 품절이므로 2000을 전부 돌려받습니다.</li><li>Coke에 1000을 넣으면 돈이 부족해 구매할 수 없으며 1000을 전부 돌려받습니다. 남<br />아 있던 Coke 재고 1은 유지됩니다.</li></ol>
+<h4 id="h-20">다음 기획 변경</h4>
+<p>새 음료와 처음부터 품절인 음료를 메뉴에 추가하려고 합니다. 같은 구매·환불 규칙을 적용<br />하세요.</p>
+<h4 id="h-20">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Soda soda(&quot;Coke&quot;, 1500, 2);
+	Juice juice(&quot;Orange&quot;, 2000, 1);
+	Drink* drinks[] = { &amp;soda, &amp;juice };
+	for (Drink* drink : drinks) {
+		int returnedMoney = -1;
+		const bool ok = drink-&gt;Dispense(2000, returnedMone
+			y);
+		assert(ok);
+		std::cout &lt;&lt; returnedMoney &lt;&lt; &#x27;\n&#x27;; // 500, 0
+	}
+	assert(soda.GetStock() == 1 &amp;&amp; juice.GetStock() == 0);
+	int returnedMoney = -1;
+	bool ok = juice.Dispense(2000, returnedMoney);
+	assert(!ok &amp;&amp; returnedMoney == 2000);
+	ok = soda.Dispense(1000, returnedMoney);
+	assert(!ok &amp;&amp; returnedMoney == 1000 &amp;&amp; soda.GetStock()
+		== 1);
+}</code></pre>
+<h4 id="h-20">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Drink
+{
+public:
+	std::string mName;
+	int mPrice;
+	int mQuantity;
+
+	Drink(std::string name, int price, int quantity) :
+		mName(name), mPrice(price), mQuantity(quantity) {}
+
+	int GetStock() { return mQuantity; }
+
+	bool Dispense(int input, int &amp;rtn)
+	{
+		if (input &lt; mPrice || mQuantity &lt; 1)
+		{
+			rtn = input;
+			return 0;
+		}
+
+		rtn = input - mPrice;
+		mQuantity--;
+
+		return 1;
+	}
+};
+
+class Soda: public Drink
+{
+public:
+	Soda(std::string name, int price, int quantity) : Drink(name, price, quantity) {}
+};
+
+class Juice : public Drink
+{
+public:
+	Juice(std::string name, int price, int quantity) : Drink(name, price, quantity) {}
+};
+
+int main() {
+	Soda soda(&quot;Coke&quot;, 1500, 2);
+	Juice juice(&quot;Orange&quot;, 2000, 1);
+	Drink* drinks[] = { &amp;soda, &amp;juice };
+	for (Drink* drink : drinks) {
+		int returnedMoney = -1;
+		const bool ok = drink-&gt;Dispense(2000, returnedMoney);
+		assert(ok);
+		std::cout &lt;&lt; returnedMoney &lt;&lt; &#x27;\n&#x27;; // 500, 0
+	}
+	assert(soda.GetStock() == 1 &amp;&amp; juice.GetStock() == 0);
+	int returnedMoney = -1;
+	bool ok = juice.Dispense(2000, returnedMoney);
+	assert(!ok &amp;&amp; returnedMoney == 2000);
+	ok = soda.Dispense(1000, returnedMoney);
+	assert(!ok &amp;&amp; returnedMoney == 1000 &amp;&amp; soda.GetStock()== 1);
+}</code></pre>
+<h2 id="h-20">문제 18: 교통수단 요금 계산</h2>
+<h4 id="h-21">기획의도</h4>
+<p>여행자가 이동 거리와 교통수단에 따른 예상 요금을 비교합니다. 이번 기획은 견적 안내까지<br />이며 실제 운행이나 결제는 하지 않습니다.</p>
+<h4 id="h-21">기본 기능과 동작 규칙</h4>
+<p>거리는 0 이상의 정수 km입니다. 택시는 km당 1000원, 버스는 거리와 관계없이 1500<br />원입니다.<br />0km도 유효한 견적 요청입니다. 따라서 택시는 0원, 버스는 1500원으로 안내합니다.<br />요금 조회로 거리나 요금 기준이 달라지지 않습니다.</p>
+<h4 id="h-21">확장 요청</h4>
+<p>서로 다른 교통수단의 예상 요금을 한 목록에서 확인하고 합계를 볼 수 있어야 합니다.</p>
+<h4 id="h-21">사용 흐름 예시</h4>
+<ol><li>5km 이동을 택시와 버스로 각각 조회하면 5000원과 1500원이며 합계는 6500원입니<br />다.</li><li>같은 견적을 다시 조회하면 같은 요금입니다. 0km의 버스 견적도 정액 요금 1500원이<br />적용됩니다.</li></ol>
+<h4 id="h-21">다음 기획 변경</h4>
+<p>기본요금 1000원에 km당 200원을 더하는 지하철을 추가하려고 합니다. 기존 견적 비교 목<br />록에 포함하세요.</p>
+<h4 id="h-21">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+ Taxi taxi(5), zeroTaxi(0);
+ Bus bus(5), zeroBus(0);
+ const Transport* transports[] = { &amp;taxi, &amp;bus };
+ int total = 0;
+ for (const Transport* transport : transports) {
+ std::cout &lt;&lt; transport-&gt;CalculateFare() &lt;&lt; &#x27;\n&#x27;;
+ total += transport-&gt;CalculateFare();
+ }
+ assert(total == 6500);
+ assert(zeroTaxi.CalculateFare() == 0);
+ assert(zeroBus.CalculateFare() == 1500);
+}</code></pre>
+<h4 id="h-21">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Transport
+{
+public:
+	int mCost;
+	int mKM;
+	Transport(int cost, int km) : mCost(cost), mKM(km) {}
+	virtual int CalculateFare() const = 0;
+};
+
+class Taxi : public Transport
+{
+public:
+	Taxi(int km) : Transport(1000,km){}
+
+	int CalculateFare()const { return mCost * mKM; }
+};
+
+class Bus : public Transport
+{
+public:
+	Bus(int km) : Transport(1500, km) {}
+
+	int CalculateFare() const { return mCost; }
+};
+
+int main() {
+	Taxi taxi(5), zeroTaxi(0);
+	Bus bus(5), zeroBus(0);
+	const Transport* transports[] = { &amp;taxi, &amp;bus };
+	int total = 0;
+	for (const Transport* transport : transports) {
+		std::cout &lt;&lt; transport-&gt;CalculateFare() &lt;&lt; &#x27;\n&#x27;;
+		total += transport-&gt;CalculateFare();
+	}
+	assert(total == 6500);
+	assert(zeroTaxi.CalculateFare() == 0);
+	assert(zeroBus.CalculateFare() == 1500);
+}</code></pre>
+<h2 id="h-21">문제 19: 학생 성적 판정</h2>
+<h4 id="h-22">기획의도</h4>
+<p>학교 성적표에서 학생의 이름·점수·등급을 확인합니다. 같은 점수라도 학부와 대학원은 서로<br />다른 등급 기준을 사용합니다.</p>
+<h4 id="h-22">기본 기능과 동작 규칙</h4>
+<p>학부생은 90점 이상 A, 80점 이상 B, 70점 이상 C, 나머지는 F입니다. 대학원생은 95<br />점 이상 A, 85점 이상 B, 나머지는 F입니다.<br />점수는 0부터 100까지의 정수입니다. 성적표를 열면 해당 학생에게 적용되는 기준으로<br />등급을 안내합니다.</p>
+<h4 id="h-22">확장 요청</h4>
+<p>점수를 수정할 수 있어야 합니다. 수정된 점수의 등급은 다음 성적표 조회부터 반영됩니<br />다. 범위 밖 점수는 받아들이지 않고 이전 점수를 유지합니다.</p>
+<h4 id="h-22">사용 흐름 예시</h4>
+<ol><li>학부생 90점과 대학원생 95점은 모두 A입니다. 대학원생 90점은 B이며 학부생과 기준<br />이 다릅니다.</li><li>학부생은 69점에서 F, 70점에서 C로 바뀝니다. 대학원생은 84점에서 F, 85점에서 B<br />입니다.</li><li>101점으로 수정하려 하면 거절됩니다. 성적표에는 수정 전 점수와 그 등급이 남아 있어<br />야 합니다.</li></ol>
+<h4 id="h-22">다음 기획 변경</h4>
+<p>학교가 등급 기준을 바꾸려 합니다. 새 기준표를 직접 정하고 성적표에 적용하세요.</p>
+<h4 id="h-22">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	UndergraduateStudent undergrad(&quot;Kim&quot;, 92);
+	GraduateStudent graduate(&quot;Lee&quot;, 92);
+	Student* students[] = { &amp;undergrad, &amp;graduate };
+	for (const Student* student : students) {
+		std::cout &lt;&lt; student-&gt;GetName() &lt;&lt; &quot;: &quot; &lt;&lt; student -
+&gt; GetGrade() &lt;&lt; &#x27;\n&#x27;;
+	}
+	assert(undergrad.GetGrade() == &#x27;A&#x27;);
+	assert(graduate.GetGrade() == &#x27;B&#x27;);
+	bool ok = undergrad.SetScore(89);
+	assert(ok &amp;&amp; undergrad.GetGrade() == &#x27;B&#x27;);
+	ok = undergrad.SetScore(90);
+	assert(ok &amp;&amp; undergrad.GetGrade() == &#x27;A&#x27;);
+	ok = graduate.SetScore(95);
+	assert(ok &amp;&amp; graduate.GetGrade() == &#x27;A&#x27;);
+	ok = graduate.SetScore(101);
+	assert(!ok &amp;&amp; graduate.GetScore() == 95);
+}</code></pre>
+<h4 id="h-22">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Student
+{
+public:
+	std::string mName;
+	int mScore;
+	Student(std::string name, int score) : mName(name), mScore(score) {}
+	std::string GetName() const { return mName; }
+	bool SetScore(int score) 
+	{
+		if (score &gt; 100 || score &lt; 0) return 0;
+		mScore = score; 
+		return 1;
+	}
+	virtual char GetGrade() const = 0;
+	int GetScore() { return mScore; }
+};
+
+class UndergraduateStudent : public Student
+{
+public:
+	UndergraduateStudent(std::string name, int score) : Student(name, score) {}
+
+	char GetGrade() const
+	{
+		if (mScore &gt;= 90) return &#x27;A&#x27;;
+		else if (mScore &gt;= 80) return &#x27;B&#x27;;
+		else if (mScore &gt;= 70) return &#x27;C&#x27;;
+		else return &#x27;F&#x27;;
+	}
+};
+class GraduateStudent : public Student
+{
+public:
+	GraduateStudent(std::string name, int score) : Student(name, score) {}
+
+	char GetGrade() const
+	{
+		if (mScore &gt;= 95) return &#x27;A&#x27;;
+		else if (mScore &gt;= 85) return &#x27;B&#x27;;
+		else return &#x27;F&#x27;;
+	}
+};
+
+int main() {
+	UndergraduateStudent undergrad(&quot;Kim&quot;, 92);
+	GraduateStudent graduate(&quot;Lee&quot;, 92);
+	Student* students[] = { &amp;undergrad, &amp;graduate };
+	for (const Student* student : students) {
+		std::cout &lt;&lt; student-&gt;GetName() &lt;&lt; &quot;: &quot; &lt;&lt; student -&gt; GetGrade() &lt;&lt; &#x27;\n&#x27;;
+	}
+	assert(undergrad.GetGrade() == &#x27;A&#x27;);
+	assert(graduate.GetGrade() == &#x27;B&#x27;);
+	bool ok = undergrad.SetScore(89);
+	assert(ok &amp;&amp; undergrad.GetGrade() == &#x27;B&#x27;);
+	ok = undergrad.SetScore(90);
+	assert(ok &amp;&amp; undergrad.GetGrade() == &#x27;A&#x27;);
+	ok = graduate.SetScore(95);
+	assert(ok &amp;&amp; graduate.GetGrade() == &#x27;A&#x27;);
+	ok = graduate.SetScore(101);
+	assert(!ok &amp;&amp; graduate.GetScore() == 95);
+}</code></pre>
+<h2 id="h-22">문제 20:  로봇 이동과 작업</h2>
+<h4 id="h-23">기획의도</h4>
+<p>작업 관리 화면에서 청소 로봇과 배달 로봇에 이동과 작업을 요청합니다. 배터리는 실제로<br />완료할 수 있는 동작에만 소비됩니다.</p>
+<h4 id="h-23">기본 기능과 동작 규칙</h4>
+<p>두 로봇은 배터리 10으로 시작합니다. 청소 로봇은 이동에 2·작업에 3, 배달 로봇은 이<br />동에 1·작업에 4를 소비합니다.<br />필요한 배터리 이상이 남아 있어야 동작할 수 있습니다. 완료된 동작과 남은 배터리를 안<br />내합니다. 배터리는 0 아래로 내려가지 않습니다.</p>
+<h4 id="h-23">확장 요청</h4>
+<p>각 로봇에서 이동 후 작업을 두 번 반복할 수 있어야 합니다. 배터리가 부족한 요청은 실<br />행하지 않고 이전 배터리를 유지합니다.</p>
+<h4 id="h-23">사용 흐름 예시</h4>
+<ol><li>청소 로봇은 이동·작업 후 5, 다시 이동·작업 후 0이 남습니다. 배달 로봇도 같은 두 회차<br />를 마치면 0입니다.</li><li>배터리가 0인 로봇에 추가 이동이나 작업을 요청하면 거절됩니다. 거절되었다는 이유로<br />배터리가 음수가 되지 않습니다.</li></ol>
+<h4 id="h-23">다음 기획 변경</h4>
+<p>이동에 3·작업에 2를 쓰는 점검 로봇을 추가하려고 합니다. 같은 작업 요청 화면에서 사용할<br />수 있게 하세요.</p>
+<h4 id="h-23">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	CleaningRobot cleaner(&quot;Roomba&quot;, 10);
+	DeliveryRobot delivery(&quot;DeliveryBot&quot;, 10);
+	Robot* robots[] = { &amp;cleaner, &amp;delivery };
+	for (int round = 0; round &lt; 2; ++round) {
+		for (Robot* robot : robots) {
+			bool ok = robot-&gt;Move();
+			assert(ok);
+			ok = robot-&gt;Work();
+			assert(ok);
+			std::cout &lt;&lt; robot-&gt;GetBattery() &lt;&lt; &#x27;\n&#x27;;
+		}
+	}
+	for (Robot* robot : robots) {
+		assert(robot-&gt;GetBattery() == 0);
+		const bool moved = robot-&gt;Move();
+		const bool worked = robot-&gt;Work();
+		assert(!moved &amp;&amp; !worked &amp;&amp; robot-&gt;GetBattery() ==
+			0);
+	}
+}</code></pre>
+<h4 id="h-23">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Robot
+{
+public:
+	std::string mName;
+	int mBattery;
+	Robot(std::string name, int battery) : mName(name), mBattery(battery) {}
+
+	int GetBattery() { return mBattery; }
+
+	bool CheckBattery(int b)
+	{
+		if (mBattery - b &lt; 0) return 0;
+		return 1;
+	}
+
+	virtual bool Move() = 0;
+	virtual bool Work() = 0;
+};
+
+class CleaningRobot : public Robot
+{
+public:
+	CleaningRobot(std::string name, int battery) : Robot(name, battery) {}
+
+	bool Move()
+	{
+		int m = 2;
+		if (!CheckBattery(m)) return 0;
+		mBattery -= m;
+		return 1;
+	}
+	bool Work()
+	{
+		int w = 3;
+		if (!CheckBattery(w)) return 0;
+		mBattery -= w;
+		return 1;
+	}
+};
+
+class DeliveryRobot : public Robot
+{
+public:
+	DeliveryRobot(std::string name, int battery) : Robot(name, battery) {}
+
+	bool Move()
+	{
+		int m = 1;
+		if (!CheckBattery(m)) return 0;
+		mBattery -= m;
+		return 1;
+	}
+	bool Work()
+	{
+		int w = 4;
+		if (!CheckBattery(w)) return 0;
+		mBattery -= w;
+		return 1;
+	}
+};
+
+int main() {
+	CleaningRobot cleaner(&quot;Roomba&quot;, 10);
+	DeliveryRobot delivery(&quot;DeliveryBot&quot;, 10);
+	Robot* robots[] = { &amp;cleaner, &amp;delivery };
+	for (int round = 0; round &lt; 2; ++round) {
+		for (Robot* robot : robots) {
+			bool ok = robot-&gt;Move();
+			assert(ok);
+			ok = robot-&gt;Work();
+			assert(ok);
+			std::cout &lt;&lt; robot-&gt;GetBattery() &lt;&lt; &#x27;\n&#x27;;
+		}
+	}
+	for (Robot* robot : robots) {
+		assert(robot-&gt;GetBattery() == 0);
+		const bool moved = robot-&gt;Move();
+		const bool worked = robot-&gt;Work();
+		assert(!moved &amp;&amp; !worked &amp;&amp; robot-&gt;GetBattery() ==
+			0);
+	}
+}</code></pre>
+<h1 id="h-23">3단계- 공통 약속과 역할 (21~25)</h1>
+<h2 id="h-24">문제 21:  구체적인 도형의 면적 안내</h2>
+<h4 id="h-25">기획의도</h4>
+<p>면적 안내 서비스에서 실제 모양과 치수가 정해진 도형만 계산 대상으로 제공합니다. 종류가<br />정해지지 않은 막연한 “도형”에는 임의의 면적을 붙이지 않습니다.</p>
+<h4 id="h-25">기본 기능과 동작 규칙</h4>
+<p>기본 선택지는 원과 정사각형입니다. 원에는 반지름, 정사각형에는 한 변의 길이가 필요<br />하며 길이는 0 이상입니다.<br />원의 면적은 3.14159×반지름×반지름, 정사각형은 한 변×한 변입니다. 어떤 도형을 선<br />택하든 사용자는 면적 조회라는 같은 기능을 사용합니다.</p>
+<h4 id="h-25">확장 요청</h4>
+<p>선택한 여러 도형을 한 번에 조회할 수 있어야 합니다. 서비스에 새 도형이 들어오면 그<br />도형의 계산 기준이 마련된 후 선택할 수 있습니다.</p>
+<h4 id="h-25">사용 흐름 예시</h4>
+<ol><li>반지름 5인 원은 78.53975, 한 변 4인 정사각형은 16입니다. 크기가 0인 도형은 면적<br />0입니다.</li><li>면적 조회를 반복해도 입력 치수와 결과는 같습니다. 구체적인 모양 없이 임의의 기본 면<br />적을 안내하지 않습니다.</li></ol>
+<h4 id="h-25">다음 기획 변경</h4>
+<p>면적 계산 기준이 있는 다른 도형을 선택지에 추가하려고 합니다. 같은 면적 조회에서 사용<br />할 수 있게 하세요.</p>
+<h4 id="h-25">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+#include &lt;cmath&gt;
+
+
+
+int main() {
+	// Shape impossible; // 이 줄만 켜면 추상 클래스 생성 오류가 나야 함
+	Circle circle(5.0);
+	Square square(4.0);
+	const Shape* shapes[] = { &amp;circle, &amp;square };
+	for (const Shape* shape : shapes) {
+		std::cout &lt;&lt; shape-&gt;Area() &lt;&lt; &#x27;\n&#x27;;
+	}
+	assert(std::abs(circle.Area() - 78.53975) &lt; 0.001);
+	assert(std::abs(square.Area() - 16.0) &lt; 0.001);
+}</code></pre>
+<h4 id="h-25">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+#include &lt;cmath&gt;
+
+class Shape
+{
+public:
+	virtual float Area()const = 0;
+};
+
+class Circle : public Shape
+{
+public:
+	float mR;
+	Circle(float r) : mR(r) {}
+	float Area() const { return mR * mR * 3.141592; }
+};
+class Square : public Shape
+{
+public:
+	float mR;
+	Square(float r) : mR(r) {}
+	float Area() const { return mR * mR; }
+};
+int main() {
+	 //Shape impossible; // 이 줄만 켜면 추상 클래스 생성 오류가 나야 함
+	Circle circle(5.0);
+	Square square(4.0);
+	const Shape* shapes[] = { &amp;circle, &amp;square };
+	for (const Shape* shape : shapes) {
+		std::cout &lt;&lt; shape-&gt;Area() &lt;&lt; &#x27;\n&#x27;;
+	}
+	assert(std::abs(circle.Area() - 78.53975) &lt; 0.001);
+	assert(std::abs(square.Area() - 16.0) &lt; 0.001);
+}</code></pre>
+<h2 id="h-25">문제 22: 도형의 면적과 둘레</h2>
+<h4 id="h-26">기획의도</h4>
+<p>도형 제작 견적에서 면적과 둘레가 모두 필요합니다. 사용자는 도형별 치수를 입력하고 두<br />정보를 한 번에 확인하거나 필요한 정보 하나만 조회할 수 있습니다.</p>
+<h4 id="h-26">기본 기능과 동작 규칙</h4>
+<p>직사각형은 가로·세로, 원은 반지름, 삼각형은 세 변으로 크기를 정합니다. 원주율은<br />3.14159를 사용하고 삼각형에는 실제 삼각형이 되는 치수만 입력합니다.<br />삼각형의 둘레는 세 변의 합이며 면적은 헤론 공식을 사용합니다. 세 변을 a·b·c, 반둘레<br />를 s=(a+b+c)/2라고 하면 면적은 s(s-a)(s-b)(s-c)의 제곱근입니다.</p>
+<h4 id="h-26">확장 요청</h4>
+<p>어떤 도형을 선택해도 면적과 둘레를 모두 안내해야 합니다. 한 값을 조회한다고 치수를<br />바꾸거나 다른 계산 결과를 소비하지 않습니다.</p>
+<h4 id="h-26">사용 흐름 예시</h4>
+<ol><li>가로 4·세로 5인 직사각형은 면적 20·둘레 18입니다. 반지름 3인 원은 면적 28.27431·<br />둘레 18.84954입니다.</li><li>세 변이 3·4·5인 삼각형은 면적 6·둘레 12입니다. 면적만 여러 번 조회한 뒤 둘레를 조<br />회해도 둘레 12입니다.</li></ol>
+<h4 id="h-26">다음 기획 변경</h4>
+<p>넓이만 필요한 안내 화면과 둘레만 필요한 안내 화면을 추가하려고 합니다. 같은 도형 정보<br />로 각각 이용할 수 있게 하세요.</p>
+<h4 id="h-26">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+#include &lt;cmath&gt;
+
+int main() {
+	Rectangle rectangle(4.0, 5.0);
+	Circle circle(3.0);
+	Triangle triangle(3.0, 4.0, 5.0);
+	const Shape* shapes[] = { &amp;rectangle, &amp;circle, &amp;triangle };
+	for (const Shape* shape : shapes) {
+		std::cout &lt;&lt; shape-&gt;Area() &lt;&lt; &quot; / &quot; &lt;&lt; shape-&gt;Perimeter() &lt;&lt; &#x27;\n&#x27;;
+	}
+	assert(std::abs(rectangle.Area() - 20.0) &lt; 0.001);
+	assert(std::abs(rectangle.Perimeter() - 18.0) &lt; 0.001);
+	assert(std::abs(circle.Area() - 28.27431) &lt; 0.001);
+	assert(std::abs(circle.Perimeter() - 18.84954) &lt; 0.001);
+	assert(std::abs(triangle.Area() - 6.0) &lt; 0.001);
+	assert(std::abs(triangle.Perimeter() - 12.0) &lt; 0.001);
+}</code></pre>
+<h4 id="h-26">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+#include &lt;cmath&gt;
+
+class Shape
+{
+public:
+	virtual float Area() const = 0;
+	virtual float Perimeter() const = 0;
+};
+class Rectangle : public Shape
+{
+public:
+	float mW, mH;
+	Rectangle(float w, float h) : mW(w), mH(h) {}
+
+	float Area() const { return mW * mH; }
+	float Perimeter() const { return (mW + mH) * 2; }
+};
+class Circle : public Shape
+{
+public:
+	float mR;
+	Circle(float r) : mR(r) {}
+
+	float Area() const { return mR * mR * 3.141592; }
+	float Perimeter() const { return 2 * mR * 3.141592; }
+};
+class Triangle : public Shape
+{
+public:
+	float mA, mB, mC;
+	Triangle(float a, float b, float c) : mA(a), mB(b), mC(c) {}
+
+	float Area() const { return mA * mB * 0.5; }
+	float Perimeter() const { return mA + mB + mC; }
+};
+int main() {
+	Rectangle rectangle(4.0, 5.0);
+	Circle circle(3.0);
+	Triangle triangle(3.0, 4.0, 5.0);
+	const Shape* shapes[] = { &amp;rectangle, &amp;circle, &amp;triangle };
+	for (const Shape* shape : shapes) {
+		std::cout &lt;&lt; shape-&gt;Area() &lt;&lt; &quot; / &quot; &lt;&lt; shape-&gt;Perimeter() &lt;&lt; &#x27;\n&#x27;;
+	}
+	assert(std::abs(rectangle.Area() - 20.0) &lt; 0.001);
+	assert(std::abs(rectangle.Perimeter() - 18.0) &lt; 0.001);
+	assert(std::abs(circle.Area() - 28.27431) &lt; 0.001);
+	assert(std::abs(circle.Perimeter() - 18.84954) &lt; 0.001);
+	assert(std::abs(triangle.Area() - 6.0) &lt; 0.001);
+	assert(std::abs(triangle.Perimeter() - 12.0) &lt; 0.001);
+}</code></pre>
+<h2 id="h-26">문제 23: 전자기기의 기본 동작</h2>
+<h4 id="h-27">기획의도</h4>
+<p>전자기기 관리 화면에서 모델 정보와 전원을 확인합니다. 전원을 끄는 결과는 같지만 제품별<br />로 사용자에게 보여 주는 종료 안내가 다를 수 있습니다.</p>
+<h4 id="h-27">기본 기능과 동작 규칙</h4>
+<p>스마트폰과 스마트워치는 각각 모델명이 있으며 처음에는 꺼져 있습니다. 켜기·끄기·정<br />보 조회를 제공합니다.<br />정보 화면에는 제품 종류·모델명·현재 전원을 보여 줍니다. 스마트폰의 종료 문구는<br />phone shutdown, 스마트워치는 모델명 뒤에 power off를 표시합니다.</p>
+<h4 id="h-27">확장 요청</h4>
+<p>같은 전원 요청을 반복해도 일관되게 처리합니다. 정보를 확인하는 것만으로 전원이 바<br />뀌면 안 됩니다.</p>
+<h4 id="h-27">사용 흐름 예시</h4>
+<ol><li>두 기기를 켜면 각각 자신의 모델과 켜진 상태를 보여 줍니다. 종료 후에는 각 제품의 종<br />료 안내와 꺼진 상태를 확인할 수 있습니다.</li><li>꺼진 기기를 다시 끄거나 켜진 기기를 다시 켜도 해당 전원을 유지합니다. 다른 제품의<br />모델명으로 안내하지 않습니다.</li></ol>
+<h4 id="h-27">다음 기획 변경</h4>
+<p>기본 종료 안내를 사용하는 태블릿을 추가하려고 합니다. 기존 전원 제어와 정보 화면에서<br />사용할 수 있게 하세요.</p>
+<h4 id="h-27">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Smartphone phone(&quot;Galaxy&quot;);
+	SmartWatch watch(&quot;Watch&quot;);
+	Device* devices[] = { &amp;phone, &amp;watch };
+	for (Device* device : devices) {
+		assert(!device-&gt;IsOn());
+		device-&gt;PowerOn();
+		device-&gt;ShowInfo();
+		assert(device-&gt;IsOn());
+		device-&gt;PowerOff();
+		assert(!device-&gt;IsOn());
+		device-&gt;PowerOff();
+		assert(!device-&gt;IsOn());
+	}
+	// phone shutdown / Watch power off
+}</code></pre>
+<h4 id="h-27">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+
+class Device
+{
+public:
+	std::string mName;
+	bool mStatus;
+	Device(std::string name) : mName(name), mStatus(0) {}
+
+	bool IsOn() { return mStatus; }
+	void PowerOn() 
+	{
+		if (mStatus == 1) return;
+		mStatus = 1;
+		OnOffLog();
+	}
+	void PowerOff() 
+	{ 
+		if (mStatus == 0) return;
+		mStatus = 0; 
+		OnOffLog();
+	}
+	virtual void OnOffLog() = 0;
+	virtual void ShowInfo() = 0;
+};
+
+class Smartphone : public Device
+{
+public:
+	Smartphone(std::string name) : Device(name) {}
+
+	void ShowInfo()
+	{
+		if (mStatus) std::cout &lt;&lt; mName &lt;&lt; &quot; Is On \n&quot;;
+		else std::cout &lt;&lt; mName &lt;&lt; &quot; Is Off \n&quot;;
+	}
+	void OnOffLog()
+	{
+		if (mStatus) std::cout &lt;&lt; &quot;Phone Start on \n&quot;;
+		else std::cout &lt;&lt; &quot;Phone Sutdown \n&quot;;
+	}
+};
+
+class SmartWatch : public Device
+{
+public:
+	SmartWatch(std::string name) : Device(name) {}
+
+	void ShowInfo()
+	{
+		if (mStatus) std::cout &lt;&lt; mName &lt;&lt; &quot; Is On \n&quot;;
+		else std::cout &lt;&lt; mName &lt;&lt; &quot; Is Off \n&quot;;
+	}
+	void OnOffLog()
+	{
+		if (mStatus) std::cout &lt;&lt; &quot;Wahch Power on \n&quot;;
+		else std::cout &lt;&lt; &quot;Watch Power off \n&quot;;
+	}
+};
+
+int main() {
+	Smartphone phone(&quot;Galaxy&quot;);
+	SmartWatch watch(&quot;Watch&quot;);
+	Device* devices[] = { &amp;phone, &amp;watch };
+	for (Device* device : devices) {
+		assert(!device-&gt;IsOn());
+		device-&gt;PowerOn();
+		device-&gt;ShowInfo();
+		assert(device-&gt;IsOn());
+		device-&gt;PowerOff();
+		assert(!device-&gt;IsOn());
+		device-&gt;PowerOff();
+		assert(!device-&gt;IsOn());
+	}
+	// phone shutdown / Watch power off
+}</code></pre>
+<h2 id="h-27">문제 24: 그릴 수 있는 객체</h2>
+<h4 id="h-28">기획의도</h4>
+<p>간단한 그림 목록을 표시하는 화면입니다. 사용자가 원이나 직사각형을 배치하면 각 도형이<br />어느 위치에 어떤 크기로 표시될지 확인할 수 있습니다.</p>
+<h4 id="h-28">기본 기능과 동작 규칙</h4>
+<p>원은 중심 위치와 반지름, 직사각형은 시작 위치와 가로·세로로 표현합니다. 실제 그림<br />대신 콘솔에 위치와 크기 정보를 안내합니다.<br />그림 목록은 등록 순서대로 표시합니다. 한 번 더 표시한다고 도형이 이동하거나 커지지<br />않습니다</p>
+<h4 id="h-28">확장 요청</h4>
+<p>사용자는 도형 종류마다 별도의 표시 기능을 실행하지 않고 목록 전체를 한 번에 볼 수<br />있어야 합니다.</p>
+<h4 id="h-28">사용 흐름 예시</h4>
+<ol><li>원과 직사각형을 등록하면 원의 중심·반지름, 직사각형의 시작점·가로·세로가 각각 안내<br />됩니다.</li><li>같은 목록을 두 번 표시하면 같은 위치와 크기입니다. 목록 순서를 바꾸면 표시 순서만<br />달라집니다.</li></ol>
+<h4 id="h-28">다음 기획 변경</h4>
+<p>위치와 문구를 가진 텍스트 표시를 추가하려고 합니다. 도형과 텍스트를 같은 화면 목록에서<br />표시하세요.</p>
+<h4 id="h-28">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Circle circle(0, 0, 5);
+	Rectangle rectangle(1, 2, 4, 3);
+	const IDrawable* drawables[] = { &amp;circle, &amp;rectangle };
+	for (int pass = 0; pass &lt; 2; ++pass) {
+		for (const IDrawable* drawable : drawables) {
+			drawable-&gt;Draw();
+		}
+	}
+	// 매회 circle / 0,0 / r=5
+	// rectangle / 1,2 / 4x3
+}</code></pre>
+<h4 id="h-28">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+class IDrawable
+{
+public:
+	virtual void Draw() const = 0;
+};
+
+class Circle : public IDrawable
+{
+public:
+	float mX, mY, mR;
+	Circle(float x, float y, float r) : mX(x), mY(y), mR(r) {}
+	void Draw() const
+	{
+		std::cout &lt;&lt; &quot;circle / &quot; &lt;&lt; mX &lt;&lt; &#x27;,&#x27; &lt;&lt; mY &lt;&lt; &quot;/ r=&quot; &lt;&lt; mR &lt;&lt; &#x27;\n&#x27;;
+	}
+};
+
+class Rectangle : public IDrawable
+{
+public:
+	float mX, mY, mW, mH;
+	Rectangle(float x, float y, float w, float h) : mX(x), mY(y), mW(w), mH(h) {}
+	void Draw() const
+	{
+		std::cout &lt;&lt; &quot;rectangle / &quot; &lt;&lt; mX &lt;&lt; &#x27;,&#x27; &lt;&lt; mY &lt;&lt; &quot; /&quot; &lt;&lt; mW &lt;&lt; &#x27;x&#x27; &lt;&lt; mH &lt;&lt; &#x27;\n&#x27;;
+	}
+};
+
+int main() {
+	Circle circle(0, 0, 5);
+	Rectangle rectangle(1, 2, 4, 3);
+	const IDrawable* drawables[] = { &amp;circle, &amp;rectangle };
+	for (int pass = 0; pass &lt; 2; ++pass) {
+		for (const IDrawable* drawable : drawables) {
+			drawable-&gt;Draw();
+		}
+	}
+	// 매회 circle / 0,0 / r=5
+	// rectangle / 1,2 / 4x3
+}</code></pre>
+<h2 id="h-28">문제 25: 업데이트와 화면 표시</h2>
+<h4 id="h-29">기획의도</h4>
+<p>게임 화면의 한 장면을 진행하는 기획입니다. 먼저 모든 참여자의 움직임을 끝내고, 그 결과<br />를 한 화면에 보여 줍니다. 화면을 새로 보여 주는 일만으로 게임 시간이 더 흐르지는 않습니<br />다.</p>
+<h4 id="h-29">기본 기능과 동작 규칙</h4>
+<p>플레이어는 x좌표 0, 적은 10에서 시작합니다. 장면이 한 번 진행될 때 플레이어는 1 증<br />가, 적은 1 감소합니다.</p>
+<p>한 장면에서는 모든 참여자의 위치 변경을 먼저 마친 뒤 현재 위치를 표시합니다. 일부는<br />새 위치, 일부는 이전 위치인 화면을 보여 주지 않습니다.</p>
+<h4 id="h-29">확장 요청</h4>
+<p>장면 진행과 현재 화면 다시 보기를 각각 제공합니다. 화면 다시 보기는 위치를 유지합니<br />다. 이후에는 화면에 보이지만 움직이지 않는 요소도 들어올 수 있습니다.</p>
+<h4 id="h-29">사용 흐름 예시</h4>
+<ol><li>첫 장면의 화면은 플레이어 1·적 9입니다. 다음 장면의 화면은 플레이어 2·적 8입니다.</li><li>두 번째 장면 이후 화면만 다시 보면 2와 8입니다. 추가 이동은 다음 장면을 진행할 때<br />일어납니다.</li></ol>
+<h4 id="h-29">서비스 흐름</h4>
+<p>장면 진행 요청 →  모든 참여자 이동 완료 → 현재 위치로 화면 표시  → 다음 장면 대기</p>
+<h4 id="h-29">다음 기획 변경</h4>
+<p>표시만 하는 배경을 추가하려고 합니다. 배경을 보여 주기 위해 불필요한 이동 동작을 요구<br />하지 않도록 하세요.</p>
+<h4 id="h-29">제공 <code>main()</code> 기획을 사용하는 예시</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+int main() {
+	Player player(&quot;Hero&quot;, 0);
+	Enemy enemy(&quot;Goblin&quot;, 10);
+	IUpdatable* updatables[] = { &amp;player, &amp;enemy };
+	const IRenderable* renderables[] = { &amp;player, &amp;enemy };
+	for (int frame = 0; frame &lt; 2; ++frame) {
+		for (IUpdatable* object : updatables) {
+			object-&gt;Update();
+		}
+		for (const IRenderable* object : renderables) {
+			object-&gt;Render();
+		}
+	}
+	assert(player.GetX() == 2 &amp;&amp; enemy.GetX() == 8);
+	player.Render();
+	assert(player.GetX() == 2); // 표시는 이동을 일으키지 않음
+}</code></pre>
+<h4 id="h-29">작성코드</h4>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+// 이 위치에 필요한 클래스를 직접 구현하세요.
+class IUpdatable
+{
+public:
+	IUpdatable(std::string name, int x) : mName(name), mX(x) {}
+	std::string mName;
+	int mX;
+	int GetX() { return mX; }
+	virtual void Update() = 0;
+};
+class IRenderable : public IUpdatable
+{
+public:
+	IRenderable(std::string name, int x) : IUpdatable(name, x) {}
+	void Render() const
+	{
+		std::cout &lt;&lt; mName &lt;&lt; &quot; pos:&quot; &lt;&lt; mX &lt;&lt; &#x27;\n&#x27;;
+	}
+};
+
+class Player : public IRenderable
+{
+public:
+	Player(std::string name, int x) : IRenderable(name,x) {}
+	void Update() { mX += 1; }
+};
+
+class Enemy : public IRenderable
+{
+public:
+	Enemy(std::string name, int x) : IRenderable(name, x) {}
+	void Update() { mX -= 1; }
+};
+
+int main() {
+	Player player(&quot;Hero&quot;, 0);
+	Enemy enemy(&quot;Goblin&quot;, 10);
+	IUpdatable* updatables[] = { &amp;player, &amp;enemy };
+	const IRenderable* renderables[] = { &amp;player, &amp;enemy };
+	for (int frame = 0; frame &lt; 2; ++frame) {
+		for (IUpdatable* object : updatables) {
+			object-&gt;Update();
+		}
+		for (const IRenderable* object : renderables) {
+			object-&gt;Render();
+		}
+	}
+	assert(player.GetX() == 2 &amp;&amp; enemy.GetX() == 8);
+	player.Render();
+	assert(player.GetX() == 2); // 표시는 이동을 일으키지 않음
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="7cefee753fc38306bbc70121a0ee2224.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-basic-oop.html">목록으로</a>
+        <a class="back-btn" href="8fffee753fc382e9b2fb8197ec9b5a6e.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

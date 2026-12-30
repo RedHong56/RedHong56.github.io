@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV05 Recursive Function | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV05 Recursive Function</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV05 Recursive Function</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 알고리즘</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-09-13</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>아래 그림과 같이 재귀 함수를 구현해주세요.</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+void BBQ(int n)
+{
+	if (n &gt;= 3) return;
+
+	BBQ(n + 1);
+}
+
+int main()
+{
+	BBQ(0);
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>숫자 n을 입력 받으세요.<br />숫자 n부터 0까지 Count down 했다가<br />다시 돌아오는 수를 출력 하시면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="56" />
+<col />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>4 3 2 1 0 1 2 3 4</td>
+<td>6 5 4 3 2 1 0 1 2 3 4 5 6</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+void Count(int n)
+{
+	cout &lt;&lt; n &lt;&lt; &quot; &quot;;
+	if (n &lt;= 0) return;
+	Count(n - 1);
+	cout &lt;&lt; n &lt;&lt; &quot; &quot;;
+}
+
+int main()
+{
+	int n = 0;
+	cin &gt;&gt; n;
+	Count(n);
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번: 마이클 잭슨 무브먼트</h4>
+<p>마이클잭슨은 앞으로 갔다가 뒤로가는 백스탭 춤을 추곤합니다.<br />이 무브먼트(움직임)를 재귀를 사용해 출력 해주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="56" />
+<col />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 4 5 6 2 9</td>
+<td>1 2 3 4 5 6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 5 4 6 2 9 2 6 4 5 3</td>
+<td>1 2 3 4 5 6 5 4 3 2 1</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int jackson[6] = {};
+
+void movement(int n)
+{
+	cout &lt;&lt; jackson[n] &lt;&lt; &quot; &quot;;
+	if(n &gt;= 5) return;
+	movement(n + 1);
+	cout &lt;&lt; jackson[n] &lt;&lt; &quot; &quot;;
+}
+
+int main()
+{
+	for (int i = 0; i &lt; 6; i++) cin &gt;&gt; jackson[i];
+	movement(0);
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번:</h4>
+<p>다음과 같이 동작하는 프로그램을 작성해 주세요<br />한번 재귀호출 될 때 마다, 2씩 증가됩니다.<br />그리고 3번 재귀 함수 진입 후, 리턴되면서 값을 출력 하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>7 5 3 1</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int a;
+
+void f(int n)
+{
+	if (n &gt; a + 6) return;
+	f(n + 2);
+	cout &lt;&lt; n &lt;&lt; &quot; &quot;;
+}
+int main()
+{
+	cin &gt;&gt; a;
+	f(a);
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번:</h4>
+<p>다섯 글자를 배열에 넣어주세요.<br />그리고 0번~4번 index까지 출력 하고<br />4번~0번 index까지 출력하는 프로그램을<br />재귀호출로 만들어 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>abcde</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>edcba</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+char arr[6];
+
+void f(int n)
+{
+	cout &lt;&lt; arr[n];
+	if (n &gt;= 5)
+	{
+		cout &lt;&lt; &#x27;\n&#x27;;
+		return;
+	}
+	f(n + 1);
+	cout &lt;&lt; arr[n];
+
+}
+int main()
+{
+	cin &gt;&gt; arr;
+	f(0);
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번:</h4>
+<p>a, b 숫자 2개를 입력 받고,<br />재귀호출을 이용하여<br />a --> b --> a 까지 출력 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col />
+<col width="341" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 9</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 4 5 6 7 8 9 8 7 6 5 4 3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int a, b;
+
+void f(int n)
+{
+	cout &lt;&lt; n &lt;&lt; &quot; &quot;;
+	if (n &gt;= b) return;
+	f(n + 1);
+	cout &lt;&lt; n &lt;&lt; &quot; &quot;;
+}
+int main()
+{
+	cin &gt;&gt; a &gt;&gt; b;
+	f(a);
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<p>3, 7, 4, 1, 9, 4, 6, 2<br />index 숫자 한개를 입력받으세요<br />해당 index부터 0번 index까지 출력 한 후<br />0번 index부터 입력받은 index까지 출력 하는 프로그램을 작성 해 주세요.<br />재귀호출을 이용하여 문제를 풀어주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 4 7 3 4 1</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int arr[8] = { 3, 7, 4, 1, 9, 4, 6, 2 };
+
+void f(int n)
+{
+	cout &lt;&lt; arr[n] &lt;&lt; &#x27; &#x27;;
+	if (n &lt;= 0) return;
+	f(n - 1);
+	cout &lt;&lt; arr[n] &lt;&lt; &#x27; &#x27;;
+}
+int main()
+{
+	int a;
+	cin &gt;&gt; a;
+	f(a);
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 8번:</h4>
+<p>숫자 1개를 입력받고<br />그 숫자가 0이 될때까지 2로 나누어 주세요<br />0이 된 이후에는 return하기 시작하여<br />되돌아 가는 값을 출력 하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<tr>
+<td>입력</td>
+<td>17</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 2 4 8 17</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+void f(int n)
+{
+	if (n &lt;= 0) return;
+	f(n/2);
+	cout &lt;&lt; n &lt;&lt; &#x27; &#x27;;
+}
+int main()
+{
+	int a;
+	cin &gt;&gt; a;
+	f(a);
+	return 0;
+}</code></pre>
+<h2 id="h-2">훈련 문제</h2>
+<h4 id="h-3">훈련 문제 1번:</h4>
+<p>그림과 같이 동작하는 프로그램을 만들어주세요. (입출력 값 없음)</p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+void BBQ(int n)
+{
+	if (n &gt;= 2) return;
+	BBQ(n + 1);
+}
+int main()
+{
+	BBQ(0);
+	return 0;
+}</code></pre>
+<h4 id="h-3">훈련 문제 2번: 앞으로 돌진하는 계단</h4>
+<p>한 문장을 입력 받으세요.(최대 10글자)<br />그리고 예제와 같이 계단식으로 출력하세요.<br />중첩 2중 for문을 이용해서 풀어주세요<br />for문을 돌리는 방향 및 순서를 유의 해 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="65" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>78ATQP</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>P<br />QP<br />TQP<br />ATQP<br />8ATQP<br />78ATQP</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+char arr[11] = {};
+
+int main()
+{
+	cin &gt;&gt; arr;
+	int len = strlen(arr);
+
+	for (int i = len-1; i &gt;= 0; i--)
+	{
+		for (int j = i; j &lt; len; j++)
+		{
+			cout &lt;&lt; arr[j];
+		}
+		cout &lt;&lt; &#x27;\n&#x27;;
+	}
+	
+	return 0;
+}</code></pre>
+<h4 id="h-3">훈련 문제 3번: 절반 나누기</h4>
+<p>한 문장을 입력 받으세요.(최대 10글자)<br />그리고 문장의 길이/2 를 하여 2등분 해주세요.<br />예를들어 "ABCDEAB" 문장을 2등분하면 7/2=3 이므로<br />0~2번 index 글자: ABC<br />3~6번 index 글자: DEAB<br />이렇게 2등분 할 수 있습니다.<br />이렇게 나누어진 두 문장이 동일한 문장인지 확인하는 프로그램을 작성 해주<br />세요.<br />ex1)<br />입력: ABCABC<br />출력: 동일한문장<br />ex2)<br />입력: ABCDEAB<br />출력: 다른문장</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="65" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>ABCABC<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>동일한문장<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+char arr[11] = {};
+
+int main()
+{
+	cin &gt;&gt; arr;
+	
+	int len = strlen(arr) /2;
+	for (int i = 0; i &lt; len; i++)
+	{
+		if (arr[i] != arr[i + len])
+		{
+			cout &lt;&lt; &quot;다른 문장&quot;;
+			return 0;
+		}
+	}
+	cout &lt;&lt; &quot;동일한 문장&quot;;
+	
+	return 0;
+}</code></pre>
+<h4 id="h-3">훈련 문제 4번:</h4>
+<p>두 비트배열[4][4]을 겹쳤을때,<br />색칠한 부분이 겹치면, "걸리다" 출력<br />겹치는 부분이 없다면, "걸리지않는다" 라고 출력 해주세요.<br />(색칠된곳은 1 로 입력을 받고, 색칠안된곳은 0 으로 입력 받으면 됩니다)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="65" />
+<col />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 1 1 1<br />1 0 0 1<br />1 0 0 0<br />0 0 1 0<br />0 0 0 0<br />0 0 0 0<br />1 1 1 1<br />0 1 0 0</td>
+<td>0 0 0 0<br />0 0 0 0<br />0 0 0 0<br />0 0 0 0<br />1 1 1 1<br />1 1 1 1<br />1 1 1 1<br />1 1 1 1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>걸리다<br /></td>
+<td>걸리지 않음</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+void input(int(*arr)[4])
+{
+	for (int i = 0; i &lt; 4; i++)
+		for (int j = 0; j &lt; 4; j++)
+			cin &gt;&gt; arr[i][j];
+}
+
+bool cmpBit(int(*A)[4], int(*B)[4])
+{
+	for (int i = 0; i &lt; 4; i++)
+	{
+		for (int j = 0; j &lt; 4; j++)
+		{
+			bool checkA = A[i][j];
+			bool checkB = B[i][j];
+
+			if(checkA &amp;&amp; checkB) return 0;
+		}
+
+	}
+	return 1;
+}
+int main()
+{
+	int A[4][4] = {};
+	int B[4][4] = {};
+	input(A);
+	input(B);
+
+	if (cmpBit(A, B))
+		cout &lt;&lt; &quot;걸리지 않음&quot;;
+	else
+		cout &lt;&lt; &quot;걸리다&quot;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">훈련 문제 5번:</h4>
+<p>문자 1개를 입력받으세요<br />ASCII코드값 기준 입력 받은 문자에서 부터 -3 문자부터 +3 문자까지 출력하<br />면 됩니다.<br />만약 G를 입력받았다면 DEFGHIJ 를 출력하면 됩니다.<br />만약 N를 입력받았다면 KLMNOPQ 를 출력하면 됩니다.<br />그런데 만약 출력해야 하는 문자가 A 이전이라면, Z를 출력하면 되고,<br />만약 출력해야 하는 문자가 Z 다음 문자라면 A를 출력하면 됩니다.<br />따라서<br />만약 Y를 입력받았다면 VWXYZAB 를 출력하면 되고,<br />만약 B를 입력받았다면 YZABCDE를 출력하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="65" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>VWXYZAB</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int main()
+{
+	char c;
+	cin &gt;&gt; c;
+
+	for (int i = c - 3; i &lt;= c + 3; i++)
+	{
+		if (i &gt; &#x27;Z&#x27;) cout &lt;&lt; (char)(i - 26);
+		else  cout &lt;&lt; (char)i;
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">훈련 문제 6번:</h4>
+<p>숫자 7개를 배열에 입력 받아주세요.<br />1층 3번 index까지 출력<br />2층 4번 index까지 출력<br />3층 5번 index까지 출력<br />4층 6번 index까지 출력<br />중첩 2중 for문을 활용해서 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="65" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 5 7 1 4 2 8</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 5 7 1<br />3 5 7 1 4<br />3 5 7 1 4 2<br />3 5 7 1 4 2 8<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int main()
+{
+	int arr[7];
+	for (int i = 0; i &lt; 7; i++) cin &gt;&gt; arr[i];
+
+	for (int i = 3; i &lt; 7; i++)
+	{
+		for (int j = 0; j &lt;= i; j++)
+		{
+			cout &lt;&lt; arr[j] &lt;&lt; &#x27; &#x27;;
+		}
+		cout &lt;&lt; &#x27;\n&#x27;;
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">훈련 문제 7번:</h4>
+<p>한문장을 입력 받으세요.<br />한문장을 아래와 같이 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="65" />
+<col />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>BBQWORLD</td>
+<td>GDPK</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>B<br />BB<br />BBQ<br />BBQW<br />BBQWO<br />BBQWOR<br />BBQWORL<br />BBQWORLD<br /></td>
+<td>G<br />GD<br />GDP<br />GDPK</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int main()
+{
+	char arr[10];
+	cin &gt;&gt; arr;
+
+	for (int i = 0; i &lt; strlen(arr); i++)
+	{
+		for (int j = 0; j &lt;= i; j++)
+		{
+			cout &lt;&lt; arr[j];
+		}
+		cout &lt;&lt; &#x27;\n&#x27;;
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">훈련 문제 8번:</h4>
+<p>정렬되어 있는 네칸짜리 두 배열에 각각 숫자 4개씩 입력 받습니다.<br />두배열에 있는 8개 숫자들을 합쳐 하나의 배열에 정렬된 상태로 넣으려고 합<br />니다.<br />아래의 알고리즘으로 동작되도록 코딩해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="65" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 3 3 7<br />2 3 4 6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 2 3 3 3 4 6 7</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+void input(int* arr)
+{
+	for (int i = 0; i &lt; 4; i++)
+		cin &gt;&gt; arr[i];
+}
+
+int A[4];
+int B[4];
+
+void merge(int* target)
+{
+	int a = 0;
+	int b = 0;
+	
+	for (int i = 0; i &lt; 8; i++)
+	{
+		if (a &gt; 3 || b &gt; 3)
+			target[i] = a &lt; b ? A[a] : B[b];
+		else
+			target[i] = A[a] &lt; B[b] ? A[a++] : B[b++];
+	}
+}
+
+int main()
+{
+	input(A);
+	input(B);
+	int m = 4, n = 4;
+	int result[8] = {};
+
+	merge(result);
+
+	for (int i = 0; i &lt; 8; i++)
+		cout &lt;&lt; result[i] &lt;&lt; &#x27; &#x27;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">훈련 문제 9번:</h4>
+<p>3, 5, 4, 2, 5<br />3, 3, 3, 2, 1<br />3, 2, 6, 7, 8<br />9, 1, 1, 3, 2<br />위 배열을 하드코딩 해주세요. 패턴 size를 입력 받으세요.<br />만약 2,2 를 입력 받았다면<br />2x2<br />패턴을 적용 시키면 됩니다.<br />그리고 패턴을 적용시키면 합을 구할 수 있습니다.<br />ex) 2,2 size의 패턴을 0,0에 적용시키면 합은 3+5+3+3= 14 입니다.<br />패턴의 size를 입력받고 패턴을 적용시켜 합을 구하여. max값이 나오는 위치<br />를 출력 해주세요.<br />주의 : 입력하실때 y좌표부터 입력받아주세요 ex) 2,3은 y=2, x=3</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="65" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>2 2<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>(2,3)</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int arr[4][5] =
+{
+	3, 5, 4, 2, 5,
+	3, 3, 3, 2, 1,
+	3, 2, 6, 7, 8,
+	9, 1, 1, 3, 2,
+};
+
+int dy, dx;
+
+bool Valid(int y, int x)
+{
+	if (y &gt;= 4 || x &gt;= 5) return false;
+	return true;
+}
+
+int getSum(int y, int x)
+{
+	int result = 0;
+	for (int i = 0; i &lt; dy; i++)
+	{
+		for (int j = 0; j &lt; dx; j++)
+		{
+			int ny = y + i;
+			int nx = x + j;
+			if (Valid(ny, nx)) 
+				result += arr[ny][nx];
+		}
+	}
+	return result;
+}
+
+int main()
+{
+	cin &gt;&gt; dy &gt;&gt; dx;
+	int maxY = 0; int maxX = 0;
+	int max = 0;
+	for (int i = 0; i &lt; 4; i++)
+	{
+		for (int j = 0; j &lt; 5; j++)
+		{
+			int t = getSum(i, j);
+			if (t &gt; max)
+			{
+				max = t;
+				maxY = i;
+				maxX = j;
+			}
+		}
+	}
+
+	cout &lt;&lt; &quot;(&quot; &lt;&lt; maxY &lt;&lt; &quot;,&quot; &lt;&lt; maxX &lt;&lt; &quot;)&quot;;
+	return 0;
+}</code></pre>
+<h2 id="h-3">객체지향 문제</h2>
+<h4 id="h-4">객체지향 문제 1번:</h4>
+<p>main()의 함수를 참고하여 Tower 클래스를 작성하라.<br />높이와 너비는 자유롭게 작성해라.</p>
+<pre class="code-block"><code class="lang-c++">int main()
+{
+Tower myTower;
+Tower seoulTower(100);
+cout &lt;&lt; &quot;높이는 &quot; &lt;&lt; myTower.getHeight() &lt;&lt;
+&quot;미터&quot; &lt;&lt; endl;
+cout &lt;&lt; &quot;높이는 &quot; &lt;&lt; seoulTower .getHeight() &lt;
+&lt; &quot;미터&quot; &lt;&lt; endl;
+return 0;
+}</code></pre>
+<p><작성코드></p>
+<pre class="code-block"><code class="lang-c++">#include&lt;iostream&gt;
+using namespace std;
+
+class Tower
+{
+public:
+	Tower(int h)
+	{
+		_height = h;
+		_width = h * 2;
+	}
+	Tower()
+	{
+		_height = 30;
+		_width = 60;
+	}
+	int getHeight()
+	{
+		return _height;
+	}
+private:
+	int _height;
+	int _width;
+};
+
+int main()
+{
+	Tower myTower;
+	Tower seoulTower(100);
+	cout &lt;&lt; &quot;높이는 &quot; &lt;&lt; myTower.getHeight() &lt;&lt;&quot;미터&quot; &lt;&lt; endl;
+	cout &lt;&lt; &quot;높이는 &quot; &lt;&lt; seoulTower.getHeight() &lt;&lt; &quot;미터&quot; &lt;&lt; endl;
+	return 0;
+}</code></pre>
+<h4 id="h-4">객체지향 문제 2번:</h4>
+<p>다음과 같은 Person 클래스가 있다.<br />Person 클래스와 main() 함수를 작성하여, 3개의 Person 객체를 가지는 배<br />열을 선언하고, 다음과 같이 키보드에서 이름과 전화번호를 입력받아 출력하<br />고 검색하는 프로그램을 완성하라</p>
+<pre class="code-block"><code class="lang-c++">class Person
+{
+public:
+ Person();
+
+ string getName() { return name; }
+ string getTel() { return tel; }
+ void set(string name, string tel);
+
+private:
+ string name;
+  string tel;
+};</code></pre>
+<p><작성 코드></p>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+class Person
+{
+public:
+	Person(){}
+
+	void set(string name, string tel)
+	{
+		_name = name;
+		_tel = tel;
+	}
+	string getName() 
+	{ 
+		return _name; 
+	}
+	string getTel() 
+	{
+		return _tel; 
+	}
+
+private:
+	string _name;
+	string _tel;
+};
+
+int main()
+{
+	Person People[3];
+	for (int i = 0; i &lt; 3; i++)
+	{
+		string name;
+		string tel;
+		cin &gt;&gt; name &gt;&gt; tel;
+		People[i].set(name, tel);
+		cout &lt;&lt; People[i].getName() &lt;&lt; &#x27;:&#x27; &lt;&lt; People[i].getTel() &lt;&lt; endl;
+	}
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="534fee753fc383728f7481847799ffaa.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="7dbfee753fc383f5be2201580286e49d.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

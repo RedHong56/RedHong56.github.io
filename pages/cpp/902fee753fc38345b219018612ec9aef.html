@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV08 Recursion Pruning (N-Queen) | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV08 Recursion Pruning (N-Queen)</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV08 Recursion Pruning (N-Queen)</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 알고리즘</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-09-20</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번: 1등, 2등, 3등 선물주기 [그림 그리기]</h4>
+<p>네 명의 친구들의 이름을 입력 받아 주세요. (사람당 한글자씩, 총 4글자)<br />그리고 이 친구들 중 1등, 2등, 3등을 뽑아 선물을 주려고 합니다.<br />한 사람은 하나의 선물만 받을 수 있습니다.<br />선물을 줄 수 있는 경우를 모두 출력 해주세요.</p>
+<blockquote class="notion-quote"><p>[TIP : 중복순열과 순열의 차이]<br />A,B,C,D 중 2장을 뽑는 경우의 수<br />중복순열 : 16가지 (AA, AB, AC, AD / BA, BB, BC, BD / CA, CB, CC,<br />CD / DA, DB, DC, DB)<br />순열 : 4가지 (AB, AC, AD / BA, BC, BD / CA, CB, CD / DA, DB, DC)</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>ATKP<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>ATK<br />ATP<br />AKT<br />AKP<br />APT<br />APK<br />TAK<br />TAP<br />TKA<br />TKP<br />TPA<br />TPK<br />KAT<br />KAP<br />KTA<br />KTP<br />KPA<br />KPT<br />PAT<br />PAK<br />PTA<br />PTK<br />PKA<br />PKT</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+char friends[5] = {};
+char gift[3] = {};
+bool check[5] = {};
+void f(int num)
+{
+	if (num == 3)
+	{
+		cout &lt;&lt; gift &lt;&lt; &#x27;\n&#x27;;
+		return;
+	}
+	for (int i = 0; i &lt; 4; i++)
+	{
+		if (check[i])
+			continue;
+
+		gift[num] = friends[i];
+		check[i] = true;
+		f(num+1);
+		gift[num] = &#x27;\0&#x27;;
+		check[i] = false;
+	}
+}
+
+int main()
+{
+	cin &gt;&gt; friends;
+	f(0);
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번: 다툰친구 B와  [그림 그리기]</h4>
+<p>네 글자를 입력 받으세요.<br />네 글자를 조합하여 나올수 있는 모든 경우가 몇가지인지 알아내고자 합니다.<br />그런데 B와 T 글자는 서로 붙어있으면 안됩니다.<br />재귀호출을 이용해서 풀어주세요</p>
+<blockquote class="notion-quote"><p>만약, BOTK 네글자를 입력받았다면,<br />BBBB   -> 가능<br />BBBT   -> 불가능<br />BOOT  -> 가능<br />TTBK   -> 불가능<br />TTTK   -> 가능<br />네 글자를 입력받고,<br />B와 T글자가 서로 붙어있지 않은 총 경우의 수가 몇 가지인지 출력하세요</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>BOTT<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>120<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+char friends[5] = {};
+char path[4] = {};
+int cnt = 0;
+
+void f(int num)
+{
+	if (num == 4)
+	{
+		cnt++;
+		return;
+	}
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		if ((path[num - 1] == &#x27;T&#x27; &amp;&amp; friends[i] == &#x27;B&#x27;) ||
+			(path[num - 1] == &#x27;B&#x27; &amp;&amp; friends[i] == &#x27;T&#x27;))
+			continue;
+
+		path[num] = friends[i];
+		f(num + 1);
+		path[num] = &#x27;\0&#x27;;
+	}
+}
+
+int main()
+{
+	cin &gt;&gt; friends;
+	f(0);
+	cout &lt;&lt; cnt;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번: ABC초콜릿 [그림 그리기]</h4>
+<p>A /B /C 세 종류의 초콜릿이 있습니다<br />이 중 n개의 초콜릿을 선택하려고 하는데<br />3개 연속으로 같은 알파벳의 초콜릿을 선택하면 안됩니다.<br />가져갈 n개의 초콜릿 개수를 입력받고, 나올수 있는 총 가짓수를 출력해주세<br />요.<br />(재귀호출을 이용해서 풀어주세요)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>24</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int check[3] = {};
+char path[10] = {};
+int cnt = 0;
+int n;
+void f(int level)
+{
+	if (level == n)
+	{
+		cnt++;
+		return;
+	}
+
+	for (int i = 0; i &lt; 3; i++)
+	{
+		if (check[i] == 2) continue;
+		check[i]++;
+		path[num] = &#x27;A&#x27; + i;
+		f(level + 1);
+		check[i]--;
+		path[num] = &#x27;\0&#x27;;
+	}
+}
+
+int main()
+{
+	cin &gt;&gt; n;
+	f(0);
+	cout &lt;&lt; cnt;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번: 산타 소년단 [그림 그리기]</h4>
+<p>인기그룹 산타소년단이 있습니다.<br />맴버 다섯명의 이름은 각각 B T S K R 입니다.<br />이 그룹에서 n명을 순서대로 뽑아서 새로운 소규모 그룹을 만드려고 합니다.<br />첫 번째 뽑인사람이 리더이며,<br />두 번째 이후부터는 세컨드, 서드 등등 역할이 주어집니다.<br />맴버 중 방송국 국장 아들인 S군은 새로운 소규모 팀에 들어있어야 합니다.<br />n을 입력받으세요.<br />그리고 n명을 뽑아 맴버를 구성하려고 할 때,<br />나올 수 있는 순열의 수를 Counting해서 출력 해 주세요.</p>
+<blockquote class="notion-quote"><p>[힌트]<br />cnt++ 하기 전, via['S'의 index] == 1 인지 확인하면<br />S가 포함되었는지 알 수 있음</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>36</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int cnt = 0;
+char member[5] = { &#x27;B&#x27;, &#x27;T&#x27;, &#x27;S&#x27;, &#x27;K&#x27;, &#x27;R&#x27; };
+char path[10] = {};
+bool check[5] = {};
+int n;
+
+void f(int num)
+{
+	if (num == n)
+	{
+		if (check[2]) 
+			cnt++;
+		return;
+	}
+	for (int i = 0; i &lt; 5; i++)
+	{
+		if (check[i]) continue;
+		check[i] = 1;
+		path[num] = member[i];
+		f(num + 1);
+		check[i] = 0;
+		path[num] = &#x27;\0&#x27;;
+	}
+}
+
+int main()
+{
+	cin &gt;&gt; n;
+	f(0);
+	cout &lt;&lt; cnt;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번: 미안하다 친구야 [그림 그리기]</h4>
+<p>'E', 'W', 'A', 'B', 'C' 라는 친구들이 놀이기구를 타려고 합니다.<br />이 놀이기구는 가장 앞좌석부터 뒷좌석까지 4명이 탈 수 있는 보트입니다.<br />다섯명의 친구들 중 탈 순서를 정해야 하는데,<br />한명을 제외시켜야 합니다.<br />제외시킬 친구를 입력받고 (문자 1개입력)<br />이 친구를 제외한 모든 순열을 출력 해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>E</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>WABC<br />WACB<br />WBAC<br />WBCA<br />WCAB<br />WCBA<br />AWBC<br />AWCB<br />ABWC<br />ABCW<br />ACWB<br />ACBW<br />BWAC<br />BWCA<br />BAWC<br />BACW<br />BCWA<br />BCAW<br />CWAB<br />CWBA<br />CAWB<br />CABW<br />CBWA<br />CBAW<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+char friends[5] = { &#x27;E&#x27;, &#x27;W&#x27;, &#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27; };
+char excl;
+char path[5] = {};
+bool boarded[5] = {};
+void f(int seat)
+{
+	if (seat == 4)
+	{
+		cout &lt;&lt; path &lt;&lt; &#x27;\n&#x27;;
+		return;
+	}
+	for (int i = 0; i &lt; 5; i++)
+	{
+		if (friends[i] == excl || boarded[i])
+			continue;
+
+		boarded[i] = true;
+		path[seat] = friends[i];
+		f(seat + 1);
+		boarded[i] = false;
+		path[seat] = &#x27;\0&#x27;;
+	}
+}
+
+int main()
+{
+	cin &gt;&gt; excl;
+	f(0);
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번: 다섯종류의 숫자카드 [그림 그리기]</h4>
+<p>다섯 종류의 카드를 입력받습니다. ('0' ~ '9')<br />각각의 카드들은 다량으로 쌓여있습니다.<br />다섯 종류의 숫자 카드에서 4장을 뽑으려고 합니다.<br />뽑을 때마다 전에 뽑았던 카드번호와 간격이 3이하로 차이나는<br />중복순열이 몇 가지인지 출력하세요.</p>
+<p>> 재귀호출을 이용해서 풀어주세요</p>
+<blockquote class="notion-quote"><p>[힌트]<br />path[level - 1] 와 path[level] 의 절대값이 3 차이가 나는지 확인</p></blockquote>
+<p>> ex)<br />카드종류가 1/2/3/4/5 일때<br />1111 : OK<br />1112 : OK<br />1113 : OK<br />1114 : OK<br />1115 : [NO]<br />1121 : OK<br />...<br />no count 숫자 : 1251, 5123 .. 등등<br />총 497가지</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>12345</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>497</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+char deck[6] = {};
+int cnt = 0;
+char path[4] = {};
+
+void f(int num)
+{
+	if (num == 4)
+	{
+		cnt++;
+		return;
+	}
+
+	for (int i = 0; i &lt; 5; i++)
+	{
+
+		if (num &gt; 0 &amp;&amp; abs(path[num - 1] - deck[i]) &gt; 3)
+			continue;
+
+		path[num] = deck[i];
+		f(num + 1);
+		path[num] = &#x27;\0&#x27;;
+	}
+
+}
+
+int main()
+{
+	cin &gt;&gt; deck;
+	f(0);
+	cout &lt;&lt; cnt;
+	return 0;
+}</code></pre>
+<h2 id="h-2">복습 문제</h2>
+<h4 id="h-3">복습 문제 1번: 왼쪽, 오른쪽 이동</h4>
+<p>\{ 3 5 1 9 7 \}<br />위 배열을 하드코딩 해주세요.<br />그리고 R 또는 L 문자 4개를 입력 받습니다.<br />R은 right 방향을 의미하고<br />L은 left 방향을 의미 합니다.<br />아래 그림과 같이 R을 입력 받으면 숫자를 오른쪽으로 한칸씩 모두 이동시키는데 맨 뒤에 있는 숫자는 맨앞으로 와야합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>R<br />R<br />R<br />L<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>9 7 3 5 1</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int arr[5] = { 3,5,1,9,7 };
+
+
+void move(char cmd)
+{
+	if (cmd == &#x27;R&#x27;)
+	{
+		int t = arr[4];
+		for (int i = 4; i &gt; 0; i--)
+			arr[i] = arr[i - 1];
+		arr[0] = t;
+	} 
+	else
+	{
+		int t = arr[0];
+		for (int i = 0; i &lt; 4; i++)
+			arr[i] = arr[i+1];
+		arr[4] = t;
+	}
+}
+int main()
+{
+	for (int i = 0; i &lt; 4; i++)
+	{
+		char cmd;
+		cin &gt;&gt; cmd;	
+		move(cmd);
+	}
+	for (int i = 0; i &lt; 5; i++)
+		cout &lt;&lt; arr[i] &lt;&lt; &#x27; &#x27;;
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 2번: 암살자 존휙</h4>
+<p>#은 암살자들이 있는 위치 입니다. 3명의 암살자의 위치를 입력 받으세요.<br />만약, 직선거리에 상대방이 있다면 서로 총을 쏘게 됩니다.</p>
+<p>세명의 좌표를 입력 받고<br />서로 총을 쏘지 않는 안전한 위치라면 "안전" 출력<br />그렇지않다면 "위험"을 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>0 0<br />1 2<br />2 1<br /></td>
+<td>0 0<br />0 3<br />2 1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>안전</td>
+<td>위험</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+bool arr[3][4] = {};
+bool checkCol[3] = {};
+int main()
+{
+	bool dangerous = 0;
+	for (int i = 0; i &lt; 3; i++)
+	{
+		int y, x;
+		cin &gt;&gt; y &gt;&gt; x;
+		arr[y][x] = true;
+		if (checkCol[y])
+			dangerous = 1;
+		checkCol[y] = 1;
+	}
+
+	if (dangerous)
+		cout &lt;&lt; &quot;위험&quot;;
+	else
+		cout &lt;&lt; &quot;안전&quot;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 3번: 네모네모 더하기</h4>
+<p>4x4 배열을 만들고 (0,0)~(2,2)까지 3 x 3칸에 다가 아홉 숫자를 입력 받으세요.<br />예를들어<br />1 2 1<br />2 3 4<br />3 2 1    <br />을 입력 받았다면 아래와 같이 배열값이 넣어지게 됩니다.<br />그리고 빈칸에는 가로줄의 합& 세로줄의 합 & 대간선줄의 합이 계산되어 채워 집니다.</p>
+<p>배열에 모든 값이 채워지면 출력합니다.<br />적절한 for문을 사용하여 이 프로그램을 만들어 주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 2 1<br />2 3 4<br />3 2 1<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 2 1 4<br />2 3 4 9<br />3 2 1 6<br />6 7 6 5<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int arr[4][4] = {};
+
+int main()
+{
+	for (int i = 0; i &lt; 3; i++)
+		for (int j = 0; j &lt; 3; j++)
+			cin &gt;&gt; arr[i][j];
+			
+	// 2중 포문해도 되지만 이게 더 직관이 좋아보임
+	for (int i = 0; i &lt; 3; i++) 
+	{
+		arr[i][3] += arr[i][0] + arr[i][1] + arr[i][2];
+		arr[3][i] += arr[0][i] + arr[1][i] + arr[2][i];
+		arr[3][3] += arr[i][i];
+	}
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		for (int j = 0; j &lt; 4; j++)
+		{
+			cout &lt;&lt; arr[i][j] &lt;&lt; &#x27; &#x27;;
+		}
+		cout &lt;&lt; &#x27;\n&#x27;;
+	}
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 4번: 숫자 transformation</h4>
+<p>3, 5, 4, 1,<br />1, 1, 2, 3,<br />6, 7, 1, 2<br />위 숫자들을 하드코딩 해주세요.<br />그리고 각기 다른 숫자 4개를 배열에 입력 받으세요.<br />예로들어 1 3 7 6 을 입력 받았다고 한다면, 이차배열의 값을<br />숫자 1을 3으로 변경<br />숫자 3을 7로 변경<br />숫자 7을 6으로 변경<br />숫자 6을 1로 변경<br />하시면 됩니다.<br />(이 외 나머지 숫자는 그대로 두시면 됩니다)<br />변경된 이차배열 값을 출력해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 3 7 6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>7 5 4 3<br />3 3 2 7<br />1 6 3 2<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int arr[3][4] =
+{
+	3, 5, 4, 1,
+	1, 1, 2, 3,
+	6, 7, 1, 2
+};
+
+int input[4];
+
+// 변환 해야하는 idx 반환
+int convert(int num)
+{
+	for (int i = 0; i &lt; 4; i++)
+		if (num == input[i])
+			return i &lt; 3 ? input[i + 1] : input[0];
+
+	return num;
+}
+
+int main()
+{
+	for (int i = 0; i &lt; 4; i++)
+		cin &gt;&gt; input[i];
+
+
+	for (int i = 0; i &lt; 3; i++)
+	{
+		for (int j = 0; j &lt; 4; j++)
+		{
+			arr[i][j] = convert(arr[i][j]);
+			cout &lt;&lt; arr[i][j] &lt;&lt; &#x27; &#x27;;
+		}
+		cout &lt;&lt; &#x27;\n&#x27;;
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 5번: 자기자리 찾기</h4>
+<p>8개의 숫자를 배열에 입력받아주세요.<br />배열에서 가장 왼쪽에 있는 숫자를 "피벗"이라고 합니다.<br />만약 아래와 같이 입력받으면 피벗은 4가 됩니다<br />4 1 7 9 6 3 3 6<br />이 배열을 가지고 아래에 나와있는 규칙대로 숫자들을 옮기다보면,<br />신기하게도 <br />피벗 왼쪽에는 피벗보다 작은숫자들이<br />피벗 오른쪽에는 피벗보다 큰 숫자들로 구성됩니다.<br />아래의 규칙에 따라 숫자를 옮기고, 결과를 출력 해 주세요<br />요약 :<br />a는 pivot보다 큰수를 찾아야하고<br />b는 pivot보다 작은수를 찾아서 SWAP 해야합니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>4 1 7 9 6 3 3 6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 1 3 4 6 9 7 6<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int arr[8] = {};
+	for (int i = 0; i &lt; 8; i++)
+		cin &gt;&gt; arr[i];
+
+	int pivot = arr[0];
+
+	bool end = false;
+	for (int a = 1; a &lt; 8; a++)
+	{
+		if (end) break;
+
+		for (int b = 7; b &gt;= 1; b--)
+		{
+			if (a &gt; b) 
+			{
+				arr[0] = arr[b];
+				arr[b] = pivot;
+				end = true;
+				break;
+			}
+
+			if (arr[a] &gt; pivot &amp;&amp; arr[b] &lt; pivot)
+			{
+				int t = arr[a];
+				arr[a] = arr[b];
+				arr[b] = t;
+				break;
+			}
+		}
+	}
+	for (int i = 0; i &lt; 8; i++)
+		cout &lt;&lt; arr[i] &lt;&lt; &#x27; &#x27;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 6번: 황금좌표 찾기</h4>
+<p>아래 그림을 보면 두개의 4x4 배열이 있습니다.<br />왼쪽배열 (4x4)는 입력받고,<br />오른쪽배열 (4x4)는 하드코딩 해 주세요.<br />이 두 배열에서 같은 좌표값이 같은 알파벳을 가지고 있으면 황금 좌표 입니<br />다.<br />황금 좌표를 가장 많이 가진 알파벳을 찾아 출력 해주세요.</p>
+<p>위 예제에서는 B가 황금좌표를 4개를 가지고 있기 때문에<br />정답은 B입니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>ABBA<br />BACB<br />CBAA<br />DDAB</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>B<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+char arr[4][5] =
+{
+	&quot;ABCD&quot;,
+	&quot;BBAB&quot;,
+	&quot;CBAC&quot;,
+	&quot;BAAA&quot;
+};
+char input[4][5] ={};
+int adt[128] = {};
+
+int main()
+{
+	for (int i = 0; i &lt; 4; i++)
+		cin &gt;&gt; input[i];
+
+	// 황금 좌표 체크
+	for (int i = 0; i &lt; 4; i++)
+	{
+		for (int j = 0; j &lt; 4; j++)
+		{
+			if (arr[i][j] == input[i][j])
+				adt[arr[i][j]]++;
+		}
+	}
+
+	// 황금 좌표 Max 출력
+	int max = 0;
+	for (int i = &#x27;A&#x27;; i &lt;= &#x27;D&#x27;; i++)
+		if (adt[max] &lt; adt[i])
+			max = i;
+
+	cout &lt;&lt; (char)max;
+
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="a07fee753fc38310bfaa81e67b8d57d6.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="f29fee753fc3828dbbb0017735804993.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

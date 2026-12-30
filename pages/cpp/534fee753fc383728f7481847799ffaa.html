@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LV04 Direct Method, Double Pointers, 2D Array Pattern Finding | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">LV04 Direct Method, Double Pointers, 2D Array Pattern Finding</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">LV04 Direct Method, Double Pointers, 2D Array Pattern Finding</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">기초 알고리즘</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-09-06</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">연습문제 10 stoi와 split, 복습문제 2</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>3, 5, 4<br />1, 1, 2<br />1, 3, 9<br />위 3x3 배열을 하드코딩 해주세요.<br />그리고 좌표 하나를 입력 받아주세요.(y, x)<br />입력받은 좌표에서 바로 윗칸, 아랫칸, 왼쪽칸, 오른쪽칸의 합을<br />Direct 방식을 이용한 함수를 만들어 주세요.<br />그리고 그 결과를 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 1</td>
+<td>0 1</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>11</td>
+<td>8</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+int arr[3][3] =
+{
+	3, 5, 4,
+	1, 1, 2,
+	1, 3, 9
+};
+
+int dir[4][2] =
+{
+	0, 1,
+	1, 0,
+	-1, 0,
+	0, -1
+};
+
+bool boundary(int y, int x)
+{
+	if (y &gt;= 0 &amp;&amp; y &lt;= 2 &amp;&amp; x &gt;= 0 &amp;&amp; x &lt;= 2) return true;
+	return false;
+}
+
+int main()
+{
+	int y, x;
+	cin &gt;&gt; y &gt;&gt; x;
+	int sum = 0;
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		int dy = y + dir[i][0];
+		int dx = x + dir[i][1];
+
+		if (boundary(dy, dx))
+			sum += arr[dy][dx];
+	}
+	cout &lt;&lt; sum;
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>Data 구조체(int x, int y, int z)를 만들고 구조체 변수 a, b를 만들어 주세요.<br />숫자 6개를 a.x ,  a.y , a.z , b.x , b.y , b.z 에 각각 입력 받고,<br />a.x + b.x<br />a.y + b.y<br />a.z + b.z      값을 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 2 3<br />4 5 6</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>5<br />7<br />9</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+struct Data
+{
+	int x = 0;
+	int y = 0;
+	int z = 0;
+	
+	void sumData(Data* d)
+	{
+		cout &lt;&lt; x + d-&gt;x &lt;&lt; endl;
+		cout &lt;&lt; y + d-&gt;y &lt;&lt; endl;
+		cout &lt;&lt; z + d-&gt;z &lt;&lt; endl;
+	}
+};
+
+void inputData(Data *d)
+{
+	cin &gt;&gt; d-&gt;x &gt;&gt; d-&gt;y &gt;&gt; d-&gt;z;
+}
+
+int main()
+{
+	Data a;
+	Data b;
+	inputData(&amp;a);
+	inputData(&amp;b);
+	a.sumData(&amp;b);
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번:</h4>
+<p><MC 구조체><br />char burger1[8]<br />char burger2[8]<br />왼쪽과 같은 형태의 구조체를 정의해주세요.<br />그리고 구조체 변수 bob, tom을 만들고, 문장 4개를 구조체 변수에 입력 받<br />아주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>sanghi<br />bulgogi<br />chicken<br />dove<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>bob.burger1=6<br />bob.burger2=7<br />tom.burger1=7<br />tom.burger2=4</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+struct MC
+{
+	char name[5] = {&#x27;\0&#x27;};
+	char burger1[8] = { &#x27;\0&#x27; };
+	char burger2[8] = { &#x27;\0&#x27; };
+	void input(const char* n)
+	{
+		strncpy_s(name, n, strlen(n));
+		cin &gt;&gt; burger1 &gt;&gt; burger2;
+	}
+
+	void PrintLen()
+	{
+		cout &lt;&lt; name &lt;&lt; &quot;.berger1=&quot; &lt;&lt; strlen(burger1) &lt;&lt; endl;
+		cout &lt;&lt; name &lt;&lt; &quot;.berger2=&quot; &lt;&lt; strlen(burger2) &lt;&lt; endl;
+	}
+};
+
+int main()
+{
+	MC bob;
+	MC tom;
+	bob.input(&quot;bob&quot;);
+	tom.input(&quot;tom&quot;);
+
+	bob.PrintLen();
+	tom.PrintLen();
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번:</h4>
+<p>t와 Q는 더블포인터 입니다.<br />위 상태를 구현하고<br />변수 G에다가 숫자 1개를 입력 받으세요.<br />그리고 **t, *K의 값을 출력 해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>55</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int G;
+	cin &gt;&gt; G;
+	
+	int* P = &amp;G;
+	int* K = &amp;G;
+
+	int** t = &amp;P;
+	int** Q = &amp;K;
+
+	cout &lt;&lt; **t &lt;&lt; &quot; &quot; &lt;&lt; **Q;
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번:</h4>
+<p>네쌍의 좌표를 input[4][2] 배열에 입력 받아주세요.<br />그리고 vect배열 4x3에 배열을 만들고 0으로 초기화 해 주세요.<br />vect배열에서 input 배열에 든 좌표에 해당하는 곳을 찾아 그 좌표에 숫자 5<br />를 넣어주세요.<br />그리고 그 결과를 출력 해주세요.</p>
+<blockquote class="notion-quote"><p>[ HINT ]</p>
+<p>vect[0][1] = 5;<br />vect[1][0] = 5;<br />vect[3][0] = 5;<br />vect[3][1] = 5;</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>0 1<br />1 0<br />3 0<br />3 1<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>0 5 0<br />5 0 0<br />0 0 0<br />5 5 0<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int input[4][2] = {}; // { y, x }
+	int vect[4][3] = {};
+	for (int i = 0; i &lt; 4; i++)
+	{
+		cin &gt;&gt; input[i][0] &gt;&gt; input[i][1];
+		int y = input[i][0];
+		int x = input[i][1];
+		vect[y][x] = 5;
+	}
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		for (int j = 0; j &lt; 3; j++)
+		{
+			cout &lt;&lt; vect[i][j] &lt;&lt; &#x27; &#x27;;
+		}
+		cout &lt;&lt; endl;
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번:</h4>
+<p>위와 같이 구조체 기차에 사람들이 타고 있습니다.<br />win에는 나이가<br />name에는 이름이 적어져 있습니다.<br />tom은 첫사랑을 찾기 위해 이 기차를 탔습니다. (구조체 배열 기차 입니다)<br />tom의 첫사랑 이름과 나이를 입력받고, 몇번 index에 있는지 찾아서 출력해<br />주세요.</p>
+<p>> [힌트1] 구조체변수 하드코딩 하기<br />#include<iostream><br />using namespace std;<br />struct Node<br />\{<br />int x, y;<br />\};<br />int main()<br />\{<br />Node a = \{ 3, 4 \};<br />Node b = \{ 5, 6 \};<br />cout << a.x << " " << a.y << endl;<br />cout << b.x << " " << b.y << endl;<br />\}</p>
+<blockquote class="notion-quote"><p>[힌트2] 구조체배열 하드코딩하기<br />#include<iostream><br />using namespace std;<br />struct Train<br />\{<br />int win;<br />char name[8];<br />\};<br />int main()<br />\{<br />Train t[3] = \{ \{35, "ABC"\}, \{100, "BBQ"\}, \{15, "KFC"\} \};<br />cout << t[0].name;<br />\}</p></blockquote>
+<blockquote class="notion-quote"><p>[힌트3] 문장은 비교가 되지 않습니다.<br />char a[10] = "BBQ";<br />char b[20] = "ABC";<br />if (a == b) //error!<br />for문을 돌려 한 글자씩 비교를 해주어야 합니다.<br />함수를 만들어 비교를 하면 됩니다.</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>summer<br />20<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>5</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+struct train
+{
+	int win = 0; // 나이
+	char name[7] = { &#x27;\0&#x27; };
+};
+
+int main()
+{
+	train T[7] = { {15, &quot;summer&quot;}, {33, &quot;cloe&quot;}, {24, &quot;summer&quot;}, {28, &quot;niki&quot;}, {32, &quot;jenny&quot;}, {20, &quot;summer&quot;}, {40, &quot;coco&quot;} };
+
+	char Name[7];
+	int Age;
+	cin &gt;&gt; Name &gt;&gt; Age;
+
+	for (int i = 0; i &lt; 7; i++)
+	{
+		if(!strcmp(T[i].name, Name) &amp;&amp; T[i].win == Age)
+		{
+			cout &lt;&lt; i;
+			return 0;
+		}
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<p>MAP<br />3, 3, 5, 3, 1, <br />2, 2, 4, 2, 6, <br />4, 9, 2, 3, 4, <br />1, 1, 1, 1, 1,<br />3, 3, 5, 9, 2<br />map 배열을 하드코딩 해주세요.<br />그리고 sum(y,x) 함수를 만들어 주세요.<br />이 함수는 특정좌표(y,x)에서<br />왼쪽위, 오른쪽 위, 왼쪽 아래, 오른쪽 아래 대각선들의 합을 return 해주는 함수입니다</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3 2<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int map[5][5] =
+{
+	3, 3, 5, 3, 1,
+	2, 2, 4, 2, 6,
+	4, 9, 2, 3, 4,
+	1, 1, 1, 1, 1,
+	3, 3, 5, 9, 2
+};
+int dir[4][2] =
+{
+	-1, -1, // 위 왼
+	1, 1,  // 아 오
+	-1, 1, // 위 오
+	1, -1 // 아 왼
+};
+
+bool check(int y, int x)
+{
+	if (y &gt;= 0 &amp;&amp; y &lt;= 4 &amp;&amp; x &gt;= 0 &amp;&amp; x &lt;= 4) return true;
+	return false;
+}
+
+int sum(int y, int x)
+{
+	int s = 0;
+	for (int i = 0; i &lt; 4; i++)
+	{
+		// 여기 디버깅으로 해결
+		int dy = y + dir[i][0];
+		int dx = x + dir[i][1];
+		if (check(dy, dx))
+			s += map[dy][dx];
+	}
+	return s;
+}
+
+int main()
+{
+	int max = INT_MIN;
+	int maxY = -1;
+	int maxX = -1;
+	for(int y = 0; y&lt;5; y++)
+		for (int x = 0; x &lt; 5; x++)
+		{
+			int t = sum(y, x);
+			if (max &lt; t) 
+			{
+				max = t;
+				maxY = y;
+				maxX = x;
+			}
+		}
+
+	cout &lt;&lt; maxY &lt;&lt; &quot; &quot; &lt;&lt; maxX;
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 8번: bomb</h4>
+<p>4x5 char 배열을 준비해주세요.<br />값을 '_' 문자로 꽉 채워주세요.<br />폭탄을 투하할 좌표 두곳을 입력 받아주세요.(y,x)<br />만약 폭탄이 (1,1)에 투하되면 8방향으로 폭탄이 터집니다.<br />따라서<br />그리고 다시 (3,3)에 투하 되면 8방향으로 폭탄이 터집니다.<br />따라서<br />폭탄 2개가 투하 되었을때 그 현장을 출력 해주세요.<br />(Direct 기법을 사용해서 코딩해주세요)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 1<br />3 3</td>
+</tr>
+<tr>
+<td>출력</td>
+<td># # # _ _<br /># _ # _ _<br /># # # # #<br />_ _ # _ #</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int bombRange[8][2] =
+{
+	0, 1,
+	1, 0,
+	0, -1,
+	-1, 0,
+	-1, -1,
+	1, 1, 
+	-1, 1,
+	1, -1
+};
+
+bool check(int y, int x)
+{
+	if (y &gt;= 0 &amp;&amp; y &lt;= 3 &amp;&amp; x &gt;= 0 &amp;&amp; x &lt;= 4) return true;
+	return false;
+}
+
+void boom(int y, int x, char (*f)[5])
+{
+	for (int i = 0; i &lt; 8; i++)
+	{
+		int dy = y + bombRange[i][0];
+		int dx = y + bombRange[i][1];
+		if (check(dy, dx)) f[dy][dx] = &#x27;#&#x27;;
+	}
+}
+int main()
+{
+	char field[4][5] = {};
+	for (int i = 0; i &lt; 4; i++)
+		for (int j = 0; j &lt; 5; j++)
+			field[i][j] = &#x27;_&#x27;;
+
+	int y, x;
+	for (int i = 0; i &lt; 2; i++)
+	{
+		cin &gt;&gt; y &gt;&gt; x;
+		boom(y, x, field);
+	}
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		for (int j = 0; j &lt; 5; j++)
+		{
+			cout &lt;&lt; field[i][j] &lt;&lt; &#x27; &#x27;;
+		}
+		cout &lt;&lt; &#x27;\n&#x27;;
+	}
+
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 9번:</h4>
+<p>4x4 image배열이 있습니다.<br />먼저 4x4 image배열에 숫자를 입력 받아주세요.<br />image 배열의 특정 좌표를 지목하면,<br />2x3 사이즈의 합을 return 해주는 rectSum 함수를 만들어 주세요<br />예를들어 rectSum(0,0)을 호출하면 1+5+5+4+2+1 = 18 이 return 됩니<br />다.<br />위 예제에서는 (2,0)이 최대 합 입니다.<br />이 함수를 활용하여 2x3 사이즈의 합의 최대값이 나오는 좌표를 찾아주세요.<br />(direct를 쓰는 문제가 아닙니다)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 5 5 4<br />4 2 1 1<br />3 9 3 2<br />4 5 9 1<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>(2,0)</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int dir[6][2] =
+{
+	0, 0,
+	0, 1,
+	0, 2,
+	1, 0,
+	1, 1,
+	1, 2
+};
+
+int rectSum(int y, int x, int (*arr)[4])
+{
+	int s = 0;
+	for (int i = 0; i &lt; 6; i++)
+	{
+		int dy = y + dir[i][0];
+		int dx = x + dir[i][1];
+		if(dy&gt;=0 &amp;&amp; dy &lt; 4 &amp;&amp; dx &gt;= 0 &amp;&amp; dx &lt; 4)
+			s += arr[dy][dx];
+	}
+	return s;
+}
+
+int main()
+{
+	int image[4][4];
+	for (int i = 0; i &lt; 4; i++)
+		for (int j = 0; j &lt; 4; j++)
+			cin &gt;&gt; image[i][j];
+
+	int sum = 0;
+	int maxY, maxX;
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		for (int j = 0; j &lt; 4; j++)
+		{
+			int t = rectSum(i, j, image);
+			if (sum &lt; t)
+			{
+				sum = t;
+				maxY = i;
+				maxX = j;
+			}
+		}
+	}
+	cout &lt;&lt; &quot;(&quot; &lt;&lt; maxY &lt;&lt; &quot;,&quot; &lt;&lt; maxX &lt;&lt; &quot;)&quot;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 10번: Split과 cast</h4>
+<p>날짜를 다루는 Date 클래스를 작성하고자한다. Date를 이용하는 main()과<br />실행 결과는 다음과 같다. 클래스 Date를 작성하여 아래 프로그램에 추가하<br />라</p>
+<pre class="code-block"><code class="lang-c++">//
+int main()
+{
+	Date birth(2014, 3, 20);
+	Date independenceDay(&quot;1945/8/15&quot;);
+	independenceDay.show();
+	cout &lt;&lt; birth.getYear() &lt;&lt; &quot;,&quot; &lt;&lt; birth.getMonth() &lt;&lt; &#x27;,&#x27; &lt;&lt; birth.getDay() &lt;&lt; endl;
+
+	return 0;
+}</code></pre>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1945년8월15일<br />2014.3.20</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+// &#x27;/&#x27; 인덱스 출력
+int split(int start, char const *c)
+{
+	int t = start;
+	for (; start &lt; strlen(c); start++)
+	{
+		if (c[start] == &#x27;/&#x27; || c[start] == &#x27;\0&#x27;) break;
+	}
+	return start;
+}
+
+int strToInt(int s, int e, char const* c)
+{
+	int result = 0;
+	int place = 1;
+	for (int i = e - 1; i &gt;= s; i--)
+	{
+		if (c[i] == &#x27;0&#x27;) break;
+		result += place * (c[i] - &#x27;0&#x27;);
+		place *= 10;
+	}
+	return result;
+}
+
+class Date
+{
+public:
+	Date(int y, int m, int d)
+	{
+		year_ = y;
+		month_ = m;
+		day_ = d;
+	}
+	Date(char const *c)
+	{
+		int start = 0;
+		int dashPoint = split(start, c);
+		year_ = strToInt(start, dashPoint, c);
+		
+		start = dashPoint + 1;
+		dashPoint = split(start, c);
+		month_ = strToInt(start, dashPoint, c);
+
+		start = dashPoint + 1;
+		dashPoint = split(start, c);
+		day_ = strToInt(start, dashPoint, c);
+	}
+	// Get Data
+	int getYear()
+	{
+		return year_;
+	}
+	int getMonth()
+	{
+		return month_;
+	}
+	int getDay()
+	{
+		return day_;
+	}
+	// Print
+	void show()
+	{
+		cout &lt;&lt; getYear() &lt;&lt; &quot;년&quot; &lt;&lt; getMonth() &lt;&lt; &quot;월&quot; &lt;&lt; getDay() &lt;&lt; &quot;일&quot; &lt;&lt; endl;
+	}
+private:
+	int year_ = 0;
+	int month_ = 0;
+	int day_ = 0;
+};
+
+int main()
+{
+	Date birth(2014, 3, 20);
+	Date independenceDay(&quot;1945/8/15&quot;);
+	independenceDay.show();
+	cout &lt;&lt; birth.getYear() &lt;&lt; &quot;,&quot; &lt;&lt; birth.getMonth() &lt;&lt; &#x27;,&#x27; &lt;&lt; birth.getDay() &lt;&lt; endl;
+
+	return 0;
+}</code></pre>
+<h2 id="h-2">복습 문제</h2>
+<h4 id="h-3">복습 문제 1번:</h4>
+<p><main 함수> 변수 2개 (a,b)를 만들고 주소를 BBQ함수에 넘겨주세요<br /><BBQ 함수> 숫자 5개를 입력받고, max와 min값을 찾아 각각 변수 a와 b에 넣어주세요</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>4 2 5 3 8</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>a=8<br />b=2</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+void BBQ(int* a, int* b)
+{
+	int arr[5];
+	int min = INT_MAX;
+	int max = INT_MIN;
+	for (int i = 0; i &lt; 5; i++)
+	{
+		cin &gt;&gt; arr[i];
+		if (min &gt; arr[i]) min = arr[i];
+		if (max &lt; arr[i]) max = arr[i];
+	}
+	*a = max;
+	*b = min;
+}
+
+int main()
+{
+	int a, b;
+	
+	BBQ(&amp;a, &amp;b);
+
+	cout &lt;&lt; &quot;a=&quot; &lt;&lt; a &lt;&lt; &#x27;\n&#x27;
+		&lt;&lt; &quot;b=&quot; &lt;&lt; b;
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 2번: 디버깅 → 매개변수 순서</h4>
+<p>5x4 배열에 0 또는 1로 구성된 숫자들을 입력받아주세요.<br />입력받은 배열에 있는 숫자 1은 세포를 뜻합니다.<br />세포 1주변에 아무것도 없으면 세포들이 안정된 상태입니다.<br />즉, 8방향 모두 아무런 숫자가 없어야 합니다.<br />아래 예제를 참고하여,<br />입력받은 세포상태가 "안정된 상태"인지 "불안정한 상태"인지 출력 하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>0 0 0 0<br />1 0 0 0<br />0 0 1 0<br />0 0 0 0<br />1 0 0 1<br /></td>
+<td>0 0 0 0<br />1 0 0 0<br />0 1 1 0<br />0 0 0 0<br />1 0 0 1<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>안정된 상태</td>
+<td>불안정한 상태</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int dir[8][2]
+{
+	0, 1,
+	0, -1,
+	1, 0,
+	-1, 0,
+	1, 1,
+	1, -1,
+	-1, 1,
+	-1, -1
+};
+bool state(int y, int x, bool (*arr)[4])
+{
+	for (int i = 0; i &lt; 8; i++)
+	{
+		int dy = y + dir[i][0];
+		int dx = x + dir[i][1];
+		
+		if (dy &gt;= 0 &amp;&amp; dy &lt; 5 &amp;&amp; dx &gt;= 0 &amp;&amp; dx &lt; 4) // 범위 체크
+			if (arr[y][x] &amp;&amp; arr[dy][dx]) return false; // 본인과 주위가 1이면 불안전
+	}
+	return true;
+}
+
+
+int main()
+{
+	bool arr[5][4];
+	for (int i = 0; i &lt; 5; i++)
+		for (int j = 0; j &lt; 4; j++)
+			cin &gt;&gt; arr[i][j];
+	
+	for (int i = 0; i &lt; 5; i++)
+	{
+		for (int j = 0; j &lt; 4; j++)
+		{
+			if (!state(i, j, arr))
+			{
+				cout &lt;&lt; &quot;불안정한 상태&quot;;
+				return 0;
+			}
+		}
+	}
+
+	cout &lt;&lt; &quot;안정된 상태&quot;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 3번:</h4>
+<p>1~16 사이의 숫자 4개를 입력 받고 배열에 채워주세요.<br />총 16칸짜리인 4x4 배열을 만들어 주세요.<br />4x4 배열에 1~16 순서대로번호를 매긴다고 했을때<br />입력받은 숫자 4개에 해당하는 번호에 값을 1부터 순차적으로 채워준 후 출력<br />해주세요.<br />아래 예제를 참고하여 소스코드를 작성해주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3 10 11 15</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>0 0 1 0<br />0 0 0 0<br />0 2 3 0<br />0 0 4 0</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+	int input[4];
+	for (int i = 0; i &lt; 4; i++)
+	{
+		int a;
+		cin &gt;&gt; a;
+		if (a &lt; 0 &amp;&amp; a &gt; 16)
+		{
+			i--;
+			continue;
+		}
+
+		input[i] = a;
+	}
+
+	int arr[4][4] = {};
+	int val =1;
+	for (int i = 0; i &lt; 4; i++)
+	{
+		for (int j = 0; j &lt; 4; j++)
+		{
+			arr[i][j] = val;
+			val++;
+		}
+	}
+
+	int idx = 0;
+	for (int i = 0; i &lt; 4; i++)
+	{
+		for (int j = 0; j &lt; 4; j++)
+		{
+			if (arr[i][j] == input[idx])
+				arr[i][j] = ++idx;
+			else
+				arr[i][j] = 0;
+
+			cout &lt;&lt; arr[i][j] &lt;&lt; &#x27; &#x27;;
+		}
+		cout &lt;&lt; endl;
+	}
+
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 4번:</h4>
+<p>가로 또는 세로를 색칠하는 프로그램을 짜야 합니다.<br />4x4 배열 하나를 준비 해 주세요.<br />만약<br />G 3이라고 입력 받으면 가로 y 3번줄이 색칠 됩니다<br />S 2를 입력 받으면 세로 x 2번줄이 색칠 됩니다.<br />이러한 규칙으로 3개의 명령어를 입력 받고 결과를 출력 하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>G 3<br />S 2<br />S 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 0 1 0<br />1 0 1 0<br />1 0 1 0<br />1 1 1 1</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+void G(int y, bool (*canvas)[4])
+{
+	for (int i = 0; i &lt; 4; i++)
+		canvas[y][i] = true;
+}
+
+void S(int x, bool (*canvas)[4])
+{
+	for (int i = 0; i &lt; 4; i++)
+		canvas[i][x] = true;
+}
+
+int main()
+{
+	bool canvas[4][4] = {};
+
+	for (int i = 0; i &lt; 3; i++)
+	{
+		char cmd;
+		int d;
+		cin &gt;&gt; cmd &gt;&gt; d;
+
+		if (cmd == &#x27;G&#x27;)
+			G(d, canvas);
+		else
+			S(d, canvas);
+	}
+
+	for (int i = 0; i &lt; 4; i++)
+	{
+		for (int j = 0; j &lt; 4; j++)
+		{
+			cout &lt;&lt; canvas[i][j] &lt;&lt; &#x27; &#x27;;
+		}
+		cout &lt;&lt; &#x27;\n&#x27;;
+	}
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 5번:</h4>
+<p><sketchbook><br />char image [3][3]<br />위와 같은<br />sketchbook 구조체를 정의하고,<br />구조체 변수 1개를 만들어 주세요.<br />이미지에 들어갈 내용을 구조체 변수안 image char배열에 입력받고,<br />어떤 무늬로 구성되어 있는지 알파벳 순서대로 출력하세요.<br />(입력되는 문자는 모두 대문자입니다)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>BBB<br />BCD<br />DZZ</td>
+<td>ATK <br />AAA<br />TTG</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>BCDZ</td>
+<td>AGKT</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int ADT[128] = {};
+
+struct sketchbook
+{
+	char image[3][3] = {};
+
+	void input()
+	{
+		for (int i = 0; i &lt; 3; i++)
+			for (int j = 0; j &lt; 3; j++)
+			{
+				cin &gt;&gt; image[i][j];
+				ADT[image[i][j]]++;
+			}
+	}
+	void printSource()
+	{
+		for (int i = &#x27;A&#x27;; i &lt;= &#x27;Z&#x27;; i++)
+			if (ADT[i]) cout &lt;&lt; (char)i;
+	}
+};
+
+int main()
+{
+	sketchbook a;
+	a.input();
+	a.printSource();
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 6번:</h4>
+<p><map><br />ABGK<br />TTAB<br />ACCD<br />3x4 map배열은 위와 같이 하드코딩 하고,<br />2x2 pattern배열을 입력 받아주세요.<br />그리고 map배열에 pattern라는 패턴 배열이 존재하는지 확인하고<br />몇개인지 출력 하면 됩니다.<br />pattern을 체크 하는 함수를 이용하여 구현해주세요.<br />만약, pattern이 존재하고 1개가 발견되었다면 "발견(1개)"  출력<br />만약, pattern이 없다면 "미발견" 출력</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>AB<br />CD<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>발견(1개)<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+char map[3][5] =
+{
+	&quot;ABGK&quot;,
+	&quot;TTAB&quot;,
+	&quot;ACCD&quot;
+};
+char pattern[2][3];
+
+bool isExist(int y, int x)
+{
+	for (int i = 0; i &lt; 2; i++)
+	{
+		for (int j = 0; j &lt; 2; j++)
+		{
+			if (pattern[i][j] != map[y+i][x+j]) return false;
+		}
+	}
+	return true;
+}
+
+int main()
+{
+	for (int i = 0; i &lt; 2; i++)
+		cin &gt;&gt; pattern[i];
+
+	int cnt = 0;
+	for (int y = 0; y &lt; 3; y++)
+	{
+		for (int x = 0; x &lt; 4; x++)
+		{
+			if (isExist(y, x)) cnt++;
+		}
+	}
+	cout &lt;&lt; &quot;발견(&quot; &lt;&lt; cnt &lt;&lt; &quot;)개&quot;;
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 7번:</h4>
+<p><map><br />3, 5, 1,<br />3, 8, 1,<br />1, 1, 5<br />2x2 size의 bitarray 배열을 입력 받고, map 배열을 하드코딩 하세요.<br />bitarray를 map에다 masking 후 합을 구해주세요.<br />합을 구하는 기능은 함수로 구현해주세요.<br />해당 함수를 이용해 가장 큰 값이 나오는 좌표를 출력 하세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>1 1<br />1 0</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>(0, 1)</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+int map[3][3] =
+{
+	3, 5, 1,
+	3, 8, 1,
+	1, 1, 5
+};
+
+bool bitarray[2][2];
+
+int maskSum(int y, int x)
+{
+	int result = 0;
+	for (int i = 0; i &lt; 2; i++)
+	{
+		for (int j = 0; j &lt; 2; j++)
+		{
+			if (bitarray[i][j]) 
+				result += map[y + i][x + j];
+		}
+	}
+	return result;
+}
+
+int main()
+{
+	
+	for (int i = 0; i &lt; 2; i++)
+		for (int j = 0; j &lt; 2; j++)
+			cin &gt;&gt; bitarray[i][j];
+
+	int max = INT_MIN;
+	int maxY = -1, maxX = -1;
+	for (int i = 0; i &lt; 2; i++)
+	{
+		for (int j = 0; j &lt; 2; j++)
+		{
+			int t = maskSum(i, j);
+
+			if (max &lt; t)
+			{
+				max = t;
+				maxY = i;
+				maxX = j;
+			}
+		}
+	}
+
+	cout &lt;&lt; &#x27;(&#x27; &lt;&lt; maxY &lt;&lt; &#x27;,&#x27; &lt;&lt; maxX &lt;&lt; &#x27;)&#x27;;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 8번:</h4>
+<p>은행에서 사용하는 프로그램을 작성하기 위해, 은행 계좌 하나를 표현하는 클<br />래스 Account가 필요하다. 계좌 정보는 계좌의 주인, 계좌 번호, 잔액을 나<br />타내는 3 멤버 변수로 이루어진다. main() 함수의 실행 결과가 다음과 같도<br />록 Account 클래스를 작성하라.</p>
+<pre class="code-block"><code class="lang-c++">int main()
+{
+	Account a(&quot;kitae&quot;, 1, 5000);
+	a.deposit(50000);
+	cout &lt;&lt; a.getOWner() &lt;&lt; &quot;의 잔액은&quot; &lt;&lt; a.inquiry() &lt;&lt; endl;
+	int money = a.withdraw(20000);
+	cout &lt;&lt; a.getOWner() &lt;&lt; &quot;의 잔액은&quot; &lt;&lt; a.inquiry() &lt;&lt; endl;
+
+	return 0;
+}</code></pre>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>-</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>kitae의 잔액은55000<br />kitae의 잔액은35000</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+class Account
+{
+public:
+	Account(char const* o, int n, int m)
+	{
+		strcpy_s(owner_, o);
+		num_ = n;
+		money_ = m;
+	}
+	int inquiry()
+	{
+		return money_;
+	}
+	int deposit(int m)
+	{
+		money_ += m;
+		return money_;
+	}
+	int withdraw(int m)
+	{
+		money_ -= m;
+		return money_;
+	}
+	const char* getOwner()
+	{
+		return owner_;
+	}
+
+private:
+	char owner_[10];
+	int num_;
+	int money_;
+};
+
+int main()
+{
+	Account a(&quot;kitae&quot;, 1, 5000);
+	a.deposit(50000);
+	cout &lt;&lt; a.getOwner() &lt;&lt; &quot;의 잔액은&quot; &lt;&lt; a.inquiry() &lt;&lt; endl;
+	int money = a.withdraw(20000);
+	cout &lt;&lt; a.getOwner() &lt;&lt; &quot;의 잔액은&quot; &lt;&lt; a.inquiry() &lt;&lt; endl;
+
+	return 0;
+}</code></pre>
+<h4 id="h-3">복습 문제 9번:</h4>
+<p>CoffeeMachine 클래스를 만들어보자.<br />main() 함수와 실행 결과가 다음과 같도록 CoffeMachine 클래스를 작성하<br />라.<br />에스프레소 한 잔에는 커피와 물이 각각 1씩 소비되고, 아메리카노의 경우 커<br />피는 1, 물은 2가 소비되고, 설탕 커피는 커피 1, 물 2, 설탕 1이 소비된다.<br />CoffeeMachine 클래스에는 어떤 멤버 변수와 어떤 멤버 함수가 필요한지<br />잘 판단하여 작성하라.</p>
+<pre class="code-block"><code class="lang-c++">int main()
+{
+CoffeeMachine java(5, 10, 3);
+java.drinkEspresso();
+java.show();
+java.drinkAmericano();
+java.show();
+java.drinkSugerCoffee();
+java.show();
+java.fill();
+java.show();
+return 0;
+}</code></pre>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>커피: 4/ 물: 9/ 설탕: 3<br />커피: 3/ 물: 7/ 설탕: 3<br />커피: 2/ 물: 5/ 설탕: 2<br />커피: 5/ 물: 10/ 설탕: 3</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+using namespace std;
+
+class CoffeeMachine
+{
+public:
+	CoffeeMachine(int c, int w, int s)
+	{
+		coffee = c;
+		water = w;
+		suger = s;
+		max_coffee = c;
+		max_water = w;
+		max_suger = s;
+	}
+
+	void drinkEspresso()
+	{
+		coffee -= 1;
+		water -= 1;
+	}
+	void drinkAmericano()
+	{
+		coffee -= 1;
+		water -= 2;
+	}
+	void drinkSugerCoffee()
+	{
+		coffee -= 1;
+		water -= 2;
+		suger -= 1;
+	}
+	void show()
+	{
+		cout &lt;&lt; &quot;커피: &quot; &lt;&lt; coffee &lt;&lt; &quot;/ 물: &quot; &lt;&lt; water &lt;&lt; &quot;/ 설탕: &quot; &lt;&lt; suger &lt;&lt; endl;
+	}
+	void fill()
+	{
+		coffee = max_coffee;
+		water = max_water;
+		suger = max_suger;
+
+	}
+private:
+	int coffee;
+	int water;
+	int suger;
+	int max_coffee;
+	int max_water;
+	int max_suger;
+};
+
+
+int main()
+{
+	CoffeeMachine java(5, 10, 3);
+	java.drinkEspresso();
+	java.show();
+	java.drinkAmericano();
+	java.show();
+	java.drinkSugerCoffee();
+	java.show();
+	java.fill();
+	java.show();
+	return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="e44fee753fc3824893ef0150ff74bf14.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="403fee753fc383f08881010f7f6a624f.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OOP LV00 OOP Practice | C++ 기초 문법 &amp; OOP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-basic-oop.html">C++ 기초 문법 &amp; OOP</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">OOP LV00 OOP Practice</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-basic-oop.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">OOP LV00 OOP Practice</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">OOP · 클래스</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-08-22</div></div><div class="doc-prop-row"><div class="doc-prop-k">핵심 메모</div><div class="doc-prop-v">문자열 리터럴 const char[] 주의, strcmp() 비교</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1"><b>Part 1. 단일 클래스 설계 (1~10)</b></h2>
+<h3 id="h-2"><b>1. Person 클래스</b></h3>
+<p><b>문제:</b> 이름(name), 나이(age), 성별(gender), 국적(nationality)을 멤버 변수로 가지는 클래스를 정의하고 Introduce() 멤버함수(메서드)를 구현하세요.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">My name is Alice, 25 years old, Female, from Canada.</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Person
+{
+public:
+	Person() = default;
+	Person(const char* name, int age, const char* gender, const char* nation)
+	{
+		strcpy(mName, name);
+		mAge = age;
+		strcpy(mGender, gender);
+		strcpy(mNationality, nation);
+	}
+
+	void introduce() // 출력 함수
+	{
+		cout &lt;&lt; &quot;My Name is &quot; &lt;&lt; mName &lt;&lt; &quot;, &quot; &lt;&lt; mAge &lt;&lt; &quot; years old, &quot; &lt;&lt; mGender &lt;&lt; &quot;, from &quot; &lt;&lt; mNationality;
+	}
+private:
+	char mName[10] = {&#x27;\0&#x27;};
+	int mAge = 0;
+	char mGender[7] = { &#x27;\0&#x27; };
+	char mNationality[20] = { &#x27;\0&#x27; };
+};
+
+int main()
+{
+	Person p(&quot;Alice&quot;, 25, &quot;Female&quot;, &quot;Canada&quot;);
+	p.introduce();
+	return 0;
+}</code></pre>
+<h3 id="h-3"><b>2. Book 클래스</b></h3>
+<p><b>문제:</b> 제목(title), 저자(author), 출판사(publisher), 가격(price) 정보를 가진 클래스를 정의하고 정보를 출력하는 메서드를 작성하세요.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">[Book] 
+Title: &quot;1984&quot; 
+Author: &quot;George Orwell&quot; 
+Publisher: &quot;Penguin&quot; 
+Price: $15.99</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Book
+{
+public:
+	Book(const char* title, const char* author, const char* publisher, double price)
+	{
+		strcpy(mTitle, title);
+		strcpy(mAuthor, author);
+		strcpy(mPublisher, publisher);
+		mPrice = price;
+	}
+
+	void Print()
+	{
+		cout &lt;&lt; &quot;[Book]&quot; &lt;&lt; &#x27;\n&#x27; &lt;&lt;
+			&quot;Title: \&quot;&quot; &lt;&lt; mTitle &lt;&lt; &quot;\&quot;\n&quot; &lt;&lt;
+			&quot;Author: &quot; &lt;&lt; mAuthor &lt;&lt; &quot;\&quot;\n&quot; &lt;&lt;
+			&quot;Publisher: &quot; &lt;&lt; mPublisher &lt;&lt; &quot;\&quot;\n&quot; &lt;&lt;
+			&quot;Price: $&quot; &lt;&lt; mPrice;
+
+	}
+private:
+	char mTitle[10] = { &#x27;\0&#x27; };
+	char mAuthor[16] = { &#x27;\0&#x27; };
+	char mPublisher[10] = {&#x27;\0&#x27;};
+	double mPrice = 0;
+};
+
+int main()
+{
+	Book b(&quot;1984&quot;, &quot;George Orwell&quot;, &quot;Penguin&quot;, 15.99);
+	b.Print();
+	return 0;
+}</code></pre>
+<h3 id="h-4"><b>3. Rectangle 클래스</b></h3>
+<p><b>문제:</b> 가로(width), 세로(height), 테두리 두께(borderThickness), 색상(color)을 가진 사각형 클래스를 만들고 넓이와 둘레를 계산하여 출력하세요.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Color: Blue, Border: 2px
+Area: 200, Perimeter: 60</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Rectangle
+{
+public:
+	Rectangle(int w, int h, int t, const char *c)
+	{
+		width = w;
+		height = h;
+		thickness = t;
+		strcpy(color, c);
+	}
+
+	int cal_Area()
+	{
+		return width * height;
+	}
+
+	int cal_Perimeter()
+	{
+		return (2 * width) + (2 * height);
+	}
+
+	void Print()
+	{
+		cout &lt;&lt; &quot;Color: &quot; &lt;&lt; color &lt;&lt; &quot;, Border: &quot; &lt;&lt; thickness &lt;&lt; &quot;px&quot; &lt;&lt; &#x27;\n&#x27;
+			&lt;&lt; &quot;Area: &quot; &lt;&lt; cal_Area() &lt;&lt; &quot;, Perimeter: &quot; &lt;&lt; cal_perimeter();
+	}
+
+private:
+	int width = 0;
+	int height = 0;
+	int thickness = 0;
+	char color[10] = { &quot;\0&quot; };
+};
+
+int main()
+{
+	Rectangle r(20, 10, 2, &quot;Blue&quot;);
+	r.Print();
+	return 0;
+}</code></pre>
+<h3 id="h-5"><b>4. Circle 클래스</b></h3>
+<p><b>문제:</b> 반지름(radius), 색상(color), 채우기 여부(filled), 투명도(opacity)를 가지며 원의 넓이와 둘레를 계산하는 함수를 만들고 출력해보세요.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Circle Radius: 5 
+Color: Red 
+Filled: Yes 
+Opacity: 0.75
+Area: 78.54 
+Circumference: 31.42</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Circle
+{
+public:
+    Circle()
+    {
+        Radius = 0;
+        Color[0] = &#x27;\0&#x27;;
+        Filled = false;
+        Radius = 0;
+        Circumference = 0;
+    }
+
+    void SetCircle(int mRadius, char* mColor, bool mFilled)
+    {
+        Radius = mRadius;
+        size_t len = strlen(mColor);
+        strncpy(Color, mColor, len);
+        Color[len] = &#x27;\0&#x27;;
+        Filled = mFilled;
+    }
+
+    void Print()
+    {
+        cout &lt;&lt; &quot;Circle Radius :&quot; &lt;&lt; Radius &lt;&lt; &#x27;\n&#x27; &lt;&lt;
+            &quot;Color :&quot; &lt;&lt; Color &lt;&lt; &#x27;\n&#x27; &lt;&lt;
+            &quot;Filled :&quot; &lt;&lt; Filled &lt;&lt; &#x27;\n&#x27; &lt;&lt;
+            &quot;Area :&quot; &lt;&lt; Area &lt;&lt; &#x27;\n&#x27; &lt;&lt;
+            &quot;Circumference :&quot; &lt;&lt; Circumference &lt;&lt; &#x27;\n&#x27;;
+    }
+    void SetArea() // 넓이
+    {
+        Area = Radius * Radius * 3.141;
+    }
+    void SetCircumference()
+    {
+        Circumference = 2 * Radius * 3.141;
+    }
+private:
+    int Radius = 0;
+    char Color[20] = { &#x27;\0&#x27; };
+    bool Filled = false;
+    double Opacity = 0;
+    double Area = 0;
+    double Circumference = 0;
+};
+
+int main()
+{
+    Circle one;
+    char color[4] = &quot;Red&quot;;
+    one.SetCircle(5, color, true);
+    one.SetArea();
+    one.SetCircumference();
+    one.Print();
+    return 0;
+}</code></pre>
+<h3 id="h-6"><b>5. Student 클래스</b></h3>
+<p><b>문제:</b> 이름(name), 학번(id), 수학(math), 영어(english), 과학(science) 점수를 저장하고 평균 점수를 계산하세요.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Name: John (ID: 20231234)
+Math: 85, English: 78, Science: 92
+Average Score: 85.0
+
+Name: Minho (ID: 20231235)
+Math: 85, English: 88, Science: 92
+Average Score: xx.x~
+
+Name: Gahong (ID: 20231236)
+Math: 95, English: 78, Science: 92
+Average Score: xx.x~</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Student
+{
+public:
+    Student() = default;
+    Student(const char *name, int id, int math, int english, int science)
+    {
+        strcpy(mName, name);
+        mId = id;
+        mMath = math;
+        mEnglish = english;
+        mScience = science;
+        mAvg = setAvg();
+    }
+    float setAvg()
+    {
+        return (mMath + mEnglish + mScience) / 3.0;
+    }
+    void Print()
+    {
+        cout &lt;&lt; &quot;Name: &quot; &lt;&lt; mName &lt;&lt; &quot; (ID: &quot; &lt;&lt; mId &lt;&lt; &quot;)\n&quot; &lt;&lt;
+            &quot;Math: &quot; &lt;&lt; mMath &lt;&lt; &quot;, English: &quot; &lt;&lt; mEnglish &lt;&lt; &quot;, Science: &quot; &lt;&lt; mScience &lt;&lt; &#x27;\n&#x27; &lt;&lt;
+            &quot;Average Score: &quot; &lt;&lt; mAvg &lt;&lt; &#x27;\n&#x27; &lt;&lt; &#x27;\n&#x27;;
+    }
+
+private:
+    char mName[10] = { &#x27;\0&#x27; };
+    int mId = 0;
+    int mMath = 0;
+    int mEnglish = 0;
+    int mScience = 0;
+    float mAvg = 0;
+};
+
+int main()
+{
+    Student s1(&quot;John&quot;, 20231234, 85, 78, 92);
+    Student s2(&quot;Minho&quot;, 20231235, 85, 88, 92);
+    Student s3(&quot;Gahong&quot;, 20231236, 95, 78, 92);
+    s1.Print();
+    s2.Print();
+    s3.Print();
+    return 0;
+}</code></pre>
+<h3 id="h-7"><b>6. Point 클래스</b></h3>
+<p><b>문제:</b> x, y, z 좌표와 태그(tag)를 저장하는 Point 클래스를 만들고 좌표를 출력하는 메서드를 작성하세요.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Point Tag: A | Coordinates: (3, 4, 7)</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Point
+{
+public:
+    Point(int x_axis, int y_axis, int z_axis, char c)
+    {
+        x = x_axis;
+        y = y_axis;
+        z = z_axis;
+        tag = c;
+    }
+    void Print()
+    {
+        cout &lt;&lt; &quot;Point Tag: &quot; &lt;&lt; tag &lt;&lt; &quot; | Coordinates: (&quot; &lt;&lt; x &lt;&lt; &quot;, &quot; &lt;&lt; y &lt;&lt; &quot;, &quot; &lt;&lt; z &lt;&lt; &#x27;)&#x27;;
+    }
+
+private:
+    int x = 0;
+    int y = 0;
+    int z = 0;
+    char tag = &#x27;\0&#x27;;
+};
+
+int main()
+{
+    Point p(3, 4, 7, &#x27;A&#x27;);
+    p.Print();
+    return 0;
+}</code></pre>
+<h3 id="h-8"><b>7. Timer 클래스</b></h3>
+<p><b>문제:</b> 전체 시간(totalSeconds), 시작 여부(started), 경과 시간(elapsed), 이름(name)을 가지는 타이머를 만들고 경과 시간을 출력하세요.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Timer &quot;Cooking&quot; started.
+Elapsed: 90s / Total: 300s</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Timer
+{
+public:
+    Timer(const char* n, const char* s, int t,  int e)
+    {
+        strcpy(name, n);
+        total = t;
+        strcpy(started, s);
+        elapsed = e;
+    }
+    void Print()
+    {
+        cout &lt;&lt; &quot;Timer \&quot;&quot; &lt;&lt; name &lt;&lt; &quot;\&quot; &quot; &lt;&lt; started &lt;&lt; &quot;.\n&quot; &lt;&lt;
+            &quot;Elapsed: &quot; &lt;&lt; elapsed &lt;&lt; &quot;s / Total: &quot; &lt;&lt; total &lt;&lt; &#x27;s&#x27;;
+    }
+private:
+    char name[10] = { &#x27;\0&#x27; };
+    int total = 0;
+    char started[15] = { &#x27;\0&#x27; };
+    int elapsed = 0;
+};
+int main()
+{
+    Timer T(&quot;Cooking&quot;, &quot;started&quot;, 300, 90);
+    T.Print();
+    return 0;
+}</code></pre>
+<h3 id="h-9"><b>8. Product 클래스</b></h3>
+<p><b>문제:</b> 이름(name), 단가(price), 수량(quantity), 할인율(discountRate)을 저장하고 최종 결제 금액을 계산하세요.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Product: Pen | Price: $2.0 | Quantity: 10 | Discount: 10%
+Total after discount: $18</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Product
+{
+public:
+    Product(const char* n, float p, int q, int d)
+    {
+        strcpy(name, n);
+        price = p;
+        quantity = q;
+        discount = d;
+        int temp = (price * quantity);
+        float dis = temp * (discount*0.01);
+        total =  temp - dis;
+    }
+    void Print()
+    {
+        cout &lt;&lt; &quot;Product: &quot; &lt;&lt; name &lt;&lt; &quot; | Price: $&quot; &lt;&lt; price &lt;&lt; &quot; | Discount: &quot; &lt;&lt; discount &lt;&lt; &quot;%\n&quot; &lt;&lt;
+            &quot;Total after discount: $&quot; &lt;&lt; total;
+    }
+private:
+    char name[10] = { &#x27;\0&#x27; };
+    float price = 0;
+    int quantity = 0;
+    int discount = 0;
+    int total = 0;
+};
+
+int main()
+{
+    Product P(&quot;Pen&quot;, 2, 10, 10);
+    P.Print();
+    return 0;
+}</code></pre>
+<h3 id="h-10"><b>9. Employee 클래스</b></h3>
+<p><b>문제:</b> 이름(name), 부서(department), 기본급(baseSalary), 근속연수(years), 보너스율(bonusRate)을 저장하고 총 급여를 계산하세요.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Employee: Jane | Department: HR | Years: 5
+Base: 3000, Bonus: 15%
+Total Salary: 3450</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Employee
+{
+public:
+    Employee(const char* n, const char* d, int y, int b, int p)
+    {
+        strcpy(name, n);
+        strcpy(department, d);
+        years = y;
+        base = b;
+        bonus = p;
+        total = (base * bonus / 100) + base;
+    }
+    void Print()
+    {
+        cout &lt;&lt; &quot;Employee: &quot; &lt;&lt; name &lt;&lt; &quot; | Department: &quot; &lt;&lt; department &lt;&lt; &quot; | Years: &quot; &lt;&lt; years &lt;&lt; &#x27;\n&#x27; &lt;&lt;
+            &quot;Base: &quot; &lt;&lt; base &lt;&lt; &quot;, Bonus: &quot; &lt;&lt; bonus &lt;&lt; &quot;%\n&quot; &lt;&lt;
+            &quot;Total Salary: &quot; &lt;&lt; total;
+    }
+private:
+    char name[15] = { &#x27;\0&#x27; } ;
+    char department[10] = { &#x27;\0&#x27; };
+    int years = 0; // 근속연수
+    int base = 0; // 기본급
+    int bonus = 0; // 인상률
+    int total = 0;
+};
+
+int main()
+{
+    Employee E(&quot;Jane&quot;, &quot;HR&quot;, 5, 3000, 15);
+    E.Print();
+    return 0;
+}</code></pre>
+<h3 id="h-11"><b>10. Movie 클래스</b></h3>
+<p><b>문제:</b> 제목(title), 상영 시간(duration), 장르(genre), 연령제한(ageRating), 감독(director) 정보를 출력하세요.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">[Movie] 
+Title: Interstellar 
+Duration: 169 min 
+Genre: Sci-Fi 
+Rated: 12+ 
+Directed by: Nolan</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Movie
+{
+public:
+    Movie(const char* t, int d, const char* g, int r, const char* s)
+    {
+        strcpy(title, t);
+        duration = d;
+        strcpy(genre, g);
+        rated = r;
+        strcpy(direct, s);
+    }
+    void Print()
+    {
+        cout &lt;&lt; &quot;[Movie]\n&quot;
+            &lt;&lt; &quot;Title: &quot; &lt;&lt; title &lt;&lt; &#x27;\n&#x27;
+            &lt;&lt; &quot;Duration: &quot; &lt;&lt; duration &lt;&lt; &quot; min\n&quot;
+            &lt;&lt; &quot;Genre: &quot; &lt;&lt; genre &lt;&lt; &quot;\n&quot;
+            &lt;&lt; &quot;Dirceted by: &quot; &lt;&lt; direct;
+    }
+
+private:
+    char title[20] = { &#x27;\0&#x27; };
+    int duration = 0;
+    char genre[15] = {&#x27;\0&#x27;};
+    int rated = 0;
+    char direct[20] = { &#x27;\0&#x27; };
+};
+
+int main()
+{
+    Movie M(&quot;Intersteller&quot;, 169, &quot;Sci-Fi&quot;, 12, &quot;Nolan&quot;);
+    M.Print();
+    return 0;
+}</code></pre>
+<h2 id="h-12"><b>Part 2. 객체 간 상호작용 (11~20: 3~4개 멤버 + 관계성)</b></h2>
+<h3 id="h-13"><b>11. BankAccount & Customer 클래스</b></h3>
+<p><b>문제:</b> Customer는 이름, 연락처(phone), 주소(address), 나이(age)를 가지고, 하나의 BankAccount(잔액, 계좌번호, 은행명, 타입)를 포함합니다. 입출금 및 정보 출력 기능을 구현하세요.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Customer: Alice | Phone: 010-1234-5678 | Age: 27
+Account: 123-456 | Bank: Hana | Type: Saving
+Balance: $1500 → Deposit $200 → Balance: $1700</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+class BankAccount
+{
+public:
+    BankAccount() = default;
+    void SetBank(const char* account, const char* name, const char* type, int balance)
+    {
+        strcpy(bAccount, account);
+        strcpy(bName, name);
+        strcpy(bType, type);
+        bBalance = balance;
+    }
+    void Deposit(int money)
+    {
+        bCurrent = &#x27;D&#x27;;
+        bCurMoney = money;
+        bBalance += money;
+    }
+    void Withdrawal(int money)
+    {
+        bCurrent = &#x27;W&#x27;;
+        bCurMoney = money;
+        bBalance -= money;
+    }
+
+    void PrintBank()
+    {
+        cout &lt;&lt; &quot;Account: &quot; &lt;&lt; bAccount &lt;&lt; &quot; | Bank: &quot; &lt;&lt; bName &lt;&lt; &quot; | Type: &quot; &lt;&lt; bType &lt;&lt; &#x27;\n&#x27;;
+        
+        if (bCurrent == &#x27;D&#x27;)
+            cout &lt;&lt; &quot;Balance: $&quot; &lt;&lt; bBalance - bCurMoney &lt;&lt; &quot; -&gt; Deposit $&quot; &lt;&lt; bCurMoney &lt;&lt; &quot; -&gt; Balance: $&quot; &lt;&lt; bBalance;
+        else
+            cout &lt;&lt; &quot;Balance: $&quot; &lt;&lt; bBalance + bCurMoney &lt;&lt; &quot; -&gt; withdrawal $&quot; &lt;&lt; bCurMoney &lt;&lt; &quot; -&gt; Balance: $&quot; &lt;&lt; bBalance;
+    }
+private:
+    char bAccount[15] = { &#x27;\0&#x27; };
+    char bName[10] = { &#x27;\0&#x27; };
+    char bType[10] = { &#x27;\0&#x27; };
+    char bCurrent = &#x27;\0&#x27;;
+    int bCurMoney = 0;
+    int bBalance = 0;
+};
+
+class Customer
+{
+public:
+    Customer() = default;
+    Customer(const char* n, const char* p, const char* add, int a)
+    {
+        strcpy(name, n);
+        strcpy(phone, p);
+        strcpy(address, add);
+        age = a;
+    }
+
+    void SetBank(const char* account, const char* name, const char* type, int balance)
+    {
+        bank.SetBank(account, name, type, balance);
+    }
+
+    void DpositBank(int m)
+    {
+        bank.Deposit(m);
+    }
+
+    void Print()
+    {
+        cout &lt;&lt; &quot;Customer: &quot; &lt;&lt; name &lt;&lt; &quot; | Phone: &quot; &lt;&lt; phone &lt;&lt; &quot; | Age: &quot; &lt;&lt; age &lt;&lt; &#x27;\n&#x27;;
+        bank.PrintBank();
+    }
+private:
+    char name[15] = { &#x27;\0&#x27; };
+    char phone[15] = { &#x27;\0&#x27; };
+    char address[15] = { &#x27;\0&#x27; };
+    int age = 0;
+    BankAccount bank;
+};
+int main()
+{
+    Customer C(&quot;Alice&quot;, &quot;010-1234-5678&quot;, &quot;Ulsan&quot;, 27);
+    C.SetBank(&quot;123-456&quot;, &quot;Hana&quot;, &quot;Saving&quot;, 1500);
+    C.DpositBank(200);
+    C.Print();
+    return 0;
+}</code></pre>
+<h3 id="h-14"><b>12. ScoreBoard & Player 클래스</b></h3>
+<p><b>문제:</b> Player는 이름(name), ID, 팀(team), 점수(score)를 갖고, ScoreBoard는 전체 플레이어의 기록과 평균을 출력합니다.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">[ScoreBoard]
+- Player: John (Team A) Score: 80
+- Player: Mary (Team B) Score: 90
+Average: 85</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Player
+{
+public:
+    Player()
+    {
+        mName[0] = &#x27;\0&#x27;;
+        mTeam = &#x27; &#x27;;
+        mScore = 0; 
+    }
+    Player(const char *name, char team, int score)
+    {
+        size_t len = strlen(name);
+        strncpy(mName, name, len);
+        mName[len] = &#x27;\0&#x27;;
+        mTeam = team;
+        mScore = score;
+    }
+    void PrintPlayer()
+    {
+        cout &lt;&lt; &quot;- Player: &quot; &lt;&lt; mName &lt;&lt; &quot;(Team&quot; &lt;&lt; mTeam &lt;&lt; &quot;) Score: &quot; &lt;&lt; mScore &lt;&lt; &#x27;\n&#x27;;
+    }
+    int GetScore()
+    {
+        return mScore;
+    }
+private:
+    char mName[6];
+    char mTeam;
+    int mScore;
+};
+
+class ScoreBoard
+{
+public:
+    void SetPlayer(Player p1, Player p2)
+    {
+        mBoard[0] = p1;
+        mBoard[1] = p2;
+    }
+
+    void PrintScore()
+    {
+        cout &lt;&lt; &quot;[ScoreBoard]&quot; &lt;&lt; endl;
+        mBoard[0].PrintPlayer();
+        mBoard[1].PrintPlayer();
+        cout &lt;&lt; &quot;Average: &quot; &lt;&lt; (mBoard[0].GetScore() + mBoard[1].GetScore()) / 2;
+    }
+
+private:
+    Player mBoard[2];
+    int mAverage = 0;
+};
+
+int main()
+{
+    Player p1(&quot;John&quot;, &#x27;A&#x27;, 80);
+    Player p2(&quot;Mary&quot;, &#x27;B&#x27;, 90);
+
+    ScoreBoard b;
+    b.SetPlayer(p1, p2);
+    b.PrintScore();
+    return 0;
+}</code></pre>
+<h3 id="h-15"><b>13. Book & Library 클래스</b></h3>
+<p><b>문제:</b> Book은 제목, 저자, 장르, 페이지 수를 가지며, Library는 도서 목록과 위치(location), 사서 이름(manager)을 관리합니다.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Library: Central Library | Manager: Ms. Kim
+Books:
+ - &quot;1984&quot; by Orwell (Dystopia, 320p)
+ - &quot;Dune&quot; by Herbert (Sci-Fi, 500p)</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Book
+{
+public:
+    Book() = default;
+    // 책 셋팅
+    void SetBook(const char* title, const char* author, const char* genre, int page)
+    {
+        strcpy(mTitle, title);
+        strcpy(mAuthor, author);
+        strcpy(mGenre, genre);
+        mPage = page;
+    }
+    // 책 출력
+    void PrintBook()
+    {
+        cout &lt;&lt; &quot;- \&quot;&quot; &lt;&lt; mTitle &lt;&lt; &quot;\&quot; by &quot; &lt;&lt; mAuthor &lt;&lt; &quot; (&quot; &lt;&lt; mGenre &lt;&lt; &quot;, &quot; &lt;&lt; mPage &lt;&lt; &quot;p)\n&quot;;
+    }
+
+private:
+    char mTitle[20] = { &#x27;\0&#x27; };
+    char mAuthor[15] = { &#x27;\0&#x27; };
+    char mGenre[15] = { &#x27;\0&#x27; };
+    int mPage = 0;
+};
+
+class Library
+{
+public:
+    Library(const char* location, const char* manager)
+    {
+        strcpy(mLocation, location);
+        strcpy(mManager, manager);
+    }
+    void SetBook(const char* title, const char* author, const char* genre, int page, int i)
+    {
+        List[i].SetBook(title, author, genre, page);
+    }
+    void Print()
+    {
+        cout &lt;&lt; &quot;Library: &quot; &lt;&lt; mLocation &lt;&lt; &quot; | Manager: &quot; &lt;&lt; mManager &lt;&lt; &#x27;\n&#x27;
+            &lt;&lt; &quot;Books: \n&quot;;
+        for (int i = 0; i &lt; 2; i++)
+        {
+            List[i].PrintBook();
+        }
+    }
+private:
+    Book List[2];
+    char mLocation[20] = { &#x27;\0&#x27; };
+    char mManager[20] = {&#x27;\0&#x27;};
+};
+int main()
+{
+    Library L(&quot;Central Library&quot;, &quot;MS. Kim&quot;);
+    L.SetBook(&quot;1984&quot;, &quot;Orwell&quot;, &quot;Dystopia&quot;, 320, 0);
+    L.SetBook(&quot;Dune&quot;, &quot;Herbert&quot;, &quot;Sci-fi&quot;, 500, 1);
+    L.Print();
+    return 0;
+}</code></pre>
+<h3 id="h-16"><b>14. Author & Article 클래스</b></h3>
+<p><b>문제:</b> Author는 이름, 이메일, 전문 분야를 가지며, Article은 제목, 작성일자, 글자 수, 작성자(Author) 정보를 포함합니다.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Article: &quot;Rise of AI&quot; (1240 chars)
+Author: Alice Kim | Email: alice@domain.com | Field: Computer Science</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Author
+{
+public:
+    Author() = default;
+
+    void SetArticle(const char* author, const char* email, const char* filed)
+    {
+        strcpy(mName, author);
+        strcpy(mMail, email);
+        strcpy(mField, filed);
+    }
+    void PrintAuthor()
+    {
+        cout &lt;&lt; &quot;Author: &quot; &lt;&lt; mName &lt;&lt; &quot; | Email: &quot; &lt;&lt; mMail &lt;&lt; &quot; | Field: &quot; &lt;&lt; mField;
+    }
+private:
+    char mName[256] = { &#x27;\0&#x27; };
+    char mMail[256] = { &#x27;\0&#x27; };
+    char mField[256] = { &#x27;\0&#x27; };
+};
+
+class Article
+{
+public:
+    Article(const char* title, const char* date, int charnum)
+    {
+        strcpy(mTitle, title);
+        strcpy(mDate, date);
+        mCharNum = charnum;
+    }
+    // 글쓴이 설정
+    void SetAuthor(const char* author, const char* email, const char* filed)
+    {
+        a.SetArticle(author, email, filed);
+    }
+    void PrintArticle()
+    {
+        cout &lt;&lt; &quot;Article: \&quot;&quot; &lt;&lt; mTitle &lt;&lt; &quot;\&quot; (&quot; &lt;&lt; mCharNum &lt;&lt; &quot; chars)\n&quot;;
+        a.PrintAuthor();
+    }
+
+private:
+    char mTitle[256] = { &#x27;\0&#x27; };
+    char mDate[256] = { &#x27;\0&#x27; };
+    int mCharNum = 0;
+    Author a;
+};
+
+int main()
+{
+    Article A(&quot;Rise of AI&quot;, &quot;2015-12-02&quot;, 1240);
+    A.SetAuthor(&quot;Alice Kim&quot;, &quot;alice@domain.com&quot;, &quot;Computer Science&quot;);
+    A.PrintArticle();
+    return 0;
+}</code></pre>
+<h3 id="h-17"><b>15. Teacher & Student 클래스</b></h3>
+<p><b>문제:</b> Teacher는 이름, 과목(subject), 경력(years), 학생 목록을 관리하고, Student는 이름, 점수, 학년, 반 정보를 포함합니다.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Teacher: Mr. Lee (Math, 10 years)
+Students:
+ - Tom (Grade 2, Class A): 85
+ - Jane (Grade 2, Class A): 90
+ - Sam (Grade 2, Class A): 75</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Student
+{
+public:
+    void SetStudent(const char* sName, int sScore, int sGrade, char sClass)
+    {
+        strcpy(mName, sName);
+        mScore = sScore;
+        mGrade = sGrade;
+        mClass = sClass;
+    }
+    void PrintStudent()
+    {
+        cout &lt;&lt; &quot;- &quot; &lt;&lt; mName &lt;&lt; &quot; (Grade &quot; &lt;&lt; mGrade &lt;&lt; &quot;, Class&quot; &lt;&lt; mClass &lt;&lt; &quot;): &quot; &lt;&lt; mScore &lt;&lt; &quot;\n&quot;;
+    }
+private:
+    char mName[256] = { &#x27;\0&#x27; };
+    int mScore = 0;
+    int mGrade = 0;
+    char mClass = 0;
+};
+
+class Teacher
+{
+public:
+    Teacher(const char* name, const char* subject, int years)
+    {
+        strcpy(mName, name);
+        strcpy(mSubject, subject);
+        mYears = years;
+    }
+    void SetStudentList(int sOrder, const char* sName, int sScore, int sGrade, char sClass)
+    {
+        mList[sOrder].SetStudent(sName, sScore,sGrade, sClass);
+    }
+    void Print()
+    {
+        cout &lt;&lt; &quot;Teacher: &quot; &lt;&lt; mName &lt;&lt; &quot; (&quot; &lt;&lt; mSubject &lt;&lt; &quot;, &quot; &lt;&lt; mYears &lt;&lt; &quot; years)\n&quot;
+            &lt;&lt; &quot;Students:\n&quot;;
+        for (int i = 0; i &lt; 3; i++)
+            mList[i].PrintStudent();
+    }
+private:
+    char mName[256] = { &#x27;\0&#x27; };
+    char mSubject[256] = { &#x27;\0&#x27; };
+    int mYears = 0;
+    Student mList[3];
+};
+
+int main()
+{
+    Teacher T(&quot;Mr.Lee&quot;, &quot;Math&quot;, 10);
+    T.SetStudentList(0, &quot;Tom&quot;, 85, 2, &#x27;A&#x27;);
+    T.SetStudentList(1, &quot;Jane&quot;, 90, 2, &#x27;A&#x27;);
+    T.SetStudentList(2, &quot;Sam&quot;, 75, 2, &#x27;A&#x27;);
+    T.Print();
+    return 0;
+}</code></pre>
+<h3 id="h-18"><b>16. Item & Inventory 클래스</b></h3>
+<p><b>문제:</b> Item은 이름, 설명, 무게, 개수를 가지고, Inventory는 아이템 목록과 소지자 이름(owner)을 관리합니다.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Inventory of: Player1
+Item: Potion - Heals 50HP (x5) | Weight: 0.5
+Item: Bomb - Deals 100 Damage (x2) | Weight: 1.0</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Item
+{
+public:
+    void SetItem(const char* name, const char* desc, float weight, int num)
+    {
+        strcpy(mName, name);
+        strcpy(mDesc, desc);
+        mWeight = weight;
+        mNum = num;
+    }
+    void PrintItem()
+    {
+        cout &lt;&lt; &quot;Item: &quot; &lt;&lt; mName &lt;&lt; &quot; - &quot; &lt;&lt; mDesc &lt;&lt; &quot; (x&quot; &lt;&lt; mNum &lt;&lt; &quot;) | Weight: &quot; &lt;&lt; mWeight &lt;&lt; &#x27;\n&#x27;;
+    }
+private:
+    char mName[256] = {&#x27;\0&#x27;};
+    char mDesc[256] = { &#x27;\0&#x27; };
+    float mWeight = 0;
+    int mNum = 0;
+};
+
+class Inventory
+{
+public:
+    Inventory(const char* owner)
+    {
+        strcpy(mOwner, owner);
+    }
+    void GetItem(const char* name, const char* desc, float weight, int num)
+    {
+        mList[mNumOfItem].SetItem(name, desc, weight, num);
+        mNumOfItem++;
+    }
+    void PrintInventory()
+    {
+        cout &lt;&lt; &quot;Inventory of: &quot; &lt;&lt; mOwner &lt;&lt; &quot;\n&quot;;
+        for (int i = 0; i &lt; mNumOfItem; i++)
+        {
+            mList[i].PrintItem();
+        }
+    }
+private:
+    char mOwner[256] = { &#x27;\0&#x27; };
+    Item mList[30];
+    int mNumOfItem = 0;
+};
+int main()
+{
+    Inventory I(&quot;Player1&quot;);
+    I.GetItem(&quot;Potion&quot;, &quot;Heals 50HP&quot;, 0.5, 5);
+    I.GetItem(&quot;Bomb&quot;, &quot;Deals 100 Damage&quot;, 1.0, 2);
+    I.PrintInventory();
+
+    return 0;
+}</code></pre>
+<h3 id="h-19"><b>17. Engine & Car 클래스</b></h3>
+<p><b>문제:</b> Engine은 마력, 연료 종류, 엔진 종류를 저장하고, Car는 브랜드, 모델, 연식과 엔진 정보를 출력합니다.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Car: Ford Mustang (2022)
+Engine: 450HP | Fuel: Gasoline | Type: V8</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Engine
+{
+public:
+    void SetEngine(int hp, const char* fuel, const char* type)
+    {
+        mHP = hp;
+        strcpy(mFuel, fuel);
+        strcpy(mType, type);
+    }
+    void PrintEngine()
+    {
+        cout &lt;&lt; &quot;Engine: &quot; &lt;&lt; mHP &lt;&lt; &quot;HP | Fuel: &quot; &lt;&lt; mFuel &lt;&lt; &quot; | Type: &quot; &lt;&lt; mType &lt;&lt; &#x27;\n&#x27;;
+    }
+private:
+    int mHP = 0;
+    char mFuel[256] = { &#x27;\0&#x27; };
+    char mType[256] = { &#x27;\0&#x27; };
+};
+
+class Car
+{
+public:
+    Car(const char* brand, const char* model, int year)
+    {
+        strcpy(mBrand, brand);
+        strcpy(mModel, model);
+        years = year;
+    }
+    void SetEngineOfCar(int hp, const char* fuel, const char* type)
+    {
+        mEngine.SetEngine(hp, fuel, type);
+    }
+    void PrintCar()
+    {
+        cout &lt;&lt; &quot;Car: &quot; &lt;&lt; mBrand &lt;&lt; &#x27; &#x27; &lt;&lt; mModel &lt;&lt; &quot; (&quot; &lt;&lt; years &lt;&lt; &quot;)\n&quot;;
+        mEngine.PrintEngine();
+    }
+
+private:
+    char mBrand[256] = { &#x27;\0&#x27; };
+    char mModel[256] = { &#x27;\0&#x27; };
+    int years = 0;
+    Engine mEngine;
+};
+
+int main()
+{
+    Car C(&quot;Ford&quot;, &quot;Mustang&quot;, 2022);
+    C.SetEngineOfCar(450, &quot;Gasoline&quot;, &quot;V8&quot;);
+    C.PrintCar();
+
+    return 0;
+}</code></pre>
+<h3 id="h-20"><b>18. Movie & Theater 클래스</b></h3>
+<p><b>문제:</b> Movie는 제목, 상영 시간, 장르, 등급을 가지고, Theater는 이름, 위치, 상영 목록을 포함하며 총 상영 시간도 출력합니다.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Theater: CGV Gangnam | Location: Seoul
+Now Showing:
+ - &quot;Avatar&quot; (162 min, 12+)
+ - &quot;Titanic&quot; (195 min, All)
+Total: 357 minutes</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Movie
+{
+public:
+    void SetMovie(const char* title, int runtime, const char* genre, const char* age)
+    {
+        strcpy(mTitle, title);
+        mRunTime = runtime;
+        strcpy(mGenre, genre);
+        strcpy(mAge, age);
+    }
+    void PrintMovie()
+    {
+        cout &lt;&lt; &quot;- \&quot;&quot; &lt;&lt; mTitle &lt;&lt; &quot;\&quot; (&quot; &lt;&lt; mRunTime &lt;&lt; &quot; min, &quot; &lt;&lt; mAge &lt;&lt; &quot;)\n&quot;;
+    }
+    int GetRuntime()
+    {
+        return mRunTime;
+    }
+
+private:
+    char mTitle[256] = { &#x27;\0&#x27; };
+    int mRunTime = 0; // min
+    char mGenre[256] = { &#x27;\0&#x27; };
+    char mAge[256] = { &#x27;\0&#x27; };
+};
+class Theater
+{
+public:
+    Theater(const char* name, const char* location)
+    {
+        strcpy(mName, name);
+        strcpy(mLocation, location);
+    }
+    void SetMovieOfTheater(const char* title, int runtime, const char* genre, const char* age)
+    {
+        mList[mNumOfMovie].SetMovie(title, runtime, genre, age);
+        mNumOfMovie++;
+    }
+    void PrintTheater()
+    {
+        cout &lt;&lt; &quot;Theater: &quot; &lt;&lt; mName &lt;&lt; &quot; | Location: &quot; &lt;&lt; mLocation &lt;&lt; &#x27;\n&#x27;
+            &lt;&lt; &quot;Now Showing:\n&quot;;
+        for (int i = 0; i &lt; mNumOfMovie; i++)
+        {
+            mList[i].PrintMovie();
+            mTotal += mList[i].GetRuntime();
+        }
+        cout &lt;&lt; &quot;Total: &quot; &lt;&lt; mTotal &lt;&lt; &quot; minutes&quot;;
+    }
+private:
+    char mName[256] = { &#x27;\0&#x27; };
+    char mLocation[256] = { &#x27;\0&#x27; };
+    Movie mList[10];
+    int mNumOfMovie = 0;
+    int mTotal = 0;
+};
+
+int main()
+{
+    Theater T(&quot;CGV Gangnam&quot;, &quot;Seoul&quot;);
+    T.SetMovieOfTheater(&quot;Avatar&quot;, 162, &quot;Fantasy&quot;, &quot;12+&quot;);
+    T.SetMovieOfTheater(&quot;Titanic&quot;, 195, &quot;Story&quot;, &quot;All&quot;);
+    T.PrintTheater();
+    return 0;
+}</code></pre>
+<h3 id="h-21"><b>19. Order & Product 클래스</b></h3>
+<p><b>문제:</b> Product는 이름, 단가, 수량, 할인율을 갖고, Order는 주문자 이름, 주문일자, 상품 목록을 관리합니다.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Order by: Alice | Date: 2024-05-18
+Items:
+ - Keyboard: $50 x 1 (Discount 0%) → $50
+ - Mouse: $20 x 2 (Discount 10%) → $36
+Total: $86</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Product
+{
+public:
+    void SetProduct(const char* name, int price, int num, int discount)
+    {
+        strcpy(mName, name);
+        mPrice = price;
+        mNum = num;
+        mDiscount = discount;
+        mTotalPrice = (mPrice * mNum) * ((100-mDiscount) * 0.01);
+    }
+    int PrintProduct()
+    {
+        cout &lt;&lt; &quot;- &quot; &lt;&lt; mName &lt;&lt; &quot;: $&quot; &lt;&lt; mPrice &lt;&lt; &quot; x &quot; &lt;&lt; mNum &lt;&lt; &quot; (Disount &quot; &lt;&lt; mDiscount &lt;&lt; &quot;%) -&gt; $&quot; &lt;&lt; mTotalPrice &lt;&lt; &#x27;\n&#x27;;
+        return mTotalPrice;
+    }
+private:
+    char mName[256] = { &#x27;\0&#x27; };
+    int mPrice = 0;
+    int mNum = 0;
+    int mDiscount = 0;
+    int mTotalPrice = 0;
+};
+class Order
+{
+public:
+    Order(const char* order, const char* date)
+    {
+        strcpy(mOrder, order);
+        strcpy(mDate, date);
+    }
+
+    void SetOrder(const char* name, int price, int num, int discount)
+    {
+        mList[mNumList].SetProduct(name, price, num, discount);
+        mNumList++;
+    }
+    void PrintOrder()
+    {
+        int total = 0;
+        cout &lt;&lt; &quot;Order by: &quot; &lt;&lt; mOrder &lt;&lt; &quot; | Date: &quot; &lt;&lt; mDate &lt;&lt; &#x27;\n&#x27;
+            &lt;&lt; &quot;Items: \n&quot;;
+        for (int i = 0; i &lt; mNumList; i++)
+        {
+            total += mList[i].PrintProduct();
+        }
+        cout &lt;&lt; &quot;Total: $&quot; &lt;&lt; total;
+    }
+private:
+    char mOrder[256] = { &#x27;\0&#x27; };
+    char mDate[256] = { &#x27;\0&#x27; };
+    Product mList[10];
+    int mNumList = 0;
+};
+
+int main()
+{
+    Order O(&quot;Alice&quot;, &quot;2024-05-18&quot;);
+    O.SetOrder(&quot;Keyborad&quot;, 50, 1, 0);
+    O.SetOrder(&quot;Mouse&quot;, 20, 2, 10);
+    O.PrintOrder();
+    return 0;
+}</code></pre>
+<h3 id="h-22"><b>20. Course & Student 클래스</b></h3>
+<p><b>문제:</b> Course는 강좌명, 담당 교수, 수강 정원, 수강생 목록을 가지며, Student는 이름, 학번, 학년, 학과 정보를 저장합니다.</p>
+<p>출력 예시:</p>
+<pre class="code-block"><code class="lang-c++">Course: Programming 101 | Instructor: Dr. Kim | Capacity: 30
+Students:
+ - Alice (CS, 2nd year)
+ - Bob (EE, 1st year)
+ - Charlie (CS, 3rd year)</code></pre>
+<p>구현 코드:</p>
+<pre class="code-block"><code class="lang-c++">#define _CRT_SECURE_NO_WARNINGS
+#include &lt;iostream&gt;
+
+using namespace std;
+
+class Student
+{
+public:
+    void SetStudent(const char* name, int id, const char* grade, const char* major)
+    {
+        strcpy(mName, name);
+        mStudentID = id;
+        strcpy(mGrade, grade);
+        strcpy(mMajor, major);
+    }
+    void PrintStudent()
+    {
+        cout &lt;&lt; &quot;- &quot; &lt;&lt; mName &lt;&lt; &quot; (&quot; &lt;&lt; mMajor &lt;&lt; &quot;, &quot; &lt;&lt; mGrade &lt;&lt; &quot; year)\n&quot;;
+    }
+private:
+    char mName[256] = { &#x27;\0&#x27; };
+    int mStudentID = 0;
+    char mGrade[256] = { &#x27;\0&#x27; };
+    char mMajor[256] = { &#x27;\0&#x27; };
+};
+
+
+class Course
+{
+public:
+    Course(const char* title, const char* prof, int limit)
+    {
+        strcpy(mTitle, title);
+        strcpy(mProf, prof);
+        mLimit = limit;
+    }
+    void SetStudentList(const char* name, int id, const char* grade, const char* major)
+    {
+        mList[mNumStudent].SetStudent(name, id, grade, major);
+        mNumStudent++;
+    }
+    void PrintCourse()
+    {
+        cout &lt;&lt; &quot;Course: &quot; &lt;&lt; mTitle &lt;&lt; &quot; | Instructor: &quot; &lt;&lt; mProf &lt;&lt; &quot; | Capacity: &quot; &lt;&lt; mLimit &lt;&lt; &quot;\nStudents:\n&quot;;
+
+        for (int i = 0; i &lt; mNumStudent; i++)
+        {
+            mList[i].PrintStudent();
+        }
+    }
+
+private:
+    char mTitle[256] = { &#x27;\0&#x27; };
+    char mProf[256] = { &#x27;\0&#x27; };
+    int mLimit = 0;
+    Student mList[20];
+    int mNumStudent = 0;
+};
+int main()
+{
+    Course C(&quot;Programming 101&quot;, &quot;Dr.Kim&quot;, 30);
+    C.SetStudentList(&quot;Alice&quot;, 20210202, &quot;2nd&quot;, &quot;CS&quot;);
+    C.SetStudentList(&quot;Bob&quot;, 20220203, &quot;1st&quot;, &quot;EE&quot;);
+    C.SetStudentList(&quot;Charlie&quot;, 20200202, &quot;3rd&quot;, &quot;CS&quot;);
+    C.PrintCourse();
+
+    return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="7f1fee753fc38373862b018cb4f0c123.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-basic-oop.html">목록으로</a>
+        <a class="back-btn" href="8d2fee753fc3837cb98301d3bdee224b.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

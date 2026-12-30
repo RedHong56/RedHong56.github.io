@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고급 LV03 이진 탐색 트리, 유니온 파인드 | C++ 자료구조 &amp; 알고리즘</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="crumb">
+        <a href="../../index.html">🎮 PORTPOLIO</a>
+        <span class="crumb-sep">/</span>
+        <a href="../cpp-ds-algo.html">C++ 자료구조 &amp; 알고리즘</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">고급 LV03 이진 탐색 트리, 유니온 파인드</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="../cpp-ds-algo.html">목록</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <article class="doc-container">
+      <div class="page-title-row">
+        <span class="page-icon">✍️</span>
+        <h1 class="page-h1">고급 LV03 이진 탐색 트리, 유니온 파인드</h1>
+      </div>
+      <div class="doc-prop-table"><div class="doc-prop-row"><div class="doc-prop-k">트랙</div><div class="doc-prop-v"><span class="ntag ntag-pink">고급 알고리즘</span></div></div><div class="doc-prop-row"><div class="doc-prop-k">수업일</div><div class="doc-prop-v">2026-11-29</div></div></div>
+      <div class="notion-callout red_bg">
+        <div class="callout-icon">✍️</div>
+        <div class="callout-body"><strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong> (Visual Studio 디버거 F10 검증)</div>
+      </div>
+      <div class="notion-content">
+        <h2 id="h-1">연습 문제</h2>
+<h4 id="h-2">연습 문제 1번:</h4>
+<p>노드 4개의 연결상태를 입력 받으세요.<br />Cycle이 있는 그래프인지 아닌지 판별하면 됩니다.<br />Cycle을 확인 후 발견 또는 미발견을 출력 해주세요.<br />만약, 다음과 같은 그래프를 입력 받았다면 Cycle이 있으므로 "발견"을 출력하면 됩니다.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>4<br />A C<br />A B<br />B D<br />C B<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>발견</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int n;
+char Nodes[256] = {&#x27;\0&#x27;};
+
+char Find(char child)
+{
+    char parent = Nodes[child];
+    if (parent == &#x27;\0&#x27;)
+        return child;
+
+    if (parent == child)
+        return parent;
+
+    return Find(parent);
+}
+
+bool Union(char a, char b)
+{
+    char aParent = Find(a);
+    char bParent = Find(b);
+
+    if (aParent == bParent)
+    {
+        return false;
+    }
+
+    Nodes[b] = aParent;
+}
+
+int main()
+{
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++)
+    {
+        char a, b;
+        cin &gt;&gt; a &gt;&gt; b;
+
+        if (!Union(a, b))
+        {
+            cout &lt;&lt; &quot;발견&quot;;
+            return 0;
+        }
+    }
+    
+    cout &lt;&lt; &quot;미발견&quot;;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 2번:</h4>
+<p>원시족을 나타내는 각 문자들이 아래와 같이 부족을 형성하고 있습니다.<br />아래 그림은 부족의 초기 상태를 나타냅니다.<br />아래와 같이 같이 그룹이 지어진 상태에서 시작합니다.</p>
+<p>위 그림과 같은 초기 상태에서 시작합니다.<br />따라서, 입력을 받기 전 남아있는 그룹의 수는 총 4개 입니다.<br />이제 그룹으로 합쳐질 n개의 문자 쌍을 입력 받아주세요.<br />n개의 문자 쌍을 모두 Groupping을 했을 때, 최종적으로 몇 개의 그룹이 남아있는지 출력 하세요</p>
+<blockquote class="notion-quote"><p>[예시]</p>
+<p>3<br />G I // G와 I가 속한 그룹을 합침 (현재 그룹수 : 4 --> 3개)<br />D E // D와 E가 속한 그룹을 합침, 하지만 이미 같은 그룹이라 그룹의 수는 변동 없음 (현재 그룹 수 : 3개)<br />H J // H와 J가 속한 그룹을 합침, 하지만 이미 같은 그룹이라 그룹의 수는 변동 없음 (현재 그룹 수 : 3개)<br />출력결과 : 3개</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>3<br />G I<br />D E<br />H J<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>3개<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int nGroup = 4;
+char People[10] = { &#x27;A&#x27;, &#x27;A&#x27;, &#x27;A&#x27;, &#x27;D&#x27;, &#x27;D&#x27;, &#x27;D&#x27;, &#x27;G&#x27;, &#x27;G&#x27;, &#x27;I&#x27;, &#x27;I&#x27; };
+
+void Groupping(int a, int b)
+{
+    if (People[a] != People[b])
+    {
+        nGroup--;
+        for (int i = 0; i &lt; 10; i++)
+        {
+            if (People[i] == &#x27;A&#x27; + b)
+            {
+                People[i] = People[a];
+            }
+        }
+    }
+}
+
+int main()
+{
+    int n;
+    cin &gt;&gt; n;
+
+    for (int i = 0; i &lt; n; i++)
+    {
+        char a, b;
+        cin &gt;&gt; a&gt;&gt; b;
+        a -= &#x27;A&#x27;;
+        b -= &#x27;A&#x27;;
+
+        Groupping(a, b);
+    }
+    cout &lt;&lt; nGroup;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 3번:</h4>
+<p>숫자 5개를 5칸짜리 target 배열에 입력 받아주세요.<br />그리고 다음 Binary Search Tree를 1차원 배열에 하드코딩 해 주세요</p>
+<p>각 target 숫자가 존재하는지 찾아서 출력 해 주세요<br />(찾는 find함수를 while로 구현하시면 됩니다)</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>8 16 9 25 30</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>8:3회만에찾음<br />16:4회만에찾음<br />9:없음<br />25:3회만에찾음<br />30:없음<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int target[5];
+int BST[16] = { 0, 15, 7, 19, 0, 8, 17, 25, 0, 0, 0, 0, 16, 18, 0, 0};
+int result[5] = { 0 };
+
+int getFindTime(int t, int idx, int level)
+{
+    if (BST[idx] == 0)
+    {
+        return 0;
+    }
+
+    if (BST[idx] == t)
+    {
+        return level;
+    }
+    int left = getFindTime(t, idx * 2, level + 1);
+    int right = getFindTime(t, idx * 2 + 1, level+1);
+    return left &gt; right ? left : right;
+}
+
+int main()
+{
+    for (int i = 0; i &lt; 5; i++)
+    {
+        cin &gt;&gt; target[i];
+        result[i] = getFindTime(target[i], 1, 1);
+    }
+
+    for (int i = 0; i &lt; 5; i++)
+    {
+        if (result[i])
+        {
+            cout &lt;&lt; target[i] &lt;&lt; &#x27;:&#x27; &lt;&lt; result[i] &lt;&lt; &quot;회 만에 찾음&quot; &lt;&lt; endl;
+        }
+        else
+            cout &lt;&lt; target[i] &lt;&lt; &quot;:없음&quot; &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 4번:</h4>
+<p>BST 자료구조에 값을 넣을 n개의 숫자를 입력받으세요.<br />이제 1 ~ 6 까지 각 숫자들이 BST에 존재하는지 출력하면 됩니다.<br />(insert함수와 find함수는 모두 재귀호출로 구현 해 주세요.)</p>
+<blockquote class="notion-quote"><p>[참고]<br />BST는 Binary Search Tree 자료구조입니다.<br />Binary Search 알고리즘와는 다릅니다.<br />(인터뷰 볼때 혼용하지 마세요, Binary Search는 다음 시간에 배우게 됩니다)</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>4<br />1 3 4 7</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1:O<br />2:X<br />3:O<br />4:O<br />5:X<br />6:X</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int n;
+
+int idx = 1;
+bool isNextLeft = true;
+int BST[10] = { 0 };
+
+bool find(int target, int index)
+{
+    if (index &gt; idx)
+        return false;
+
+    if (BST[index] == target)
+    {
+        return true;
+    }
+
+    return find(target, index * 2) || find(target, index * 2 + 1);
+}
+
+bool insert(int data)
+{
+    if (idx &gt; 9) return false;
+
+    BST[idx] = data;
+
+    if (isNextLeft)
+    {
+        idx*=2;
+    }
+    else
+    {
+        idx++;
+    }
+    isNextLeft = !isNextLeft;
+    return true;
+}
+
+int main()
+{
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++)
+    {
+        int data;
+        cin &gt;&gt; data;
+        insert(data);
+    }
+
+    for (int i = 1; i &lt;= 6; i++)
+    {
+        if (find(i, 1))
+            cout &lt;&lt; i &lt;&lt; &quot;:O&quot; &lt;&lt; endl;
+        else
+            cout &lt;&lt; i &lt;&lt; &quot;:X&quot; &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 5번:</h4>
+<p>노드 수와 무방향 그래프의 인접 행렬을 입력받습니다. 연결된 두 노드의 값은 행렬의 양쪽 칸에서 모두 1입니<br />다. 하나라도 사이클이 있으면 cycle 발견 , 없으면 미발견 을 출력합니다.</p>
+<div class="notion-columns" style="--cols:2"><div class="notion-column"><p>위 그래프는 cycle이 존재합니다. (C-D-E)<br />출력결과 : cycle 발견</p></div><div class="notion-column"><p>위 그래프는 cycle이 없습니다.<br />출력결과 : 미발견</p></div></div>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+<col />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>5<br />0 0 0 1 0<br />0 0 1 0 0<br />0 1 0 1 1<br />1 0 1 0 1<br />0 0 1 1 0<br /></td>
+<td>4<br />0 1 0 0<br />1 0 1 0<br />0 1 0 1<br />0 0 1 0<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>cycle 발견<br /></td>
+<td>미발견</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int n;
+vector&lt;vector&lt;int&gt;&gt; matrix;
+vector&lt;int&gt; group;
+
+
+int find(int child)
+{
+    if (group[child] == -1)
+    {
+        group[child] = child;
+        return child;
+    }
+
+    if (child == group[child])
+        return child;
+
+    return find(group[child]);
+}
+
+bool Union(int a, int b)
+{
+    int aParent = find(a);
+    int bParent = find(b);
+
+    if (aParent == bParent)
+        return false;
+
+    group[b] = aParent;
+    return true;
+}
+
+int main()
+{
+    cin &gt;&gt; n;
+    matrix = vector&lt;vector&lt;int&gt;&gt;(n, vector&lt;int&gt;(n));
+    group = vector&lt;int&gt;(n, -1);
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; n; j++)
+            cin &gt;&gt; matrix[i][j];
+
+    vector&lt;int&gt; group(n, 0);
+    for (int i = 0; i &lt; n; i++)
+    {
+        for (int j = 0; j &lt; n; j++)
+        {
+            if (matrix[i][j] &amp;&amp; i &lt; j)
+            {
+                if (!Union(i, j))
+                {
+                    cout &lt;&lt; &quot;cycle 발견&quot;;
+                    return 0;
+
+                }
+           }
+        }
+    }
+    cout &lt;&lt; &quot;미발견&quot;;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 6번:</h4>
+<p>Minco 스테이크 레스토랑에서는 매일 고기 재료를 납품 받습니다.<br />1 ~ K번의 품목 번호를 가진 고기들은 A ~ F까지 각각의 등급을 가지고 있습니다.<br />직원들은 어떤 품목들이 들어왔는지 품목리스트에 적어 둡니다.</p>
+<p>고기의 납품 이력이 적혀있는 품목 리스트의 내용들을 적절한 자료구조에 저장 해 주세요.<br />그리고 각 번호의 고기들이 각각 몇 등급인지 순차적으로 출력 해주는 프로그램을 제작 해 주세요.</p>
+<p>> 예를들어, 품목 리스트에 다음과 같이 적혀있다고 가정합니다.<br />"3 2" // 3 번과 2 번 고기는 같은 등급입니다.<br />"B 4" // 4 번 고기는 B 등급 입니다.<br />"1 A" // 1 번 고기는 A 등급 입니다.<br />"3 4" // 3 번과 4 번 고기는 같은 등급 입니다.<br />이때 2, 3, 4번 고기 등급은 B 입니다.</p>
+<blockquote class="notion-quote"><p>[입력]<br />품목 리스트의 개수 N, 레스토랑에서 받은 고기 개수 K를 먼저 입력 받습니다.<br />그리고 N개의 품목 리스트를 입력 받습니다.<br />품목리스트는 숫자 2 개 or 1개 문자 + 1개 숫자로 구성되어 있습니다.<br />1 <= N <= 20<br />1 <= K <= 9<br />[출력]<br />1번부터 K번까지 각각 몇 등급인지 순서대로 출력하면 됩니다.<br />품목리스트를 확인했을 때, 무슨 등급인지 알 수 없는 입력데이터는 주어지지 않습니다.</p></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>6 4<br />3 2<br />B 4<br />1 A<br />3 4<br />3 B<br />A 1<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>ABBB</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int TC, nMeat;
+vector&lt;char&gt; ranks;
+vector&lt;int&gt; group;
+
+bool IsNum(int n) { return n &gt; &#x27;0&#x27; &amp;&amp; n &lt;= &#x27;0&#x27; + nMeat; }
+
+int find(int child)
+{
+    if (group[child] == 0)
+    {
+        group[child] = child;
+        return child;
+    }
+
+    if (group[child] == child)
+        return child;
+
+    return find(group[child]);
+}
+
+void Union(int a, int b)
+{
+    int aP = find(a);
+    int bP = find(b);
+
+    if (a == b) return;
+
+    group[b] = aP;
+}
+
+void UpdateRank(int a, int b)
+{
+    int newRank = a &gt; b ? a : b;
+    int meatNum = a &gt; b ? b - &#x27;0&#x27; : a - &#x27;0&#x27;;
+
+    for (int i = 1; i &lt;= nMeat; i++)
+    {
+        if (ranks[meatNum] == ranks[i])
+        {
+            ranks[i] = newRank;
+        }
+    }
+    ranks[meatNum] = newRank;
+}
+
+int main()
+{
+    cin &gt;&gt; TC &gt;&gt; nMeat;
+    group = vector&lt;int&gt;(nMeat+1, 0);
+    ranks = vector&lt;char&gt;(nMeat+1);
+    for (int i = 0; i &lt; TC; i++)
+    {
+        char a, b;
+        cin &gt;&gt; a &gt;&gt; b;
+        if (IsNum(a) &amp;&amp; IsNum(b))
+        {
+            Union(a - &#x27;0&#x27;, b - &#x27;0&#x27;);
+        }
+        else
+        {
+            UpdateRank(a,b);
+        }
+    }
+    for (int i = 1; i &lt;= nMeat; i++)
+        cout &lt;&lt; ranks[i];
+
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 7번:</h4>
+<p>명령에 나오는 나라는 살아 있고, 전쟁하는 두 동맹의 총인구는 서로 다른 입력만 주어집니다. 패배한 동맹의<br />모든 나라는 멸망하며 승리한 동맹에 흡수되지 않습니다.<br />춘추 전국 시대에는 국가끼리 동맹을 맺고, 서로 침략하고, 전쟁을 일으키곤 했습니다.<br />이 시대에는 N개의 국가가 존재하며, 각 국가들은 인구수를 갖고 있습니다.<br />아래 그림은 총 7개의 나라를 나타낸 지도이며,<br />D와 B는 동맹을 맺고, A와 C와 F가 동맹을 맺었습니다.</p>
+<p>이러한 상황에서, D와 F가 전쟁을 일으켰습니다.<br />만약 A+C+F 동맹의 총 인구수가 D+B 동맹의 총 인구수보다 더 크다면,<br />A+C+F동맹의 승리로 D 국가와 B 국가는 멸망하고 맙니다.</p>
+<p>먼저 각 국가의 수와 각 국가의 인구수를 입력 받습니다.<br />그리고 동맹을 맺고 (alliance 명령어), 전쟁을 일으키는 (war 명령어) 상황을 입력받고,<br />살아남은 국가의 수를 출력 해 주세요.</p>
+<blockquote class="notion-quote"><p>[예시]<br />7 // 7개의 국가(N)<br />10 20 30 40 50 60 70 // 각 국가의 인구수<br />5 // 5개의 상황<br />alliance A C // A와 C 동맹<br />alliance F C // F와 C 동맹<br />alliance D B // D와 B 동맹<br />alliance A F // A와 F 동맹 but, 이미 동맹이 되어있으므로 무시<br />war D F // D 동맹국들과 F 동맹국들의 전쟁<br />A + C + F 동맹국의 인구수가 더 많으므로, D와 B 국가는 멸망합니다.<br />따라서 총 5 개의 국가가 살아 남았으므로 출력결과는 5 입니다.<br />[세부조건]</p>
+<ol><li>같은 동맹끼리 전쟁을 일으키지 않습니다.</li><li>동맹을 파기하는 일은 없습니다.</li></ol></blockquote>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>7<br />10 20 30 40 50 60 70<br />5<br />alliance A C<br />alliance F C<br />alliance D B<br />alliance A F<br />war D F<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>5</td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int n;
+vector&lt;int&gt; group;
+vector&lt;int&gt; country;
+
+int find(int child)
+{
+    if (group[child] == -1)
+    {
+        group[child] = child;
+        return child;
+    }
+
+    if (group[child] == child) return child;
+
+    return find(group[child]);
+}
+
+void alliance(int a, int b)
+{
+    int aP = find(a);
+    int bP = find(b);
+
+    if (aP == bP) return;
+
+    group[b] = aP;
+    for (int i = 0; i &lt; n; i++)
+    {
+        if (group[i] == bP)
+        {
+            group[i] = aP;
+        }
+    }
+}
+
+void war(int a, int b)
+{
+    if (group[a] == group[b]) return;
+
+    int aPeple = 0;
+    int bPeple = 0;
+
+    for (int i = 0; i &lt; n; i++)
+    {
+        if (group[i] == group[a])
+            aPeple += country[i];
+
+        if (group[i] == group[b])
+            aPeple += country[i];
+    }
+
+    int loser = aPeple &gt; bPeple ? group[b] : group[a];
+
+    for (int i = 0; i &lt; n; i++)
+    {
+        if (group[i] == loser) n--;
+    }
+}
+
+int main()
+{
+    cin &gt;&gt; n;
+    group = vector&lt;int&gt;(n, -1);
+    country = vector&lt;int&gt;(n);
+
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; country[i];
+
+    int nCmd;
+    cin &gt;&gt; nCmd;
+    for (int i = 0; i &lt; nCmd; i++)
+    {
+        string cmd;
+        char a, b;
+        cin &gt;&gt; cmd &gt;&gt; a &gt;&gt; b;
+
+        if (cmd == &quot;alliance&quot;)
+            alliance(a - &#x27;A&#x27;, b - &#x27;A&#x27;);
+        else if (cmd == &quot;war&quot;)
+            war(a - &#x27;A&#x27;, b - &#x27;A&#x27;);
+    }
+
+    cout &lt;&lt; n;
+    return 0;
+}</code></pre>
+<h4 id="h-2">연습 문제 8번:</h4>
+<p>5개의 숫자를 Binary Search Tree 자료구조에 저장 해 주세요.<br />작거나 같은 숫자는 왼쪽, 큰 숫자는 오른쪽에 저장하는 BST에서<br />DFS를 이용하면 쉽게 숫자를 정렬하여 출력할 수 있습니다.</p>
+<p>BST를 자료구조를 만들고,<br />5개의 숫자를 입력받아 BST에 순서대로 insert 해 주세요.<br />만들어진 이진트리를 탐색하여, 정렬 결과를 출력해 주세요.</p>
+<div class="table-wrap"><table class="notion-table">
+<colgroup>
+<col width="49.333343505859375" />
+<col width="165.33334350585938" />
+</colgroup>
+<tr>
+<td>입력</td>
+<td>5 7 2 3 1<br /></td>
+</tr>
+<tr>
+<td>출력</td>
+<td>1 2 3 5 7<br /></td>
+</tr>
+</table></div>
+<pre class="code-block"><code class="lang-c++">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int BST[100]{ 0 };
+
+void input(int data, int idx)
+{
+    if (BST[idx] == 0)
+    {
+        BST[idx] = data;
+        return;
+    }
+
+    if (BST[idx] &lt; data)
+        input(data, idx * 2 + 1);
+    else
+        input(data, idx * 2);
+}
+
+void DFS(int idx)
+{
+    if (BST[idx] == 0) return;
+
+    DFS(idx * 2);
+    cout &lt;&lt; BST[idx] &lt;&lt; &#x27; &#x27;;
+    DFS(idx * 2 + 1);
+}
+
+int main()
+{
+    for (int i = 0; i &lt; 5; i++)
+    {
+        int data;
+        cin &gt;&gt; data;
+        input(data, 1);
+    }
+
+    DFS(1);
+
+    return 0;
+}</code></pre>
+      </div>
+      <div class="page-nav-footer">
+        <a class="back-btn" href="25dfee753fc38378afde0112ba39d7fc.html">← 이전 단계</a>
+        <a class="back-btn" href="../cpp-ds-algo.html">목록으로</a>
+        <a class="back-btn" href="4b0fee753fc3824e942a01b9734b2ade.html">다음 단계 →</a>
+      </div>
+    </article>
+  </main>
+  
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rh56_theme_v3", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("rh56_theme_v3") || "light"; } catch (_) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        location.reload();
+      });
+
+      if (window.mermaid && document.querySelector(".mermaid")) {
+        mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: saved === "dark" ? "dark" : "neutral" });
+      }
+
+      window.addEventListener("load", () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".notion-figure img");
+        if (img) {
+          lbImg.src = img.src;
+          lbCap.textContent = img.alt || "";
+          lb.hidden = false;
+          document.body.classList.add("lb-open");
+        }
+      });
+      if (lb) lb.addEventListener("click", () => {
+        lb.hidden = true;
+        document.body.classList.remove("lb-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb && !lb.hidden) {
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
