@@ -9,7 +9,25 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <link rel="stylesheet" href="../../styles.css?v=7" />
-
+  <script>
+    (() => {
+      try {
+        const p = new URLSearchParams(location.search);
+        if (p.get("me") === "1") { localStorage.setItem("rh56_ignore_ga", "1"); }
+        else if (p.get("me") === "0") { localStorage.removeItem("rh56_ignore_ga"); }
+        if (localStorage.getItem("rh56_ignore_ga") === "1") return;
+      } catch (_) {}
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=G-BMRXFDJVRQ";
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", "G-BMRXFDJVRQ");
+    })();
+  </script>
 </head>
 <body>
   <header class="topbar">
