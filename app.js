@@ -380,6 +380,20 @@
           inner += `<pre class="code-block"><code>${escapeHtml(sec.code.content)}</code></pre>`;
         }
 
+        if (sec.localVideos && sec.localVideos.length > 0) {
+          const singleCls = sec.localVideos.length === 1 ? " single" : "";
+          const vItems = sec.localVideos
+            .map(
+              (v) => `
+              <figure class="local-video-card">
+                <video controls preload="metadata" playsinline src="${escapeHtml(v.src)}"></video>
+                ${v.title ? `<figcaption>${escapeHtml(v.title)}</figcaption>` : ""}
+              </figure>`
+            )
+            .join("");
+          inner += `<div class="local-video-grid${singleCls}">${vItems}</div>`;
+        }
+
         if (sec.gallery && sec.gallery.length > 0) {
           const singleCls = sec.gallery.length === 1 ? " single" : "";
           const items = sec.gallery

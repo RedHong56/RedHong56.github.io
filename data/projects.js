@@ -556,6 +556,12 @@ bool NextPermutation(T* arr, int n) {
           { src: "assets/img/anseong_osc_srv.jpg", caption: "Blueprint — Main Render Server OSC UDP 7001 수신 및 씬 전환 노드" },
           { src: "assets/img/anseong_osc_cli.jpg", caption: "Blueprint — Kiosk Client UI 입력 → OSC 패킷 송신 노드" }
         ]
+      },
+      {
+        heading: "4. 고양시 미디어 파사드 야간 현장 투사 클립",
+        localVideos: [
+          { src: "assets/vid/goyang_facade_clip.mp4", title: "고양시 미디어 파사드 야간 현장 투사 영상" }
+        ]
       }
     ]
   },
@@ -572,10 +578,10 @@ bool NextPermutation(T* arr, int n) {
     year: "2024",
     thumb: "assets/thumbs/thumb_media_hw.jpg",
     summary:
-      "10개 LED 바(840픽셀) 직접 납땜·듀얼 SMPS 전원 분배·TouchDesigner Art-Net/DMX 실시간 오디오 비주얼라이징부터 세종 빛 축제·벨라코스트 갤러리 아두이노 센서/모터 제어, 청주 옥화 매드맵퍼 6-Quad 프로젝션 맵핑까지 하드웨어와 데이터를 통합 제어했습니다.",
+      "10개 LED 바(840픽셀) 직접 납땜·듀얼 SMPS 전원 분배·TouchDesigner Art-Net/DMX 실시간 오디오 비주얼라이징부터 세종 빛 축제·밸라코스타 갤러리 아두이노 센서/모터 제어, 청주 옥화 매드맵퍼 6-Quad 프로젝션 맵핑까지 하드웨어와 데이터를 통합 제어했습니다.",
     tags: ["Media Art", "Projects", "Touch Designer", "Arduino", "MadMapper"],
     meta: [
-      { label: "구성 프로젝트", value: "LED 비주얼라이징 · 세종 빛 축제 · 벨라코스트 · 청주 옥화" },
+      { label: "구성 프로젝트", value: "LED 비주얼라이징 · 세종 빛 축제 · 밸라코스타 · 청주 옥화" },
       { label: "프로토콜/신호", value: "Art-Net / DMX512, PWM, Serial, Audio FFT" },
       { label: "하드웨어/SW", value: "ENTTEC OCTO MK2, Dual SMPS, Arduino, TouchDesigner, MadMapper" }
     ],
@@ -588,34 +594,65 @@ bool NextPermutation(T* arr, int n) {
       body: "단순한 영상 재생이 아니라, 오디오 주파수(FFT)·센서 입력 데이터를 TouchDesigner와 Arduino로 가공하여 <strong>DMX512/Art-Net LED 840픽셀·모터·다중 빔프로젝터</strong>를 밀리초 단위로 동기화했습니다."
     },
     videos: [
-      { id: "ba9XLTivkzo", title: "LED 오디오 리액티브 비주얼라이징 퍼포먼스 실연" }
+      { id: "ba9XLTivkzo", title: "Part 1. LED 비주얼라이징 퍼포먼스 (TouchDesigner · ENTTEC OCTO MK2)" }
     ],
     sections: [
       {
-        heading: "1. Part 1 — 840px LED 비주얼라이징 (납땜 · SMPS · TouchDesigner)",
+        heading: "Part 1. LED 비주얼라이징 퍼포먼스 (납땜 · SMPS · TouchDesigner)",
         bullets: [
           "<strong>하드웨어 직접 제작</strong>: WS281x 계열 LED 스트립 10개 바(총 840픽셀)를 직접 납땜·배선하고, 전압 강하 방지를 위해 <strong>Dual SMPS</strong> 전원 병렬 분배 회로를 구성.",
           "<strong>TouchDesigner → ENTTEC OCTO MK2</strong>: 실시간 사운드 신호를 CHOP/TOP 파이프라인으로 분석해 RGB 픽셀 데이터로 변환한 뒤, Art-Net(DMX512 Universe) 프로토콜로 무대 조명에 실시간 송출."
-        ]
-      },
-      {
-        heading: "2. Part 2~4 — 아두이노 제어 & 매드맵퍼 프로젝션 맵핑",
-        bullets: [
-          "<strong>세종 빛 축제 (Arduino)</strong>: 다채널 LED 조명 패턴 및 구동 모터 제어를 위한 아두이노 펌웨어 작성 및 현장 세팅.",
-          "<strong>벨라코스트 갤러리 (Arduino)</strong>: 관람객 근접 센싱 입력에 연동되는 키네틱 모터/LED 인터랙션 제어.",
-          "<strong>청주 옥화 자연휴양림 (MadMapper)</strong>: 야외 지형·조형물에 맞춘 6-Quad 다면 프로젝션 맵핑 및 엣지 블렌딩 수행."
-        ]
-      },
-      {
-        heading: "3. 결선도 · TouchDesigner 네트워크 · 현장 사진",
+        ],
         gallery: [
           { src: "assets/img/led_schematic.png", caption: "840px LED 10-Bar · Dual SMPS · ENTTEC OCTO MK2 · TouchDesigner 하드웨어 결선도", wide: true },
           { src: "assets/img/led_live.jpg", caption: "LED 비주얼라이징 — 실시간 오디오 리액티브 무대 구동 현장" },
           { src: "assets/img/led_td_net.jpg", caption: "TouchDesigner — 오디오 신호 분석 및 비주얼 생성 TOP/CHOP 네트워크" },
-          { src: "assets/img/led_td_dmx.jpg", caption: "TouchDesigner — DMX Out / Art-Net Universe 픽셀 매핑 구성" },
-          { src: "assets/img/sejong_hall.jpg", caption: "세종 빛 축제 — 아두이노 기반 LED & 모터 제어 전시 현장" },
-          { src: "assets/img/cheongju_trail.jpg", caption: "청주 옥화 — 야간 실외 프로젝션 맵핑 투사 현장" },
-          { src: "assets/img/cheongju_mm.jpg", caption: "MadMapper — 6-Quad 영역 분할 및 표면 왜곡 보정 작업 화면" }
+          { src: "assets/img/led_td_dmx.jpg", caption: "TouchDesigner — DMX Out / Art-Net Universe 픽셀 매핑 구성", wide: true }
+        ]
+      },
+      {
+        heading: "Part 2. 세종 빛 축제 — 백색소음 〈동심원〉 (Arduino LED · 모터 제어)",
+        bullets: [
+          "<strong>구분</strong>: 세종 빛 축제 팀 전시 프로젝트 (2023.12 · 팀원: 강찬웅·김현범·남서희·홍순규)",
+          "<strong>담당 역할</strong>: <strong>Arduino 기반 LED 패턴·PWM 제어</strong> 및 모터 제어 / 다중 프로젝터 전시 공간 현장 셋업"
+        ],
+        mermaid: `flowchart LR
+  MCU["Arduino 제어 보드 (C/C++ 펌웨어)"] --> LED["LED 제어 모듈 (밝기 · 패턴 · 파동)"]
+  MCU --> MOTOR["모터 드라이버 & 모터 (속도 · 방향)"]
+  LED --> OBJ["중앙 전시 오브제 (동심원)"]
+  MOTOR --> OBJ
+  PROJ["천장 다중 프로젝터"] --> SPACE["전시장 통합 공간 연출"]
+  OBJ --> SPACE`,
+        gallery: [
+          { src: "assets/img/sejong_hall.jpg", caption: "세종 빛 축제 전시장 현장 — 중앙 조형물(아크릴 박스)과 양측 다중 프로젝터 투사 공간", wide: true }
+        ],
+        localVideos: [
+          { src: "assets/vid/sejong_paxruina.mp4", title: "Arduino 센서 반응형 LED 스트립 구동 시연 (Paxruina 단편본)" }
+        ]
+      },
+      {
+        heading: "Part 3. 밸라코스타 갤러리 전시 (Arduino 센서 · 모터 제어)",
+        bullets: [
+          "<strong>구분</strong>: 영상대 학교 프로젝트 / 미디어 갤러리 카페 전시",
+          "<strong>주요 내용</strong>: 아두이노 센서 입력에 연동해 물리 오브제의 모터를 실시간 제어한 인터랙티브 갤러리 전시"
+        ],
+        gallery: [
+          { src: "assets/img/bellacosta_poster.jpg", caption: "밸라코스타 갤러리 전시 포스터", wide: true }
+        ],
+        localVideos: [
+          { src: "assets/vid/bellacosta_exhibition.mp4", title: "밸라코스타 갤러리 전시 현장 영상" },
+          { src: "assets/vid/bellacosta_motor.mp4", title: "아두이노 센서 연동 모터 제어 테스트" }
+        ]
+      },
+      {
+        heading: "Part 4. 청주 옥화 자연 휴양림 — 야외 산책로 프로젝션 맵핑 (MadMapper)",
+        bullets: [
+          "<strong>담당 역할</strong>: 경사·곡선이 있는 야외 아스팔트 산책로 노면에 6개 투사 구간이 끊김 없이 이어지도록 MadMapper 쿼드 메쉬·엣지 블렌딩 보정 및 폴대 프로젝터 현장 셋업"
+        ],
+        gallery: [
+          { src: "assets/img/cheongju_trail.jpg", caption: "청주 옥화 자연 휴양림 야간 산책로 바닥면 프로젝션 맵핑 현장" },
+          { src: "assets/img/cheongju_mm.jpg", caption: "MadMapper 멀티 프로젝터 6분할 쿼드(Quad) 맵핑 및 엣지 블렌딩 제어 화면" },
+          { src: "assets/img/cheongju_day.jpg", caption: "야외 산책로 다중 빔프로젝터(폴대 하우징) 주간 현장 설치 및 점검", wide: true }
         ]
       }
     ]
@@ -659,6 +696,9 @@ bool NextPermutation(T* arr, int n) {
           "<strong>Niagara VFX &amp; 커스텀 머티리얼</strong>: 지옥의 화염·연기 입자(<code>M_Smoke</code>)와 천국의 무지개빛 빛줄기(<code>Rainbow</code>)를 Material Editor와 Niagara 파티클 시스템으로 직접 제작.",
           "<strong>Level Sequencer 연출</strong>: <code>NewLevelSequence</code>(24fps) 타임라인에서 <code>CineCameraActor</code> 트랙과 <code>Camera Cuts</code> 키프레임을 정교하게 제어.",
           "<strong>극적인 라이팅 대비</strong>: 어두운 붉은 톤의 Hell 구간에서 밝은 볼류메트릭 포그의 Heaven 공간으로 전환되는 시네마틱 무드 연출."
+        ],
+        localVideos: [
+          { src: "assets/vid/contest_hh_scene.mp4", title: "UE5 〈Hell - Heaven〉 3인칭 씬 테스트 클립" }
         ]
       },
       {
@@ -709,7 +749,7 @@ bool NextPermutation(T* arr, int n) {
       { label: "YouTube 관련 영상 보기", url: "https://www.youtube.com/watch?v=lZzW33oOR2Q", primary: true }
     ],
     videos: [
-      { id: "lZzW33oOR2Q", title: "음향 및 현장 프로덕션 기록 영상" }
+      { id: "lZzW33oOR2Q", title: "웹 드라마 〈밝히는 ㄴ〉" }
     ],
     sections: [
       {
@@ -719,16 +759,20 @@ bool NextPermutation(T* arr, int n) {
           "<strong>뮤지컬 〈열 개의 인디언 인형〉</strong>: 공연장 음향 시스템 셋업, 배우 핀마이크 큐시트(Cue Sheet) 동기화 및 실시간 믹싱.",
           "<strong>웹 드라마 〈밝히는 ㄴ〉</strong>: 촬영 현장 동시녹음(붐 마이크·라발리에 세팅, 멀티트랙 레코딩 및 현장 노이즈 관리).",
           "<strong>단편 영화 〈와류〉</strong>: 야외·실내 로케이션 동시녹음 및 앰비언스/폴리 소스 확보."
+        ],
+        localVideos: [
+          { src: "assets/vid/indian_stage_clip.mp4", title: "뮤지컬 〈열 개의 인디언 인형〉 공연장 현장 클립" }
         ]
       },
       {
         heading: "2. 현장 스케치 갤러리",
         gallery: [
           { src: "assets/img/audio_m32r.jpg", caption: "대한모발학회 컨퍼런스 — Midas M32R 디지털 믹서 라이브 오퍼레이팅" },
-          { src: "assets/img/audio_indian.jpg", caption: "뮤지컬 〈열 개의 인디언 인형〉 — 공연장 음향 부스 세팅 및 큐 운영" },
-          { src: "assets/img/audio_group.jpg", caption: "뮤지컬 〈열 개의 인디언 인형〉 — 프로덕션 스태프 단체 현장 기록" },
+          { src: "assets/img/audio_indian.jpg", caption: "뮤지컬 〈열 개의 인디언 인형〉 — 공연장 무대 및 양측 메인 스피커 세팅" },
+          { src: "assets/img/audio_indian_2.jpg", caption: "뮤지컬 〈열 개의 인디언 인형〉 — 공연장 후면 스피커 및 장비 세팅" },
+          { src: "assets/img/audio_group.jpg", caption: "뮤지컬 〈열 개의 인디언 인형〉 — 출연진 및 스태프 단체 사진" },
           { src: "assets/img/audio_drama.jpg", caption: "웹 드라마 〈밝히는 ㄴ〉 — 촬영 세트 동시녹음 현장" },
-          { src: "assets/img/audio_waryu.jpg", caption: "단편 영화 〈와류〉 — 로케이션 동시녹음 작업", wide: true }
+          { src: "assets/img/audio_waryu.jpg", caption: "단편 영화 〈와류〉 — 로케이션 동시녹음 작업" }
         ]
       }
     ]
