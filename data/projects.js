@@ -26,7 +26,7 @@ window.PORTFOLIO_PROJECTS = [
     ],
     callout: {
       type: "danger",
-      title: "🚨 필수 표기 — 100% 순수 직접 작성",
+      title: "필수 표기 — 100% 순수 직접 작성",
       body: "<strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong><br/>게임 클라이언트에서 프레임 드랍의 주원인이 되는 동적 재할당(Capacity 증설)·캐시 미스·시간복잡도를 몸으로 이해하기 위해, 모든 컨테이너와 알고리즘을 직접 설계하고 디버깅했습니다."
     },
     sections: [
@@ -106,7 +106,7 @@ bool NextPermutation(T* arr, int n) {
     ],
     callout: {
       type: "danger",
-      title: "🚨 필수 표기 — 100% 순수 직접 작성",
+      title: "필수 표기 — 100% 순수 직접 작성",
       body: "<strong>이 프로젝트는 AI를 사용하지 않고 순수 직접 작성한 프로젝트입니다.</strong><br/>자동완성·LLM 코드 생성에 의존하지 않고, 모든 포인터 연산·스택/힙 메모리 배치·가상 함수 호출 흐름을 Visual Studio 디버거 메모리 창으로 직접 눈으로 검증하며 구현했습니다."
     },
     sections: [
@@ -159,7 +159,7 @@ bool NextPermutation(T* arr, int n) {
     ],
     callout: {
       type: "info",
-      title: "📐 게임 엔진 3D 수학과의 연결",
+      title: "게임 엔진 3D 수학과의 연결",
       body: "단순 시험 암기를 넘어, 벡터 공간의 기저 변환을 <strong>로컬→월드→뷰 좌표계 변환</strong>으로, 직교 정사영(Orthogonal Projection)과 정규방정식(<code>M^T M x = M^T b</code>)을 <strong>충돌 투영·카메라 평면 투영</strong>의 원리로 연결해 정리했습니다."
     },
     sections: [
@@ -256,7 +256,7 @@ bool NextPermutation(T* arr, int n) {
     ],
     callout: {
       type: "info",
-      title: "🎯 프로젝트 핵심 포인트",
+      title: "프로젝트 핵심 포인트",
       body: "모바일 환경에서 78장의 3D 타로 카드를 부드럽게 회전·선택하는 원형 캐러셀 UI와 URP 커스텀 셰이더(Star.shader)를 직접 구현하고, 비동기 FastAPI AI 해석 서버 연동 및 Google Play 스토어 심사·출시까지 완주한 실전 프로젝트입니다."
     },
     videos: [
@@ -324,7 +324,7 @@ bool NextPermutation(T* arr, int n) {
     ],
     callout: {
       type: "info",
-      title: "⚡ 정량적 성능 최적화 성과",
+      title: "정량적 성능 최적화 성과",
       body: "데이터 카탈로그 로딩 <strong>7초 → 0.1초 미만</strong>, 컬럼 단위 리니지 그래프 렌더링 <strong>11초 → 1초</strong>, Redis HNSW 벡터 캐시 기반 AI RAG 응답 <strong>0.14초</strong>, 3-Tier RBAC 권한 승인 프로세스 <strong>125초 → 40초(68% 단축)</strong>를 달성했습니다."
     },
     videos: [
@@ -381,7 +381,7 @@ bool NextPermutation(T* arr, int n) {
     ],
     callout: {
       type: "info",
-      title: "🧠 게임 클라이언트 관점에서의 가치",
+      title: "게임 클라이언트 관점에서의 가치",
       body: "게임 엔진의 멀티스레딩 동기화(락 경합·우선순위 역전), 메모리 풀/페이지 폴트 비용, 스택 오버플로우 및 프로세스 격리 메커니즘을 커널 레벨(C · x86-64)에서 직접 디버깅하며 체득했습니다."
     },
     sections: [
@@ -459,7 +459,7 @@ bool NextPermutation(T* arr, int n) {
     ],
     callout: {
       type: "info",
-      title: "🔊 게임 오디오 프로그래밍 & 블루프린트 제어",
+      title: "게임 오디오 프로그래밍 & 블루프린트 제어",
       body: "단순한 사운드 에셋 배치를 넘어, 플레이어 충돌 속도·표면 재질(Physical Material)·오브젝트 파괴·낙하 트리거 등 게임플레이 상태 변수를 Blueprint와 MetaSound 파라미터로 실시간 바인딩했습니다."
     },
     videos: [
@@ -522,7 +522,7 @@ bool NextPermutation(T* arr, int n) {
     ],
     callout: {
       type: "info",
-      title: "🏛️ 다중 PC 실시간 네트워크 & 대형 공간 렌더링",
+      title: "다중 PC 실시간 네트워크 & 대형 공간 렌더링",
       body: "관람객이 조작하는 키오스크 PC(Client)와 4800×1920 3면 프로젝터를 구동하는 메인 렌더링 PC(Server)를 <strong>Event-Driven OSC(UDP 7001)</strong>로 분리 설계하여, 장시간 무중단 전시 환경에서 즉각적이고 안정적인 인터랙션을 달성했습니다."
     },
     videos: [
@@ -584,7 +584,7 @@ bool NextPermutation(T* arr, int n) {
     ],
     callout: {
       type: "info",
-      title: "⚡ 소프트웨어 신호를 물리 하드웨어로 연결하는 통합 역량",
+      title: "소프트웨어 신호를 물리 하드웨어로 연결하는 통합 역량",
       body: "단순한 영상 재생이 아니라, 오디오 주파수(FFT)·센서 입력 데이터를 TouchDesigner와 Arduino로 가공하여 <strong>DMX512/Art-Net LED 840픽셀·모터·다중 빔프로젝터</strong>를 밀리초 단위로 동기화했습니다."
     },
     videos: [
@@ -645,7 +645,7 @@ bool NextPermutation(T* arr, int n) {
     ],
     callout: {
       type: "info",
-      title: "🎬 실시간 엔진 기반 VFX & 시네마틱 파이프라인",
+      title: "실시간 엔진 기반 VFX & 시네마틱 파이프라인",
       body: "Blender 3D 에셋 제작부터 Unreal Engine 5의 <strong>Niagara VFX · 커스텀 머티리얼 · 24fps Level Sequencer · Water/NiagaraFluids</strong> 시뮬레이션까지 리얼타임 렌더링 파이프라인 전반을 직접 구축했습니다."
     },
     videos: [

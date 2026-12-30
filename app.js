@@ -41,6 +41,7 @@
   // DOM refs
   const cardGrid = document.getElementById("cardGrid");
   const emptyState = document.getElementById("emptyState");
+  const resetFilterBtn = document.getElementById("resetFilterBtn");
   const searchInput = document.getElementById("searchInput");
   const catTabs = document.getElementById("catTabs");
   const tagFilters = document.getElementById("tagFilters");
@@ -79,8 +80,14 @@
       .replace(/'/g, "&#39;");
   }
 
+  function normalizeCategory(cat) {
+    if (!cat) return "All";
+    if (cat === "Lecture") return "Lectures";
+    return VIEW_ORDER[cat] ? cat : "All";
+  }
+
   function currentTheme() {
-    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
   function initMermaid() {
@@ -88,19 +95,19 @@
     window.mermaid.initialize({
       startOnLoad: false,
       securityLevel: "loose",
-      theme: currentTheme() === "dark" ? "dark" : "default",
+      theme: currentTheme() === "dark" ? "dark" : "neutral",
       fontFamily: "Pretendard Variable, Pretendard, sans-serif"
     });
   }
 
-  /* -------------------- Theme Toggle -------------------- */
+  /* -------------------- Theme Toggle (Light Default) -------------------- */
   function applyTheme(theme) {
-    const t = theme === "light" ? "light" : "dark";
+    const t = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", t);
-    themeToggle.textContent = t === "dark" ? "☀️" : "🌙";
+    themeToggle.textContent = t === "dark" ? "Light" : "Dark";
     themeToggle.setAttribute("title", t === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
     try {
-      localStorage.setItem("rh56_theme", t);
+      localStorage.setItem("rh56_theme_v2", t);
     } catch (_) {}
     initMermaid();
     if (state.activeSlug) {
@@ -109,9 +116,9 @@
   }
 
   (function restoreTheme() {
-    let saved = "dark";
+    let saved = "light";
     try {
-      saved = localStorage.getItem("rh56_theme") || "dark";
+      saved = localStorage.getItem("rh56_theme_v2") || "light";
     } catch (_) {}
     applyTheme(saved);
   })();
@@ -122,15 +129,17 @@
 
   /* -------------------- Counts & Filtering -------------------- */
   function updateCategoryCounts() {
-    const cntAll = document.getElementById("cntAll");
-    const cntProjects = document.getElementById("cntProjects");
-    const cntLectures = document.getElementById("cntLectures");
-    const cntOthers = document.getElementById("cntOthers");
-
-    if (cntAll) cntAll.textContent = String(VIEW_ORDER.All.length);
-    if (cntProjects) cntProjects.textContent = String(VIEW_ORDER.Projects.length);
-    if (cntLectures) cntLectures.textContent = String(VIEW_ORDER.Lectures.length);
-    if (cntOthers) cntOthers.textContent = String(VIEW_ORDER.Others.length);
+    const map = {
+      cntAll: VIEW_ORDER.All.length,
+      cntProjects: VIEW_ORDER.Projects.length,
+      cntLectures: VIEW_ORDER.Lectures.length,
+      cntLecture: VIEW_ORDER.Lectures.length,
+      cntOthers: VIEW_ORDER.Others.length
+    };
+    Object.entries(map).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(val);
+    });
   }
 
   function matchesTag(project, selectedTag) {
@@ -164,12 +173,13 @@
   }
 
   function getOrderedProjectsForCategory(cat) {
+    const norm = normalizeCategory(cat);
     const bySlug = new Map(projects.map((p) => [p.slug, p]));
-    const order = VIEW_ORDER[cat];
+    const order = VIEW_ORDER[norm];
     if (order) {
       return order.map((slug) => bySlug.get(slug)).filter(Boolean);
     }
-    return projects;
+    return projects.filter((p) => norm === "All" || normalizeCategory(p.category) === norm);
   }
 
   function getFilteredProjects() {
@@ -201,16 +211,18 @@
           })
           .join("");
 
-        const yearBadge = p.year ? `<span class="card-year">${escapeHtml(p.year)}</span>` : "";
+        const yearHtml = p.year ? `<span class="card-year-text">${escapeHtml(p.year)}</span>` : "";
 
         return `
           <article class="project-card" data-slug="${escapeHtml(p.slug)}" tabindex="0" role="button" aria-label="${escapeHtml(p.title)} 상세 보기">
             <div class="card-thumb">
               <img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.title)} 썸네일" loading="lazy" />
-              <span class="card-cat-badge">${escapeHtml(p.categoryLabel)}</span>
-              ${yearBadge}
             </div>
             <div class="card-body">
+              <div class="card-meta-line">
+                <span>${escapeHtml(p.categoryLabel)}</span>
+                ${yearHtml}
+              </div>
               <h3 class="card-title">${escapeHtml(p.title)}</h3>
               <p class="card-summary">${escapeHtml(p.summary)}</p>
               <div class="card-tags">${tagsHtml}</div>
@@ -221,11 +233,25 @@
       .join("");
   }
 
+  function resetAllFilters() {
+    state.category = "All";
+    state.tag = "ALL";
+    state.query = "";
+    searchInput.value = "";
+    catTabs.querySelectorAll(".cat-tab").forEach((el) => {
+      el.classList.toggle("active", normalizeCategory(el.dataset.cat) === "All");
+    });
+    tagFilters.querySelectorAll(".tag-btn").forEach((el) => {
+      el.classList.toggle("active", el.dataset.tag === "ALL");
+    });
+    renderCards();
+  }
+
   /* -------------------- Filter Events -------------------- */
   catTabs.addEventListener("click", (e) => {
     const btn = e.target.closest(".cat-tab");
     if (!btn) return;
-    state.category = btn.dataset.cat || "All";
+    state.category = normalizeCategory(btn.dataset.cat);
     catTabs.querySelectorAll(".cat-tab").forEach((el) => el.classList.toggle("active", el === btn));
     renderCards();
   });
@@ -242,6 +268,10 @@
     state.query = e.target.value.trim();
     renderCards();
   });
+
+  if (resetFilterBtn) {
+    resetFilterBtn.addEventListener("click", resetAllFilters);
+  }
 
   cardGrid.addEventListener("click", (e) => {
     const card = e.target.closest(".project-card");
@@ -262,7 +292,7 @@
     const metaHtml = (p.meta || [])
       .map(
         (m) => `
-        <div class="meta-box">
+        <div class="meta-row">
           <div class="meta-label">${escapeHtml(m.label)}</div>
           <div class="meta-val">${escapeHtml(m.value)}</div>
         </div>`
@@ -295,7 +325,7 @@
       .map(
         (v) => `
         <div class="detail-section">
-          <h4>🎬 ${escapeHtml(v.title)}</h4>
+          <h4>${escapeHtml(v.title)}</h4>
           <div class="video-wrap">
             <iframe
               src="https://www.youtube.com/embed/${encodeURIComponent(v.id)}?rel=0"
@@ -381,8 +411,8 @@
       <div class="detail-hero">
         <div class="card-tags">${tagsHtml}</div>
         <h2 class="detail-title">${escapeHtml(p.title)}</h2>
-        <p style="margin:0;color:var(--text-muted);font-size:0.95rem;">${escapeHtml(p.subtitle)}</p>
-        <div class="detail-meta-grid">${metaHtml}</div>
+        <p class="detail-sub">${escapeHtml(p.subtitle)}</p>
+        <div class="detail-meta-list">${metaHtml}</div>
         ${linksHtml ? `<div class="detail-links">${linksHtml}</div>` : ""}
       </div>
       ${calloutHtml}
@@ -412,7 +442,7 @@
     if (!project) return;
 
     state.activeSlug = slug;
-    modalCrumb.textContent = `Portfolio / ${project.categoryLabel} / ${project.title}`;
+    modalCrumb.textContent = `Portfolio / ${project.title}`;
     modalBody.innerHTML = buildModalHtml(project);
     projectModal.hidden = false;
     projectModal.scrollTop = 0;
@@ -450,10 +480,10 @@
     const url = `${window.location.origin}${window.location.pathname}#project/${state.activeSlug}`;
     try {
       await navigator.clipboard.writeText(url);
-      copyLinkBtn.textContent = "✅ 복사됨!";
+      copyLinkBtn.textContent = "복사 완료";
       setTimeout(() => {
-        copyLinkBtn.textContent = "🔗 링크 복사";
-      }, 1600);
+        copyLinkBtn.textContent = "링크 복사";
+      }, 1500);
     } catch (_) {
       window.prompt("아래 링크를 복사하세요:", url);
     }
